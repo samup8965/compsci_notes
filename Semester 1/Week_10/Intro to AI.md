@@ -1,10 +1,10 @@
 #### Lecture 1
 - Overview
-	- ![[Pasted image 20251204134645.png]]
+	- ![](<../Photos/Pasted image 20251204134645.png>)
 
 
 
-- ![[Pasted image 20251204134827.png]]
+- ![](<../Photos/Pasted image 20251204134827.png>)
 - We discuss how search can be applied to planning problems
 - The representation of knowledge about a domain is prerequisite for automated logic agents to reason and make decisions
 	- If the agent is going to be useful we need to represent the situation precisely and we need to give instructions very precisely
@@ -15,7 +15,7 @@
 			- Or just go to the rooms without dragging
 			- There are four things he can do
 - #### Knowledge representation Formalisms
-	- ![[Pasted image 20251204135344.png]]
+	- ![](<../Photos/Pasted image 20251204135344.png>)
 	- We have so many because for different applications there are different priorities
 		- Model logics worries about possibilities and multiple words 
 	- Datalog is the logical foundation for SQL and SQL comes with specialised reasoning while datalog keeps the reasoning within entailment -> more in lecture 2
@@ -26,7 +26,7 @@
 		- There are links to event calculus as the book does not cover it enough and he says things different to the book
 
 - #### Knowledge representation in First order logic
-	- ![[Pasted image 20251204140308.png]]
+	- ![](<../Photos/Pasted image 20251204140308.png>)
 	- We have the house robot situation
 	- First order logic uses terms to represent objects and their manipulation
 	- Formulas to make statements about properties of objects
@@ -34,13 +34,13 @@
 	- In One note I go through the example
 
 #### Rectification in FOL
-- ![[Pasted image 20251204143623.png]]
+- ![](<../Photos/Pasted image 20251204143623.png>)
 - The technique of taking predicates in FOL language A
 - Then changing this to be a function in language B is called rectification
 	- So in one example mains was a proposition 
 	- But then we went into a language if you look at oneNote switchOff(Bart, mains ) treated it as a constant
-	- ![[Pasted image 20251204182346.png]]
-	- ![[Pasted image 20251204183046.png]]
+	- ![](<../Photos/Pasted image 20251204182346.png>)
+	- ![](<../Photos/Pasted image 20251204183046.png>)
 	- Part 3
 		- So here we want to say that the action of Bart switching off the main happens at 8am
 		- But in our original language SwitchOff(Bart,Mains) just means Bart switches off the mains which is either true or false. We cant easily attach a time to it
@@ -50,7 +50,7 @@
 				- `SwitchOff(Bart, Mains)` = "the action of Bart switching off the mains" (a THING, not true/false)
 			- And hence now the action of Bart switching off the main happens at 8am
 - #### EC Terms
-	- ![[Pasted image 20251204183637.png]]
+	- ![](<../Photos/Pasted image 20251204183637.png>)
 	- We have events such as switching something on and off
 	- We have fluents -> these are properties that can change over time
 		- Bob is in the hall, this can be true now or false later
@@ -59,131 +59,131 @@
 		- So like t1,t2,t3 these abstract
 		- Or 8am, 3pm actual time
 		- Or now and then which are relative
-		- ![[Pasted image 20251204184255.png]]
+		- ![](<../Photos/Pasted image 20251204184255.png>)
 	- Timepoints let us see if the fluents hold
 	- Exercise in one note have a look
 
 - #### SEC Atoms
 	- This is used for reasoning about actions and their events over time
 	- It lets you reason about how events (actions) can change fluents (properties) over time
-	- ![[Pasted image 20251204185023.png]]
+	- ![](<../Photos/Pasted image 20251204185023.png>)
 	- HoldAt so the fluent is true at time t
 	- Happens which is the occurrence of event e at timepoint t
-	- ![[Pasted image 20251204185116.png]]
+	- ![](<../Photos/Pasted image 20251204185116.png>)
 	- Here we can formalise when the event actually effects a fluent so 
 	- The event makes the fluent true or the event makes the fluent false respectively given by initiates and terminates
-	- ![[Pasted image 20251204185228.png]]
+	- ![](<../Photos/Pasted image 20251204185228.png>)
 	- StoppedIn is the fluent f was stopped (terminated) at some point in time interval between t1 and t2
 	- We also use object equality so saying equals less than greater than so on
-		- ![[Pasted image 20251204185442.png]]
+		- ![](<../Photos/Pasted image 20251204185442.png>)
 		- Events are instantaneous so you cannot press a button and hold it
 		- The second can be understood with this example
-			- ![[Pasted image 20251204185900.png]]
+			- ![](<../Photos/Pasted image 20251204185900.png>)
 			- So its still false at initiation
 		- For termination
-			- ![[Pasted image 20251204185933.png]]
+			- ![](<../Photos/Pasted image 20251204185933.png>)
 		- The key here is that the change takes effect after the time point where the event happens, not at it
-- ![[Pasted image 20251204190028.png]]
+- ![](<../Photos/Pasted image 20251204190028.png>)
 - A collection of observations about fluents or occurences of events
 - In this example look at the first 3 we can make observations for all t like the bedroom is adjacent to the hall
 - Then the rest about right now 
 - So then he changes the situation
-	- ![[Pasted image 20251204190308.png]]
+	- ![](<../Photos/Pasted image 20251204190308.png>)
 	- So now t is 5
 	- So he asks what events happened from situation at t is 0 to t is 5
 		- Something we cover next week for now we do it intuitively 
-	- ![[Pasted image 20251204190451.png]]
+	- ![](<../Photos/Pasted image 20251204190451.png>)
 	- Quite intuitive grabbing and dropping the items and then returning
-- ![[Pasted image 20251204190547.png]]
+- ![](<../Photos/Pasted image 20251204190547.png>)
 - Go through in one note
 
 In SEC the positive and negative effects of events are described as 
-- ![[Pasted image 20251204200257.png]]
+- ![](<../Photos/Pasted image 20251204200257.png>)
 - These are axioms basically for turning on and how it affects the fluent
-- ![[Pasted image 20251204200449.png]]
+- ![](<../Photos/Pasted image 20251204200449.png>)
 - The sentence is treated as it has an implicit universal quantifier 
 - So when you use free variables you understand them as universally quantified
 - However sometimes you need something more complicated
-	- ![[Pasted image 20251204200736.png]]
+	- ![](<../Photos/Pasted image 20251204200736.png>)
 	- Sometimes its not just plainly that the event happens and the fluent is impacted sometimes there is a precondition for this to happen
-	- ![[Pasted image 20251204200918.png]]
+	- ![](<../Photos/Pasted image 20251204200918.png>)
 	- So now the action is pulling a cord not switching something on and off
 		- If the light is on pulling mean turning it off
 		- If the light is off pulling means turning it on
 		- So pulling has a pre condition Ill go through that on One note
 
-- ![[Pasted image 20251204201502.png]]
+- ![](<../Photos/Pasted image 20251204201502.png>)
 - Sometimes we want to say when an event is going to happen
 - The event now depends on some observation of the fluent
 - These are known as trigger axioms
-- ![[Pasted image 20251204201612.png]]
+- ![](<../Photos/Pasted image 20251204201612.png>)
 - Here the fluent that is the precondition for the event is motion detected
 - Then the event which is the light turning on happens
 - After some time turnoff is generated
-- ![[Pasted image 20251204201918.png]]
+- ![](<../Photos/Pasted image 20251204201918.png>)
 - So we have the same two statements as the manual switch what is going to be different here is the pre condition
-	- ![[Pasted image 20251204202213.png]]
+	- ![](<../Photos/Pasted image 20251204202213.png>)
 	- The preconditions are fluents
 	- Notice how we embody 5 minutes passing with the use of t + 300
 - Notice how this is for events so we use happens he points that stating the precondition for an event is different
 
 
 - #### More on Event Preconditions
-	- ![[Pasted image 20251204202551.png]]
+	- ![](<../Photos/Pasted image 20251204202551.png>)
 	- in infrared we need motion detected and so to detect this motion this means that something is outside of this control system like a visitor
 	- Hence turnOn and turnOff imply that we have this visitor outside and we require it 
-	- ![[Pasted image 20251204203043.png]]
+	- ![](<../Photos/Pasted image 20251204203043.png>)
 	- If the turn on event happens as a precondition then there must be a visitor present
 	- The happens is an observation
 	- When some observation of fluent is a precondition of an event we can formalise it
 	- It also works in the other way
-		- ![[Pasted image 20251204203332.png]]
+		- ![](<../Photos/Pasted image 20251204203332.png>)
 
 
 - #### State Constraints
-	- ![[Pasted image 20251204203619.png]]
+	- ![](<../Photos/Pasted image 20251204203619.png>)
 	- These are used to fix expected properties of fluents using observations valid for all timepoints
 	- So we have already seen in the first example of the lecture how bedroom will always be adjacent to hall 
 	- Hence we can just add holdsAt and it becomes this state constraint
 	- Could get a bit more complicated like wanting this adjacent property to be symmetric 
-		- ![[Pasted image 20251204204002.png]]
+		- ![](<../Photos/Pasted image 20251204204002.png>)
 	- A last example so bob cannot be in two places at the same time so 
-		- ![[Pasted image 20251204204156.png]]
+		- ![](<../Photos/Pasted image 20251204204156.png>)
 		- If object x holds at both y and z then y and z are equal
 		- in is functional relation has only one output for one input
 
 - #### Lecture 2
-	- ![[Pasted image 20251205100718.png]]
+	- ![](<../Photos/Pasted image 20251205100718.png>)
 	- We are focusing on the reasoning tasks and we want our agents to use the knowledge
 	- A lot of the axioms like initiate may be intuitive for us but the AI its not
 
 - #### Recap of language we set up
-	- ![[Pasted image 20251205101039.png]]
+	- ![](<../Photos/Pasted image 20251205101039.png>)
 	- Recap on lecture 1
 	- The last 2 we did cover and its just the cause and the effect. So what effects events have on fluents
-	- ![[Pasted image 20251205101437.png]]
+	- ![](<../Photos/Pasted image 20251205101437.png>)
 	- SO here we are separating out different types of information
 - We can now apply this to house robot situation using this syntax
-	- ![[Pasted image 20251205101559.png]]
+	- ![](<../Photos/Pasted image 20251205101559.png>)
 	- The little symbol like delta which have 1,4 show the time intervals from start to finish
 	- He then says there are several reasoning tasks that you may be interested in
 		- It all depends on what the agent knows and works out
-		- ![[Pasted image 20251205101836.png]]
+		- ![](<../Photos/Pasted image 20251205101836.png>)
 		- Suppose you know the current state at the start and all the events that follow
 		- We would expect an agent to deduce the situation at time point 5
-			- ![[Pasted image 20251205101931.png]]
+			- ![](<../Photos/Pasted image 20251205101931.png>)
 			- Instead of us just giving it 
 			- This is one kind of reasoning
 		- There are others so maybe you know the events that happened and you also know the state at the end
-		- ![[Pasted image 20251205102047.png]]
+		- ![](<../Photos/Pasted image 20251205102047.png>)
 			- This is backwards
 			- We all do this very intuitivly as humans
 		- The last one is knowing the start and end states and then figure out the steps taken
-			- ![[Pasted image 20251205102220.png]]
+			- ![](<../Photos/Pasted image 20251205102220.png>)
 			- The last one is known as planning and the focus of next weeks lectures
 
 - #### Commonsense Reasoning
-	- ![[Pasted image 20251205102345.png]]
+	- ![](<../Photos/Pasted image 20251205102345.png>)
 	- This is formally presenting what he said above the names are what they are formally called
 	- Looking at the first line with all the symbols we want
 		- To start in some situation, the have some steps, then have some effects and constraint axioms and then entail the final situation
@@ -191,112 +191,112 @@ In SEC the positive and negative effects of events are described as
 		- We have defined formulas but now what they mean and this is what we do next
 
 - #### Discrete SEC Axioms
-	- ![[Pasted image 20251205103030.png]]
+	- ![](<../Photos/Pasted image 20251205103030.png>)
 		- We define what initiates and terminates actually means
 			- The event happens at some time t then the fluent holds at the next timepoint
 			- Same if an event happens at timepoint t then the fluent does not hold at the next timepoint
 			- Formally laying it out would be
-				- ![[Pasted image 20251205103539.png]]
+				- ![](<../Photos/Pasted image 20251205103539.png>)
 				- I need the event to happen at timepoint t
 				- Then I need the event to initiate the fluent at timepoint t
-				- ![[Pasted image 20251205103637.png]]
+				- ![](<../Photos/Pasted image 20251205103637.png>)
 				- There exists an event e as the witness and now we can say that the fluent holds
-					- ![[Pasted image 20251205103748.png]]
+					- ![](<../Photos/Pasted image 20251205103748.png>)
 					- Very similar for terminates but we have not holds at
 		- Then he says writing out all these formulas will take some time so he makes a shortcut
-			- ![[Pasted image 20251205103921.png]]
+			- ![](<../Photos/Pasted image 20251205103921.png>)
 			- Well it encapsulates the formula above
 			- We can do the same for terminated and we can call it stoppedAt 
-				- ![[Pasted image 20251205104025.png]]
+				- ![](<../Photos/Pasted image 20251205104025.png>)
 		- The next axioms 3 and 4 want to say things that fluents that are holding will not stop holding randomly hence the commonsense of inertia
-		- ![[Pasted image 20251205104223.png]]
+		- ![](<../Photos/Pasted image 20251205104223.png>)
 		- If we have some fluent that holds and is not stopped then it will continue to hold
-			- ![[Pasted image 20251205104302.png]]
+			- ![](<../Photos/Pasted image 20251205104302.png>)
 			- Same for if it does not hold
-				- ![[Pasted image 20251205104356.png]]
+				- ![](<../Photos/Pasted image 20251205104356.png>)
 	- Then there is the last one where the fluent is stopped between two points so saying there will be a timepoint between say t1 and t2 where the fluent was precisely stopped
 		- Because notice in the other ones we just say it does not apply until the next timepoint
 
 - #### Reasoning
 	- So now that we have written it in first order logic we can do some reasoning with it
 		- So we go back to the lightswitch example
-			- ![[Pasted image 20251205104744.png]]
+			- ![](<../Photos/Pasted image 20251205104744.png>)
 			- Here it is off at timepoint 0
 			- Then we turn it on at timepoint 2 and we expect it to be on at timepoint 3 and we want to prove this
-				- ![[Pasted image 20251205105022.png]]
+				- ![](<../Photos/Pasted image 20251205105022.png>)
 				- Here using a similar structure to the axioms right with initiates and happens we have found our witness which is turnsOn and now we can write StartedAT
-					- ![[Pasted image 20251205105147.png]]
+					- ![](<../Photos/Pasted image 20251205105147.png>)
 					- The introduction of existential rule we havent seen but basically when we have that witness we can abstract it away and say there is a witness e
 			- Now that we have proved that we have our first axiom because
-				- ![[Pasted image 20251205105322.png]]
+				- ![](<../Photos/Pasted image 20251205105322.png>)
 			- He finishes the proof saying where he got each line
-				- ![[Pasted image 20251205105416.png]]
+				- ![](<../Photos/Pasted image 20251205105416.png>)
 				- And finally states what f is and what t is and through modus Poneous
-					- ![[Pasted image 20251205105530.png]]
+					- ![](<../Photos/Pasted image 20251205105530.png>)
 - #### Summary of whats above
-	- ![[Pasted image 20251205105706.png]]
+	- ![](<../Photos/Pasted image 20251205105706.png>)
 
 
 - #### Reasoning Challenges 1
-	- ![[Pasted image 20251205105950.png]]
+	- ![](<../Photos/Pasted image 20251205105950.png>)
 	- Here we have combined the two lights from last lecture 
 	- SO in Sigma we have all the event effects but also the preconditions for initiates and terminates in switch 2
 	- #### Consider the narrative
-		- ![[Pasted image 20251205110249.png]]
+		- ![](<../Photos/Pasted image 20251205110249.png>)
 		- We expect lightswitch 2 to be on
 		- What about light 1 well it should still be off and do our axioms work this out.
-			- ![[Pasted image 20251205110420.png]]
+			- ![](<../Photos/Pasted image 20251205110420.png>)
 			- However our axioms do not give us this
 			- What if we have a connection from the output of switch2 to the output of switch 1 and we not have added this to our FOL system
-				- ![[Pasted image 20251205110633.png]]
+				- ![](<../Photos/Pasted image 20251205110633.png>)
 			- So we conclude that what we have is not enough
 - #### Reasoning challenges 2
-	- ![[Pasted image 20251205110731.png]]
+	- ![](<../Photos/Pasted image 20251205110731.png>)
 	- Perhaps our events need to encode two lights?
 		- So we should include the switch s and the light l it operates on
-			- ![[Pasted image 20251205110852.png]]
+			- ![](<../Photos/Pasted image 20251205110852.png>)
 			- None of this solves the problem so it is NOT a representation problem
 	- Why is this?
 		- We have not said that these two lights are different in our model l1 and l2 could be the exact same
 		- We need to be able to distinguish objects so we introduce unique Names assumption
 - #### Unique names assumption
-	- ![[Pasted image 20251205111121.png]]
+	- ![](<../Photos/Pasted image 20251205111121.png>)
 	- This is a formula that has lots of inequality axioms that basically say that the objects are different
-	- ![[Pasted image 20251205111238.png]]
+	- ![](<../Photos/Pasted image 20251205111238.png>)
 	- We would need all these statements and this is very large
-		- ![[Pasted image 20251205111327.png]]
+		- ![](<../Photos/Pasted image 20251205111327.png>)
 
 
 - ## A new challenge -> The Frame problem
-	- ![[Pasted image 20251205111621.png]]
+	- ![](<../Photos/Pasted image 20251205111621.png>)
 	- We assume that when the killer shoots and the gun is loaded the victim will die so he cannot miss we can formalise this and create a narrative
-		- ![[Pasted image 20251205112045.png]]
+		- ![](<../Photos/Pasted image 20251205112045.png>)
 		- Now we can say that expect the victim to be dead right but can we expect our system to be able to deduce this?
 			- We have this random action sneeze but we have not said anything about what it does to the gun what if we considered a model where sneeze unloads the gun
-				- ![[Pasted image 20251205112233.png]]
+				- ![](<../Photos/Pasted image 20251205112233.png>)
 	- #### How do we solve it?
 		- This suggests the need to also assert the non-effect of events in KR formalisms so saying that the Sneeze event does not unload the gun
 			- This would be lots and lots of formulas and there is a nicer way
 	- #### There is a nicer way
 		- Currently we have this
-			- ![[Pasted image 20251205112851.png]]
+			- ![](<../Photos/Pasted image 20251205112851.png>)
 			- The theory is not telling us however that there is no other way of this initiates happening
 			- So its not saying this
-				- ![[Pasted image 20251205112953.png]]
+				- ![](<../Photos/Pasted image 20251205112953.png>)
 		- For terminates we have
-			- ![[Pasted image 20251205113118.png]]
+			- ![](<../Photos/Pasted image 20251205113118.png>)
 			- Which says if we have those preconditions then we certainly have terminates and this is the only configuration for that terminates is valid and we can say that by adding the implication on the other side
-				- ![[Pasted image 20251205113227.png]]
+				- ![](<../Photos/Pasted image 20251205113227.png>)
 	- So the solution is that instead of worrying about the non effects instead we say the only thing that happens are the things we state
 	- For happens where we have multiple right we can OR all of our configurations and then say if and only if on those conditions
-		- ![[Pasted image 20251205113615.png]]
+		- ![](<../Photos/Pasted image 20251205113615.png>)
 
 
 
 - #### FOL Circumscription (CIRC)
 	- SO what we did above if you look at the pictures is called completing the predicate so saying exactly when the predicate is called
 	- Completing the predicate is also known as circumscription (CIRC)
-		- ![[Pasted image 20251205114248.png]]
+		- ![](<../Photos/Pasted image 20251205114248.png>)
 		- So for every axiom in our theory of that shape
 		- We right its only valid when the first variable equals the exact term
 		- and we also add the preconditions

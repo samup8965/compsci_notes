@@ -10,25 +10,25 @@
 - Graphs are found everywhere in computer science
 - Allow us to visualise the connections between things
 - Web pages and linked between us is an example of a graph
-	- ![[Pasted image 20260205205524.png]]
+	- ![](<../Photos/Pasted image 20260205205524.png>)
 - Social media connects individuals and organisations and these can form a graph
 - He goes through more examples of different types of graphs
 	- The school system, transport networks, the first information system proposed at CERN etc
 - Then goes on about how they are used like in GPS, or logistics or planning
 - #### Formal representation
-	- ![[Pasted image 20260205210122.png]]
+	- ![](<../Photos/Pasted image 20260205210122.png>)
 	- Have our nodes and our edges which are a pair of two nodes
 	- Its directed so we have 1 -> 2 but not the other way
 	- Its a subset of all the possible pairs of nodes
 	- #### Path 
-		- ![[Pasted image 20260205210251.png]]
+		- ![](<../Photos/Pasted image 20260205210251.png>)
 		- A path is a sequence of nodes linked by edges
 		- The math notation checks that each node pair exists in the edge set
 	- #### Cycle
-		- ![[Pasted image 20260205210420.png]]
+		- ![](<../Photos/Pasted image 20260205210420.png>)
 		- Nothing more to say there
 	- #### Successor and Reachable
-		- ![[Pasted image 20260205210518.png]]
+		- ![](<../Photos/Pasted image 20260205210518.png>)
 		- Its a successor if we have u immediately followed by v in that case v is a successor of u
 		- A node v is reachable if there is a path from node u to v
 		- Every successor is reachable if there is a direct edge them there is obviously a pth
@@ -37,25 +37,25 @@
 		- Successor implies reachable
 		- Reachable does not imply successor
 	- #### Simple graphs
-		- ![[Pasted image 20260205210920.png]]
+		- ![](<../Photos/Pasted image 20260205210920.png>)
 		- Simple graphs are where we have no self loops 
 		- No parallel edges
 			- No multiple edges connecting the same nodes
 		- He says that unless they explicitly say otherwise we are working with simple graphs
 	- #### Sub graph
-		- ![[Pasted image 20260205211219.png]]
+		- ![](<../Photos/Pasted image 20260205211219.png>)
 		- Its a sub graph basically if all its edges and nodes are also part of another graphs nodes edges so its a subset here is an example
-			- ![[Pasted image 20260205211354.png]]
+			- ![](<../Photos/Pasted image 20260205211354.png>)
 		- #### Spanning sub graph
-			- ![[Pasted image 20260205211441.png]]
+			- ![](<../Photos/Pasted image 20260205211441.png>)
 			- A spanning sub graph is when all of the nodes are present in the original graph but the set of edges are a subset of the original graph
 		- #### Connected graph
-			- ![[Pasted image 20260205211624.png]]
+			- ![](<../Photos/Pasted image 20260205211624.png>)
 			- A connected graph is where for every pair of nodes there is a path connecting them. The example here is an example of an undirected connected graph
-			- ![[Pasted image 20260205212036.png]]
+			- ![](<../Photos/Pasted image 20260205212036.png>)
 			- This example is of an unconnected sub graph
 	- #### Graph operations
-		- ![[Pasted image 20260205212407.png]]
+		- ![](<../Photos/Pasted image 20260205212407.png>)
 		- The last one asks for the set of successors of a node u, which are all those nodes which have an edge from u 
 	- #### Representing a graph
 		- Adjacency List stores a set of successors for each node
@@ -65,46 +65,46 @@
 			- Its a way to represent connections between nodes in a graph using a square grid of 0s and 1s
 	- ##### Characteristics of each
 		- Adjacency list
-			- ![[Pasted image 20260205213155.png]]
+			- ![](<../Photos/Pasted image 20260205213155.png>)
 			- Space needed 
 				- Entry for each edge plus an entry for each node in case it has no edge
-			- ![[Pasted image 20260205213303.png]]
+			- ![](<../Photos/Pasted image 20260205213303.png>)
 			- To add an edge we are appending to a list or a set so constant
 			- To remove we need to search through so potentially check all nodes
 			- Checking an edge requires search in the successors so maximum is searching all nodes
 			- Returning sucessors is a lookup and then you get a list of them all for that node so constant
 		- #### Now adjacency matrix
-			- ![[Pasted image 20260205213546.png]]
+			- ![](<../Photos/Pasted image 20260205213546.png>)
 			- V x V array 
 			- 0 no connection
 			- 1 there is a connection
 			- Space is V^2 - bad for sparse graphs
-			- ![[Pasted image 20260205213651.png]]
+			- ![](<../Photos/Pasted image 20260205213651.png>)
 			- Adding is simply setting that pair to 1
 			- Removing is simply setting it to 0
 			- Checking if its an edge is a lookup so constant
 			- Returning the successors however we need to go through all of the pairs including that node that are 1 so potentially v times
-		- ![[Pasted image 20260205213822.png]]
+		- ![](<../Photos/Pasted image 20260205213822.png>)
 		- Sparse graphs will be adjacency lists
 		- But if the graph is dense where we will be doing lots of edge manipulation and search then adjacency matrix is better
 - ## Graph Traversal
 	- A graph traversal is a systematic procedure for exploring a graph by examining nodes and edges
 	- It will typically collect the nodes that are reachable from some start point
 		- We focus on this traversal there are other types of traversals as we know from leetcode
-	- ![[Pasted image 20260205215338.png]]
+	- ![](<../Photos/Pasted image 20260205215338.png>)
 	- I run a trace in one note also for understanding now I go to his example
-	- ![[Pasted image 20260205221044.png]]
+	- ![](<../Photos/Pasted image 20260205221044.png>)
 	- Starts with 1 then removes it from D and adds it to F
-	- ![[Pasted image 20260205221125.png]]
+	- ![](<../Photos/Pasted image 20260205221125.png>)
 	- Then he looks at the sucessors of 1 and if they are not in F he adds them into D
-	- ![[Pasted image 20260205221158.png]]
+	- ![](<../Photos/Pasted image 20260205221158.png>)
 	- Then he picks something from D again so 3 checks sucessors if they are not already in F he adds them to D
-	- ![[Pasted image 20260205221236.png]]
+	- ![](<../Photos/Pasted image 20260205221236.png>)
 	- He chooses 7 which has no sucessors so nothing happens here
 	- He keeps going with this idea
 	- By the end F contains all of the nodes
 	- The traversal in this order was in no particular order
-- ![[Pasted image 20260206110454.png]]
+- ![](<../Photos/Pasted image 20260206110454.png>)
 - He then goes to give a little correctness proof
 - Property 1 : F only contains reachable nodes - he wants to prove that D U F always contains reachable nodes
 	- Base case is that D starts with s and F is empty. The source is reachable from iteself
@@ -120,35 +120,35 @@
 	- Since we only add reachable nodes to D and we only move nodes from D to F, the set D u F always contains reachable nodes
 - Gives us confidence that all reachable nodes will be visited
 - #### How do we choose which node to deal with next though?
-	- ![[Pasted image 20260206111353.png]]
+	- ![](<../Photos/Pasted image 20260206111353.png>)
 	- When we say we pick some value from D next well which value the variance here determines the type of search if we use a stack it will be DFS and if we use a queue it will be BFS
 - #### When we use a stack
-	- ![[Pasted image 20260206111525.png]]
+	- ![](<../Photos/Pasted image 20260206111525.png>)
 	- Lets explore a stack behaviour with DFS traversal
-	- ![[Pasted image 20260206111600.png]]
+	- ![](<../Photos/Pasted image 20260206111600.png>)
 	- We start with node 1 so we push it onto the stack
-	- ![[Pasted image 20260206111630.png]]
+	- ![](<../Photos/Pasted image 20260206111630.png>)
 	- After that we pop 1 and add it F
 	- Then add the sucessors of 1 that are not already in F into D which are 2,3
 	- Then we pop from the stack which is 3 and move into F
 	- Then we add the sucessors so 6,7
-		- ![[Pasted image 20260206111839.png]]
+		- ![](<../Photos/Pasted image 20260206111839.png>)
 		- Then we pop 7 has nothing 
 		- Then we pop 6 and add 5
 		- He then continues so on you get the idea
 		- The sequence we get is 1,3,7,6,5,2,4,9,8
 	- #### Recursive DFS
-		- ![[Pasted image 20260206112136.png]]
+		- ![](<../Photos/Pasted image 20260206112136.png>)
 		- Works the same way but we use the call stack to manage the first in first out behaviour
 - #### Queue Breath first search
-	- ![[Pasted image 20260206112242.png]]
+	- ![](<../Photos/Pasted image 20260206112242.png>)
 	- So this will work in the same way but we pop from the front now
-	- ![[Pasted image 20260206112322.png]]
+	- ![](<../Photos/Pasted image 20260206112322.png>)
 	- We have 1 we then move it into F
 	- We then add its sucessors 2,3
-	- ![[Pasted image 20260206112353.png]]
+	- ![](<../Photos/Pasted image 20260206112353.png>)
 	- We now remove 2 and its sucessors 4,5
-	- ![[Pasted image 20260206112441.png]]
+	- ![](<../Photos/Pasted image 20260206112441.png>)
 	- Anyway this continues the same way but we remove from the front not the back 
 	- I also have the neetcode algorithms in case you want to see the python equivalent
 
@@ -156,19 +156,19 @@
 - #### Topological Sorting
 	- A topological Sort is where any node appears in the order before any of its successors
 	- #### Example
-		- ![[Pasted image 20260206113508.png]]
+		- ![](<../Photos/Pasted image 20260206113508.png>)
 		- Software builds tend to have a collection of dependencies which we see here
 		- What would be the build order for these as comp1 relies on lib1 and lib2 and comp2 relies on lib2 but also has a implicit dependency on libraries 1 and 3 through comp3
-		- ![[Pasted image 20260206113712.png]]
+		- ![](<../Photos/Pasted image 20260206113712.png>)
 		- This would an example of a suitable order for some reason the first starts at the right and then goes to the left
 		- Again the graph is ordered such that the nodes appear before its successors
-		- ![[Pasted image 20260206113858.png]]
+		- ![](<../Photos/Pasted image 20260206113858.png>)
 		- If there is a cycle however this is not possible and he gives an example
-			- ![[Pasted image 20260206113935.png]]
+			- ![](<../Photos/Pasted image 20260206113935.png>)
 			- We always end up with some edge pointing backwards so to cater for this we cater for cycles while trying to construct the ordering
 			- If we find a cycle we fail
 	- #### High level understanding
-		- ![[Pasted image 20260206114113.png]]
+		- ![](<../Photos/Pasted image 20260206114113.png>)
 		- Labelling function F tracks three states
 			- NEW -> have not visited this node yet
 			- OPEN -> currently exploring the node so we are in the middle of processing it and its descendents
@@ -182,7 +182,7 @@
 		- Which means nodes with no dependencies end up at the front
 		- Nodes that depend on others end up at the back 
 	- #### Pseudocode
-		- ![[Pasted image 20260206114745.png]]
+		- ![](<../Photos/Pasted image 20260206114745.png>)
 		- Best to go through it on One note
 		- He does his example aswell not gonna bother making notes on this but give it a rewatch if you dont understand my example
 		- I notice that topological sort is DFS with cycle checking and its a pre order search
@@ -227,7 +227,7 @@
 
 		- #### The Bellman Ford algorithm
 			- This algorithm solves the single source shortest paths problem in a weighted directed graph even when edge weights can be negative
-				- ![[Pasted image 20260206125007.png]]
+				- ![](<../Photos/Pasted image 20260206125007.png>)
 			- This function will output the shortest path distances from s to every vertex or detects a negative weight cycle
 				- This is a cycle where the sum of edge weights is negative
 			- I walk through it in One note
@@ -237,9 +237,9 @@
 
 
 #### Synoptic Question
-- ![[Pasted image 20260530135554.png]]
-- ![[Pasted image 20260530135801.png]]
-- ![[Pasted image 20260530140155.png]]
+- ![](<../Photos/Pasted image 20260530135554.png>)
+- ![](<../Photos/Pasted image 20260530135801.png>)
+- ![](<../Photos/Pasted image 20260530140155.png>)
 
 - Way to think about this question 
 	- Read the question
@@ -298,4 +298,4 @@ Since smaller values go left, the minimum is always the **leftmost node**.
 **Total complexity: O(log N)**
 
 
-- ![[Pasted image 20260530140528.png]]
+- ![](<../Photos/Pasted image 20260530140528.png>)

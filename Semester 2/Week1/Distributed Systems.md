@@ -1,9 +1,9 @@
-- ![[Pasted image 20260206131701.png]]
+- ![](<../Photos/Pasted image 20260206131701.png>)
 - Nothing to note extra here
 - Computers that are generally dispersed are said to form a distributed system
-- ![[Pasted image 20260206132037.png]]
+- ![](<../Photos/Pasted image 20260206132037.png>)
 - We use it without even knowing then she reads of the slide nothing extra needed
-- ![[Pasted image 20260206132216.png]]
+- ![](<../Photos/Pasted image 20260206132216.png>)
 - Resource sharing
 	- - Multiple people can work on the **same document simultaneously**
 	- Examples: Google Docs, Overleaf (for LaTeX documents)
@@ -37,7 +37,7 @@
 		- Even when half fail, you still have 100 working → task still completes in 0.6 minutes!
 
 	- **The benefit:** The system keeps working even when individual computers fail!
-- ![[Pasted image 20260206132920.png]]
+- ![](<../Photos/Pasted image 20260206132920.png>)
 - She summarises the things I have gone through up top
 
 - #### What is a distributed System
@@ -52,7 +52,7 @@
 			- *Each node is autonomous and so each node will have its own notion of time*
 - #### Characteristics of Distributed systems
 	- Its good to be able to list the main characteristics of distributed system so we can distinguish them from other systems especially centralized ones
-	- ![[Pasted image 20260206133711.png]]
+	- ![](<../Photos/Pasted image 20260206133711.png>)
 	- Distributed systems can be from a few to millions of computers
 	- The way the nodes are interconnected is it wired or wireless or both
 	- The way in in which node membership is handled so being is it open group (anyone can join) or closed group (with some sort of permission)
@@ -60,19 +60,19 @@
 	- Nodes will be programmed to achieve common goals and the way they do this is through exchanging messages
 	- Distribution transparency is something we cover more later
 - #### More characteristics
-	- ![[Pasted image 20260206134220.png]]
+	- ![](<../Photos/Pasted image 20260206134220.png>)
 	- More than one application running
 	- No shared state
 		- No single global clock that all programs can agree to follow
 	- Failures occur and we may not know or be told about them
 - #### More characteristics
-	- ![[Pasted image 20260206144711.png]]
+	- ![](<../Photos/Pasted image 20260206144711.png>)
 	- **Communication takes time** - Sending data between nodes can be slower than processing it locally, making network delays a major bottleneck
 	- **Variable data exchange rates** - You never know exactly when data will arrive or how long transmission will take (uncertainty is inherent
 	- **Asynchronous processing** - Different components work at different speeds with misaligned timelines, creating coordination challenges
 	- When components need immediate information but face these delays and uncertainties, how do you design systems that still work reliably
 - #### Fallacies about Distributed Systems
-	- ![[Pasted image 20260206145146.png]]
+	- ![](<../Photos/Pasted image 20260206145146.png>)
 	- **The network is reliable** ❌ (it's not—packets get lost, connections drop)
 	- **The network is secure** ❌ (it's vulnerable to attacks and eavesdropping)
 	- **The network is homogeneous** ❌ (different hardware, protocols, and operating systems exist)
@@ -85,7 +85,7 @@
 		- Ignoring these realities during design creates unnecessarily complex systems that fail in production and require extensive patching. The key is to **design for network dispersion from the start**
 	- Talk about each fallacy one at a time
 - #### Network is reliable
-	- ![[Pasted image 20260206145818.png]]
+	- ![](<../Photos/Pasted image 20260206145818.png>)
 	- **Why networks are NOT reliable:**
 
 		**1. Changing topology**
@@ -119,7 +119,7 @@
 
 		**Bottom line:** Any sufficiently complex network that's actually useful involves too many points of failure across different organizations to be truly reliable. Plan for failures, don't assume reliability
 - #### Network is Secure
-	- ![[Pasted image 20260206150218.png]]
+	- ![](<../Photos/Pasted image 20260206150218.png>)
 	- **Implications for developers:**
 
 		1. **Build security in from day one**
@@ -134,7 +134,7 @@
 
 
 - #### Network is Homogeneous
-	- ![[Pasted image 20260206150402.png]]
+	- ![](<../Photos/Pasted image 20260206150402.png>)
 	- **Reality:** Homogeneous (uniform, same-kind) networks are the **exception, not the rule**.
 
 		**Simple example:** Even a home network might connect:
@@ -161,7 +161,7 @@
 		**Key takeaway:** Don't assume all components run the same OS, use the same protocols, or speak the same language. Design for interoperability using standard data formats like JSON or XML
 
 - #### Fallacy 4
-	- ![[Pasted image 20260206150558.png]]
+	- ![](<../Photos/Pasted image 20260206150558.png>)
 	- **Reality:** Topology only stays static in the lab. In the real world, it's **constantly changing**.
 
 		**Examples of changes:**
@@ -188,7 +188,7 @@
 		
 		**Key takeaway:** Use logical names (DNS) rather than physical addresses (IPs) so your system adapts automatically when the network topology change
 - #### Fallacy 5 Latency is 0
-	- ![[Pasted image 20260206151405.png]]
+	- ![](<../Photos/Pasted image 20260206151405.png>)
 	- **What is latency?** Network latency = the time it takes for data to travel from one point to another
 
 	**Physical reality:**
@@ -211,7 +211,7 @@
 	- ❌ Bad: 100 calls sending 1 item each = 100× latency penalty
 	- ✅ Good: 1 call sending 100 items = 1× latency penalty
 
-- ![[Pasted image 20260206151545.png]]
+- ![](<../Photos/Pasted image 20260206151545.png>)
 - **What is bandwidth?** A measure of **how much data can be transferred** over a period of time (measured in bits per second)
 
 	**Reality check:**
@@ -230,7 +230,7 @@
 	2. **Data compression** - Send less data for the same information
 	3. **Simulate production environment** - Test realistic loads during design/implementation to estimate actual bandwidth needs
 
-- ![[Pasted image 20260206152010.png]]
+- ![](<../Photos/Pasted image 20260206152010.png>)
 - **Reality:** Moving data across the network has **real costs** in both time and money.
 
 	**Time costs:**
@@ -261,7 +261,7 @@
 	**Key takeaway:** Network transport isn't free. Account for serialization overhead, bandwidth costs, and infrastructure expenses when designing distributed systems. These costs add up quickly at scale
 
 - #### Fallacy 8: There is One Administrator
-	- ![[Pasted image 20260206152202.png]]
+	- ![](<../Photos/Pasted image 20260206152202.png>)
 	- **Reality:** Except for small LANs, networks have **multiple administrators** with varying expertise levels.
 
 		**Problems this creates:**
@@ -283,7 +283,7 @@
 		- Different skill levels and priorities
 		- Communication breakdowns between teams
 		- No unified vision or control
-- ![[Pasted image 20260206152552.png]]
+- ![](<../Photos/Pasted image 20260206152552.png>)
 - To simplify distributed application development, systems use a **separate software layer** (called **middleware**) that sits between:
 
 - The various operating systems (below)
@@ -309,7 +309,7 @@
 	
 	**Key takeaway:** Middleware hides network complexity and provides standard services, making it easier to build robust distributed applications.
 
-- ![[Pasted image 20260206152827.png]]
+- ![](<../Photos/Pasted image 20260206152827.png>)
 - **8 Types of Transparency:**
 
 1. **Access transparency** - Hides differences in data representation and access methods (local vs. remote access looks the same)
@@ -331,12 +331,12 @@
 		- Students tend to leave to book one day before the exam
 		- So she puts as much as she can to avoid late revision problem
 	- Books give full information thats why they are important
-- ![[Pasted image 20260206163908.png]]
+- ![](<../Photos/Pasted image 20260206163908.png>)
 - initial guess is a,b,c - correct
 - Then she goes through some of the slides that are already in the videos
-- ![[Pasted image 20260206165753.png]]
+- ![](<../Photos/Pasted image 20260206165753.png>)
 - again a,b,c and d is false
 
-- ![[Pasted image 20260206170502.png]]
+- ![](<../Photos/Pasted image 20260206170502.png>)
 - d is true?
 	- **TRUE** ✓ - This aligns with the characteristics discussed: different components process at different rates (asynchrony), variable network latency, and different hardware capabilities mean execution times will vary even for identical tasks.

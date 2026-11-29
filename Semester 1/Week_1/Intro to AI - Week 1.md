@@ -10,7 +10,7 @@
 	- Search tree - is the algorithms exploration of possible paths through the world
 	- An important point is the search tree can have multiple nodes for the same state as you may reach the same city via different routes
 		- But the state space only has that state once
-	- ![[Pasted image 20251001201256.png]]
+	- ![](<../Photos/Pasted image 20251001201256.png>)
 	- Here is an example of expanding a node
 	- Nodes expanded are in lavender
 	- Nodes in green are nodes on the frontier generated but not expanded yet so we know they exist but havent explored them yet
@@ -24,14 +24,14 @@
 		- After Arad we must choose which of the three nodes to consider next. So the algorithm must decide which frontier node to expand next. different choices lead to different states
 		- They also point out there is a cycle following the left most node so it wastes time
 
-- ![[Pasted image 20251001202429.png]]
+- ![](<../Photos/Pasted image 20251001202429.png>)
 - We have different search trees in different points in time
 - The text means
 	- We take all nodes from the frontier
 	- Expand each one and look at where you can go from there
 	- BUT do not create paths to states you have aready reached
 
-- ![[Pasted image 20251001202956.png]]
+- ![](<../Photos/Pasted image 20251001202956.png>)
 - We explore the topic that the frontier separates two regions of the state space graph
 	- The interior region is the area of all states explored
 	- Exterior region the area of states that havent been reached yet
@@ -45,7 +45,7 @@
 #### Best first Search
 - How do we decide which node from the frontier to expand next?
 	- Use best first search - choose the node with minimum value of some evaluation function f(n)
-	- ![[Pasted image 20251001204640.png]]
+	- ![](<../Photos/Pasted image 20251001204640.png>)
 	- A key thing to understand is first some notation
 	- node.STATE - the state to which the node corresponds
 	- node.PARENT - the node in the tree that generated this node
@@ -188,7 +188,7 @@
 - #### Some stuff on complexity
 	- BFS explores level by level so depth 0 then 1 then 2
 	- So when we generate nodes at depth d is has already check d-1
-	- ![[Pasted image 20251002132130.png]]
+	- ![](<../Photos/Pasted image 20251002132130.png>)
 - We have a uniform tree where every node has b successors so branching factor of b
 - Depth 0 1 node
 - Depth 1 - b nodes
@@ -206,11 +206,11 @@
 - ## Moving onto Dijkstras
 	- Uniform cost search which is just dijkstras is a best first search where nodes are expanded in order of path cost from the root rather than depth
 	- Unlike breadth first which expands level by level uniform cost search expands in waves of increasing path cost
-	- ![[Pasted image 20251002132905.png]]
+	- ![](<../Photos/Pasted image 20251002132905.png>)
 	- In this problem the algorithm will first expand Rimnicu then Fagaras and eventually discovers Bucharest via Fagaras
 	- However the goal is generated when a node is expanded not generated
 	- In this example we see that we expand nodes based on cost so here we find a cheaper route through Pitesti being 278 replacing the original fagaras route of 310
-	- ![[Pasted image 20251002133338.png]]
+	- ![](<../Photos/Pasted image 20251002133338.png>)
 		- For now I am just noting it down but may need to understand this more moving on
 - ## Depth-first Search and the problem of memory
 	- SO depth search traverses the deepest node first then backtracks when no successors remain
@@ -248,14 +248,14 @@
 			- We do IDS - iterative deepening Search
 				- We run depth-limited search repeatdly starting with 0 then 1 then 2 and we stop when a solution is found
 		- #### The algorithm
-			- ![[Pasted image 20251002142516.png]]
+			- ![](<../Photos/Pasted image 20251002142516.png>)
 			- For time purposes I have not traced this algorithm
 			- This is optial when problems have the same cost and is complete on finite acyclic spaces or on any finite space
 			- But this just DLS over and over but increaes the limit on the depth every time
-			- ![[Pasted image 20251002143110.png]]
+			- ![](<../Photos/Pasted image 20251002143110.png>)
 	- ### So some disadvantages
 		- If you look at the picture the early levels are generated multiple times but this does not matter because the majority of nodes are near the bottom anyway
-		- ![[Pasted image 20251002143356.png]]
+		- ![](<../Photos/Pasted image 20251002143356.png>)
 		- In One note - cover the coplexity and why its better
 - #### So what have we covered with 3.4
 	- We cover breadth whats good and bad about it
@@ -285,9 +285,9 @@
 	- Greedy best first search is fast because we chase the goal but
 		- It does not guarantee optimal solutions as it could get stuck on longer paths that look closer at first
 		- The success depends heavily on the quality of heuristic
-		- ![[Pasted image 20251002145804.png]]
+		- ![](<../Photos/Pasted image 20251002145804.png>)
 		- Here are examples of different heuristics
-	- ![[Pasted image 20251002145901.png]]
+	- ![](<../Photos/Pasted image 20251002145901.png>)
 	- Heres a high level explanation we always expand the node with the closest heuristic which in this case is the lowest distance from bucharest
 	- #### Complexity
 		- Its complete in finite spaces but not in infinite ones
@@ -304,9 +304,9 @@
 		- greedy best first search which just uses h(n)
 - #### Example 
 	- So we are starting from Arad to Bucharest
-	- ![[Pasted image 20251002150635.png]]
+	- ![](<../Photos/Pasted image 20251002150635.png>)
 	- Action costs come from here
-		- ![[Pasted image 20251002151029.png]]
+		- ![](<../Photos/Pasted image 20251002151029.png>)
 		- Heuristic costs come from that table above
 	- At step one the cost to get to Arad is 0 since we started there and its heuristic is 366 so 0 + 366
 	- As you can see all we do is add the numbers from action picture and heuristic and pick the lowest
@@ -328,7 +328,7 @@
 		- Not going to go to deep here unless needed but if needed in the future. 3.5.2
 
 #### Some stuff from lecture 2
-- ![[Pasted image 20251002195509.png]]
+- ![](<../Photos/Pasted image 20251002195509.png>)
 - The core idea is that we are trying to find the cheapest path to a goal
 - Every action so like moving from one city to another has a cost of >= 0 
 - As you build a path these accumalate and so we use C(v) to refer to the total cost spent to reach the node v so far(path cost)
@@ -341,7 +341,7 @@
 		- It cuts off any partial path whose c(v) exceeds the best complete solution
 		- It explores paths in order of their cost so far
 	- A* - my notes above cover this
-- ![[Pasted image 20251002200002.png]]
+- ![](<../Photos/Pasted image 20251002200002.png>)
 	- #### The pruning rule
 		- K(v) = c(v) + U(v) for any node v
 			- C(v) - cost already spent to reach v
@@ -371,9 +371,9 @@
 	- We can only move one disk at a time
 	- Can only move the top disk from a peg
 	- Never place a larger disk on top of a smaller disk
-	- ![[Pasted image 20251002204205.png]]
+	- ![](<../Photos/Pasted image 20251002204205.png>)
 - #### How do we represent the towers of Hanoi state as data for a search algorithm
-	- ![[Pasted image 20251002204315.png]]
+	- ![](<../Photos/Pasted image 20251002204315.png>)
 	- We have a sequence where i is the disk number 1 being the smallest and n the largest
 	- a(i) = which peg disk i is currently on 1,2,3
 	- ai answers the question which peg disk i is currently on 1,2,3

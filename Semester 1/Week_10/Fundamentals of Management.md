@@ -95,7 +95,7 @@
 		    - Tightly bounded, uncreative
 		    - Generally negative in outlook
 - #### **Job Demands-Resources (JD-R) Model Studies (Bakker & Demerouti, 2007; Schaufeli & Bakker, 2004):**
-	- ![[Pasted image 20260115132520.png]]
+	- ![](<../Photos/Pasted image 20260115132520.png>)
 	- Types of demands
 		- Hindrance demands
 			- Demands that block growith or goal achievement like role conflict or unclear expectations
@@ -107,7 +107,7 @@
 				- This can increase engagment
 			- When this is paired with resources it leads to the strongest engagement outcomes
 			- But too many challenges exhaust people
-		- ![[Pasted image 20260115133310.png]]
+		- ![](<../Photos/Pasted image 20260115133310.png>)
 
 	**Model Overview:**
 	

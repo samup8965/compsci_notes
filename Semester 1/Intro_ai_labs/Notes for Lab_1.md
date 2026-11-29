@@ -12,7 +12,7 @@
 	- Its better not to click and just let the AI funish
 	- For a new game button you must close the window and restart the program
 - #### Debug output
-	- ![[Pasted image 20251012185452.png]]
+	- ![](<../Photos/Pasted image 20251012185452.png>)
 	- {} - indicates white to move
 	- [] - black to move
 	- The score is calculated but white pieces - black pieces 
@@ -84,7 +84,7 @@
 				- Minimax will be recursive
 				- Use searchDepth to control how deep I look ahead
 		- #### Board Evaluation function
-			- ![[Pasted image 20251012192120.png]]
+			- ![](<../Photos/Pasted image 20251012192120.png>)
 			- The corners are the best as they cant be flipped once taken 
 			- (5-20) - good as they are hard to flip
 			- (next to corners) = -20, -40 these are dangerous

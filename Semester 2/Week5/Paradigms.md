@@ -1,7 +1,7 @@
 - We look at how functions in Haskell deal with the fact that something could go wrong when calculating their inputs
 
 #### Error values
-- ![[Pasted image 20260303145509.png]]
+- ![](<../Photos/Pasted image 20260303145509.png>)
 - Infinite recursion
 	- In the example of x = x  because Haskell is lazy it wont try to evaluate x until you actually need it like when you call print(x)
 	- Once you ask for the value the computer enters an infinite loop trying to resolve the definition, it never returns a result, never crashes with a message it just runs forever
@@ -14,7 +14,7 @@
 		- When you call badhead [], Haskell looks for a matching pattern, finds none and throws an non exhaustive patterns error
 - In previous weeks we ran with the assumption that the inputs of those functions dont go wrong, so dont run forever or dont have the value bottom or runtime errors
 - But now we want to find out what happens to functions when the inputs do go wrong
-- ![[Pasted image 20260303150805.png]]
+- ![](<../Photos/Pasted image 20260303150805.png>)
 - We use the error function to simulate bottom
 	- **The "Hang on..." metaphor:** As the instructor explains, a program that loops forever is like it's saying, "Hang on, I'm just about to give you a value," but it never actually does.
 	- We use the error shortcut to explictly create a bottom value instead of having to create a program that loops forever 
@@ -22,27 +22,27 @@
 	- We are basically  setting up eInt and eBool so that you can pass them to other functions to see if they are smart enough to ignore the error or trip over and crash
 		- When it says eInt :: Int -> usually you expect it be a number like a 5 or -10 but because error "Hang onn" is a stand in for bottom, it can masquerade as any type
 - He strongly advises NOT to use the error expression to actually deal with errors as for example we should change the badhead example so that it takes an empty list he goes through this example here
-	- ![[Pasted image 20260303152211.png]]
+	- ![](<../Photos/Pasted image 20260303152211.png>)
 	- This is much better 
 - The error expression is very good for letting us test a function with errors "probing a function"
 
 - Example of him doing this
-	- ![[Pasted image 20260303152312.png]]
+	- ![](<../Photos/Pasted image 20260303152312.png>)
 	- This works fine and prints 4
 - But then we test with an error int
-	- ![[Pasted image 20260303152343.png]]
+	- ![](<../Photos/Pasted image 20260303152343.png>)
 	- This is not much of a surprise though but not all functions behave this way 
-	- ![[Pasted image 20260303152509.png]]
+	- ![](<../Photos/Pasted image 20260303152509.png>)
 	- This function prints 5 but if we pass error value eInt the result will be runtime error but g outputs 5 why
-		- ![[Pasted image 20260303152615.png]]
+		- ![](<../Photos/Pasted image 20260303152615.png>)
 		- The reason is that x is never used on the other side so g does not need to be evaluated
-- ![[Pasted image 20260303152728.png]]
+- ![](<../Photos/Pasted image 20260303152728.png>)
 - We say that f is strict in its argument because if the argument is an error so is f
 - But g is non strict in its argument because no matter the argument its outputs 5 so because of this we can take it a step further and do 
-	- ![[Pasted image 20260303152919.png]]
+	- ![](<../Photos/Pasted image 20260303152919.png>)
 	- This still works
 - #### Is multiplication strict?
-	- ![[Pasted image 20260303153033.png]]
+	- ![](<../Photos/Pasted image 20260303153033.png>)
 	- The instructor is trying to see if Haskell's multiplication is "smart" enough to know that $0 \times \text{anything} = 0$, even if that "anything" is an error (Bottom).
 
 	- **`0 * eInt`**: The first argument is `0`, but the second is our "Hang on..." error.
@@ -55,8 +55,8 @@
 - ### Reasoning with errors part 1
 	- He makes a point that after this multiplication experiment we see that haskells behaves a bit differently to real maths.
 	- The lecturer previously established that Haskell values behave purely mathemetical and in maths multiplication is commutative
-	- ![[Pasted image 20260303153858.png]]
-	- ![[Pasted image 20260303153910.png]]
+	- ![](<../Photos/Pasted image 20260303153858.png>)
+	- ![](<../Photos/Pasted image 20260303153910.png>)
 	- They show that if you multiply two different error values together, the _order matters_ — you get a different error depending on which way you write it:
 		- `error "left" * error "right"` → produces `error left`
 		- `error "right" * error "left"` → produces `error right`
@@ -75,8 +75,8 @@
 			- Here's the clever resolution. Commutativity means `a * b` and `b * a` have the **same value**. And they do  both have the same theoretical value, which is the set `{ error "right", error "left" }`. The set is identical either way you order the arguments.
 				
 				When you _run_ the program, you only ever see one element drawn from that set. So it can _look_ like the results differ, but that's just because you're seeing a single sample from the same underlying set, not two different sets.
-	- ![[Pasted image 20260303155816.png]]
-	- ![[Pasted image 20260303155837.png]]
+	- ![](<../Photos/Pasted image 20260303155816.png>)
+	- ![](<../Photos/Pasted image 20260303155837.png>)
 	- We can use backticks in haskell to allow to write infix notation which is where we can do
 		- '10 `div` 2' -> This is infix
 	- #### What is going on
@@ -87,10 +87,10 @@
 		- This reveals how Haskells pattern matching works
 			- To decide which equation to use Haskell must evaluate the first argument enough to check if its 0 - so stimes is not truly commutative as the order of arguments does matter
 	- Could we fix this by adding an extra case
-		- ![[Pasted image 20260303163048.png]]
+		- ![](<../Photos/Pasted image 20260303163048.png>)
 		- But we cant because this still goes wrong because to decide whtehr the first case holds we have to check the first argument and so we need to look at eInt and we get an error
 		- However we could do
-			- ![[Pasted image 20260303163341.png]]
+			- ![](<../Photos/Pasted image 20260303163341.png>)
 			- This would work and 
 	- He makes a point that no matter how you order the cases stimes is forced to be strict in one argument and non strict in the other and you cannot make it strict in both at once
 	- #### Sequentiality
@@ -109,9 +109,9 @@
 - Haskell values _mostly_ behave like pure mathematics  but bottom values live outside that clean abstraction. Once you include them, familiar properties like commutativity can break down, and this is a _fundamental consequence_ of sequential evaluation, not a quirk or bug
 
 - ## Reasoning with Errors Part 2
-	- ![[Pasted image 20260303164150.png]]
+	- ![](<../Photos/Pasted image 20260303164150.png>)
 	- Hes comparing this
-		- ![[Pasted image 20260303164245.png]]
+		- ![](<../Photos/Pasted image 20260303164245.png>)
 		- We asking if a pair whose components are errors is different from the pair itself is an error
 	- Why is this subtle
 		- In maths a pair is completely defined by its two components and there is no notion of the pair itself being undefined separately from its components. But in Haskell, these might be different
@@ -119,15 +119,15 @@
 			- Whereas `errPair` would blow up the moment you try to pattern match on it at all
 	- What is he really probing
 		- Is there just one ⊥, or is there a "the pair is ⊥" separate from "the pair exists but its components are ⊥
-	- ![[Pasted image 20260303164820.png]]
+	- ![](<../Photos/Pasted image 20260303164820.png>)
 		- The first one pattern matches on the pair structure so it looks to confirm its a pair but it never inpects the components inside
 		- The second completely ignores its argument. Does not look whatsoever
 			- `j strangePair` → `10`  never touched the argument
-	- ![[Pasted image 20260303165119.png]]
+	- ![](<../Photos/Pasted image 20260303165119.png>)
 	- Still 10 because it dosent look at its argument at all
-	- ![[Pasted image 20260303165158.png]]
+	- ![](<../Photos/Pasted image 20260303165158.png>)
 	- Bear in mind h tries to confirm that its argument is a pair and the moment it does this it blows up
-	- ![[Pasted image 20260303165337.png]]
+	- ![](<../Photos/Pasted image 20260303165337.png>)
 	- However this works because eventhough its contents would blow it up it matches the structure of a pair
 - Hence there is a difference between them -> we could have used bottom to test it
 - #### Key point
@@ -148,14 +148,14 @@
 			- The spine is the _structural skeleton_ of a data type  the fact that a pair is a pair, that a list has a head and tail (or is empty), etc. without caring about the actual values stored inside.
 
 - He then goes onto to make a point about why Haskells design is actually necessary to preserve mathematical laws
-	- ![[Pasted image 20260303170149.png]]
+	- ![](<../Photos/Pasted image 20260303170149.png>)
 	- fst (x, y) = x
 		- It seems true that the first element of a pair should just be the first element but in a strict language
 			- In a strict language, if _either_ component is bottom, the whole pair is bottom:
 				- (1, ⊥) → ⊥
-			- ![[Pasted image 20260303170657.png]]
+			- ![](<../Photos/Pasted image 20260303170657.png>)
 
-	- ![[Pasted image 20260303170228.png]]
+	- ![](<../Photos/Pasted image 20260303170228.png>)
 	- Because in Haskell, `(1, ⊥)` is a real pair — it has a spine so
 		```haskell
 		fst (1, ⊥) = 1    
@@ -163,10 +163,10 @@
 
 - Sorry in the pictures he put above hes just testing that because of this property in haskell the equation holds I mixed it with claude stuff too
 
-- ![[Pasted image 20260303171137.png]]
+- ![](<../Photos/Pasted image 20260303171137.png>)
 - He goes to show there are two natural equations about pairs and they cannot both hold once you allow bottom values
-	- ![[Pasted image 20260303171432.png]]
-	- ![[Pasted image 20260303171457.png]]
+	- ![](<../Photos/Pasted image 20260303171432.png>)
+	- ![](<../Photos/Pasted image 20260303171457.png>)
 	- The second equation is just showing any pair should equal the pair you get by pulling it apart and putting it back together. This seems true
 	- Now look at the picture above epairB should be the same as epair because epairB is just the elements of epair
 - Now if you run the picture he shows its spine is a pair so it runs eventhough its components are errors
@@ -177,7 +177,7 @@
 	- Reasoning about Haskell programs is clean and mathematical _as long as nothing goes wrong_. The moment you introduce errors or non-termination, some intuitively obvious mathematical properties must break  and this isn't a flaw in Haskell specifically, it's an **unavoidable consequence** of adding bottom to any language.
 
 - # Infinite Data
-	- ![[Pasted image 20260304092306.png]]
+	- ![](<../Photos/Pasted image 20260304092306.png>)
 	- He defines a list that is either empty or has a value Cons which contains an Int followed by another MyIntList
 	- He then defines v1 as
 		- a proper list `[10, ⊥]`. The _structure_ is fully defined (two `Cons` cells and an `Emp`), but the second element's _value_ is bottom
@@ -192,29 +192,29 @@
 		- It does not matter whether the tail is a broken value or a broken spine the error is never evaluated
 		- My head is strict in the head of the list but not in the tail of the list
 	- #### Haskells list type
-		- ![[Pasted image 20260304093129.png]]
+		- ![](<../Photos/Pasted image 20260304093129.png>)
 		- This functionality is given by haskells own list type so either spine or structure does not matter as he also shows here
-			- ![[Pasted image 20260304093223.png]]
+			- ![](<../Photos/Pasted image 20260304093223.png>)
 	- #### What he is building towards
 		- If you can have a list whose tail is bottom and still get useful work done, then you can also have a list whose tail is another infinite list and as long as you ever look at the finite portion of it -> it works
 		- Laziness in this sense is not just about effciency but it enables a new programming technique which is working with infinite data
 	- #### Length function example
 		- He creates a standard recursive length function
-		- ![[Pasted image 20260304093324.png]]
+		- ![](<../Photos/Pasted image 20260304093324.png>)
 		- So what happens here?
-			- ![[Pasted image 20260304093359.png]]
+			- ![](<../Photos/Pasted image 20260304093359.png>)
 			- We print 3 so works fine 
-			- ![[Pasted image 20260304093441.png]]
+			- ![](<../Photos/Pasted image 20260304093441.png>)
 			- Now we get an error which means length works differently to head as in
 				- Its not strict in the elements of the list
 				- But it is strict in the spine of the list as it must traverse it to count so if its broken it will blow up.
 			- #### Take feature
-				- ![[Pasted image 20260304093959.png]]
+				- ![](<../Photos/Pasted image 20260304093959.png>)
 				- This allows you to get the first element and it makes into a separate list you can imagine that if you tried take 2 this would fail but
-				- ![[Pasted image 20260304094054.png]]
+				- ![](<../Photos/Pasted image 20260304094054.png>)
 				- Then it works fine so take 2 is strict in the head of a list but not in the spine of the list or the tail of the list
 	- #### Recursion and lists
-		- ![[Pasted image 20260304094302.png]]
+		- ![](<../Photos/Pasted image 20260304094302.png>)
 		- We define a recursive value not a function 
 		- Why does this not crash?
 			- Because Haskell is lazy ones is never fully evaluated. Each cell is only constructed when something actually asks for it so the infinite list exists conceptually, but physically only the requested portion is ever built
@@ -224,13 +224,13 @@
 				- How much you need -> handled by take or whatever consumes it
 				- Then leave it to laziness to handle the rest
 		- There are built in bits of syntax which denote infinite lists like
-			- ![[Pasted image 20260304094956.png]]
+			- ![](<../Photos/Pasted image 20260304094956.png>)
 			- This does it
 			- You can also do this
-				- ![[Pasted image 20260304095029.png]]
+				- ![](<../Photos/Pasted image 20260304095029.png>)
 				- So remove the first 6 and then take the first 5
 				- He tries implementing this list in the syntax ourselves
-	- ![[Pasted image 20260304095148.png]]
+	- ![](<../Photos/Pasted image 20260304095148.png>)
 	- So at first he tried nats = 0:nats but this would just give you zeros forever you need transform each element
 	- He uses list comprehension
 		- [n + 1 | n <- nats]
@@ -239,14 +239,14 @@
 		- `n <- nats` means "draw each element from `nats` and call it `n`"
 		- `n + 1` is what you produce for each `n`
 		- Its very similar to python but with some different syntax
-			- ![[Pasted image 20260304095554.png]]
+			- ![](<../Photos/Pasted image 20260304095554.png>)
 - # Infinite Data part 2
 	- Double exclamation mark
-		- ![[Pasted image 20260304095653.png]]
+		- ![](<../Photos/Pasted image 20260304095653.png>)
 		- So !! is haskells indexing operator to grab items and this works fine on infinite lists
 		- We can use it to write complex infinite list
 	- #### Fibonacci numbers
-		- ![[Pasted image 20260304100017.png]]
+		- ![](<../Photos/Pasted image 20260304100017.png>)
 		- We hard code the two bases cases of fibonacci numbers
 		- Then for every n from 0 upwards produce the nth element plus the n+1 element
 		- What is different about this to strict languages?
@@ -256,7 +256,7 @@
 				- The first two `1`s are already defined - Each new value only needs elements that were computed in *previous* steps
 				- So each element is always available by the time it's needed
 	- #### Making a list of primes
-		- ![[Pasted image 20260304101401.png]]
+		- ![](<../Photos/Pasted image 20260304101401.png>)
 		- The core idea of the Sieve of Eratosthenes which is an algorithm for finding primes
 		- The idea behind it is say we start with all the numbers from 2 upwards
 			- 2 3 4 5 6 7 8 9 10 11 12 13...

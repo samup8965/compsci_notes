@@ -7,7 +7,7 @@
 		- Line coverage this measures which lines of code are actually executed when your tests run. It is more granular and it shows if certain branches, conditions or statements were never hit
 - Above I talk about unit coverage and line coverage but there are more
 - When thinking about testing we are not just thinking about units and we are not just thinking about lines
-- ![[Pasted image 20251025130216.png]]
+- ![](<../Photos/Pasted image 20251025130216.png>)
 - In the first version all the business rules are explicitly coded in the if elif else statements
 - In the second before calling fizzkill we validated the input and made a decision based on the input
 - Each function has ONE job
@@ -18,24 +18,24 @@
 			- More modifiable
 			- We separate the concerns
 - #### Our new updated tests
-	- ![[Pasted image 20251025131049.png]]
+	- ![](<../Photos/Pasted image 20251025131049.png>)
 	- We could instead of having one big test we could have
-		- ![[Pasted image 20251025131231.png]]
+		- ![](<../Photos/Pasted image 20251025131231.png>)
 	- This passes all unit tests but it fails the system tests but why?
-		- ![[Pasted image 20251025131528.png]]
+		- ![](<../Photos/Pasted image 20251025131528.png>)
 		- We are not testing the whole system together and it would fail because of the typo at the bottom
 		- The error that he is pointing out here is that in the actual system flow we handle input which validates and only passes y or n to fizzkill and so fizzkill will not recieve anything but y or n
 		- Hence the errorpath is fizzorkill is unreachable
 		- We could make use of type hinting to make it explicit what fizzkill should receive
-	- ![[Pasted image 20251025132408.png]]
+	- ![](<../Photos/Pasted image 20251025132408.png>)
 	- Okay so now we add type hinting to handleinput but the type checker my py complains we ask why?
 	- The problem is that when we call print(fizzkill(handle_input(p)))
 	- handle_input returns a str but fizzkill accepts specific three strings so not just any str
 	- Eventhough we know that handle_input returns 3 strings my py does not know that from the type hint
 	- What is the solution
-		- ![[Pasted image 20251025132710.png]]
+		- ![](<../Photos/Pasted image 20251025132710.png>)
 		- Even though we know that if the code reaches the else branch decision then decision will be "y" or "n" but from mypys perspective decision could be any type str. MyPy cant do logical reasoning about what values are possible after the if check so we need to explicit
-		- ![[Pasted image 20251025133217.png]]
+		- ![](<../Photos/Pasted image 20251025133217.png>)
 		- He comments that is the ability to check that handle_input and fizzorkill are necessarily compatible worth the maintainability and readability costs?
 - #### Different levels
 	- We have unit tests
@@ -47,7 +47,7 @@
 		- Need for some tests between units without having to test the whole system
 		- Sometimes called integration tests which can test maybe 2 or 3 functions working together and verifying data flow between functions but you do not need to test the entire function
 - #### Component and paths
-	- ![[Pasted image 20251025133924.png]]
+	- ![](<../Photos/Pasted image 20251025133924.png>)
 	- Here it is made more explicit we have unit tests on each unit
 	- We can use typing to check the interaction between
 		- Called integration tests
@@ -61,7 +61,7 @@
 	- Is this enough?
 		- Assuming your tests are correct and you pass all of them
 			- Can you conclude your code is correct and with what sort of confidence?
-		- ![[Pasted image 20251025135038.png]]
+		- ![](<../Photos/Pasted image 20251025135038.png>)
 		- We may test all the functions and we may test every line as each is executed and both branches of the if else are hit
 		- But we are still missing something
 			- We miss all the "n" tests
@@ -70,35 +70,35 @@
 			- Hence we introduce input coverage
 
 - #### Making sense of the input space
-	- ![[Pasted image 20251025135350.png]]
+	- ![](<../Photos/Pasted image 20251025135350.png>)
 	- We have all these inputs with a particular property
 	- But he argues that we do not need to test all of these
 - #### Input partinoning
 	- This is the practice of dividing all possible inputs into groups where inputs in the same group should behave the same
 	- Instead of testing each possible input which is impossible, you test one representative from each partition
 	- Each dot represents a specific possible input in that partition
-	- ![[Pasted image 20251025135740.png]]
-- ![[Pasted image 20251025140032.png]]
+	- ![](<../Photos/Pasted image 20251025135740.png>)
+- ![](<../Photos/Pasted image 20251025140032.png>)
 - So here with y lower or higher with surrounding spaces
 - Same with n so n lower and upper with surrounding spaces
 - Then neither so all other strings
 	- This is one partition as they should all be rejected with the error message
 - Because our sanitiser as two subfunctions we need to test both the strip() and the.lower as bugs could exist in either
-- ![[Pasted image 20251025140245.png]]
+- ![](<../Photos/Pasted image 20251025140245.png>)
 - Same with n
 
 #### pytest Parametrization for neatness
 - This fixes an issue so remember we said that we need to make tests like
-- ![[Pasted image 20251025140649.png]]
+- ![](<../Photos/Pasted image 20251025140649.png>)
 - Repetitive code 
 - Instead we can do
-	- ![[Pasted image 20251025140845.png]]
+	- ![](<../Photos/Pasted image 20251025140845.png>)
 
 #### Discussion on Comprehensiveness
-- ![[Pasted image 20251025141319.png]]
+- ![](<../Photos/Pasted image 20251025141319.png>)
 - Path coverage means whether you have tested all possible paths through the code so all the different ways execution can flow from start to finish
 - The difference between branch and path coverage
-- ![[Pasted image 20251025141502.png]]
+- ![](<../Photos/Pasted image 20251025141502.png>)
 - So yes we tested both branches and so we have 100 percent branch coverage
 - But only 2 paths tests  100 percent path coverage would need all combinations for the if statements so true and false and this grows exponentially 
 #### Key message
@@ -143,7 +143,7 @@ I need to make sure that the statements I make hold for the next 10 20 years
 - #### Rounding Out Correctness Testing
 	- So more on input coverage
 	- Recapping the previous lecture
-	- ![[Pasted image 20251025142823.png]]
+	- ![](<../Photos/Pasted image 20251025142823.png>)
 	- He asks the question  are manual samples the only or best best way not only for input coverage but for branch and line coverage
 	- What sort of evidence there is a different or better way that we can do this
 - #### Sampling Strategies
@@ -162,7 +162,7 @@ I need to make sure that the statements I make hold for the next 10 20 years
 			- The distinctiveness, i.e the similarity of each value to all other values
 				- Limit case: All the elements of the space form their own, single partition
 				- For example
-					- ![[Pasted image 20251025150647.png]]
+					- ![](<../Photos/Pasted image 20251025150647.png>)
 		- Two key concepts about an input given a system
 			- Riskiness: how likely is a given input to expose a defect
 				- Edge cases: Null, negative, zero
@@ -173,9 +173,9 @@ I need to make sure that the statements I make hold for the next 10 20 years
 					- While a hash function abc wont tell you about abd so you need more diverse tests
 				- A test suite with tests using equally representable inputs (from the same partition) is redundant the second test is uninformative
 		- #### TLDR
-			- ![[Pasted image 20251025151104.png]]
+			- ![](<../Photos/Pasted image 20251025151104.png>)
 - ### Example
-	- ![[Pasted image 20251025151544.png]]
+	- ![](<../Photos/Pasted image 20251025151544.png>)
 	- Some other risky bits
 		- In some setups e.g 32 bit integers, integers close to the max
 		- This can lead to overflow on addition and subtraction
@@ -216,14 +216,14 @@ I need to make sure that the statements I make hold for the next 10 20 years
 	- #### How property based testing works
 		- Declare a domain and often implicitly a distribution
 		- Tell the system what type of inputs are valid so
-			- ![[Pasted image 20251025165242.png]]
+			- ![](<../Photos/Pasted image 20251025165242.png>)
 			- st.text() declares the domain so any text string
-			- ![[Pasted image 20251025165730.png]]
+			- ![](<../Photos/Pasted image 20251025165730.png>)
 			- You can look into this more if needed
 	- ### An example of it being used
-		- ![[Pasted image 20251025170018.png]]
+		- ![](<../Photos/Pasted image 20251025170018.png>)
 	- Lets consider our manual sample
-		- ![[Pasted image 20251025170111.png]]
+		- ![](<../Photos/Pasted image 20251025170111.png>)
 		- We have n sample size which is 19 here
 		- (7,7,5) over 3 major partitions
 		- #### What do we think about this?
@@ -232,17 +232,17 @@ I need to make sure that the statements I make hold for the next 10 20 years
 			- So we have missed parts also no NON ASCII characters.
 			- But it should catch most errors
 		- #### So what about our automated sample?
-			- ![[Pasted image 20251025170407.png]]
+			- ![](<../Photos/Pasted image 20251025170407.png>)
 			- Sample size is 300 where its split 100 3 ways. What do we think about this sample?
 				- One of the key things is that the samples are not visible whereas previously in our manual ones they were
 				- Or at least we cant without more tooling
 				- There are lots of tests we would never write
 					- Distribution was biased toward short strings
 			- #### Comparing
-				- ![[Pasted image 20251025170852.png]]
+				- ![](<../Photos/Pasted image 20251025170852.png>)
 				- In this example the failed sample will be repeatable but with the automated that configuration may not come up again so we need the config to be repeatable
 				- Some other differences
-					- ![[Pasted image 20251025171034.png]]
+					- ![](<../Photos/Pasted image 20251025171034.png>)
 					- So the last point we would need to understand the regex example
 					- A good point is yes the automated one has more coverage but this does not mean its more meaningful
 			- We ask the questions?
@@ -253,7 +253,7 @@ I need to make sure that the statements I make hold for the next 10 20 years
 				- Is it more verified if you run only manual vs only only automated?
 					- Again this depends on what samples are actually tested
 - #### Testing mini wc
-	- ![[Pasted image 20251025171438.png]]
+	- ![](<../Photos/Pasted image 20251025171438.png>)
 	- Here we have some implementation of mininwc
 	- Is by inspection this correct
 		- Does it ever get the right number of lines
@@ -278,4 +278,4 @@ I need to make sure that the statements I make hold for the next 10 20 years
 			- wc error
 			- Check my test suite conforms to these definitions
 		- The definitions are given easily
-			- ![[Pasted image 20251025172555.png]]
+			- ![](<../Photos/Pasted image 20251025172555.png>)

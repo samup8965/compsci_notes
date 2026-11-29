@@ -1,5 +1,5 @@
 - #### Sequential vs Multi Processing, Concurrent, Parallel And Distributed Computing
-	- ![[Pasted image 20260226151919.png]]
+	- ![](<../Photos/Pasted image 20260226151919.png>)
 	- **Sequential vs. Multiprocessing:** * Observe the unique properties of both.
 		- Learn to distinguish between them.
 		- Understand the specific advantages of one over the other.
@@ -10,7 +10,7 @@
 	- **Hardware & Exploitation:**
 		- Examine different **machine architectures**.
 		- Understand how these architectures enable the "exploitation" (efficient use) of the computing types listed above.
-	- ![[Pasted image 20260226152029.png]]
+	- ![](<../Photos/Pasted image 20260226152029.png>)
 	- A machine provides computing and storage resources
 		- **Computing Resources:** Represented by the **CPU**.
 		- **Storage Resources:** The available space in the **Primary Memory**.
@@ -23,7 +23,7 @@
 		- **Access:** Programs write and access data objects in the memory.
 		- **Addresses:** Every data object has a specific "address" that determines its location in memory.
 
-	- ![[Pasted image 20260226152431.png]]
+	- ![](<../Photos/Pasted image 20260226152431.png>)
 	- **Definition:** A process is an **active instance** of a computer program that is currently executing.
 	- **The OS as a Manager:** Because computing and storage resources are **scarce** (limited), the Operating System (OS) must manage them efficiently.
 	- #### How the OS manages a Process
@@ -33,13 +33,13 @@
 			- _Why this matters:_ By giving a process its own "private" area, the OS ensures that one process doesn't accidentally (or maliciously) overwrite the data of another.
 		- Nature of execution
 			-  **Sequence of Steps:** Because of the exclusive address space, we can view a process as a **sequence of individual actions** or steps performed in a specific order.
-	- ![[Pasted image 20260226152747.png]]
+	- ![](<../Photos/Pasted image 20260226152747.png>)
 	- In this specific example, a function named `foobar` is being executed as a process.
 	- The `foobar` function performs manipulations on two specific locations within its own address space: the locations associated with the variables `x` and `y`.
 	- It is assumed that the expected outputs from the execution of `foobar` are `x = 2` and `y = 3`
 	- The Operating System (OS) is responsible for ensuring that no other process can interfere with these variables, granting exclusive access to variables `x` and `y` only to the `foobar` process at a given time.
 	- The order of execution for the statements within the `foobar` function is fixed as shown in the figure, meaning that variable `y` is initialized only after variable `x` has been initialized.
-	- ![[Pasted image 20260226153048.png]]
+	- ![](<../Photos/Pasted image 20260226153048.png>)
 	- While executing steps one-after-the-other works for simple tasks, it becomes inefficient under certain conditions:
 		- **Complex Statements:** If a task is more than just a simple sum, a linear sequence may be too slow.
 		- **Time-Consuming Function Calls:** In the updated `foobar` example, `x` and `y` are initialized by functions `foo` and `bar`. If these functions take a long time to finish, the entire process stalls.
@@ -50,7 +50,7 @@
 		- This is especially important when:
 			- **Multiple Sources are Involved:** For example, if one function retrieves data from Amazon and another from Google, waiting for them sequentially is a waste of resources.
 			- **External Dependencies:** Other processes in the system may be "blocked," waiting for `foobar` to finish so they can use the final values of `x` and `y`.
-	- ![[Pasted image 20260226153443.png]]
+	- ![](<../Photos/Pasted image 20260226153443.png>)
 	- The speaker identifies three specific scenarios where the standard one-after-the-other approach fails:
 		- ### **1. High Computational Demand**
 			- If functions `foo` and `bar` require massive amounts of CPU power, a single machine might struggle to keep up.
@@ -64,7 +64,7 @@
 
 			If a local machine doesn't have the specific hardware or data needed for a function, it has no choice but to offload that task. 
 	- Sequential isolated processing is simple but bounded and limiting
-	- ![[Pasted image 20260226154152.png]]
+	- ![](<../Photos/Pasted image 20260226154152.png>)
 	- By running multiple steps of a single process simultaneously, the total time to finish a job is slashed.
 		- - **Sequential:** Step A (5s) + Step B (5s) = 10 seconds.
 		- **Non-Sequential:** Step A and B run together = 5 seconds.
@@ -88,7 +88,7 @@
 	- Non-sequential processing doesn't just make the computer "faster" at math; it makes the computer **smarter** at juggling tasks so that the user is never stuck waiting for one slow operation to finish.
 
 - ### Video 2
-	- ![[Pasted image 20260226170131.png]]
+	- ![](<../Photos/Pasted image 20260226170131.png>)
 	- In this part of the lecture, the speaker is defining **Multiprocessing** and explaining how it functions across different types of hardware. 
 	- The key takeaway is that you don't necessarily need multiple physical "chips" to achieve multiprocessing; modern design allows it within a single unit.
 
@@ -115,7 +115,7 @@
 			    
 			- Ensures each process stays within its assigned memory (address space).
 
-- ![[Pasted image 20260226171230.png]]
+- ![](<../Photos/Pasted image 20260226171230.png>)
 - ## **Defining Multitasking**
 
 - While people often use the terms interchangeably, the speaker argues they represent different concepts.
@@ -126,7 +126,7 @@
 	- **Concurrent**(Multitasking) Processes are "active" at the same time and overlapping, but they take turns on the CPU.
 	- **Simultaneous**(Multiprocessing) Processes are actually running at the exact same physical second because there are multiple cores/processors available.
 
-1. ![[Pasted image 20260226171615.png]]
+1. ![](<../Photos/Pasted image 20260226171615.png>)
 - **Apparent vs. Real:** In multitasking, processes are not necessarily running at the exact same time; the concurrency is only "apparent".
 - **The Role of the Hardware:** Real concurrency is only possible if the machine has multiple physical computing resources (like multiple cores) for the OS to use.
 - #### User perception
@@ -135,7 +135,7 @@
 		- If Process P is waiting for a slow printer (output device), the OS doesn't let the CPU sit idle. It schedules **Process P′** to use the CPU in the meantime.
 		- To the user, it looks like the computer is successfully printing for P and running P′ at the same time.
 - #### Multi-processing by forking
-	- ![[Pasted image 20260226172033.png]]
+	- ![](<../Photos/Pasted image 20260226172033.png>)
 	- **Definition of Forking:** A specific function of the Operating System that generates a copy of a process.
 	- **The "Parent" and "Child":**
 		- **Parent:** The original process that makes the OS call.
@@ -149,14 +149,14 @@
 		- The child begins executing immediately after the OS call is made.
 		- The parent has the option to either **continue** its own work or **wait** for the child to finish.
 		- **Coordination:** The parent is ultimately responsible for finding out how and when the child completes its execution.
-- ![[Pasted image 20260226172626.png]]
+- ![](<../Photos/Pasted image 20260226172626.png>)
 - **The Workflow:** When a server receives a request from a client, it "forks" a child process to handle that specific request.
 - - **The Benefit:** The parent (the main server) is immediately free to listen for the next request, while the child handles the heavy lifting in the background.
 - #### The cost of forking
 	- **The Problem:** Forking is "expensive" because copying an entire address space requires a lot of memory and CPU cycles.
 	- **The Reality:** Modern Operating Systems use smart strategies (like **Copy-on-Write**) to make the actual cost much more affordable.
-		- ![[Pasted image 20260226172918.png]]
-- ![[Pasted image 20260226172944.png]]
+		- ![](<../Photos/Pasted image 20260226172918.png>)
+- ![](<../Photos/Pasted image 20260226172944.png>)
 - ## **Threading vs. Forking**
 
 	- While forking provides safety through isolation, it becomes a hurdle when processes need to work together on the same data. This is where **threading** (often called "lightweight processes") becomes the better approach.
@@ -166,9 +166,9 @@
 		- **Shared Memory:** The "child" threads live inside the same memory space as the parent.
 		    
 		- **Visibility:** Because they share the same space, if one thread changes a variable, that change is **immediately visible** to all other threads.
-		- ![[Pasted image 20260226173249.png]]
+		- ![](<../Photos/Pasted image 20260226173249.png>)
 - #### Concurrent computing
-	- ![[Pasted image 20260226173337.png]]
+	- ![](<../Photos/Pasted image 20260226173337.png>)
 	- - **Hardware:** Typically involves a **single multicore processor**.
     
 	- **The OS Role:** The Operating System manages multiple applications that are active at the same time.
@@ -187,7 +187,7 @@
     
 		- **Memory Model:** They typically share a **single address space**, making communication between them fast but requiring careful management.
 - #### Parallel Computing
-	- ![[Pasted image 20260226173757.png]]
+	- ![](<../Photos/Pasted image 20260226173757.png>)
 	- **The Core Difference:** While concurrency is about "overlapping" tasks, parallelism is where tasks are **really executed simultaneously**.
 	- **Hardware Requirement:** This requires multiple processors connected via an **interconnect** (the physical "highway" that lets processors talk to each other).
 	- - **Distinct Processes:** Unlike simple multitasking, a parallel system can run many completely separate processes at the exact same time across different physical processors.
@@ -197,9 +197,9 @@
     
 		- **Separate Address Space:** Distinct processes may each have their own isolated memory, even while running in parallel.
 	- #### Concurrency vs Parallelism
-		- ![[Pasted image 20260226174130.png]]
+		- ![](<../Photos/Pasted image 20260226174130.png>)
 - ## Distributed Computing
-	- ![[Pasted image 20260226174204.png]]
+	- ![](<../Photos/Pasted image 20260226174204.png>)
 	- **The Hardware:** Multiple independent machines, each of which might contain their own multicore processors.
 	- **The Nature of the Machines:** These machines are:
 
@@ -221,23 +221,23 @@
 		- **The Role:** The Middleware acts as a "buffer" or a translation layer that handles the messy details of the network so the programmer doesn't have to.
 
 - #### Lecture Stuff
-	- ![[Pasted image 20260226175059.png]]
+	- ![](<../Photos/Pasted image 20260226175059.png>)
 	- a -> true A prcoess is a running instance of a program you could have several instances running
 	- b -> True
 	- c-> false
 	- d - False
-	- ![[Pasted image 20260226175538.png]]
+	- ![](<../Photos/Pasted image 20260226175538.png>)
 	- a -> True -> if it wasnt exclusive then the sequential reading would not be there anymore
 	- b -> false
 	- c-> false
 	- d-> true
-	- ![[Pasted image 20260226180139.png]]
+	- ![](<../Photos/Pasted image 20260226180139.png>)
 	- a -> true
 	- b -> true
 	- c ->true ( didnt understand what apparent meant it means illusion so this is false as if you ave multiple you do have concurrency)
 	- d -> true
 	- e - False
-	- ![[Pasted image 20260226180830.png]]
+	- ![](<../Photos/Pasted image 20260226180830.png>)
 	- true
 	- true
 	- true

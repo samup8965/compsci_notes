@@ -1,6 +1,6 @@
 Week 7, Session 1 Construction Activities
 
-- ![[Pasted image 20251112172908.png]]
+- ![](<../Photos/Pasted image 20251112172908.png>)
 - The width of the bars tell us the scope of influence so for example
 - Problem definition has the largest scope of influence
 	- Hence the little definition talking about the consequences of doing it badly as you waste a lot of time solving the wrong problem
@@ -9,7 +9,7 @@ Week 7, Session 1 Construction Activities
 - Then we we do the construction activities which we get into
 
 #### Problem definition
-![[Pasted image 20251112173714.png]]
+![](<../Photos/Pasted image 20251112173714.png>)
 - A release is
 	- The successful product that is a reasonable superset of mini wc for this example
 - After this we want some specifications after the problem definition
@@ -63,7 +63,7 @@ Week 7, Session 1 Construction Activities
 	- What counts as equivalent depends on your definition of functionality
 
 #### Example
-- ![[Pasted image 20251112175945.png]]
+- ![](<../Photos/Pasted image 20251112175945.png>)
 - We have readability issues and maintability issues 
 - Just because they are functionality equivalent does not mean its good
 
@@ -74,7 +74,7 @@ Week 7, Session 1 Construction Activities
 - If they are behaviourally equivalent, then there are functionally equivalent 
 
 #### Sufficiently Equivalent
-- ![[Pasted image 20251112180623.png]]
+- ![](<../Photos/Pasted image 20251112180623.png>)
 - ### **Given:**
 	- **F** = the required functionalities (what the system should do)
 	- **S1, S2** = two different systems/programs
@@ -92,15 +92,15 @@ Week 7, Session 1 Construction Activities
 - Functional equivalence is important in this construction phase
 
 
-![[Pasted image 20251112181350.png]]
+![](<../Photos/Pasted image 20251112181350.png>)
 - Verify and validate covered before in all the different stages
 
 #### It is not linear
 - We can see here how we can advacne and go back
 
-	- ![[Pasted image 20251112181450.png]]
+	- ![](<../Photos/Pasted image 20251112181450.png>)
 - b-model extension of waterfall model
-	- ![[Pasted image 20251112181551.png]]
+	- ![](<../Photos/Pasted image 20251112181551.png>)
 
 #### Activities of Construction
 - 1. Construction -> this is just yes creating new code so implementing a new feature
@@ -122,24 +122,24 @@ Week 7, Session 1 Construction Activities
 	- A transformation to a sufficiently functionally equivalent system S; with some improved efficiency
 - In practice these often happen in mixed ways and at the same time but conceptually we can distinguish them
 
-![[Pasted image 20251112182825.png]]
+![](<../Photos/Pasted image 20251112182825.png>)
 Here we trace through the program and we get on off by one error at the line where it says lines += 1
 We then need to do some debugging 
 This is arguably not a change in functionality though definitely a change in behaviour
 
 
-![[Pasted image 20251112183027.png]]
+![](<../Photos/Pasted image 20251112183027.png>)
 - We added a new path and some new components and changed the trace
 - However the happy path is essentially the same
 - The definitions are not crisp some may or may not call it refactoring
 
 
 #### We could define construction in terms of test
-- ![[Pasted image 20251112183200.png]]
+- ![](<../Photos/Pasted image 20251112183200.png>)
 - When looking a refactoring and optimization these differ in the sense refactoring looks at make the code cleaner more maintainable better organised
 - It is not about performance while optimizations are
 
-- ![[Pasted image 20251112183620.png]]
+- ![](<../Photos/Pasted image 20251112183620.png>)
 
 
 ## A survey of software refactoring 
@@ -156,13 +156,13 @@ This is arguably not a change in functionality though definitely a change in beh
 		- **Key technique:** Redistribute classes, variables, methods across class hierarchy
 		- **Purpose:** Facilitate future adaptations/extensions
 	- Quick table
-		- ![[Pasted image 20251112194111.png]]
+		- ![](<../Photos/Pasted image 20251112194111.png>)
 - #### Section 2 example
-	- ![[Pasted image 20251112194558.png]]
+	- ![](<../Photos/Pasted image 20251112194558.png>)
 	- Functionality is scattered across all subclasses
 	- To add a new feature we must modify all subclasses
 	- Solution
-		- ![[Pasted image 20251112194703.png]]
+		- ![](<../Photos/Pasted image 20251112194703.png>)
 		- Created Visitor class hierarchy grouping all helpers (common interface)
 		- add visit methods to interface
 		- Add accept into each subclass
@@ -219,7 +219,7 @@ This is arguably not a change in functionality though definitely a change in beh
 #### POSIX spec for wc
 - Count newlines, words, and bytes in files → output to stdou
 - word -> Non-zero-length string delimited by white space
-- ![[Pasted image 20251112203757.png]]
+- ![](<../Photos/Pasted image 20251112203757.png>)
 - Operands -> file: Input file pathname otherwise Use stdin
 - ## **Key Distinctions**
 	###### **`-c` vs `-m`:**
@@ -255,7 +255,7 @@ This is arguably not a change in functionality though definitely a change in beh
 
 #### Lecture 2
 - Refactoring and Debugging
-- ![[Pasted image 20251115183712.png]]
+- ![](<../Photos/Pasted image 20251115183712.png>)
 - In this session we are going to be looking on debugging and refactoring
 
 - #### Revisiting definitions
@@ -316,9 +316,9 @@ This is arguably not a change in functionality though definitely a change in beh
 			- Maybe through a patch or security update
 
 - #### Efficiency of Defect Detection Techniques
-	- ![[Pasted image 20251115190901.png]]
+	- ![](<../Photos/Pasted image 20251115190901.png>)
 	- Unit tests has quite a large range
-- ![[Pasted image 20251115191039.png]]
+- ![](<../Photos/Pasted image 20251115191039.png>)
 - You can do all the checking you looking of the code and passing all the tests but until you have actually used it you will not get an appreciation for all the bugs
 - You need to be able to trigger the bugs and you can only do that from using the software
 - If you understand the software well then you will know how to break it 
@@ -334,7 +334,7 @@ This is arguably not a change in functionality though definitely a change in beh
 		- True debugging requires modifying the code
 		- Workarounds that do not change the code like telling the users to avoid certain input do not count
 - #### Debug process
-	- ![[Pasted image 20251115191945.png]]
+	- ![](<../Photos/Pasted image 20251115191945.png>)
 	- We go through these in more detail
 - #### Indication
 	- An indication of a defect is a tangible record of a behaviour that is contrary to the functional spec in a designated situation
@@ -374,7 +374,7 @@ This is arguably not a change in functionality though definitely a change in beh
 - #### Repair
 	- Modify the code so that the defect is eliminated
 - ### Test
-	- ![[Pasted image 20251115193401.png]]
+	- ![](<../Photos/Pasted image 20251115193401.png>)
 	- Post fix checks
 		- Regression testing to make sure fixing this bug has not opened up other wounds
 		- Masked bugs -> Your fix accidentally hid other bugs
@@ -396,7 +396,7 @@ This is arguably not a change in functionality though definitely a change in beh
 		- Ambiguous
 		- Or maybe even too big
 		- Or would change too much behaviour that people rely on
-			- ![[Pasted image 20251115194055.png]]
+			- ![](<../Photos/Pasted image 20251115194055.png>)
 		- Or the bug is too hard
 - #### A bug or A feature?
 	- Sometimes the line between the bug or feature can become blurry
@@ -410,7 +410,7 @@ This is arguably not a change in functionality though definitely a change in beh
 - Refactoring is a transformation of code int sufficiently functionally equivalent code that has better internal properties
 - User observable and desirable behaviour is preserved up to a point
 - #### Example
-	- ![[Pasted image 20251115194620.png]]
+	- ![](<../Photos/Pasted image 20251115194620.png>)
 	- A monolithic script here is just one single block of code that does everything in one place 
 	- This has low testability
 	- As the picture suggests separate into focused functions

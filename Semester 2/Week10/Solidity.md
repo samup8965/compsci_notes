@@ -7,13 +7,13 @@
 	    
 	- **Autonomous Execution:** Once deployed, these contracts run autonomously on a distributed network of other people's computers.
 
-- ![[Pasted image 20260505150844.png]]
+- ![](<../Photos/Pasted image 20260505150844.png>)
 
 - #### Message handler Perspective
 	- **The Constructor:** This is a specialized, one-time message handler. It can only be called once, when the object is first created typically by the owner of the object.
 	- **Functions:** These are handlers that wait for messages from the outside world requesting specific logic to be executed.
-	- ![[Pasted image 20260505151454.png]]
-- ![[Pasted image 20260505151543.png]]
+	- ![](<../Photos/Pasted image 20260505151454.png>)
+- ![](<../Photos/Pasted image 20260505151543.png>)
 - A `pragma solidity` line is added to the top of the file to specify which compiler version should be used.
 - The `view` keyword is added to `getCount`, which explicitly signals that the function reads the state without modifying it.
 - **The Compiler**: Users navigate to the "two arrows" icon to compile the code and ensure there are no errors.
@@ -25,11 +25,11 @@
 
 
 
-- ![[Pasted image 20260505151704.png]]
+- ![](<../Photos/Pasted image 20260505151704.png>)
 - **Execution**: Clicking **Deploy** triggers the constructor and creates the contract instance on the simulated network.
 
 
-- ![[Pasted image 20260505152405.png]]
+- ![](<../Photos/Pasted image 20260505152405.png>)
 - 1. Identity of Message Senders
 	- Unlike a standard procedure call that simply transfers control within a local program, a message in a smart contract is an external request sent by an identifiable entity.
 	- **Significance**: Knowing "who" sent the message is vital for security and managing concurrency within the network.
@@ -40,7 +40,7 @@
 - Cost of running
 	- Because smart contracts run on hardware owned by others, the cost of compute resources must be explicitly handled.
 		- **Traditional vs. Blockchain**: In ordinary languages, it is assumed the user already owns or has paid for the hardware. In Solidity, the language must account for payments required to enable autonomous deployment and execution on the network.
-- ![[Pasted image 20260505153855.png]]
+- ![](<../Photos/Pasted image 20260505153855.png>)
 - In Solidity, specific global variables are used to manage the identity and financial state of these autonomous network agents. While some concepts overlap with traditional Object-Oriented Programming (OOP), others are unique to the decentralized environment.
 	- #### This Variable
 		- Similar to many OOP languages, Solidity uses a `this` variable to refer to the current contract instance.
@@ -55,7 +55,7 @@
 - **Security and Context**: Capturing the sender's identity is essential for determining who triggered an action and managing concurrency within the network.
 
 
-- ![[Pasted image 20260505154554.png]]
+- ![](<../Photos/Pasted image 20260505154554.png>)
 - ### Implementing Ownership
 
 To restrict who can interact with certain parts of a contract, an `address` variable is used to track the "owner":
@@ -66,7 +66,7 @@ To restrict who can interact with certain parts of a contract, an `address` vari
 
 
 - 
-- ![[Pasted image 20260506104200.png]]
+- ![](<../Photos/Pasted image 20260506104200.png>)
 - ### Understanding Revert and Atomicity
 
 A key feature of smart contracts is that functions act as **indivisible (atomic) operations**. This means that if a function fails or is manually stopped, all changes made during that function call are undone.
@@ -78,7 +78,7 @@ A key feature of smart contracts is that functions act as **indivisible (atomic)
 - **Example**: In the demonstration, a non-owner calling `increment` resulted in a "red cross" error in Remix. Despite the code attempting to add to the count, a call to `getCount` showed the value remained unchanged because the transaction was reverted.
 
 
-- ![[Pasted image 20260506104330.png]]
+- ![](<../Photos/Pasted image 20260506104330.png>)
 - ### The `require` Keyword
 
 While an `if` statement followed by a `revert` works, Solidity provides a more idiomatic built-in keyword:
@@ -88,7 +88,7 @@ While an `if` statement followed by a `revert` works, Solidity provides a more i
 - **Best Practice**: Placing `require(msg.sender == owner)` at the very beginning of a function is the standard way to handle access control, as it is clearer for other developers to read and understand.
 
 ## Paying for Resources
-- ![[Pasted image 20260506104737.png]]
+- ![](<../Photos/Pasted image 20260506104737.png>)
 - In addition to identity, the `msg` variable explicitly represents the **cost of running** through two distinct properties:
 - ### 1. `msg.gas`
 
@@ -104,7 +104,7 @@ This property represents a payment for the **service** represented by the messag
 - **Purpose**: It allows the sender to include actual currency to pay for a specific service requested from the contract.
 
 
-- ![[Pasted image 20260506105034.png]]
+- ![](<../Photos/Pasted image 20260506105034.png>)
 - ### Implementing Paid Actions
 
 Instead of restricting access based on identity, you can open a function to anyone provided they pay a specific fee.
@@ -124,10 +124,10 @@ The instructor walks through the lifecycle of this paid transaction:
     
 3. **Successful Execution**: By entering a value (e.g., 8 Wei) in the Remix "Value" field before clicking `increment`, the transaction succeeds, and the state of the contract is updated.
 
-![[Pasted image 20260506105317.png]]
+![](<../Photos/Pasted image 20260506105317.png>)
 
 
-- ![[Pasted image 20260506105535.png]]
+- ![](<../Photos/Pasted image 20260506105535.png>)
 
 ### The Gas Mechanism
 
@@ -153,9 +153,9 @@ The instructor creates a "silly" example to demonstrate what happens when a cont
 
 
 #### Solidity: Sending messages
-- ![[Pasted image 20260506110514.png]]
-- ![[Pasted image 20260506110626.png]]
-- ![[Pasted image 20260506110651.png]]
+- ![](<../Photos/Pasted image 20260506110514.png>)
+- ![](<../Photos/Pasted image 20260506110626.png>)
+- ![](<../Photos/Pasted image 20260506110651.png>)
 - ## Inter-Contract Communication
 
 Sending a message to a remote contract in Solidity follows a syntax similar to method calls in object-oriented programming.
@@ -183,8 +183,8 @@ Sending a message to a remote contract in Solidity follows a syntax similar to m
 - **Final Verification**: After execution, the instructor verifies that `flag1` is true, `flag3` is false, and `flag2` remains false, confirming the remote call was successful.
 
 
-- ![[Pasted image 20260506111137.png]]
-- ![[Pasted image 20260506111300.png]]
+- ![](<../Photos/Pasted image 20260506111137.png>)
+- ![](<../Photos/Pasted image 20260506111300.png>)
 - When calling a function on a remote contract that requires payment, you must use a specific syntax to attach currency to the message.
 
 - **Syntax Structure**: The value is specified immediately after the function name using the `.value()` modifier, followed by the actual function arguments in parentheses: `remoteContract.functionName.value(amount)(arguments)`.

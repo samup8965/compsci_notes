@@ -1,4 +1,4 @@
-![[Pasted image 20260318211546.png]]![[Pasted image 20260316202608.png]]
+![](<../Photos/Pasted image 20260318211546.png>)![](<../Photos/Pasted image 20260316202608.png>)
 - #### Core motivations for Replication
 	- Replication is used in distributed systems to maintain multiple copies of data across different nodes for three primary reasons:
 		- **Availability:** Ensuring users can access data even if parts of the system fail.
@@ -18,7 +18,7 @@
 		- **The Requirement:** Every update must be applied to **all replicas** before the update is considered complete.
 		    
 		- **The Trade-off:** While this ensures strong (tight) consistency, it introduces **latency** and can slow down the system because of the need for global synchronization.
-- ![[Pasted image 20260316202932.png]]
+- ![](<../Photos/Pasted image 20260316202932.png>)
 - The main reasons for replication is reliability and performance and we also discuss some of the challenges that come with it so
 	- #### Increasing Reliability
 		- Replication acts as a safety net for both system uptime and data integrity:
@@ -43,8 +43,8 @@
 		    
 		- **Legal/Privacy:** Managing data across different regions introduces issues like GDPR legislation and data privacy.
 
-- ![[Pasted image 20260316203935.png]]
-	- ![[Pasted image 20260316204115.png]]
+- ![](<../Photos/Pasted image 20260316203935.png>)
+	- ![](<../Photos/Pasted image 20260316204115.png>)
 	- #### Caching: Replication on the Client Side
 		- - **The Benefit:** By storing copies of files (caching) on the user's machine, subsequent visits are much faster because less data needs to be transferred over the internet. This reduces network traffic and improves local performance.
     
@@ -54,7 +54,7 @@
 	- #### Technical Implementation (Response Headers)
 		- **`cache-control: public, max-age=31536000`**: This header tells the browser how long it is allowed to consider the cached copy "fresh" (in this case, for one year, represented in seconds). This is a manual way of balancing performance against the risk of staleness.
 
-- ![[Pasted image 20260316204338.png]]
+- ![](<../Photos/Pasted image 20260316204338.png>)
 - We look at ways to see whether replication is actually efficient for scaling
 - #### Replication for Scaling Performance
 	- Adding replicas balances the load and improves user experience, especially when placed strategically (geographically) close to the users. However it introduces a critical constraint: **the ratio of updates to accesses**
@@ -69,7 +69,7 @@
 				- If N is much smaller than M
 					- Position the replica closer to the primary server rather than the user
 					- Apply a different update strategy (Maybe not updating it every single time a change occurs)
-- ![[Pasted image 20260316210741.png]]
+- ![](<../Photos/Pasted image 20260316210741.png>)
 - In an ideal tight consistency scenario, any update performed on one replica must be immediately propagated to all other replicas and the primary server before the operation is considered finished
 	- The goal: To ensure that any subsequent read operation, regardless of which replica is accessed, returns the most recently updated value
 	- In the diagram, the middle user performs a "Read" and recevies the successfully updated data because the propagation reached that node in time
@@ -78,14 +78,14 @@
 	- **The Result:** A user performing a read at that distant replica receives **stale data** (the old value) because the update has not arrived yet.
 	- **Consequences:** While stale data might be acceptable for a web video, it is unacceptable for "critical" data like **monetary transactions**.
 - #### Synchronous Replication is Difficult
-	- ![[Pasted image 20260316211343.png]]
+	- ![](<../Photos/Pasted image 20260316211343.png>)
 
 	- #### Key obstacles to Synchronous Replication
 		- Updates must be performed as a **single atomic operation** across all replicas. This means either every single replica updates successfully, or none of them do. There is no middle ground allowed.
 		- When a system has a large number of replicas spread across a wide-scale network, the coordination required to achieve that atomicity becomes incredibly complex.
 			- **Global Synchronization:** Every node must agree and be in sync before a process can move forward.
 		- Balancing these two goals is the primary challenge. Achieving strict atomicity (tight consistency) often comes at the direct expense of performance (speed and responsiveness).
-- ![[Pasted image 20260316211721.png]]
+- ![](<../Photos/Pasted image 20260316211721.png>)
 - #### Solution: Relaxing Consistency Constraints
 	- Since strict atomicity and global synchronization are too costly for high performance systems, the lecture states that the only real solution is to relax consistency constraints
 	- #### What does relaxing mean?
@@ -97,7 +97,7 @@
 		- Consistency models serve as the rules of engagement for a system that has relaxed its constrains
 			- **Definition:** A consistency model defines the specific level of consistency (the "guarantee") that the system provides to the user.
 			- **The Benefit:** By using a well-defined model, a system can optimize for speed while still maintaining an "acceptable level of correctness."
-- ![[Pasted image 20260316212336.png]]
+- ![](<../Photos/Pasted image 20260316212336.png>)
 - #### Foundations
 	- - **Definition:** Replication is the act of maintaining copies of data across multiple nodes.
     
@@ -107,7 +107,7 @@
     
 	- **Geographical Strategy:** Placing data closer to the user reduces latency and improves experience.
 - #### Conflict
-	- ![[Pasted image 20260316212819.png]]
+	- ![](<../Photos/Pasted image 20260316212819.png>)
 - #### Proposed solutions
 	- To resolve the dilemma where the cure may be worse than the disease the lecture suggests
 		- Relaxing constraints -> So moving away from strict atomicity for every update
@@ -119,7 +119,7 @@
 
 
 ## Data-Centric Consistency Models
-- ![[Pasted image 20260318191437.png]]
+- ![](<../Photos/Pasted image 20260318191437.png>)
 - Consistency models did not start with the internet or distributed databases they began at the hardware level
 	- **The Goal:** To achieve **parallelism**. In these early systems, multiple CPUs shared a single common memory space.
 	- **The Challenge:** When multiple cores read and write to the same shared variable concurrently, the hardware must define exactly **how and when** a change made by one processor becomes visible to the others
@@ -136,7 +136,7 @@
     
 	- **The Result:** There is often a mismatch between the strict, low-level consistency provided by hardware-inspired models and the higher-level logic required by the software applications using them.
 
-- ![[Pasted image 20260318192022.png]]
+- ![](<../Photos/Pasted image 20260318192022.png>)
 - #### The logical Data Store model
 	- He uses a generalised model that applies to distributed shared memory, databases, or file systems
 		- - **Components:**
@@ -163,7 +163,7 @@
 		- 
 	- Most models (like Sequential Consistency) are designed to work without needing to know the "true" global time.
 
-- ![[Pasted image 20260318192730.png]]
+- ![](<../Photos/Pasted image 20260318192730.png>)
 - Continuous Consistency is like a framework for quantifying exactly how much consistency a system is willing to sacrifice for performance
 	- #### The need for Loosening Consistency
 		- We know replication is needed but there is no single best solution for the resulting consistency problems 
@@ -183,7 +183,7 @@
 				- This refers to the **sequence of updates** applied to replicas.
 
 				- **The Deviation:** It tracks the number of local updates that have not yet been seen by other replicas or the number of updates a replica has "applied" out of order compared to the primary sequence.
-- ![[Pasted image 20260318193436.png]]
+- ![](<../Photos/Pasted image 20260318193436.png>)
 - We give some examples here of what these are to get a better understanding
 - #### Numerical Deviation
 	- - **Absolute vs. Relative:** * **Absolute:** A fixed number, like a stock price deviating by no more than **$0.02**.
@@ -207,7 +207,7 @@
 		    
 		- **User Experience:** In non-critical systems like social media, this temporary "disorder" doesn't hurt the user experience. The system guarantees that all replicas will **eventually** agree on the same order (Eventual Consistency).
 
-- ![[Pasted image 20260318194120.png]]
+- ![](<../Photos/Pasted image 20260318194120.png>)
 - We introduce a Conit (Consistency Unit), which is a practical way to bundle related data and track the three dimensions of continuous consistency using a specific data structure
 - #### Conit Concept
 	- Instead of tracking a single variable, a Conit can represent a set of related variables
@@ -234,7 +234,7 @@
 			- It has not seen A's operation 8,9,10
 			- Sum of missing values ($50 + 78 + 558$) = **686**.
 
-- ![[Pasted image 20260318195457.png]]
+- ![](<../Photos/Pasted image 20260318195457.png>)
 - #### The need for Consistent Ordering
 	- In parallel and distributed systems, multiple proccesses access is shared, replicated resources simultaneously like a google doc
 		- The system must behave predictably and reliably which requires establishing consistent ordering regardless of the systems asynchronous nature
@@ -252,11 +252,11 @@
 		- - **The Rule:** Only operations that are **causally related** (one happened because of another) must be seen in the same order by all processes.
     
 		- **Concurrent Operations:** Operations that are not causally related can be seen in different orders by different processes.
-- ![[Pasted image 20260318200438.png]]
+- ![](<../Photos/Pasted image 20260318200438.png>)
 
 
 ## Part B
-- ![[Pasted image 20260318201000.png]]
+- ![](<../Photos/Pasted image 20260318201000.png>)
 - We introduce the standard visual notation for distributed operations and illustrate the concept of propagation delay
 	- #### Notation
 		- **Horizontal Lines ($P1, P2$):** Each line represents a separate process with its own local memory/store.
@@ -271,7 +271,7 @@
 			- 2. **The Journey:** That update must then travel across the network to $P2$
 			    
 			- 3. **The Gap:** Between the write at $P1$ and the second read at $P2$, there is a "window of inconsistency." During this time, $P2$ is looking at its own local store, which hasn't received the news yet.
-- ![[Pasted image 20260318201657.png]]
+- ![](<../Photos/Pasted image 20260318201657.png>)
 - We arrive at the formal definition for Sequential Consistency. This a Data Centric model meaning it focuses on how the data store itself behaves
 - #### Two Core Constrains
 	- All processes must agree on some single sequential order of operations. Even if messages arrive at different real world times, every replica must see the exact same story or sequence of events.
@@ -285,7 +285,7 @@
 	    
 	- As long as everyone agrees that "A happened before B," it doesn't matter if B actually started a millisecond before A in the physical world.
 
-- ![[Pasted image 20260318203046.png]]
+- ![](<../Photos/Pasted image 20260318203046.png>)
 - We look at some examples so
 	- #### Scenario A
 		- In this example, $P1$ writes 'a' and $P2$ writes 'b'.
@@ -306,7 +306,7 @@
 		    
 		- **Result:** $P3$ ends with 'a' and $P4$ ends with 'b'. Because they ended in different states, the system has diverged. It is no longer "coherent."
 
-- ![[Pasted image 20260318203605.png]]
+- ![](<../Photos/Pasted image 20260318203605.png>)
 - #### The setup: 3 Processes, 2 Instructions Each
 	- Imagine three processes ($P1, P2, P3$) running at the same time. Each has two steps
 		- Assign a value to a variable (e.g., $x=1$).
@@ -335,7 +335,7 @@
 	- #### Impossible signatures
 		- Some signatures like given in the picture are impossible to have without breaking the program order
 
-- ![[Pasted image 20260318211437.png]]
+- ![](<../Photos/Pasted image 20260318211437.png>)
 - Causal consistency is a lighter version of sequential consistency. It recognizes that in the real world, not all events are related so we should not waste resources forcing a single global order on everything
 - #### Core principle is Cause and Effect
 	- **Causal Relationship:** If Event B happened _because_ of Event A (e.g., you replied to a message, or you calculated a value based on a previous one), then **everyone** must see A happen before B.
@@ -346,7 +346,7 @@
 	- **Flexible Order for Concurrents:** Concurrent writes (unrelated ones) **may be seen in a different order** on different machines.
 
 - #### Examples
-	- ![[Pasted image 20260318211847.png]]
+	- ![](<../Photos/Pasted image 20260318211847.png>)
 	- #### Why does this fail Sequential Consistency immediately
 		- - **The Conflict:** Process 3 ($P3$) sees value **c** then **b**. Process 4 ($P4$) sees value **b** then **c**.
     
@@ -365,13 +365,13 @@
 				- Because $P1$ is "blind" to $b$ at the moment it creates $c$, $c$ cannot have been caused by $b$.
 			- Concurrent means here unaware of each other
 				- Since P1 (the creator of c) and P2 (the creator of b) acted without knowing what the other was doing their writes are concurrent
-	- ![[Pasted image 20260318213346.png]]
+	- ![](<../Photos/Pasted image 20260318213346.png>)
 	- In a we do a read a then write b which establishes a causal link
 	- Because a caused b, everyone must see a before b 
 	- Process P3 reads b b first and a second breaking the relationship
 	- #### Scenario b
 		- Since we have no reads just two writes we have concurrency  so its fine
-- ![[Pasted image 20260318213748.png]]
+- ![](<../Photos/Pasted image 20260318213748.png>)
 - Here we learning how we can look at a diagram and determine which values are guaranteed by the rules and still uncertain due to propagation delay
 - #### Scenario Breakdown
 	- We have the following scenario
@@ -387,7 +387,7 @@
 		- P4 starts by reading x and gets a so this proves that P1s update has arrived
 		- However we have no confirmation that P2s update (y=b) has reached p4 yet just because P3 saw it does not mean P4 has. Replicas can be independent
 			- So it could be B or NIL
-- ![[Pasted image 20260318215243.png]]
+- ![](<../Photos/Pasted image 20260318215243.png>)
 - We move some tools developers use to enforce these rules
 - #### Core problem: Race Conditions
 	- When multiple threads try to write x and y at the same time, you get chaos and to prevent this we use grouping operations
@@ -400,8 +400,8 @@
 	    
 	- **LEAVE_CS (Release Lock):** You put the key back on the hook so the next person can enter.
 - #### Some concepts
-	- ![[Pasted image 20260318220350.png]]
-- ![[Pasted image 20260318220447.png]]
+	- ![](<../Photos/Pasted image 20260318220350.png>)
+- ![](<../Photos/Pasted image 20260318220447.png>)
 - We address some trade offs between simplicity and performance when applying locks to a system
 	- ## **1. Lock Granularity: Coarse vs. Fine**
 
@@ -425,7 +425,7 @@
 		- **Shared Lock (Read Lock):** Multiple processes can hold this at once. If $P1, P2,$ and $P3$ only want to **read** the value of $x$, they can all do it simultaneously.
 		    
 		- **Exclusive Lock (Write Lock):** Only **one** process can hold this. If $P1$ wants to **write** to $x$, it must wait until all readers have finished and "turned in" their shared locks.
-- ![[Pasted image 20260318220845.png]]
+- ![](<../Photos/Pasted image 20260318220845.png>)
 - #### Rule of Entry Consistency
 	- Updates to a data item are only guaranteed to be visible to another process after that process acquires the specific lock associated with that data item
 	- #### Breakdown the Timeline
@@ -443,7 +443,7 @@
 			- - **P3 locks $y$ ($L(y)$):** This triggers the synchronization for $y$.
     
 			- **P3 reads $y$ ($R(y)$):** Because it held the lock, it successfully pulls the update from the network and sees **$b$**.
-- ![[Pasted image 20260318221445.png]]
+- ![](<../Photos/Pasted image 20260318221445.png>)
 - We move from the theoretical "Entry Consistency" (where locks trigger synchronization) to the practical ways we actually **implement** those locks in a software system.
 	- #### Methods of Association
 		- - **Explicit Association:** The programmer manually tells the system, "I am about to use Table X or Variable Y." The system then grabs the correct lock. This is common in traditional SQL databases.
@@ -454,24 +454,24 @@
 		        
 		- **Optimistic Concurrency Control (The "Alternative"):** Instead of locking _before_ you work, you just do the work and check at the very end: "Did anyone else change this while I was working?" If yes, you throw away the work and restart.
 - #### Three main Challenges
-	- ![[Pasted image 20260318222000.png]]
+	- ![](<../Photos/Pasted image 20260318222000.png>)
 	- #### Some key words used
 		- - **Contention:** This occurs when many processes want the same lock at the same time. High contention leads to poor **termination** rates because processes spend more time waiting than working.
     
 		- **Serialization:** While it prevents race conditions, it limits the benefits of having a multi-core or distributed system. If everything is serialized, your $N$-server system performs like a 1-server system.
-- ![[Pasted image 20260318222134.png]]
+- ![](<../Photos/Pasted image 20260318222134.png>)
 - The easiest way to remember the difference is the "Breadth" of what is being checked.
 
 	- **Consistency (The Entire Dataset):** Deals with the relationships between **multiple** different variables (e.g., $x$ and $y$). It asks: _"If I wrote to x and then wrote to y, in what order should other people see those two different things?"_
 	    
 	- **Coherence (A Single Variable):** Deals with a **single** piece of data (e.g., just $x$) that exists in multiple copies (replicated). It asks: _"Does everyone agree on what the current value of x is right now?"
 	- #### Key bits
-		- ![[Pasted image 20260318222522.png]]
+		- ![](<../Photos/Pasted image 20260318222522.png>)
 	- #### Why coherence is simpler
 		- Coherence is often easier to manage because you aren't worried about the "logic" of the program. You are just making sure that if Processor A changes its local copy of $x$, Processor B's local copy of $x$ gets invalidated or updated.
 
 			**Consistency** is harder because it involves the "Signature" and "Interleaving" problems we discussed at the start. It's not just about one value being right; it's about the **order of events** across the whole system being legal.
-- ![[Pasted image 20260318222651.png]]
+- ![](<../Photos/Pasted image 20260318222651.png>)
 - #### Read Heavy Reality
 	- In most massive systems (Web, Netflix, Amazon), data is **written once and read millions of times**.
 
@@ -479,7 +479,7 @@
 	    
 	- **The Simplification:** We can allow "Lazy Propagation," where an update takes a few seconds to reach every server. During those few seconds, some users see the old data, and some see the new data.
 - #### Some key concepts
-	- ![[Pasted image 20260318223143.png]]
+	- ![](<../Photos/Pasted image 20260318223143.png>)
 	- #### How a winner is chosen
 		- - **Timestamp (Last Writer Wins):** The update with the latest clock time stays.
     
@@ -487,14 +487,14 @@
 		    
 		- **Overwrite:** The final update received simply wipes out everything that came before it
 	- #### Different consistencies 
-		- ![[Pasted image 20260318223537.png]]
+		- ![](<../Photos/Pasted image 20260318223537.png>)
 
 
 
 
 
 ## Client-Centric Consistency Models
-- ![[Pasted image 20260319123604.png]]
+- ![](<../Photos/Pasted image 20260319123604.png>)
 - We illustrate why we need Client-Centric Consistency 
 - #### The problem
 	- Phase 1
@@ -507,14 +507,14 @@
 	- #### Solution: Client-Centric Consistency
 		- Client centric models shift the focus. Instead of worrying about the whole world being in sync, the system focuses on Alices personal history
 
-- ![[Pasted image 20260319124415.png]]
+- ![](<../Photos/Pasted image 20260319124415.png>)
 - Client centric consistency came from research on the Bayou system which was specifically designed for mobile computing where network connectivity is unreliable
 	- Since these systems are built on eventual consistency, updates are propagated over time rather than appearing instantly. The contribution this model makes is the focus from global sync to what an individual client observes
 - #### The four Client Centric Guarantees
-	- ![[Pasted image 20260319124859.png]]
+	- ![](<../Photos/Pasted image 20260319124859.png>)
 - These guarantees are not about global strong consistency, they are designed to reduce confusing behaviour for the user (like alices missing update) in an eventually consistent environment
 
-- ![[Pasted image 20260319125219.png]]
+- ![](<../Photos/Pasted image 20260319125219.png>)
 - Monotonic reads means that a processes view of a data item never moves backward in time
 - #### Core definition
 	- If a process reads the value of a data item x, any sucessive read operation on x by that same process will always return that same value or a more recent value
@@ -533,7 +533,7 @@
 		    
 		3. **The Guarantee:** All messages seen in San Francisco will still be present in New York. The user will not suddenly see an older version of the mailbox or find that previously seen messages have disappeared.
 
-- ![[Pasted image 20260319125556.png]]
+- ![](<../Photos/Pasted image 20260319125556.png>)
 - ## **Understanding the Notation**
 	- **$W_n(x_k)$**: Process $n$ writes version $k$ of data item $x$.
 	    
@@ -560,8 +560,8 @@
 		- Because $x_2$ is not "more recent" than or derived from $x_1$, and the diagram shows $x_1$ was already seen by $P1$ at L1, moving to a replica where $x_1$ hasn't arrived or is replaced by an independent $x_2$ breaks the client's expected timeline.
 	- Why is it not a more recent version
 		- He says that if we see a concurrent writes, we assume the version has not propagated yet. If P1 sees x1, and then sees a version that does not include x1 in its history, the guarantee is broken
-- ![[Pasted image 20260319130725.png]]
-- ![[Pasted image 20260319131050.png]]
+- ![](<../Photos/Pasted image 20260319130725.png>)
+- ![](<../Photos/Pasted image 20260319131050.png>)
 - This focuses on the order in which a specific clients changes are applied to the system
 - #### Core definition
 	- A write operation by a process on a data item x is completed before any successive write operation on x by the same process
@@ -572,14 +572,14 @@
 	- However this guarantees that your writes are applied in order, but it does NOT guarantee that everyones writes are globally ordered. Unrelated writes from other users can still interleave between yours
 	- So the system ensures that if a process performs multiple writes to the same data item, those writes are applied in the order they were issues even if the writes are sent to different replicas
 
-- ![[Pasted image 20260319131735.png]]
-	- ![[Pasted image 20260319132305.png]]
+- ![](<../Photos/Pasted image 20260319131735.png>)
+	- ![](<../Photos/Pasted image 20260319132305.png>)
 	- #### Some takeaways
 		- The semi-colon indicates that an operation depends on or follows from a previous version. If P1s second write follows its first the model is usually satisfied
 		- The vertical bar represents concurrent/independent writes. If P1s second write is concurrent with its first it violates the model because the later writes ignores the state of the earlier one
 		- We emphasize that $x_3$ must casually follow $x_1$. If it follows an independent $x_2$ like in diagram C the guarantee is broken
 
-- ![[Pasted image 20260319132612.png]]
+- ![](<../Photos/Pasted image 20260319132612.png>)
 - #### Core definition
 	- The system ensures that if a process writes a value to a data store, it will always see that value or a more recent one in any subsequent read operations
 - #### Key rules and Characteristics
@@ -592,14 +592,14 @@
 	- **Read-Your-Writes:** Focuses specifically on **your own** actions. It guarantees that if _you_ write something, _you_ will see it in your next read.
 
 
-- ![[Pasted image 20260319133309.png]]
-	- ![[Pasted image 20260319133512.png]]
+- ![](<../Photos/Pasted image 20260319133309.png>)
+	- ![](<../Photos/Pasted image 20260319133512.png>)
 	- #### Quick Summary
 		- A write operation by a process on data item x will always be seen by a successive read operation on by the same process
 		- A client reading an older value after it has already written a newer one
 		- It does not guarantee: that older clients will immediately see the write or that the system is globally consistent
 
-- ![[Pasted image 20260319133716.png]]
+- ![](<../Photos/Pasted image 20260319133716.png>)
 - #### Core definition
 	- A write operation by a process on a data item $x$ following a previous read operation on $x$ by the same process is guaranteed to take place on the **same or a more recent value of $x$ that was read**.
 	- If you read version 1 of a file and then save a reply or an edit the system ensures your edit is applied to a version of the database that already includes version 1
@@ -607,14 +607,14 @@
 		- It prevents updates from being applied "out of context". You would not want your response to a message to be recorded in the system if the original message you were responding to has not even arrived at the replica yet
 	- #### Limitation
 		- It does **not** enforce global ordering between writes from different clients unless a specific read dependency exists between them
-- ![[Pasted image 20260319134907.png]]
-	- ![[Pasted image 20260319135234.png]]
+- ![](<../Photos/Pasted image 20260319134907.png>)
+	- ![](<../Photos/Pasted image 20260319135234.png>)
 	- #### The Why
 		- As the transcript notes, the critical moment in diagram B is when P2 moves to L2 and performs a write $x_3$ that ignores the version x1 it just read
 			- - In a consistent system, if you read a specific version of a document and then hit "Save," your new version should be a child of what you just looked at.
     
 			- In **Diagram B**, $x_3$ is an independent "sibling" of $x_1$, not a descendant. This breaks the link between the information **P2** observed and the information **P2** created.
 - #### Summary
-	- ![[Pasted image 20260319135513.png]]
-	- ![[Pasted image 20260319135805.png]]
+	- ![](<../Photos/Pasted image 20260319135513.png>)
+	- ![](<../Photos/Pasted image 20260319135805.png>)
 - #

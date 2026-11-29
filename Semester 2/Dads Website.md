@@ -9,7 +9,7 @@
 		- This is like the view layer and it is divided
 		- Feature folders
 			- home/ or login/ these contain the high level components that act as pages or major sections of the site inside as well you can have tests
-				- ![[Pasted image 20260228115231.png]]
+				- ![](<Photos/Pasted image 20260228115231.png>)
 			- - shared/ Atomic or molecule componets small reusable UI pieces like button Card Buttongr oup so on
 	- context
 		- This foldern handles global state management

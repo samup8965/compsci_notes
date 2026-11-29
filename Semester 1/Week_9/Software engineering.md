@@ -1,5 +1,5 @@
 - ### Business Models
-	- ![[Pasted image 20251130130056.png]]
+	- ![](<../Photos/Pasted image 20251130130056.png>)
 	- We reiterate a definition
 		- Building successful software systems by means of successful software development projects
 			- However success here it is relative to some need and is not inherent to a product
@@ -8,7 +8,7 @@
 		- How do you measure success so you as a person can make a living or a company makes money?
 - #### Foundations
 	- What it is we are producing that is related to some economic value
-	- ![[Pasted image 20251130130238.png]]
+	- ![](<../Photos/Pasted image 20251130130238.png>)
 	- The work we do is intellectual but what does that mean?
 		- Work we do with our brains but that is vague
 		- Intellectual work can be physically demanding
@@ -20,11 +20,11 @@
 		- We need these intellectual outputs
 			- People are willing to pay for intellectual output so we can exchange our labour for it
 - #### Needs
-	- ![[Pasted image 20251130131350.png]]
+	- ![](<../Photos/Pasted image 20251130131350.png>)
 	- The ones at the bottom need to be met otherwise the other ones do not matter
 	- The higher you go the higher intellectual output tends to be
 - #### Intellectual Property
-	- ![[Pasted image 20251130131825.png]]
+	- ![](<../Photos/Pasted image 20251130131825.png>)
 	- We want to turn intellectual labour into something we can alienate so that we can sell
 	- Labour is something that you can do and you sell that
 	- Intellectual labour is something that you have and can transfer
@@ -49,7 +49,7 @@
 			- Such as Coco-Colas secret recipe
 			- Not all trade secrets are copyrighted
 - #### How do they work
-	- ![[Pasted image 20251130133732.png]]
+	- ![](<../Photos/Pasted image 20251130133732.png>)
 	- #### Copyright
 		- It protects the expression of an idea but not the idea itself
 			- If you write a story about a wizard the words you wrote are protected but anyone can still write a story about a wizard
@@ -69,7 +69,7 @@
 			- Even if you invented it first, if someone else published it before your patent filing that counts as prior art
 			- Mainly companies do it but it is expensive but you realise value by excluding access or license it to gain money from people using it
 - #### Which is more valuable 
-	- ![[Pasted image 20251130135433.png]]
+	- ![](<../Photos/Pasted image 20251130135433.png>)
 	- Copyright lasts longer than patents but they can be renewed
 	- #### Power matters
 		- With copyright you can prevent people from copying your exact work
@@ -92,27 +92,27 @@
 			- If you make it too precise someone comes along and says I have a tweak thats a different method so does not apply
 			- While if its broad you can capture all variants
 - #### Examples
-	- ![[Pasted image 20251130141611.png]]
+	- ![](<../Photos/Pasted image 20251130141611.png>)
 	- Very vague
 	- Valuable as I get more control and market monopoly 
 	- Details matter though here suppose you did not use a document based storage system and the judgement matters
-	- ![[Pasted image 20251130141953.png]]
+	- ![](<../Photos/Pasted image 20251130141953.png>)
 	- If you happen to come up with an idea maybe like the idea above and the company notices you either pay a license or argue that its obvious 
 - #### What does the university own?
-	- ![[Pasted image 20251130142642.png]]
+	- ![](<../Photos/Pasted image 20251130142642.png>)
 	- You being the student and I being him the lecturer
-	- ![[Pasted image 20251130142726.png]]
+	- ![](<../Photos/Pasted image 20251130142726.png>)
 	- Says that students here are first owners but employees so the lecturer are not
-	- ![[Pasted image 20251130142912.png]]
+	- ![](<../Photos/Pasted image 20251130142912.png>)
 	- Anything connected to a course we own
 	- If I create something outside of uni studies with more than incidental use of university resources
 		- Then they own a chunk
 - #### Incidental?
-	- ![[Pasted image 20251130143117.png]]
+	- ![](<../Photos/Pasted image 20251130143117.png>)
 	- Writing a lab machine to write a game is probably fine as long as nobody else needed to use it 
 	- But you used some new GPU model to train a model then a chink will be owned
 - #### Work for hire
-	- ![[Pasted image 20251130143332.png]]
+	- ![](<../Photos/Pasted image 20251130143332.png>)
 	- In many jobs if you create something as part of your employment, copyright automatically belongs to the employer this is what work for hire means
 	- Copyright exists automatically when you create and fix your work
 		- It will initially belong to the creator
@@ -134,35 +134,35 @@
 	- As a software engineer that is how you are creating value as in you give up your copyright rights and at first instance they belong to you and are immediately given to the employer
 		- As in you produce some intellectual property that becomes there's
 	- Intellectual property is non-rivalrous as in me using it does not stop you while rivalrous is like if I have an orange if I eat it you cannot eat it
-- ![[Pasted image 20251130181935.png]]
+- ![](<../Photos/Pasted image 20251130181935.png>)
 	- Intellectual property policy has some things to say about AI
 	- 13.2.5 -> label any works created using AI in any way to make it clear that AI has been used
 	- Writing one policy does not mean we have a workable or effective practice
-	- ![[Pasted image 20251130182248.png]]
+	- ![](<../Photos/Pasted image 20251130182248.png>)
 	- He questions what structural factors lead students to behave in this way?
-	- ![[Pasted image 20251130182522.png]]
+	- ![](<../Photos/Pasted image 20251130182522.png>)
 	- Applicants submit lots of applications using AI and make CVs and letters sending thousand of applications which is a rational strategy
 	- But now we have employers who use AI to filter candidates
 	- Interviews conducted by an AI chatbot but then employers would then use AI hence the doom loop
 	- Sort of waffles about to present yourself to companies and be authentic
 - #### Who owns AI's Output
-	- ![[Pasted image 20251130183356.png]]
+	- ![](<../Photos/Pasted image 20251130183356.png>)
 	- Last year it was said that it would just be in the public domain because things generated by a program are not copyrighted because there is no creator
 	- Makes a case that I can make a sophisticated enough prompt to make an AI create an output there may be some copyright there 
 	- In the same way I create code and the compiler assembles it and this is something we never made either
 	- In most of the world it is not copyrighttable 
 	- In essence intellectual property is a convention it is not fixed 
-	- ![[Pasted image 20251130184105.png]]
+	- ![](<../Photos/Pasted image 20251130184105.png>)
 	- There is a risk in the current regime that people who own the AI output are the AI companies
 	- If LLM stuff is public domain then there is a problem for software engineers and how they will get paid
-	- ![[Pasted image 20251130184548.png]]
+	- ![](<../Photos/Pasted image 20251130184548.png>)
 		- So one is automation if an agentic system can do the work of 50 junior devs then you have no value
 		- Second is your work is no longer yours if you use AI outputs then the code you right may belong to the AI companies so you cannot give your copyright to your employer
-- ![[Pasted image 20251130185455.png]]
+- ![](<../Photos/Pasted image 20251130185455.png>)
 - There is regulatory protection the university is paying protection money not really buying the product but buying the protection
 - Why do we have canvas 
 	- Well with canvas if your grades get stolen then the university can go to canvas and say talk to insurer and give us a whole big chunk of money or compensate our students
-- ![[Pasted image 20251130185939.png]]
+- ![](<../Photos/Pasted image 20251130185939.png>)
 - So human labour and expertise like consultancy firms
 - An ownable product
 	- A program, song, book, hardware etc 
@@ -173,14 +173,14 @@
 	- Match making services (jobs, romance friends)
 - Your company 
 
-- ![[Pasted image 20251130190239.png]]
+- ![](<../Photos/Pasted image 20251130190239.png>)
 - If you are selling labour and so you are producing something a unit of labour
 - As your income rises so say you get more gigs you need more to do more work you may need more people
 - Your income grows linearly because every extra unit of income requires extra time or extra staff you cannot suddenly make 100x more money unless you have 100x more labour
 - But its good for money because money comes in quickly 
 
 - #### Types of contract
-	- ![[Pasted image 20251130190835.png]]
+	- ![](<../Photos/Pasted image 20251130190835.png>)
 	- First one
 		- You pay the supplier (developer/company) based on the time they spend and the materials they use
 		- More time = more money you pay
@@ -197,7 +197,7 @@
 			- If they underestimate the difficulty they still have to deliver
 			- They lose money if it takes too log
 		- But if they finish fast they keep the profit
-- ![[Pasted image 20251130191622.png]]
+- ![](<../Photos/Pasted image 20251130191622.png>)
 - If you sell a product you have no money until you have the product so you have a lot of initial expenses hence why the blue cumulative line goes down
 - Then you release the product and enough product sold to make up your cost
 - Why product scale better
@@ -210,7 +210,7 @@
 - Products = slow start, huge scalability
 
 - #### Licensing a patent
-	- ![[Pasted image 20251130192425.png]]
+	- ![](<../Photos/Pasted image 20251130192425.png>)
 	- All costs are upfront
 	- Once the patent is done there are no marginal costs
 

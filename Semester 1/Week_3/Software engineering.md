@@ -3,41 +3,41 @@
 - Test plans for test suites
 
 #### Testibility
-- ![[Pasted image 20251014161053.png]]
+- ![](<../Photos/Pasted image 20251014161053.png>)
 - We have a function and a module so two components
 - A unit is the smallest component you can get a hold of and here we have one function and the module fizzbuzz.py
 - How testable is this?
-	- ![[Pasted image 20251014161247.png]]
+	- ![](<../Photos/Pasted image 20251014161247.png>)
 	- This can become more and more difficult for this system the module is just calling the function so it could be okay
 - #### Automate a test
-	- ![[Pasted image 20251014161407.png]]
+	- ![](<../Photos/Pasted image 20251014161407.png>)
 	- What happens when we run pytest fizzbuzz1test.py this will fail because it does not return anything it just prints to the screen
 
 #### Note on pytest
-- ![[Pasted image 20251014161701.png]]
+- ![](<../Photos/Pasted image 20251014161701.png>)
 
 
 #### How do we fic the error?
-- ![[Pasted image 20251014161944.png]]
+- ![](<../Photos/Pasted image 20251014161944.png>)
 - This test has been adapted to work with the implementation of fizzbuzz
 - The point is that fizzbuzz is hard to test
 
 #### How do we improve testibility?
-- ![[Pasted image 20251014162830.png]]
+- ![](<../Photos/Pasted image 20251014162830.png>)
 - On the third picture we can change fizzbuzz so that it returns something and this way we can just use assert in the tests
 - Only problem is that the code is more complex significantly from the original fizzbuzz
 
 #### Tests and testibility
-- ![[Pasted image 20251014163156.png]]
+- ![](<../Photos/Pasted image 20251014163156.png>)
 - So now we have more complex code but a simpler test
 - We can compare this with the other system
-	- ![[Pasted image 20251014163438.png]]
+	- ![](<../Photos/Pasted image 20251014163438.png>)
 	- We dont want the test code to be difficult that is a priority
 
 - #### What do we look at when comparing?
-	- ![[Pasted image 20251014163855.png]]
-	- ![[Pasted image 20251014164324.png]]
-		- ![[Pasted image 20251014164827.png]]
+	- ![](<../Photos/Pasted image 20251014163855.png>)
+	- ![](<../Photos/Pasted image 20251014164324.png>)
+		- ![](<../Photos/Pasted image 20251014164827.png>)
 		- Print is hidden which makes it harder to test
 
 
@@ -65,9 +65,9 @@
 		- Often done using assert statements, but any form of check is fine
 			- Often done using assert statements, but any form of check is fine
 - #### Anatomy of a Test Case
-	- ![[Pasted image 20251017152343.png]]
+	- ![](<../Photos/Pasted image 20251017152343.png>)
 - #### Anatomy of Unit Test (Case)
-	- ![[Pasted image 20251017152503.png]]
+	- ![](<../Photos/Pasted image 20251017152503.png>)
 - #### Two types of components
 	- Units and the system
 		- The units make up the system
@@ -81,24 +81,24 @@
 			- And from each others
 		- QED
 - #### Not super testable
-	- ![[Pasted image 20251017152855.png]]
+	- ![](<../Photos/Pasted image 20251017152855.png>)
 - #### More testable
-	- ![[Pasted image 20251017152921.png]]
+	- ![](<../Photos/Pasted image 20251017152921.png>)
 - #### Estimating paths
-	- ![[Pasted image 20251017153330.png]]
+	- ![](<../Photos/Pasted image 20251017153330.png>)
 - #### Consider output
-	- ![[Pasted image 20251017153718.png]]
+	- ![](<../Photos/Pasted image 20251017153718.png>)
 - #### How many meaningfully distinct paths?
-	- ![[Pasted image 20251017153813.png]]
+	- ![](<../Photos/Pasted image 20251017153813.png>)
 - #### The other outputs
-	- ![[Pasted image 20251017153902.png]]
+	- ![](<../Photos/Pasted image 20251017153902.png>)
 - #### Consider a (unit) test suite
-	- ![[Pasted image 20251017154102.png]]
+	- ![](<../Photos/Pasted image 20251017154102.png>)
 - #### We can get 100% Unit Coverage
-	- ![[Pasted image 20251017154632.png]]
+	- ![](<../Photos/Pasted image 20251017154632.png>)
 - #### New Tests
-	- ![[Pasted image 20251017154932.png]]
+	- ![](<../Photos/Pasted image 20251017154932.png>)
 - #### Claims and Evidence
-	- ![[Pasted image 20251017155015.png]]
-	- ![[Pasted image 20251017155150.png]]
-	- ![[Pasted image 20251017155218.png]]
+	- ![](<../Photos/Pasted image 20251017155015.png>)
+	- ![](<../Photos/Pasted image 20251017155150.png>)
+	- ![](<../Photos/Pasted image 20251017155218.png>)

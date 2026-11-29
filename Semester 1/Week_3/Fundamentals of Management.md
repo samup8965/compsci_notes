@@ -12,7 +12,7 @@
 	- Operational
 	- Action Procedures
 - #### What is planning
-	- ![[Pasted image 20251013101826.png]]
+	- ![](<../Photos/Pasted image 20251013101826.png>)
 - #### Mission and Vision Statements
 	- Succinctly describe the reason (overarching purpose)  for the organisation’s existence
 	- Often contain
@@ -22,14 +22,14 @@
 	- Often contain
 		- ore ideology, sense of direction, timeline of the vision, etc.
 - ### Examples of Mission statements
-	- ![[Pasted image 20251013102030.png]]
+	- ![](<../Photos/Pasted image 20251013102030.png>)
 - ### Examples of Vision Statements
-	- ![[Pasted image 20251013102106.png]]
+	- ![](<../Photos/Pasted image 20251013102106.png>)
 - mission statements - who and what we are
 - vision statements - where we want to be
 
 #### Mission vs Vision Statements
-- ![[Pasted image 20251013102246.png]]
+- ![](<../Photos/Pasted image 20251013102246.png>)
 
 Mission vs Statements
 - Often filled with lofty language and position the org on a moral high ground
@@ -38,7 +38,7 @@ Mission vs Statements
 - Vision statements can fail to recognize and orgs capabilities
 
 #### Examples of problems
-- ![[Pasted image 20251013102911.png]]
+- ![](<../Photos/Pasted image 20251013102911.png>)
 
 #### Strategic Plans
 - Overall master plans that outline the direction of an organisation based on its vision
@@ -51,14 +51,14 @@ Mission vs Statements
 		- Critical success factors
 			- place an organisation in a favourable or superior business position
 - #### Competitive Advantages
-	- ![[Pasted image 20251013103413.png]]
+	- ![](<../Photos/Pasted image 20251013103413.png>)
 - #### More on this
-	- ![[Pasted image 20251013103836.png]]
-	- ![[Pasted image 20251013103927.png]]
-	- ![[Pasted image 20251013104251.png]]
-	- ![[Pasted image 20251013104337.png]]
-	- ![[Pasted image 20251013104544.png]]
-	- ![[Pasted image 20251013104507.png]]
+	- ![](<../Photos/Pasted image 20251013103836.png>)
+	- ![](<../Photos/Pasted image 20251013103927.png>)
+	- ![](<../Photos/Pasted image 20251013104251.png>)
+	- ![](<../Photos/Pasted image 20251013104337.png>)
+	- ![](<../Photos/Pasted image 20251013104544.png>)
+	- ![](<../Photos/Pasted image 20251013104507.png>)
 
 #### Reading Chapter 4
 - #### Learning Objectives
@@ -80,7 +80,7 @@ Mission vs Statements
 		- An analysis of resources and stages
 		- An arrangement of the stages to minimise delay and waster
 	- The planning process should start with an analysis of the organisations mission 
-	- ![[Pasted image 20251019163815.png]]
+	- ![](<../Photos/Pasted image 20251019163815.png>)
 	- Planning should start with an organisations mission statement
 		- This is a succinct statement of the reason for the organisations existence called its overarching purpose
 	- WHen a mission statement refers to a group of related organisations it is often called a team charter
@@ -99,7 +99,7 @@ Mission vs Statements
 		- Mission and vision statements use elevated language and superlatives to position organizations as morally principled, but have faced criticism as a 1990s management trend that can appear condescending and hypocritical
 		- Enthusiasm for vision statements and strategy can become excessive exemplified by KPMG, a major global accountancy firm, commissioning a company song performed at a 2001 consultants conference to promote its vision and strategic goals
 - #### A clear comparison of their differences
-	- ![[Pasted image 20251019165354.png]]
+	- ![](<../Photos/Pasted image 20251019165354.png>)
 - So once these mission and vision statements have been formed we need to get to the nitty gritty of planning. In principle there are three other major types of plans
 	- strategic plans
 	- tactical plans
@@ -109,7 +109,7 @@ Mission vs Statements
 	- These specify the major objectives of an organisation and are derived from the vision statement
 	- These can be thought as the overall master plan that will shape its destiny and achieve its vision can be called directional plans
 	- This diagram shows that strategy is a part of planning
-		- ![[Pasted image 20251019165910.png]]
+		- ![](<../Photos/Pasted image 20251019165910.png>)
 		- strategy is a vital part of marketing
 		- #### First aim
 			- The aim of any strategy is to guide the organisation to areas where the organisation will find it easiest to achieve its objectives and resist challenges from competitors
@@ -207,7 +207,7 @@ Mission vs Statements
 - Tactical plans have a timescale of one to five years contrasting with strategic plans and visions which generally have a timescale of 10 years or more
 - Strategic plans involve top managers while tactical involve middle managers
 - Main tools of a tactical plan is a gantt chart
-	- ![[Pasted image 20251019181057.png]]
+	- ![](<../Photos/Pasted image 20251019181057.png>)
 
 
 ### 4.5 Operational plans
@@ -227,12 +227,12 @@ Mission vs Statements
 		- PERT - Program Evaluation and Review Technique 
 		- Its a flowchart that shows sequences durations and timings of events needed to achieve an objective
 		- #### Action plan Example
-			- ![[Pasted image 20251019183327.png]]
+			- ![](<../Photos/Pasted image 20251019183327.png>)
 			- 
 		- They start duration and completion point (known as milestones)
 		- Start point governed by completion of previous activity
 		- Events which govern the start of an activity are usually called dependencies 
-		- ![[Pasted image 20251019183614.png]]
+		- ![](<../Photos/Pasted image 20251019183614.png>)
 - #### Single Use Plans
 	- These are devised to meet unique situations and are never used against
 - #### Standing plans

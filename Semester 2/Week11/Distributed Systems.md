@@ -1,4 +1,4 @@
-- ![[Pasted image 20260506200748.png]]
+- ![](<../Photos/Pasted image 20260506200748.png>)
 - Cloud computing is defined as the on demand availability of computer system resources. It represents a shift from owning and maintaining physical hardware to accessing tools and services via the internet
 - Its core components 
 	- The cloud provides a variety of resources and services, including:
@@ -15,7 +15,7 @@
 	- **Analogy:** It is compared to a **car leasing service**->you reach your destination without the costs and responsibilities associated with physical ownership.
 	- **Efficiency:** Allows organizations to reduce costs and adapt quickly to changing requirements.
 
-- ![[Pasted image 20260506201754.png]]
+- ![](<../Photos/Pasted image 20260506201754.png>)
 - Some examples of cloud computing
 	- **Google Drive:** An example of **cloud storage and collaboration**. It eliminates the need for physical hardware like USB or external drives by allowing users to store files online, access them from any device, and collaborate on documents in real time.
 	- **Netflix:** Uses the cloud to stream a massive library of content to millions of global users. It relies on the cloud to handle **spikes in viewership** (e.g., new season releases) and ensure smooth delivery.
@@ -28,7 +28,7 @@
 - Cloud computing is the underlying power for essential digital tools, providing practical and powerful infrastructure that often operates unnoticed by the user
 
 
-- ![[Pasted image 20260506202320.png]]
+- ![](<../Photos/Pasted image 20260506202320.png>)
 - The development of computing is described as a progression toward removing limitations, moving from rigid hardware dependency to flexible service-based models
 - Mainframes era
 	- Computing power was centralized in large, powerful machines.
@@ -48,7 +48,7 @@
 	- 1. Scale: As data volumes exploded and applications became complex, organizations needed systems that could scale rapidly, whether for a startup or global enterprise
 	- **Flexibility:** Businesses required the ability to move quickly, launch products, and adopt new tools without the delays and costs of building physical infrastructure.
 
-- ![[Pasted image 20260506203733.png]]
+- ![](<../Photos/Pasted image 20260506203733.png>)
 - Cloud computing is categorized into three primary service models. These models represent a spectrum of control, flexibility and responsability, ranging from managing the basic building blocks to simply using finished software
 - #### IaaS: Infrastructure as a Service
 	- This is the most fundamental layer of the clud
@@ -73,7 +73,7 @@
 - Choosing a model depends on how much control you need versus how much management you want to outsource to the provider
 
 
-- ![[Pasted image 20260506204810.png]]
+- ![](<../Photos/Pasted image 20260506204810.png>)
 - Cloud computing is considered transformative because it shifts how organizations handle growth spending and operations
 	- **Scalability:**
 		- Allows businesses to scale resources **up or down** based on demand.
@@ -90,7 +90,7 @@
 		- Services are accessible from anywhere with an internet connection.
 		- **Practical Benefits:** Supports remote work, enables real-time collaboration, and allows businesses to expand globally without physical infrastructure in every location.
 
--  ![[Pasted image 20260506205431.png]]
+-  ![](<../Photos/Pasted image 20260506205431.png>)
 - Virtualization and Hypervisors
 	- Function: Acts as the foundation by allowing multiple VMs to run on a single physical server
 	- Mechanism: Abstraction of hardware enables better resource use and dynamic allocation
@@ -107,7 +107,7 @@
 		- **Containers (e.g., Docker):** Package applications into a lightweight, portable format for consistent deployment across different environments.
 		- **Microservices:** Breaks applications down into small, independent components.
 		- **Impact:** These techniques make systems more agile, easier to maintain, and highly scalable
-- ![[Pasted image 20260506211029.png]]
+- ![](<../Photos/Pasted image 20260506211029.png>)
 - #### AWS
 	- - **Status:** Recognized as a pioneer in cloud computing.
     
@@ -124,7 +124,7 @@
 	- - **IBM Cloud**
 	- **Oracle Cloud**
 	- **Regional Providers:** Smaller providers that cater to specific geographic or niche needs.
-- ![[Pasted image 20260506212237.png]]
+- ![](<../Photos/Pasted image 20260506212237.png>)
 - While cloud computing offers significant benefits, it introduces specific risks that organizations must manage proactively through strategic planning and a clear understanding of responsibility.
 	- ###### **1. Security and Privacy**
 		- **Concerns:** Data breaches, unauthorized access, and system vulnerabilities.
@@ -137,11 +137,11 @@
 	- ##### Vendor Lock-in
 		- **Definition:** The difficulty and high cost of moving data and applications to a different provider once migrated.
 		- **Impact:** Limits an organization's future flexibility and makes transitions challenging.
-	- ![[Pasted image 20260506212629.png]]
+	- ![](<../Photos/Pasted image 20260506212629.png>)
 	- To minimize pitfalls organizations must address these risks with a clear understanding of where the providers responsibility ends and the customers begins
 
 
-- ![[Pasted image 20260506212716.png]]
+- ![](<../Photos/Pasted image 20260506212716.png>)
 - ### **. Serverless Computing**
 	- **Mechanism:** Removes infrastructure management from the developer's responsibility. There is no need to manually manage or scale servers.
 	    

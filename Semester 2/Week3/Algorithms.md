@@ -13,7 +13,7 @@
 		- **The Goal:** Find the fastest route to Munich to catch a sale before items sell out.
 - Why this algorithm?
 	- This algorithm is more efficient than the current one we have which is the bellman ford.
-- ![[Pasted image 20260217203709.png]]
+- ![](<../Photos/Pasted image 20260217203709.png>)
 	- We still has set F for finished
 	- Set D for discovered
 		- But this Set is a priority Queue ranked by the current distance estimate
@@ -21,7 +21,7 @@
 	- Go through an example to understand better
 		- One note
 - Implementation 
-	- ![[Pasted image 20260217212319.png]]
+	- ![](<../Photos/Pasted image 20260217212319.png>)
 	- He explains that we need a way such that if a node B is in the queue with a distance of 50 and suddenly we find a path that makes it 12 we need to update that value 
 	- We have a decrease key and in a standard heap we use sift up to perform this so that the smallest value is always at the top
 	- ##### Type of discovery
@@ -30,7 +30,7 @@
 			- Its more efficient as you only deal with nodes you can reach
 	- Use predecessors to backtrack
 	- #### Complexity
-		- ![[Pasted image 20260217212852.png]]
+		- ![](<../Photos/Pasted image 20260217212852.png>)
 		- Every node is added and removed from PQ once. Once its visited we dont look at it again
 		- Every edge is relaxed at most once
 		- Cost of keeping the shortest path at the top is logv
@@ -50,12 +50,12 @@
 - A* cuts down on this using a heuristic by asking the question how far you likely have left to go
 	- A* prioritizes paths that take us closer to Munich 
 - #### Pseudocode
-	- ![[Pasted image 20260217213715.png]]
+	- ![](<../Photos/Pasted image 20260217213715.png>)
 	- We have an extra check such that if we pop the goal node we just stop and returns its distance
 	- In the distance we dont just add its distance but also its heuristic too
 		- He does the euclidean distance to munich divided by 100
 - #### Heuristic Admissibility and Monotonicity
-	- ![[Pasted image 20260217214006.png]]
+	- ![](<../Photos/Pasted image 20260217214006.png>)
 	- An admissible heuristic never overestimates the actual cost to reach the goal
 		- $h(u) \leq \delta(u, t)$, where $h(u)$ is your guess and $\delta(u, t)$ is the true shortest distance to the target.
 	- If your heuristic guesses that a path is longer than it actually is A* might ignore that path
@@ -67,7 +67,7 @@
 		- #### If not monotone
 			- **If NOT Monotone (but still Admissible):** A* will still eventually find the shortest path to the goal, but it might find a _better_ path to an intermediate node **after** it already "finished" it. This forces the algorithm to re-open nodes and re-calculate paths, making it much slower and more complex.
 		- #### Bit more explanation
-			- ![[Pasted image 20260217214739.png]]
+			- ![](<../Photos/Pasted image 20260217214739.png>)
 - #### Demonstration
 	- Go to One note
 

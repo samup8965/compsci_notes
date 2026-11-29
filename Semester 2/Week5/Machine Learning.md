@@ -1,7 +1,7 @@
 - This week we go over the typical approaches of constructing losses for regression
 	- Non-probabilistic losses
 	- Probabilistic Losses
-- ![[Pasted image 20260307113521.png]]
+- ![](<../Photos/Pasted image 20260307113521.png>)
 	- He outlines the basics again
 		- - **Data & Model:** You start with data and a model.
     
@@ -15,7 +15,7 @@
 - After the easter break we focus to training and optimization
 	- The upcoming material will be mathematically intensive, as it covers actual methods used to solve the machine learning problems we have built
 - #### Revisiting the Machine learning Pipeline
-	- ![[Pasted image 20260307113955.png]]
+	- ![](<../Photos/Pasted image 20260307113955.png>)
 	- He says that during the first five weeks we have been in the model construction phase so for example 
 		- Creating the prediction function and considering model types like classificaition and regression in both a probabilistic and non probabilistic and linear vs non linear
 		- This week we just look at the loss function
@@ -26,7 +26,7 @@
 	- Involves deriving the graident descent by hand to find the parameters that minimize that objective
 	- This slides just shows us the picture in our brain that we must first build the model and its loss before we can use math to solve it (model training).
 - #### Quick checkpoint of what we have learnt so far
-	- ![[Pasted image 20260307114910.png]]
+	- ![](<../Photos/Pasted image 20260307114910.png>)
 	- Week 1 - Looking at how to build a prediction model using data 
 	- Week 2 - The simplest models using data/features identified as k-Nearest Neighbours on the slide
 	- Week 3 - How to design a machine learning experiment
@@ -43,7 +43,7 @@
 - Then we look at creating loss functions using regression
 	- Following a non-probabilistic approach
 	- Following a probabilistic approach
-- ![[Pasted image 20260307124533.png]]
+- ![](<../Photos/Pasted image 20260307124533.png>)
 	- Once the learning (also called training) phase is finished, the result is a trained model, expressed as
 		- $$f(\theta(D_{tr}), x)$$
 		- This represents a function where the parameters ($\theta$) have been specifically tuned or determined based on the training data ($D_{tr}$)
@@ -51,7 +51,7 @@
 		- Inference is the process of applying the trained model to unseen data (unseen data can also be referred to as query data or test data) its mathematical representation is 
 			- $$answer = f(\theta(D_{tr}), x_{query})$$
 			- The fixed parameters from the training phase are applied to a new input ($x_{query}$) to produce an answer or prediction
-- ![[Pasted image 20260307125043.png]]
+- ![](<../Photos/Pasted image 20260307125043.png>)
 - Loss function is described as an essential component computed using the training data.
 - It is a measurement for
 	- **Parameter Quality:** It decides how good the model parameters are
@@ -69,7 +69,7 @@
 	- In the context of supervised learning the objective function is mathematically expressed as
 		- $$O(\theta, D_{tr})$$
 	- O is the objective based on the parameters ($\theta$) and the provided training data ($D_{tr}$)
-- ![[Pasted image 20260307125707.png]]
+- ![](<../Photos/Pasted image 20260307125707.png>)
 - The core components to build a regression loss function you need some data structures
 	- **Training Data ($D_{tr}$):** Represented as a set of pairs $\{ \mathbf{x}_i, y_i \}_{i=1}^N$. This means you have $N$ total samples in your dataset.
 	- The $\mathbf{x}_i$ in the training data is a feature vector where $\mathbf{x}_i \in \mathbb{R}^d$. The d represents the number of dimensions or features for each input
@@ -80,7 +80,7 @@
 	- The loss function will use the feature vector to make a prediction
 	- It will then compare that prediction against the target output to calculate the error or discrepancy 
 - #### Regression Error based Loss (Non probabilistic)
-	- ![[Pasted image 20260307130451.png]]
+	- ![](<../Photos/Pasted image 20260307130451.png>)
 	- How do we mathematically define the discrepancy between predictions and labels
 		- Root mean squared error - he notes that most regression losses are simplified versions of it computed using training samples there are two forms of it
 			- Sum of squares Error loss: This sums the squared differences across all N samples and c output dimensions
@@ -94,18 +94,18 @@
 		- The goal of this lecture is to simply learn the forms of these functions so like $\theta \cdot x_1$ or a nonlinear form like $\sin(\theta x)$
 			- Next week we learn how to actually optimise it
 - #### A regression example
-	- ![[Pasted image 20260307133154.png]]
+	- ![](<../Photos/Pasted image 20260307133154.png>)
 	- We manually fit a linear model by drawing a line
-	- ![[Pasted image 20260307133307.png]]
+	- ![](<../Photos/Pasted image 20260307133307.png>)
 	- Consider the sum of squares formula
 	- If we plug in the numbers
-		- ![[Pasted image 20260307133418.png]]
+		- ![](<../Photos/Pasted image 20260307133418.png>)
 		- Now we want to minimise this loss function and so optimise $w_1, w_0$
 		- If we were to think about it geometrically 
-			- ![[Pasted image 20260307133519.png]]
+			- ![](<../Photos/Pasted image 20260307133519.png>)
 			- Minimising the regression error allows you to find the best red line such that you have the shortest blue distances on average 
 - #### Linear least squares
-	- ![[Pasted image 20260307133756.png]]
+	- ![](<../Photos/Pasted image 20260307133756.png>)
 	- #### Example not in lecture
 		- Imagine we have a very small dataset of just **one student** ($N=1$):
 
@@ -121,7 +121,7 @@
 			- 80-50 = 30 then squared is 900 multiply by 0.5 is 450
 			- During optimisation we would find the w from 10 to 16 so the calculation results in 0
 		- The additions will vary depending on how many things we are trying to predict and how many data points 
-- ![[Pasted image 20260307134554.png]]
+- ![](<../Photos/Pasted image 20260307134554.png>)
 - What is Regularisation?
 	- Regularisation is an extra term added to the error function. In the single output case the new objective function $O_\lambda(\mathbf{w})$ becomes
 		- $$\min O_\lambda(\mathbf{w}) = \text{sum of squares error} + \frac{\lambda}{2}\|\mathbf{w}\|_2^2$$
@@ -143,7 +143,7 @@
 		- Regularisation encourages a sparse solution meaning many weights ($w$) become **zero**.
 		- He uses a "polynomial vs. sinusoid" analogy: if a simple sinusoid can explain the data, the regulariser will try to force all the complex polynomial parameters to zero.
 		- Follows the principle that a simple model is better
-- ![[Pasted image 20260307140150.png]]
+- ![](<../Photos/Pasted image 20260307140150.png>)
 - Repeats what he said above it prevents over fitting and the describes what they are
 	- Over fitting is when it fits too closely to a set of data usually training data and may fail to fit new data
 	- Under fitting: Cannot capture the underlying trend of the training data
@@ -151,9 +151,9 @@
 
 - ### Probabilistic Regression Losses
 	- #### Likelihood
-		- ![[Pasted image 20260307140420.png]]
+		- ![](<../Photos/Pasted image 20260307140420.png>)
 		- Completely skips it but I guess he defines what likelihood is
-		- ![[Pasted image 20260307140520.png]]
+		- ![](<../Photos/Pasted image 20260307140520.png>)
 			- Find the parameters $\theta$ that make the observed training data most probable
 			- The professor notes that we assume **independence between samples** when calculating this.
 			- #### Maximum Likelihood Estimator
@@ -163,7 +163,7 @@
 				- We typically use the log-likelihood instead of raw for two reasons
 					- Mathematical convenience 
 					- Monotonicity - log function is monotinic meaning that the $\theta$ that maximizes the log-likelihood is the exact same $\theta$ that maximizes the raw likelihood
-	- ![[Pasted image 20260307141252.png]]
+	- ![](<../Photos/Pasted image 20260307141252.png>)
 		- In a probabalistic approach we assume a specific distribution for our data
 			- **Gaussian Assumption**: We assume the likelihood of the $N$ training samples follows a **Gaussian distribution**
 			- **Log-Likelihood Transformation**: When you take the log ($ln$) of this Gaussian distribution, the exponential cancels out
@@ -176,28 +176,28 @@
 				- In regression the deterministic approach of Mean squared error and the probablistic approach MLE with guassian assumption are equivalent
 
 - # Loss functions for Classification - non probabilistic
-	- ![[Pasted image 20260307142405.png]]
+	- ![](<../Photos/Pasted image 20260307142405.png>)
 	- The only difference here is the $y_i \in \{1, 2, \dots, c\}$
 		- Meaning where $y_i$ could be any decimal number, here $y_i$ must be a **discrete integer**.
 		- **$\{1, 2, \dots, c\}$**: This is the set of possible categories.
-	- ![[Pasted image 20260307142616.png]]
+	- ![](<../Photos/Pasted image 20260307142616.png>)
 	- For a non probablistic approach we introduce the following
 		- You can still train this function by minimizing the sum of squares loss
 		- Least squares approach
 			- While we are dealing with discrete categories like 1,2,3 rather than continuous values we can still apply the least squares logic we learned in regression.
 - #### Least squares for Binary Classification
-	- ![[Pasted image 20260307143033.png]]
+	- ![](<../Photos/Pasted image 20260307143033.png>)
 	- We use a label coding system
 		- - **Class A:** $y = 1$.
 		- **Class B:** $y = -1$.
 	- Instead of predicting a continuous value, the model uses a discriminant function denoted as $\hat{y}$. This is the separator or a line that determines the class membership on a threshold
 	- The professor emphasizes that you can still use the **Sum-of-Squares loss** to train this classifier. The goal is to minimize the discrepancy between the function's output and the true label across $N$ training samples:
-	- ![[Pasted image 20260307143522.png]]
+	- ![](<../Photos/Pasted image 20260307143522.png>)
 	- Notice how $f(\mathbf{x})$ is the raw output and $\hat{y}$ is the final decision 
-- ![[Pasted image 20260307143749.png]]
+- ![](<../Photos/Pasted image 20260307143749.png>)
 - Same thing but when you are predicting multiple classes
 - #### Example
-	- ![[Pasted image 20260307143856.png]]
+	- ![](<../Photos/Pasted image 20260307143856.png>)
 	- We are trying to predict the flower type of a query iris sample
 		- **Samples**: The slide shows 60 training samples, with 30 samples from each class
 		- **Features ($\mathbf{X}_{tr}$)**: The model uses two measurements (sepal length and petal width). In the table, you can see these as two columns of numbers ($d=2$).
@@ -219,7 +219,7 @@
 	- The training process will try to adjust $w_0, w_1,$ and $w_2$ so that for all 60 samples, the outputs $f(\mathbf{x}_i)$ are as close as possible to their target $1$s and $-1$s
 
 - #### More general setting
-	- ![[Pasted image 20260307144458.png]]
+	- ![](<../Photos/Pasted image 20260307144458.png>)
 	- We can extend beyond the $+1/-1$ example to more general scenarios.
 	- General thresholding
 		- Instead of 0 the discriminant function can use a general threshold $T$ instead of just zero
@@ -237,15 +237,15 @@
 			- A number **$b$** indicates the input **is** from class $i$.
 	- #### Bit more on multiclass
 		- Its a bit like a binary system where a is 0 and b is 1
-			- ![[Pasted image 20260307145130.png]]
+			- ![](<../Photos/Pasted image 20260307145130.png>)
 			- While a does not have to be 0 it is the number that indicates not in a class regardless of what you choose the model will push for those numbers
-	- ![[Pasted image 20260307145340.png]]
+	- ![](<../Photos/Pasted image 20260307145340.png>)
 	- We could choose any value for a and b as long as they are not the same however in reality the performance of the model on some data can be sensitive to the specific values for a and b
 	- So 1 here would mean not in class and 0 would mean in class math works fine
 	- While the T is fixed it can sometimes be treated as a hyper parameter to tune
 		- Not always kept strictly at the half way point
 - #### Hinge Loss for Classification
-	- ![[Pasted image 20260307152246.png]]
+	- ![](<../Photos/Pasted image 20260307152246.png>)
 	- Hinge loss is specifically designed to assess classification error when using +1 / -1 label coding
 	- It is defined as the sum over N training samples of the maximum of either 0 or 1 $1 - y_i f(\theta, \mathbf{x}_i)$
 	- $$O(\theta) = \sum_{i=1}^N \max(0, 1 - y_i f(\theta, \mathbf{x}_i))$$
@@ -259,7 +259,7 @@
 		- **Large Error (Very Unhappy!):** If $a$ is negative, the loss becomes **large**. This means the model predicted the **wrong class** entirely
 	- Its called hinge because of the shape of the graph as it stays flat zero until it hits the point a = 1 where it suddenly bends upward into a straight line. 
 		- Unlike the sum-of-squares loss, which penalizes you more and more the further away you get (because of the square) the hinge loss has a linear penalty for being wrong
-	- ![[Pasted image 20260307152946.png]]
+	- ![](<../Photos/Pasted image 20260307152946.png>)
 	- Now we go into how hinge loss serves as the foundation for one of the most famous machine learning algorithms: the Support Vector Machine (SVM)
 	- #### SVM
 		- SVM is created by combining two specific mathematical components
@@ -275,9 +275,9 @@
 	- #### Why this matters
 		- Hinge is like the measuring stick used to evaluate the error unlike the sum of sqares approach SVMs use specific hinge shape to ignore points that are correctly classified and only focus on the hinge so the wrong side of it
 	- #### Example
-		- ![[Pasted image 20260307174321.png]]
+		- ![](<../Photos/Pasted image 20260307174321.png>)
 - ### Loss functions Probabilistic
-	- ![[Pasted image 20260307174658.png]]
+	- ![](<../Photos/Pasted image 20260307174658.png>)
 	- #### What is cross entropy?
 		- It is defined as a method to measure the distance between probability distributions
 			- This is not about physical distance in space but about how different two sets of probabilities are from one another
@@ -295,7 +295,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 	- **One-Hot Reality**: In practice, because a sample only belongs to one class, all the $p(i)$ values will be **0** except for the one true class, which will be **1**.
 
 - #### Cross Entropy Loss
-	- ![[Pasted image 20260307175705.png]]
+	- ![](<../Photos/Pasted image 20260307175705.png>)
 	- #### The goal?
 		- The core idea is that for every sample $(\mathbf{x}, y)$, we have two different probability distributions
 			- **True Probability ($p$):** What we _know_ to be true from our data.
@@ -318,7 +318,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 		- #### Details
 			- **Log Base ($b$):** You can use the natural log ($\ln$, where $b=e$) or log base 2 ($b=2$).
 			- **The Negative Sign:** Remember, the log of a probability (a decimal) is always negative. We put the minus sign at the very front to turn the whole thing into a **positive error score** that we can minimize.
-- ![[Pasted image 20260307180909.png]]
+- ![](<../Photos/Pasted image 20260307180909.png>)
 - When you move beyond just two categories they math needs a way to keep track of multiple classes for every sample
 - #### The 1-of-K Label coding scheme
 	- **The Matrix $Y$**: Instead of a single column of labels, you have a matrix where each row represents a training sample and each column represents a class.
@@ -329,7 +329,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 		- The second sum ($\sum_{k=1}^c$) looks at every **possible class** for that specific sample.
 		- If needed would ask chat for an example of this in action
 - #### Classification losses based on likelihood
-	- ![[Pasted image 20260307181457.png]]
+	- ![](<../Photos/Pasted image 20260307181457.png>)
 	- Just as with regression one way to train a classifcation model is by maximising the likelihood or the log likelihood function of your data
 		- This is a probablistic alternative to hinge loss or sum of squares
 		- **Maximum Likelihood Estimator (MLE):** You search for the parameters $\theta$ that maximize the probability of the observed data: $\max_\theta p(\text{data}|\theta)$
@@ -337,7 +337,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 	- #### Link
 		- In regression maximising the gaussian likelihood was equivalent to minimising the mean squared error
 		- In classification maximsing the likelihood of a bernouli or multinomial distribution the yes or no which category logic is equiavlent to minimsing the cross entropy loss
-- ![[Pasted image 20260307181931.png]]
+- ![](<../Photos/Pasted image 20260307181931.png>)
 - #### Binary Classifcation: Bernoulli Distribution
 	- For a yes/no or class1/clas 0 problem he explains that we assume the labels follow a bernoulli distribution
 		- **The Math:** The probability of a label $y$ given model parameters $\theta$ is written as $p(y|\theta) = \theta^y(1-\theta)^{1-y}$.
@@ -351,7 +351,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 		- To handle multiple classes, we use a vector $\mathbf{y} = [y_1, y_2, \dots, y_k]^T$ where $y_k = 1$ if the sample is from class $k$, and $0$ otherwise.
 		- **The Math:** The likelihood is the product of the probabilities for each class: $p(\mathbf{y}|\theta_1, \theta_2, \dots, \theta_c) = \prod_{k=1}^c \theta_k^{y_k}$.
 
-- ![[Pasted image 20260307183423.png]]
+- ![](<../Photos/Pasted image 20260307183423.png>)
 - When you apply natural log to these likelihood function you are performing a trick to simplify optimization. Based on the likelihood of an individual sample we have
 	- The likelihood for an individual sample is $p(\mathbf{x}_i, y_i | \theta) = \theta(\mathbf{x}_i)^{y_i}(1 - \theta(\mathbf{x}_i))^{1-y_i}$.
 	- When you take the log however
@@ -365,11 +365,11 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 	- The log turns into a sum and it alligns with the generalised multi class cross entropy loss
 	- Again not rn but would be helpful to see this in action with an example
 
-- ![[Pasted image 20260307184203.png]]
+- ![](<../Photos/Pasted image 20260307184203.png>)
 - These are just the equations for n Samples assuming each training sample is independent from the others
 - Notice how we here we would get very small numbers so we would need to log
 
-- ![[Pasted image 20260307184508.png]]
+- ![](<../Photos/Pasted image 20260307184508.png>)
 - Now we can model $\theta$ using some real linear modelwe could start with a standard linear model 
 	- ($\mathbf{w}^T\tilde{\mathbf{x}}$), but because they can output any number we squash it by wrapping the sigmoid function
 		- $\theta(\mathbf{x}) = \frac{1}{1 + \exp(-\mathbf{w}^T\tilde{\mathbf{x}})}$.
@@ -379,7 +379,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 	- **Model** the probability $\theta$ using a linear model wrapped in a Sigmoid or Softmax.
 	- **Train** the model by maximizing the Likelihood (which we now know is the same as minimizing **Cross Entropy Loss**).
 
-- ![[Pasted image 20260307185427.png]]
+- ![](<../Photos/Pasted image 20260307185427.png>)
 - In classifcation we use negative log likelihood as our cost function (objective function)
 	- Minimising the negative log likelihood is the same as maximsing the likelihood itself
 - Why use negative log
@@ -387,7 +387,7 @@ $$H(p,q) = -[p(1)\log(q(1)) + p(0)\log(q(0))]$$
 	- #### Important
 		- maximizing likelihood in a Gaussian model is equivalent to minimizing **Mean Squared Error (MSE)**. In classification, maximizing likelihood is equivalent to minimizing **Cross-Entropy**.
 - #### Example 1
-	- ![[Pasted image 20260307190016.png]]
+	- ![](<../Photos/Pasted image 20260307190016.png>)
 		- The table provides ground truth and some predictions for example
 			- - **Sample $x_1$**: True label $y=1$. The model is $80\%$ sure it's Class 1 ($p(c_1|x)=0.8$).
     
@@ -422,12 +422,12 @@ $$O_A \approx -(-0.223 - 0.105 - 0.223) = \mathbf{0.55}$$
 
 
 - #### Example 2
-	- ![[Pasted image 20260307190709.png]]
+	- ![](<../Photos/Pasted image 20260307190709.png>)
 	- We have a 3-class classifcation model that has been trained by MLE assuming a categorical distribution we have
 		- - T**rue label ($y$)**: The actual category for each sample (1, 2, or 3).
     
 		- **Estimated theta functions ($\Theta_k(x)$)**: The model's predicted probabilities for each of the three classes.
-	- ![[Pasted image 20260307191005.png]]
+	- ![](<../Photos/Pasted image 20260307191005.png>)
 	- Then we we do negative log on that
 		- - **Formula:** $\text{Loss} = -\ln(L)$
     

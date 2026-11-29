@@ -1,4 +1,4 @@
-![[Pasted image 20260319143819.png]]
+![](<../Photos/Pasted image 20260319143819.png>)
 - ##### What is REST
 	- - REST stands for Representational State Transfer
 	- It is an architectural style most commonly used to build web applications
@@ -20,7 +20,7 @@
 	- Hence why any browser can visit any website without needed prior knowledge of it
 - If something confirms to REST principles its called resftul
 
-- ![[Pasted image 20260319144828.png]]
+- ![](<../Photos/Pasted image 20260319144828.png>)
 - Vast majority of RESTFUL systems are implemented over HTTP and eventhough its not limited to it. It is the most commonly used transport right now
 	- Other protocol REST has been implemented is Constrained application protocol
 - #### HTTP verbs
@@ -42,7 +42,7 @@
 	- This concept is known as **HATEOAS -> Hypermedia As The Engine Of Application State**
 	- In simple terms: the server's responses are what **drive and guide** the state of the application on the client side
 
-- ![[Pasted image 20260319150010.png]]
+- ![](<../Photos/Pasted image 20260319150010.png>)
 - Resources like documents images and videos are identified by persistent identifiers
 - On the web those identifiers are called URIs - Uniform Resource identifiers
 - A URI is essentially a stable consistent address for a resource and it does not change
@@ -53,7 +53,7 @@
 		- Most web browser request documents in HTML, JPEG or PNG format
 - #### Maintaining State
 	- The state of an object is stored on the server, but its then displayed in a particular representation depending on the what the client asks for
-- ![[Pasted image 20260319150716.png]]
+- ![](<../Photos/Pasted image 20260319150716.png>)
 	- #### Embedding Relationships between resources
 		- The relationship between resources should be embedded directly within the resource itself
 		- On the web this is done using the anchor tag which is just a hyperlink
@@ -69,7 +69,7 @@
 		- For example, you can instruct the browser to only re-fetch a page if **more than a minute has passed** since the last fetch -> even if the user keeps hitting refresh
 		- This helps websites **control and reduce traffic** significantly
 		- However, there is an important caveat -> these cache directives **can be completely ignored by the client**, so they are not guaranteed to be followed
-- ![[Pasted image 20260319151317.png]]
+- ![](<../Photos/Pasted image 20260319151317.png>)
 - This week's new requirements for EventLite focus on providing a **JSON API** for various parts of the application
 	- - As with most things in Spring, a lot of the heavy lifting is **done for you automatically**
 	- If you are already using the **@Entity** annotation and **CrudRepository** in your project (which you should be at this point), Spring can:
@@ -125,7 +125,7 @@
 				- **Mechanism:** If a response is cacheable, the client is granted the right to reuse that data for later, equivalent requests.
 				    
 				- **Primary Goal:** To improve **network efficiency** by reducing the need for repeated data transfers.
-				- ![[Pasted image 20260319153755.png]]
+				- ![](<../Photos/Pasted image 20260319153755.png>)
 	- #### Stuff on the "Old web"
 		- Initially, the Web was very simple. It was designed primarily to share **static documents** (like basic text files).
 
@@ -214,7 +214,7 @@
 			- **The Conflict:** One organization might want to use Java applets for better features, but another organization’s firewall might block them for security.
 			    
 			- **The Solution:** By making it optional, the architecture stays flexible. It supports the behavior in the general case but understands it may be disabled in certain contexts (like high-security environments).
-	- ![[Pasted image 20260319160813.png]]
+	- ![](<../Photos/Pasted image 20260319160813.png>)
 	- All the principles derived starting from NULL
 - ## REST Architectural Elements
 	- REST is an abstraction so it does not care about the specific code or protocol syntax it just cares about the roles components play and how they interact with data
@@ -239,7 +239,7 @@
 				- #### What does REST do?
 					- REST uses a standardized interface to send a representation of a resource. It chooses the format dynamically on what the client can handle
 					- You never grab the actual file on the server you grab a representation like a JSON version or an HTML version
-				- ![[Pasted image 20260319162135.png]]
+				- ![](<../Photos/Pasted image 20260319162135.png>)
 	- ### 5.2.1.2 Representations
 		- #### Anatomy of a Representation
 			- - **Data:** The actual bytes being sent (e.g., the text of an article).
@@ -262,7 +262,7 @@
 	- ### 5.2.2 Connectors
 		- Talks about how connectors actually talk to each other. Connectors provide an abstract interface for communication. They hide the how so that you can swap out a client or server
 		- #### Five Connector types
-			- ![[Pasted image 20260319163330.png]]
+			- ![](<../Photos/Pasted image 20260319163330.png>)
 		- #### Why Statelessness matters for Connectors
 			- The text reiterates that all REST interactions are **stateless**. This accomplishes four specific functions:
 
@@ -293,7 +293,7 @@
 			- **Tunnels:** Used when a component (like a Proxy) needs to stop looking at the data and just "pass it through" blindly. This is common when using **encrypted connections (HTTPS/TLS)** where a proxy can't read the content anyway.
 	- #### 5.2.3 Components
 		- Components are the actual software actors that use the connectors we discussed
-		- ![[Pasted image 20260319164432.png]]
+		- ![](<../Photos/Pasted image 20260319164432.png>)
 		- #### Some key distinctions
 			- - **User Agent vs. Origin Server:** The User Agent starts the conversation; the Origin Server is the definitive source for the resource and hides all the messy implementation details behind its interface.
     
@@ -400,7 +400,7 @@
 		- #### To pass the test
 			- The test only checks that venue.href is not empty it does not care it its the correct venue URL yet so in TDD fashion they tell us to do the simplest possible thing to make the test pass
 				- Instead of immediately building the proper venue link, you just add any non empty link with the relation name venue for now
-		- ![[Pasted image 20260319205137.png]]
+		- ![](<../Photos/Pasted image 20260319205137.png>)
 		- We pass EventsControllerApi.class and then spring says 
 			- Let me look at that class... it has `@RequestMapping("/api/events")` on it... so the base URL must be `/api/events`
 			- Spring reads your own annotations to figure out the URL for you. So if you ever change @RequestMapping("/api/events") ot something else, the link updates automatically
@@ -434,14 +434,14 @@
 		- Similar to events but they want to hit
 			- GET /api/venues/3
 				-  Get something like
-					- ![[Pasted image 20260319213023.png]]
+					- ![](<../Photos/Pasted image 20260319213023.png>)
 				- Then follow nextevents but really from the venue owner perspective they only care about the endpoint with nextevents in it
-	- ![[Pasted image 20260319213406.png]]
+	- ![](<../Photos/Pasted image 20260319213406.png>)
 - #### My issue
 	- So I am making the Homecontroller API and here are some of my notes for it I use the events controller API as a reference point and using similar notation
 		- Homecontroller API does not need to fetch anything from the database it does not need to create JSON from objects hence we do not need an assembler
 		- All this API is doing is returning json with links to other sections of the website so it looks like this
-			- ![[Pasted image 20260321183619.png]]
+			- ![](<../Photos/Pasted image 20260321183619.png>)
 		- #### Representational Model
 			- In the SPRING HATEOAS you get three types of model each building on the last
 			- The representational model is the base and just holds links

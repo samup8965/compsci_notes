@@ -6,17 +6,17 @@
 - #### Defining Management
 	- A simple definition
 		- using resources in an efficient and effective way so that the end product is worth more than the initial resources
-	- ![[Pasted image 20251004145937.png]]
+	- ![](<../Photos/Pasted image 20251004145937.png>)
 	- Typically your resources are the people or human capital in the organization  and your trying to get them produce a greater output then what they came in with
 - #### Why do we need management
-	- ![[Pasted image 20251004150136.png]]
+	- ![](<../Photos/Pasted image 20251004150136.png>)
 - Varieties of Managers
-	- ![[Pasted image 20251004150233.png]]
+	- ![](<../Photos/Pasted image 20251004150233.png>)
 - Owner managers
 	- Common form but often inefficient 
 	- Mainly in small firms < 50 employees
 		- Last decade there is a change in this as large firms still use this model
-		- ![[Pasted image 20251004150446.png]]
+		- ![](<../Photos/Pasted image 20251004150446.png>)
 	- Some owners have neither the skills training or the inclination to manage
 	- Many start as entrepreneurs
 - Entrepreneurship
@@ -29,11 +29,11 @@
 	
 	- 60-80% of small businesses fail within 5 years
 	- #### Example
-		- ![[Pasted image 20251004151553.png]]
+		- ![](<../Photos/Pasted image 20251004151553.png>)
 		- Wrong time in the market
 - #### Intrapreneur
 	- Similar to entrepreneurs but work within and for large organisations - so make an invention but inside a company
-	- ![[Pasted image 20251004151721.png]]
+	- ![](<../Photos/Pasted image 20251004151721.png>)
 - #### Find main tactics get started
 	- Start a new business
 	- Buy-out existing business
@@ -41,7 +41,7 @@
 	- Be incubated(by universities or large firms)
 		- is when an organization (university or large firm) provides **support and resources** to help a new startup get off the ground during its early, vulnerable stages.
 	- Be spun off
-		- ![[Pasted image 20251004152139.png]]
+		- ![](<../Photos/Pasted image 20251004152139.png>)
 		- Another example
 			- - A large company has a division, product, or technology that doesn't fit their main business
 			- They create a new, independent company from that division
@@ -73,30 +73,30 @@
 		- KickStarter
 		- **Crowdfunding** is raising money by collecting **small amounts from a large number of people**, typically through an **online platform**
 - ### By levels / Seniority
-	- ![[Pasted image 20251004154209.png]]
+	- ![](<../Photos/Pasted image 20251004154209.png>)
 - ### By Relation to Operations
-	- ![[Pasted image 20251004154447.png]]
+	- ![](<../Photos/Pasted image 20251004154447.png>)
 
 - ### Management skills
 	- What type of skills do you need to be a manager
 	- Composition of skills differs by management levels
-		- ![[Pasted image 20251004154745.png]]
+		- ![](<../Photos/Pasted image 20251004154745.png>)
 
 - #### Nature of Managerial Work
 	- 3 features of managerial work through structured observation 
 		- Brevity
 		- Variety
 		- Fragmentation
-		- ![[Pasted image 20251005135210.png]]
+		- ![](<../Photos/Pasted image 20251005135210.png>)
 	- On average each bar shows that a managerial episode is 9 minutes
 - #### 10 Managerial Roles
-	- ![[Pasted image 20251005135330.png]]
+	- ![](<../Photos/Pasted image 20251005135330.png>)
 - What do you think motivates managers?
-	- ![[Pasted image 20251005135512.png]]
+	- ![](<../Photos/Pasted image 20251005135512.png>)
 - Managerial Competencies
-	- ![[Pasted image 20251005135814.png]]
+	- ![](<../Photos/Pasted image 20251005135814.png>)
 - Psychometric Profiles of Managers
-	- ![[Pasted image 20251005140220.png]]
+	- ![](<../Photos/Pasted image 20251005140220.png>)
 
 ### Reading - Define Management
 - Defining Management

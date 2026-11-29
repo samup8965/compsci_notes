@@ -1,5 +1,5 @@
 ### Video 1
-- ![[Pasted image 20260218161150.png]]
+- ![](<../Photos/Pasted image 20260218161150.png>)
 - **The Purpose of Naming:** It is the primary mechanism used to uniquely identify and reference "entities" (like files or services) and "locations" (where those entities live) across a large network.
 - Naming allows different processes running on various nodes (computers) to talk about the same thing without confusion.
 - She notes that the infrastructure managing these names is a naming system and these systems are often just as complex as the distributed systems they support because they are distributed systems themselves
@@ -7,7 +7,7 @@
 
 
 #### Naming in Distributed systems
-- ![[Pasted image 20260218161452.png]]
+- ![](<../Photos/Pasted image 20260218161452.png>)
 - Name resolution
 	- She defines this as the specific process of translating (or "resolving") a name into the actual entity it represents. It is the bridge that allows a process to move from "having a name" to "accessing the resource."
 - Necessity for Access
@@ -23,7 +23,7 @@
     
 	- **Access:** The name is mapped to the entity, allowing the process to finally **interact** with the device or location.
 
-- ![[Pasted image 20260218162132.png]]
+- ![](<../Photos/Pasted image 20260218162132.png>)
 - She identifies the Internet as the "biggest distributed system of all"
 - She explains that naming is the "addressing mechanism" that allows computers to talk to one another. Without a unique identity, a device is effectively invisible to the rest of the network.
 - #### Strategies for managing names
@@ -32,7 +32,7 @@
 	- **Delegating Responsibilities:** Distributing the authority to name entities across different groups or nodes
 - She also says that its difficult to ensure distinct names for millions of devices. Because of this scale, she notes that some naming approaches are inherently better than others
 ### Centralised
-- ![[Pasted image 20260218162740.png]]
+- ![](<../Photos/Pasted image 20260218162740.png>)
 - How it works
 	- **The Single Source of Truth:** This approach uses a **single point of contact** (a central authority or server) to manage the entire list of names.
 - Advantage
@@ -43,7 +43,7 @@
 	- **Single Point of Failure:** If this central authority goes offline or crashes, the entire naming process for the distributed system grinds to a halt.
 
 ### Free for all
-- ![[Pasted image 20260218163116.png]]
+- ![](<../Photos/Pasted image 20260218163116.png>)
 - In this approach, every object or device simply **invents its own name** upon joining the network. There is no central authority to ask for permission.
 - Advantage
 	- Because there is no "middleman," the process is entirely decentralized. This solves the **scalability** issues mentioned in the previous approach; the system can grow indefinitely without a bottleneck.
@@ -53,7 +53,7 @@
 		- In a large system with millions of devices, the mathematical probability of two devices picking the same name becomes a significant problem, leading to identity conflicts.
 
 - ### Delegating Naming Responsibilities
-	- ![[Pasted image 20260218163350.png]]
+	- ![](<../Photos/Pasted image 20260218163350.png>)
 	- Instead of one single master list or a chaotic free-for-all, naming power is broken down and handed to smaller, manageable parts of the system.
 	- Each sub-section of the system follows specific naming conventions. She gives examples like including an **organization name** or a **country name** within the device's identity to ensure order.
 	- This uses the advantages of both as it uses localised centralization so each small part is organised while maintaining global distribution -> multiple systems work together
@@ -68,7 +68,7 @@
 		- Domain names - Human readable identification
 
 - ### Mac addresses
-	- ![[Pasted image 20260218164111.png]]
+	- ![](<../Photos/Pasted image 20260218164111.png>)
 	- The MAC address is assigned to the network interface like WIFI or ethernet card not the computer as a whole
 	- Since most computers have multiple cards there are more MAC addresses in the world than people or computers
 		- What does this mean?
@@ -84,7 +84,7 @@
 		- A MAC address tells the system who the device is
 		- A MAC address cannot tell the system where the device is located on the network
 - ### IP addresses
-	- ![[Pasted image 20260218165000.png]]
+	- ![](<../Photos/Pasted image 20260218165000.png>)
 	- Dual purpose of an IP address
 		- **Unique Identifier:** It tells the system _who_ the device is.
 		- **Location Indicator:** It provides information about _where_ the device is on the network.
@@ -99,7 +99,7 @@
 		- #### Takeaway
 			- Because addresses are handed out based on **geographical regions** and specific service providers, an IP address can reveal the general physical or network location of a device.
 - ### Domain names
-	- ![[Pasted image 20260218165434.png]]
+	- ![](<../Photos/Pasted image 20260218165434.png>)
 	- Domain names were created because humans struggle to remember long strings of numbers (IP addresses). They are designed to be easy to type into a browser and remember.
 	- DNS is a distributed system built _on top_ of the internet. Its primary job is to create **associations** between these human-readable names and the actual IP addresses needed for communication.
 	-  notes that the "handshake" where a name (like `www.bbc.co.uk`) is translated into an IP address happens behind the scenes.
@@ -108,7 +108,7 @@
 		- **Organizational Delegation:** Other suffixes describe the _nature_ of the entity rather than its location
 			- .com -> for companies/commercial entities
 			- .org For organizations
-- ![[Pasted image 20260218165746.png]]
+- ![](<../Photos/Pasted image 20260218165746.png>)
 - **No Pre-Allocation:** Unlike MAC or IP addresses, which can be handed out in "batches" or blocks (by policy), DNS names cannot be assigned in advance.
 - **Unpredictability:** Because domain names must make sense to humans (e.g., `google.com` or `pizza.org`), the system cannot guess what names people will want until they actually request them.
 - Architecture of DNS
@@ -118,7 +118,7 @@
 		-  A key feature she mentions is its reliability. If a specific DNS server fails, its responsibilities are automatically passed to a server higher up in the hierarchy. This ensures the system remains functional even during local outages.
 
 #### HTTP Protocol
-- ![[Pasted image 20260218173634.png]]
+- ![](<../Photos/Pasted image 20260218173634.png>)
 - We focus now on the rules that allow our named entities to actually talk to each other
 - Protocol?
 	- She defines a protocol as a formal set of **rules and specifications** that govern interaction.
@@ -131,7 +131,7 @@
 	- **The Server (Web Server):** Uses the same "vocabulary" to provide those resources.
 - We also cover SMTP for email transfer
 
-- ![[Pasted image 20260218174154.png]]
+- ![](<../Photos/Pasted image 20260218174154.png>)
 - **GET:** The most common command. It is used to **request** a specific resource (like a webpage or image) from a server.
 - **HEAD:** Similar to GET, but it only asks for the metadata (headers) and **omits the actual content** (the body). This is useful for checking if a file exists or has changed without downloading the whole thing.
 - **POST:** Used to **send data** to a server. This is typically used when you are submitting a form or uploading a file.
@@ -140,7 +140,7 @@
 - Not an exhaustive list
 - These commands link to REST (Representational state transfer)
 	- This is an architectual style that uses these HTTP verbs to manage data
-- ![[Pasted image 20260218174511.png]]
+- ![](<../Photos/Pasted image 20260218174511.png>)
 - **No Memory:** When a protocol is stateless, the server does not remember if a client has visited before or what they previously requested.
 - - Once a request is fulfilled, the server automatically disconnects from the client and "forgets" the interaction ever happened.
 - Every request even if it comes from the same person is treated as a completely isolated event.
@@ -153,7 +153,7 @@
 	- **Application-Level Logic:** These features are coded into the specific websites or applications themselves, rather than being a feature of the HTTP protocol itself.
 
 - ### Email
-	- ![[Pasted image 20260218174850.png]]
+	- ![](<../Photos/Pasted image 20260218174850.png>)
 	- **SMTP (Simple Mail Transport Protocol):** This is the **outgoing** mail server protocol. It is used when a client (like Alice) wants to send an email out into the system.
 	- **POP3 (Post Office Protocol 3):** This is the **incoming** mail server protocol. It is used when a client (like Bob) wants to "pick up" or download messages that are waiting for them.
 	- #### Journey of a message
@@ -168,25 +168,25 @@
 		- **The Single-Entity Rule:** The system must ensure that exactly one copy of the message exists and is moving toward its destination at all times.
 
 - #### Email Associated Protocols
-	- ![[Pasted image 20260218175314.png]]
+	- ![](<../Photos/Pasted image 20260218175314.png>)
 	- Some differences and similarities between HTTP and SMTP
 		- **Text-Based Simplicity:** Like HTTP, SMTP is **text-based**. This means the commands sent between the client and server are readable words (like `HELO` or `MAIL FROM`) rather than obscure binary code.
 		- **Connection-Oriented:** Unlike the "stateless" HTTP (which disconnects after one request), SMTP is **connection-based**.
 		- T**he "Open Session":** As long as the client remains connected, it can send as many requests or emails as it wants. The connection doesn't just disappear; it must be **explicitly terminated** (usually with a `QUIT` command).
-		- ![[Pasted image 20260218175603.png]]
-	- ![[Pasted image 20260218175629.png]]
+		- ![](<../Photos/Pasted image 20260218175603.png>)
+	- ![](<../Photos/Pasted image 20260218175629.png>)
 	- Other part of the exchange
 
 - ### Lecture
-	- ![[Pasted image 20260218182904.png]]
+	- ![](<../Photos/Pasted image 20260218182904.png>)
 	- c is false -> there is no single point of failure but if everyone can just choose their own name then the chances of collisions are very high and addressing mechanisms need to prevent this. No centralization but it is very distributed
-	- ![[Pasted image 20260218184322.png]]
+	- ![](<../Photos/Pasted image 20260218184322.png>)
 	- a is false - they use delegation
 	- b is false - you can only uniquely identify the device
 	- c - true 
 	- d - false -> www.bbc.co.uk the .uk gves the location away
 		- Not all of them .com, .org
-	- ![[Pasted image 20260218185058.png]]
+	- ![](<../Photos/Pasted image 20260218185058.png>)
 	- a -> true
 	- b -> true
 	- c -> true

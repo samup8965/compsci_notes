@@ -13,10 +13,10 @@ Overloaded terms
 	- In MVC, the **model** is the core part of the application. It contains the data and the methods that define what the application actually does. Without a model, there is nothing to display (view) or manage (controller)
 	- Data persistence (storing data for later use) is essential so the model’s data can be saved and reused
 	- #### Example
-		- ![[Pasted image 20260216220505.png]]
+		- ![](<../Photos/Pasted image 20260216220505.png>)
 		- How we model the concept of a Venue 
 		- He hides the getters and setters but they would also be here
-		- ![[Pasted image 20260216220608.png]]
+		- ![](<../Photos/Pasted image 20260216220608.png>)
 		- This is the transformed POJO so it can be persisted and it only requires a few things
 		- @Entity
 			- This tells spring "Treat this java class as a database table"
@@ -29,7 +29,7 @@ Overloaded terms
 		- Database abstraction
 			- By using these Spring annotations, the developer doesn't need to write SQL or even know if they are using MySQL, PostgreSQL, or another database.
 	- #### Data Relationships
-		- ![[Pasted image 20260216221157.png]]
+		- ![](<../Photos/Pasted image 20260216221157.png>)
 		- One to Many -> A venue can host many events
 		- ManyToOne -> An event has one Venue
 			- From the Venues perspective it can have 100 events all at the same venue
@@ -37,9 +37,9 @@ Overloaded terms
 		- One to One -> A venue has a manager
 			- Eventhough we dont define a manager we could define it as a business rule
 - #### Data Access Architecture
-	- ![[Pasted image 20260216221831.png]]
+	- ![](<../Photos/Pasted image 20260216221831.png>)
 	- He starts off with this representation but we dont want to talk to our DB using SQL we want to do it in Java so we need that abstraction layer that Spring provides
-	- ![[Pasted image 20260216221953.png]]
+	- ![](<../Photos/Pasted image 20260216221953.png>)
 	- So now we have this repository layer that allows us to get what we want using Java and not SQL
 	- What if we want to process the data before sending it to the view? Like calculating the total ticket sales for a venue or something?
 		- Databases only have so many operations
@@ -47,7 +47,7 @@ Overloaded terms
 			- The controller is the trafffic cop - so has routing requests
 			- Repository -> This should be the librarian so finding the books
 			- There is another layer where this data processing lives called the service layer
-		- ![[Pasted image 20260216222523.png]]
+		- ![](<../Photos/Pasted image 20260216222523.png>)
 		- The model is not just one thing but a combination of two distinct layers working together
 			- The service layer -> has the business logic and it takes the data from the repository and processes it before handing it off to the controller
 			- The Repository layer -> This layer has just one job which is talking to the database
@@ -59,14 +59,14 @@ Overloaded terms
 			- This infrastructure
 				- Entity → Repository → Service → Controller
 				- Is repeated for every type of data in your app If you have venue you build it if you have event you do it again
-			- ![[Pasted image 20260216223240.png]]
+			- ![](<../Photos/Pasted image 20260216223240.png>)
 			- Venue Repo and Venue Service are typically interfaces and the workhorse code is the Impl boxes
 			- @Autowired is used by the controller to plug in the Service
 			- The Service uses @Autowired to plug into the Repository
 			- This allows Spring to find the correct implementation and initilaise it for you so you dont need to write new VenueRepository()
 	- #### Defining Repositories
-		- ![[Pasted image 20260216223531.png]]
-		- ![[Pasted image 20260216223639.png]]
+		- ![](<../Photos/Pasted image 20260216223531.png>)
+		- ![](<../Photos/Pasted image 20260216223639.png>)
 		- We define a public interface that Extends CrudRepo
 		- We give two types the entity type which is Venue -> We are storing Venue Objects
 		- ID type -> Matches the type we used for the primary key
@@ -80,7 +80,7 @@ Overloaded terms
 			    
 			- **`delete(long id)`**: Removes a venue from the database
 	- #### More functionalities
-		- ![[Pasted image 20260216224017.png]]
+		- ![](<../Photos/Pasted image 20260216224017.png>)
 		- We expand beyoind the CRUD operations by simply naming methods strategically
 		- You can define additional methods in your interface to perform specific searches without writing actual code or SQL spring parses the method names and converts them into full database queries
 			- **Naming Conventions:** Spring looks for specific "tokens" in your method names, such as **find**, **all**, **By**, and **OrderBy**
@@ -90,13 +90,13 @@ Overloaded terms
 				- **`findAllByNameContaining(String word)`**: This is often more useful, as it finds all venues where the name contains a specific sequence of letters
 				- **Field-Specific Queries**: You can combine tokens and fields to create complex searches, like ordering results by a specific attribute (e.g., `findAllByOrderByCapacityDesc`)
 	- #### Querying Data via a Service interface
-		- ![[Pasted image 20260216224353.png]]
+		- ![](<../Photos/Pasted image 20260216224353.png>)
 		- Why is the service layer important?
 			- **Separation of Concerns (Repository)**: The Repository layer has one specific job: getting and storing data in the database.
 			- **Data Manipulation and Refinement**: You may need to perform additional processing or manipulation of data that queries alone cannot achieve.
 			- **Method Exposure Control**: You might not want the Controller to have direct access to every method available in the Repository. The Service layer allows you to selectively expose only the functionality the rest of the application needs.
 		- Example of why it can be useful
-			- ![[Pasted image 20260216224859.png]]
+			- ![](<../Photos/Pasted image 20260216224859.png>)
 - #### Me going through the lab myself
 - #### Testing with curl
 	- This is simply using curl and hitting the url

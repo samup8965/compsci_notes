@@ -3,34 +3,34 @@
 	- The area of memory accessible by the program is the address space
 		- Its a large array of contiguous bytes
 		- Addresses are indexes in that array
-		- ![[Pasted image 20251013120525.png]]
+		- ![](<../Photos/Pasted image 20251013120525.png>)
 		- Few bits are reserved for metadata so you typically get 48 bits
 		- #### Virtual note
 			- This is virtual memory the address space size independent from the amount of RAM
 			- Each program gets its own address space so if you context switch another program will get another address space
 	- #### Program memory Layout
 		- Address of a variable: The address in memory of the first byte storing that variable
-		- ![[Pasted image 20251013120817.png]]
+		- ![](<../Photos/Pasted image 20251013120817.png>)
 	- #### Addresses
 		- We can use the & operator to get the address of a variable
-			- ![[Pasted image 20251013120948.png]]
+			- ![](<../Photos/Pasted image 20251013120948.png>)
 			- All this will do is print the address of the variables 0x format
 - #### Introducing pointers
 	- This is a variable that contains an address (possible of another variable) - this address could contain something but the point is that it holds an address
-	- ![[Pasted image 20251013121212.png]]
+	- ![](<../Photos/Pasted image 20251013121212.png>)
 	- We declare the pointer type 
-	- ![[Pasted image 20251013121305.png]]
+	- ![](<../Photos/Pasted image 20251013121305.png>)
 
 - #### Key feature
 	- We can modify the values held at the addresses that the pointer points to
 	- This is called dereferencing when we access the variable it points
-	- ![[Pasted image 20251013121506.png]]
+	- ![](<../Photos/Pasted image 20251013121506.png>)
 	- You can see here we can change vs value with the use of the pointer and not v
 	- when we use this star notation we can access the value held at an address
 	- If we were to print just ptr we get the address
 	- #### A few more examples
 		- Look over this
-			- ![[Pasted image 20251013121713.png]]
+			- ![](<../Photos/Pasted image 20251013121713.png>)
 			- In this example we are pointing addresses but if we do *ptr we can print the value at that address  
 			- There is also an example of printing the values in structs using the pointer
 			- the * enables you to get the value held at the address
@@ -38,20 +38,20 @@
 #### Pointer Applications
 - Want a function to change the value of what it gets passed as parameters
 	- Cant do that because the arguments are passed by value in C
-- ![[Pasted image 20251013122345.png]]
+- ![](<../Photos/Pasted image 20251013122345.png>)
 - When we call the function we create a stack frame inside of this frame we will make a copy of the variable x so its passed by value not reference. We make the change to x and then the stack frame is discarded.
-- ![[Pasted image 20251013122503.png]]
+- ![](<../Photos/Pasted image 20251013122503.png>)
 - ### How do we fix this
 	- We use pointers to make permanent changes in memory
 	- So in stead of passing x we pass the address of x
-	- ![[Pasted image 20251013122606.png]]
+	- ![](<../Photos/Pasted image 20251013122606.png>)
 	- We pass the address of x - we make a copy and pass it to the function
 	- Inside the function param is this address
 	- We use the star notation to get the value at this address and we increment it
 	- Since the addresses are the same this value is permanent
 
 - #### How to return more than a single value?
-	- ![[Pasted image 20251013122800.png]]
+	- ![](<../Photos/Pasted image 20251013122800.png>)
 	- #### What is being addressed?
 		- In C functions can only return one value directly but what if you want to return multiple like for both product and division?
 	- The function takes two numbers to work with a pointer to store multiplication result and a pointer to store division result
@@ -61,8 +61,8 @@
 		- The function returns multiple values by modifying variables through pointers rather than actual return
 - #### Efficient function calls with large data structures
 	-
-		- ![[Pasted image 20251013123052.png]]
-		- ![[Pasted image 20251013123157.png]]
+		- ![](<../Photos/Pasted image 20251013123052.png>)
+		- ![](<../Photos/Pasted image 20251013123157.png>)
 	- #### What is this addressing
 		- We are showing why passing large structs by value is inefficent and why we should use pointers instead
 	- #### What is this doing
@@ -75,12 +75,12 @@
 			- x is still unchanged
 		- Two full struct copies happened - 96 bytes
 	- #### This is the more efficient version
-		- ![[Pasted image 20251013123456.png]]
+		- ![](<../Photos/Pasted image 20251013123456.png>)
 		- #### What this does
 			- Now function f takes a pointer so only 8 bytes passed not 48
 			- We dereference the pointer and . a to get the field and we change the original struct
 			- Then in main we pass the address of the struct so 8 bytes is copied and the original x is modified
-		- ![[Pasted image 20251013123524.png]]
+		- ![](<../Photos/Pasted image 20251013123524.png>)
 		- 
 - ### C arrays are pointers
 	- Under the hood arrays are pointers
@@ -93,14 +93,14 @@
 			- negate_int_array(&array[0], 7);
 		- #### Some notes
 			- **Pointer arithmetic**: `ptr[i]` is the same as `*(ptr + i)`
-	- ![[Pasted image 20251013123735.png]]
-- ![[Pasted image 20251013123759.png]]
+	- ![](<../Photos/Pasted image 20251013123735.png>)
+- ![](<../Photos/Pasted image 20251013123759.png>)
 - Here this captures a point I made above so we can use both to do the same thing either we do pointer arithemtic
 	- With pointer arithmetic say we wanted the second element we get the address of the first add 1 and we dereference to get the value. Also when we say 1 (1 refers to the size of whatever is stored in the array so here 1 is 4 bytes if it was a double it would be 8)
 	-  
 
 #### Pointers and Structures
-- ![[Pasted image 20251013124157.png]]
+- ![](<../Photos/Pasted image 20251013124157.png>)
 - We define a struct with two integers and one integer pointer
 - We create an instance of this structure variable
 - p is a pointer to the address of this instance ms
@@ -108,21 +108,21 @@
 - In the line before the print statement we set the value to the address of int member 2
 
 #### Pointers Chains
-- ![[Pasted image 20251013124241.png]]
+- ![](<../Photos/Pasted image 20251013124241.png>)
 - So here we create a value and we create a pointer to it - pretty standard
-- ![[Pasted image 20251013124256.png]]
+- ![](<../Photos/Pasted image 20251013124256.png>)
 - But then we create a pointer to that pointer
 	- ptr1 will output the address of value
 	- star ptr1 will output the value itself
 	- ptr2 will tell us the address of ptr1
 	- star ptr2 will give us the value ptr1 stores which is the address value
 	- star start will follow the chain all the way to the value 42
-- ![[Pasted image 20251013124311.png]]
+- ![](<../Photos/Pasted image 20251013124311.png>)
 - We create another pointer to that pointer - note that this picture is not too important we only go two levels deep
 
 #### Video 1 - Dynamic Memory Allocation
 - Motivation
-	- ![[Pasted image 20251015143549.png]]
+	- ![](<../Photos/Pasted image 20251015143549.png>)
 	- #### Why do we need dynamic memory?
 		- We convert a command line argument to integer
 		- Then we make an array based on this size
@@ -131,13 +131,13 @@
 			- So the motivation is we need arrays whose size we know until the program runs and Variable length arrays are problematic
 			- The main problem is the VLAs are stored in a memory segment called the stack which is very limited in size if you were to put a large number you would just get a seg fault
 - #### Program Memory Layout
-	- ![[Pasted image 20251015144409.png]]
+	- ![](<../Photos/Pasted image 20251015144409.png>)
 	- We see where static data is stored and its properties everything that is static just means that its known at compile time and we have a significant amount of space for it
 	- While the stack is very small and in here local variables and function parameters and variable sized arrays
-	- ![[Pasted image 20251015144535.png]]
+	- ![](<../Photos/Pasted image 20251015144535.png>)
 	- Then we have the heap what goes in here are things that are things that are realised dynamically at runtime so it does not need to be known at compile time
 - #### Example of the Heap with malloc
-	- ![[Pasted image 20251015144657.png]]
+	- ![](<../Photos/Pasted image 20251015144657.png>)
 	- So in order to use this space we call malloc and we declare the size so the size of the second command line argument and then multipled by the size of bytes
 	- malloc will allocate this space and return a pointer to it
 		- It is important to check what malloc returns because if the system runs out of memory this value can be null
@@ -146,17 +146,17 @@
 	- #### What type is the pointer that malloc returns?
 		- It is void* so its generic to all pointer types
 - #### More on allocating memory with heap
-	- ![[Pasted image 20251015145222.png]]
+	- ![](<../Photos/Pasted image 20251015145222.png>)
 	- He makes a point that heap memory can only be accessed using pointers
 	- In this example we make two pointers one whose address is in static memory as its a global variable
 		- And a local variable who resides in the stack
 - #### Multidimensional arrays with malloc
-	- ![[Pasted image 20251015150014.png]]
+	- ![](<../Photos/Pasted image 20251015150014.png>)
 	- We want to create a 3x2 array
 	- So what we do is first creater a two level pointer and this will be held in the stack we allocate memory on the heap for firstly the rows
 		- Of size 3 and each of those themselves will point to another memory location on the heap of size 2
 	- We can use the original pointer to then use two brackers
-	- ![[Pasted image 20251015150351.png]]
+	- ![](<../Photos/Pasted image 20251015150351.png>)
 	- So this is what we do a is the rows b is the columns
 	- We assign array to be the address of the first value in the heap of the rows. Notice how because these are pointers themselves we make them size pointer the values of the array will not be here
 	- Then in the loop we run malloc three
@@ -173,27 +173,27 @@
 - In the Linux terminal we can use man function name in a linux terminal to see the manual page 
 - #### String Copy
 	- What you cant do
-		- ![[Pasted image 20251015151542.png]]
+		- ![](<../Photos/Pasted image 20251015151542.png>)
 		- "hello" is stored in memory specifically read only
 		- string 1 is a pointer which points to "h"
 		- The second line will give value held at the address string 1 which is just the same thing so you make another pointer
 	- What you actually do?
-		- ![[Pasted image 20251015152226.png]]
+		- ![](<../Photos/Pasted image 20251015152226.png>)
 			- We clarify the destination and the source
-			- ![[Pasted image 20251015152340.png]]
+			- ![](<../Photos/Pasted image 20251015152340.png>)
 			- We create a size for string3 with 10 bytes known as the buffer
 			- We perform the copy
 			- If the destination size is greater than the string you will get a buffer overflow
 		- #### We could be safer
-			- ![[Pasted image 20251015152519.png]]
+			- ![](<../Photos/Pasted image 20251015152519.png>)
 			- We could indicate up to how many bytes we should copy 
 - #### String Concatenation
-	- ![[Pasted image 20251015152814.png]]
+	- ![](<../Photos/Pasted image 20251015152814.png>)
 	- So here what we do is first for some reason he allocates space to s1 and s2 as arrays
 	- Then he copies hello into both
 	- Then to conncatenate the first parameter is the destination then the second the char which will be added and we can be safe and put up to how many bytes we want to do this for
 - #### Format based String Creation
-	- ![[Pasted image 20251015153251.png]]
+	- ![](<../Photos/Pasted image 20251015153251.png>)
 	- sprintf works like printf but instead of printing to a screen it writes the information to a char array
 	- So we identify where we want to store it and then put what we want to right
 	- Then we can simply print it just printf
@@ -201,13 +201,13 @@
 - #### String length and Comparison
 	- we use strlen to get the string length
 	- We use strcmp to compare
-	- ![[Pasted image 20251015153540.png]]
+	- ![](<../Photos/Pasted image 20251015153540.png>)
 	- strcmp will return 0 if they match 
 	- will return a negative is s1 is before s2 lexicographical order
 	- will return positive if s1 after s2
 
 #### Console input
-- ![[Pasted image 20251015153805.png]]
+- ![](<../Photos/Pasted image 20251015153805.png>)
 - First we create variables to store the results
 - We use print to tell the user to type something
 - We use fgets so first we indicate the location so s then the size and then the file stream
@@ -215,28 +215,28 @@
 - The formatter and the address
 
 #### Writing bytes to memory, Copying memory
-- ![[Pasted image 20251015155602.png]]
+- ![](<../Photos/Pasted image 20251015155602.png>)
 - We create a buffer size of 10 
 - We create heap space whose address is at pointer 1 and 2
 - memset - writes the same byte value repeatdly and continutes to do this for the buffer size
 - memcpy - Takes values from the source here its ptr1 and copies them into ptr2 and it continues to do this for the buffer size
 
 ### Math functions
-- ![[Pasted image 20251015160231.png]]
+- ![](<../Photos/Pasted image 20251015160231.png>)
 - Here are some functions like ceiling square root power
 - Bear in mind you need to use a special flag to invoke the compiler to build with these
 
 #### Time
-- ![[Pasted image 20251015160346.png]]
+- ![](<../Photos/Pasted image 20251015160346.png>)
 - Second ans mircro seconds
 
 #### Current time
-- ![[Pasted image 20251015160422.png]]
+- ![](<../Photos/Pasted image 20251015160422.png>)
 - This gets the time elapsed since janurary 1 1980
 
 #### Measuring Execution Time
 - What about this what is going on? 
-- ![[Pasted image 20251015160742.png]]
+- ![](<../Photos/Pasted image 20251015160742.png>)
 - So how do we measure execution time
 	- Bear in mind we define 4 timeval structs with the properties in the picture
 - #### What gettimeofday() does
@@ -249,7 +249,7 @@
 
 
 ## File I/O and error management
-- ![[Pasted image 20251015161700.png]]
+- ![](<../Photos/Pasted image 20251015161700.png>)
 - First we need a handle to that file using open we name it file descriptor
 - First parameter is the pathname
 - flags specify how the file will be used so read only , write only or both we can also indicate if the file does not exist we can create it
@@ -258,7 +258,7 @@
 
 #### Reading
 - Once we have that file descriptor we can access the file we can use read for example
-- ![[Pasted image 20251015162102.png]]
+- ![](<../Photos/Pasted image 20251015162102.png>)
 - First is the descripto to read from
 - the second is the address of the buffer that will recieve the content read
 - The third is the amount of bytes to read
@@ -266,7 +266,7 @@
 - If it returns an amount smaller than what you thought this is not technically an error.
 
 #### Writing
-- ![[Pasted image 20251015162434.png]]
+- ![](<../Photos/Pasted image 20251015162434.png>)
 - Works very similar similar to read
 - We need the file descriptor
 - The address of a buffer containing the data we wish to write
@@ -276,7 +276,7 @@
 
 
 #### Full example
-- ![[Pasted image 20251015162732.png]]
+- ![](<../Photos/Pasted image 20251015162732.png>)
 - So we have our descriptor we pass the path 
 - He makes a point that the truncating to 0 basically means that if theres anything in that file we destroy it 
 - Then we write so we provide the file descriptor the buffer we are writing from here its hello world and the length of that we also do a check for length checking for error
@@ -289,7 +289,7 @@
 
 
 #### Reading from a file
-- ![[Pasted image 20251015164916.png]]
+- ![](<../Photos/Pasted image 20251015164916.png>)
 - We assume the test file exists
 	- We create a buffer to store what we read (10 bytes)
 	- Open the file in read only
@@ -306,19 +306,19 @@
 - I wondered on the second read do we not go over the limit but the current elements just get replaced as the file offset moves
 
 ### Random Numbers
-- ![[Pasted image 20251015171807.png]]
+- ![](<../Photos/Pasted image 20251015171807.png>)
 - Pretty simple we just call rand and RAND max is just the largest number we can store on 32 bits
 - If we want to constraint the range say 0 and 99 we use Modulo
-	- ![[Pasted image 20251015171924.png]]
+	- ![](<../Photos/Pasted image 20251015171924.png>)
 	- However if we run this multiple times we get
-		- ![[Pasted image 20251015172053.png]]
+		- ![](<../Photos/Pasted image 20251015172053.png>)
 		- This is not desirable as the sequence is the same
-	- ![[Pasted image 20251015172138.png]]
+	- ![](<../Photos/Pasted image 20251015172138.png>)
 	- This is due to the seed a given seed will always yield in the same sequence so to get variable sequences we can initialise the seed based on the current time - sometimes its good to have the same seed to have reproducible results
 
 - #### Error management
 	- The variable errno can be used to get more information about the failure of many functions of the standard library because -1 is not good enough sometimes
-	- ![[Pasted image 20251015172451.png]]
+	- ![](<../Photos/Pasted image 20251015172451.png>)
 
 ## The C Standard Library
 - strol and Stream-based File I/O
@@ -330,11 +330,11 @@
 	- If a number is way too small it will return 0
 	- If you just pass a string it will return 0 and you dont know what went wrong 
 - #### We use strtol instead
-	- ![[Pasted image 20251015173758.png]]
+	- ![](<../Photos/Pasted image 20251015173758.png>)
 	- It will convert the string pointed to by the first parameter into a long that is retuned.
 	- We can include the base so like 10 for decial 16 for hexadeciaml 8 for octal so on
 	- endptr is a pointer to a pointer to tell you where the valid number part of the string ends
-	- ![[Pasted image 20251015174128.png]]
+	- ![](<../Photos/Pasted image 20251015174128.png>)
 	- So we have the pointer to  123abc
 	- Base 10 so strtol will read until base is not valid 
 	- The pointer end now points to the first invalid charachter if its fully valid then endptr will point /0
@@ -342,12 +342,12 @@
 		- 123abc is evaluated to the address itself and is stored in read only it may look weird if you were to print star str it would just print 1 while if you printed str it prints the full thing
 	- If errors happen errno is set to erange and the functions long_MIN which means underflow and Long_MAX which means overflow
 	- Example
-		- ![[Pasted image 20251015174911.png]]
+		- ![](<../Photos/Pasted image 20251015174911.png>)
 
 - #### Stream based file I/O
-	- ![[Pasted image 20251015175157.png]]
+	- ![](<../Photos/Pasted image 20251015175157.png>)
 	- When you want to read or write data not text from or to a file inC especially like structs or array you use fread() and fwrite() these move raw bytes
-	- ![[Pasted image 20251015175617.png]]
+	- ![](<../Photos/Pasted image 20251015175617.png>)
 	- We have a pointer to a buffer where we either read from or write to
 	- size in bytes of the item you want to read/write
 	- nmemb - number of items to read/write
@@ -357,7 +357,7 @@
 			- Read 3 items each 4 byes from file ptr and store in buffer
 			- the file offset will move too
 - #### Big example
-	- ![[Pasted image 20251015180217.png]]
+	- ![](<../Photos/Pasted image 20251015180217.png>)
 	- We have a pointer to the string - alphabet above
 	- We create pointers to file streams
 	- We have a buffer to read from
@@ -370,22 +370,22 @@
 	- We then write the entire alphabet string to the file
 	- We close the file and then we read that same value
 
-- ![[Pasted image 20251016130245.png]]
-- ![[Pasted image 20251016131802.png]]- The order of place holders determined the ordering
+- ![](<../Photos/Pasted image 20251016130245.png>)
+- ![](<../Photos/Pasted image 20251016131802.png>)- The order of place holders determined the ordering
 - so first decimal then hello then world then x
 - the formatter will print the first argument after the formal string as a deciaml
-- ![[Pasted image 20251016132924.png]]
+- ![](<../Photos/Pasted image 20251016132924.png>)
 	- Silly me
-- ![[Pasted image 20251016132951.png]]
-- ![[Pasted image 20251016133030.png]]
+- ![](<../Photos/Pasted image 20251016132951.png>)
+- ![](<../Photos/Pasted image 20251016133030.png>)
 	- We run the read three times so the offset moves ghi
-- ![[Pasted image 20251016133154.png]]
+- ![](<../Photos/Pasted image 20251016133154.png>)
 	- Option does it on the stack - fixed at compile
 
-- ![[Pasted image 20251016133331.png]]
+- ![](<../Photos/Pasted image 20251016133331.png>)
 - Same principle with the read I thought it would print the length that parameter tells the write how many bytes to to write
 
-- ![[Pasted image 20251016133519.png]]
+- ![](<../Photos/Pasted image 20251016133519.png>)
 - The first address is the first element itself so I miscounted and then some how 52 translates to 4c on the end
 	
 

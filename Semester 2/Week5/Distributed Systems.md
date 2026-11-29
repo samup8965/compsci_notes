@@ -1,4 +1,4 @@
-- ![[Pasted image 20260304110712.png]]
+- ![](<../Photos/Pasted image 20260304110712.png>)
 - Here we talk about software architecture meaning how the different pieces of a distributed system are organised, connected and talk to each other. Not about the physical hardware
 - Before diving into this the lecturer reminds us of the fundamental physical setup
 	- Multiple independent machines - they dont share a processor or memory
@@ -9,7 +9,7 @@
 	- The most important point is that in a normal computer different programs can communicate by reading and writing to the same chunk of memory. In a distributed system, that is impossible -> each machine only has its own private memory. The only way machines can exchange information is by explicitly sending messages to each other
 	- This is what drives the architectual choices in this video
 
-- ![[Pasted image 20260304112418.png]]
+- ![](<../Photos/Pasted image 20260304112418.png>)
 - You can classify any distributed system by asking: how is the functionality spread across the machines? That spread defines the software architecture
 	- Centralised - One powerful machine holds most of the software and does most of the work.
 		- Other machines are relatively dumb and just connect to it to use its functionality. The classic example is the client-server -> a web server does all the heavy lifting, your browser just sends requests and displays results
@@ -18,7 +18,7 @@
 	- The final distribution
 		- Software architecture is the abstract design - so the plan
 		- System architecture is what you actually end up with once you have made all the concrete decisions and deployed everything onto real machines
-- ![[Pasted image 20260304114151.png]]
+- ![](<../Photos/Pasted image 20260304114151.png>)
 - We talk about the vocabulary and categories needed to talk about software architecture precisely
 	- Component
 		- a self-contained, modular piece of software with well-defined inputs and outputs that can be swapped out without breaking everything around it. Think of it like a plug-in module  it has a clear interface and is replaceable
@@ -33,7 +33,7 @@
 		- Event based
 	- Each of these represents a fundamentally different answer to the question
 		- How should components be connected and how should they interact we cover these.
-- ![[Pasted image 20260304114721.png]]
+- ![](<../Photos/Pasted image 20260304114721.png>)
 - Components are stacked in layers like a tower. Each layer can only talk downwards to layers below it -> never sideways to the same layer, never upwards. Responses travel back up
 	- **Requests** travel downward — a higher layer asks a lower layer to do something
 	- **Responses** travel upward — the lower layer reports back with results
@@ -51,7 +51,7 @@
 - The advantage
 	- Since each layer hides its implementation behind an interface, you can swap out an entire layer without affecting anything above or below it as long as the interface stays the same 
 
-- ![[Pasted image 20260304115533.png]]
+- ![](<../Photos/Pasted image 20260304115533.png>)
 - SO here each component in the system is an object like in OOP
 - Objects have data and methods and communicate by calling each others methods like in java 
 - What makes this distributed though?
@@ -65,7 +65,7 @@
 - Quick link to service oriented Architecture
 	- Object based architecture is arguably the ancestor of service oriented architecture a hugely modern approach where systems are built from independent self contained services
 	- We cover this a bit more later
-- ![[Pasted image 20260304120243.png]]
+- ![](<../Photos/Pasted image 20260304120243.png>)
 - Instead of components talking directly to each other, everything revolves around a central pool of resources - a shared data store that all components interact with. The system is essentially organised around data rather than behaviour 
 - The diagram
 	- The cloud shape in the middle is the persistent data space - the central repository.
@@ -80,7 +80,7 @@
 	- in object based style components call each others methods directly.
 	- Here components barely interact with each at all they just interact with the shared data store
 
-- ![[Pasted image 20260304121125.png]]
+- ![](<../Photos/Pasted image 20260304121125.png>)
 - Components never talk to each other directly instead they all connect to a central event bus -> a shared channel through which events flow
 	- Components either publish events onto the bus or subscribe to receive certain types of events from it 
 - Publish/subscribe model
@@ -97,7 +97,7 @@
 	- Remove a component -> nothing else breaks
 	- Modify it -> as long as it still publishes and subscribes correctly everything works
 
-- ![[Pasted image 20260304122256.png]]
+- ![](<../Photos/Pasted image 20260304122256.png>)
 - The most familiar architecture in computing
 	- Server -> a process that sits and waits, offering a specific service. It could be a file system, a database, a web server etc. It's always on, always listening for incoming requests.
 	- Client -> a process that needs something done. It sends a request to the server and then waits for a response before continuing.
@@ -115,7 +115,7 @@
 		- A database application (client) querying a database server
 		- An email client requesting emails from a mail server
 
-- ![[Pasted image 20260304122904.png]]
+- ![](<../Photos/Pasted image 20260304122904.png>)
 - Rather than just client and server, functionality is now divided into three distinct layers
 	- User interface tier - what the user sees and interacts with
 	- Application/Processing tier - the business logic, computations processing
@@ -125,7 +125,7 @@
 	- Client machine which handles the user interface and thats it so its called a dumb terminal
 	- Server machine which handles everything else both the processing logic and the data
 
-- ![[Pasted image 20260304123631.png]]
+- ![](<../Photos/Pasted image 20260304123631.png>)
 	- The message here is there is not just one way to split the three tiers across machines. The diagram she is referencing shows the full spectrum of possibilities look at it
 	- At one extreme everything is on the client machine
 		- This is true when you are developing an app for the first time just on your machine all through localhost
@@ -138,10 +138,10 @@
 				- - **Performance** — where does processing happen?
 				- **Scalability** — what happens when more users connect?
 				- **Maintainability** — how easy is it to update each part?
-- ![[Pasted image 20260304124149.png]]
+- ![](<../Photos/Pasted image 20260304124149.png>)
 - The key new idea here is that we could split the server side even further
 - Instead of one server handling both processing and data you can split those into two separate physical machines
-	- ![[Pasted image 20260304124458.png]]
+	- ![](<../Photos/Pasted image 20260304124458.png>)
 	- Requests flow left to right and responses from right to left notice this follows the layered architecture like before
 	- #### Example
 		- - User's browser requests to see book inventory
@@ -164,7 +164,7 @@
 
 
 - # Video 2
-	- ![[Pasted image 20260304134005.png]]
+	- ![](<../Photos/Pasted image 20260304134005.png>)
 	- The core idea is that no central server exists. Every machine is equal running both client and server functionality simultaneously
 	- **Even distribution** -> functionality is spread symmetrically across all machines rather than concentrated on one central server. The goal is better workload balance -> no single machine becomes a bottleneck
 	- Data fragmentation -> as a consequence of splitting functionality evenly, each node only holds and works on a fragment of the complete dataset rather than one machine holding everything
@@ -173,16 +173,16 @@
 		- You take the same layer and replicate/distribute it across many machines
 	- The result is peer to peer systems where every participant contributes to and benefits from the the network equally
 
-- ![[Pasted image 20260304134710.png]]
+- ![](<../Photos/Pasted image 20260304134710.png>)
 - Nothing new really said here a point to make about horizontal distribution is that since every node does the same job you can just keep adding nodes to share the load further and further
 	- Symmetric interaction -> every process simultaneously acts as both client and server at any given moment a node might be
 		- Acting as a server
 		- Acting as a client
-- ![[Pasted image 20260304135017.png]]
+- ![](<../Photos/Pasted image 20260304135017.png>)
 - Due to this symmetry mentioned before processes are organised in overlay networks
 - #### Overlay networks
 	- Its a virtual network that is built on top of real physical internet
-	- ![[Pasted image 20260304135219.png]]
+	- ![](<../Photos/Pasted image 20260304135219.png>)
 	- The overlay network does not care about physical topology underneath -> it creates is own logical connections between peers
 	- #### Two components of an overlay network
 		- Nodes - the processes/peers themselves
@@ -191,7 +191,7 @@
 	- Just because two nodes exist in the network does not mean they can talk directly to each other. A node can only communicate through its established links. If node A wants to talk to node C but has no direct link it must route the message through intermediate nodes
 	- Different from client server where any client can directly reach the server
 - There are two types which are structured and unstructured and these two types lead to very different P2P system behaviours 
-- ![[Pasted image 20260304135700.png]]
+- ![](<../Photos/Pasted image 20260304135700.png>)
 - Unlike unstructured P2P where connections form randomly, structured P2P arranges nodes into a deliberate mathematically defined topology like -> ring, tree, grid
 	- This structure exists for one primary purpose: efficient data lookup
 - #### Problem it solves
@@ -206,7 +206,7 @@
 	- Because of the structured topology, any node can efficiently route a lookup request towards the correct node and you dont need to ask every node
 - #### The diagram
 	- Shows the Chord protocol, a famous structured P2P system organised as a ring. Notice the "shortcuts" these allow requests to jump across the ring rather than travelling all the way around, making lookups very fast even in large networks.
-- ![[Pasted image 20260304140900.png]]
+- ![](<../Photos/Pasted image 20260304140900.png>)
 	- The setup is this: A hypercube shaped P2P network with 16 nodes. Each node has a 4 bit binary identifier 0000 -> 1111. Data items get hashed to one of these 16 keys and the node with that identifier is responsible for storing that data 
 		- The clever thing about a hypercube is how nodes are connected. Two nodes are directly linked if their binary identifers differ by exactly one bit which means
 			- 0111 connects to: 
@@ -230,7 +230,7 @@
 		- In a 16 node hypercube any lookup will take at most 4 hops and if scale to millions of nodes lookups only take a logarithmic number of hops
 
 - ### Unstructured Peer-to-Peer Systems
-	- ![[Pasted image 20260304142018.png]]
+	- ![](<../Photos/Pasted image 20260304142018.png>)
 	- There is no planned topology at all
 	- Each node just maintains a casual, ever changing list of neighbours it happens to know about
 	- The resulting network looks like a random graph connections exist somewhat by chance rather than by design
@@ -246,9 +246,9 @@
 			- You can't hash a key and know exactly where data lives
 			- You can't follow a predetermined route to find data
 			- Instead you have to **search** -> asking neighbours, who ask their neighbours, spreading outward
-- ![[Pasted image 20260304143052.png]]
+- ![](<../Photos/Pasted image 20260304143052.png>)
 - How flooding works step by step
-	- ![[Pasted image 20260304144531.png]]
+	- ![](<../Photos/Pasted image 20260304144531.png>)
 - The request spreads outward like a wave from the source node touching every reachable node in the network
 - Its called flooding because the request literally floods the network spreading in every direction simultaneously 
 - Problem with this -> cost
@@ -257,9 +257,9 @@
 	- To control this each request carries a Time to live value -> maximum number of hops its allowed to travel
 		- TTL = 3 means: U → neighbours (hop 1) → their neighbours (hop 2) → their neighbours (hop 3) → stop
 	- This comes with the tradeoffs
-		- ![[Pasted image 20260304144907.png]]
-- ![[Pasted image 20260304144928.png]]
-- ![[Pasted image 20260304145152.png]]
+		- ![](<../Photos/Pasted image 20260304144907.png>)
+- ![](<../Photos/Pasted image 20260304144928.png>)
+- ![](<../Photos/Pasted image 20260304145152.png>)
 - Compared to flooding which sends to all neighbours simultaneously. Random walk sends to just one at a time
 - Looking at both diagrams side by side tells the story perfectly:
 	- **Flooding** -> request spreads like a wave in all directions at once
@@ -275,7 +275,7 @@
 	- You're always reduced to either flooding or random walking
 	- Both become increasingly expensive as the network scales up
 
-- ![[Pasted image 20260304145628.png]]
+- ![](<../Photos/Pasted image 20260304145628.png>)
 	- We have established the issues with flooding and random walks and how they dont scale well
 	- Solution -> special index nodes
 		- Rather than every node being equal, some nodes take on a special node: maintaining an index of where data lives in the network. 
@@ -293,7 +293,7 @@
 		- When you request a webpage, instead of fetching it from the original distant server, you get it from a nearby CDN node
 		- This is faster because the data is physically closer to you
 
-- ![[Pasted image 20260304150154.png]]
+- ![](<../Photos/Pasted image 20260304150154.png>)
 - Simply a mix of both worlds  taking elements of centralised client-server and combining them with decentralised P2P. Neither purely one nor the other
 - #### Why they exist
 	- She highlights this in orange because it's the key point. Hybrid architectures exist specifically to solve the weaknesses of the two pure approaches:
@@ -306,7 +306,7 @@
 		- From client-server: structure, reliability, efficient lookup
 		- From P2P: distributed workload, scalability, no single bottleneck
 
-- ![[Pasted image 20260304150603.png]]
+- ![](<../Photos/Pasted image 20260304150603.png>)
 - ##### How bitTorrent works (Peer to peer file downloading system)
 	- Phase 1 joining (Centralised)
 		- User → 
@@ -327,9 +327,9 @@
 		- To download you must also upload so you share chunks with others while downloading yourself
 			- - The more popular a file, the more peers have chunks, the faster everyone downloads
 			- The system gets _stronger_ with more users, not weaker
-	- ![[Pasted image 20260304151348.png]]
+	- ![](<../Photos/Pasted image 20260304151348.png>)
 	- Edge servers are servers placed at the boundary between the core internet and end users right at the edge of the network
-		- ![[Pasted image 20260304151641.png]]
+		- ![](<../Photos/Pasted image 20260304151641.png>)
 	- Why the edge
 		- Instead of every user fetching content from a distant central origin server, edge servers sit physically closer to users -> at the ISP level which means
 			- - Less distance for data to travel
@@ -351,17 +351,17 @@
 
 
 - ### Stuff from lecture
-	- ![[Pasted image 20260304152400.png]]
+	- ![](<../Photos/Pasted image 20260304152400.png>)
 	- a -> true
 	- b-> false - thought local function calls on the same device was not part of this style but it is. It can hadle both and the programmer just sees the same thing hence this is true
 	- c -> true
 	- d ->true
-	- ![[Pasted image 20260304153415.png]]
+	- ![](<../Photos/Pasted image 20260304153415.png>)
 	- a -> true
 	- b -> true
 	- c -> true
 	- d -> false one architecture style will not constrain anything  -> so it can be !!
-	- ![[Pasted image 20260304153948.png]]
+	- ![](<../Photos/Pasted image 20260304153948.png>)
 	- a -> true
 	- b-> false
 	-  c-> false

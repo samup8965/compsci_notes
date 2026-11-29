@@ -1,8 +1,8 @@
 #### Introduction Video
-- ![[Pasted image 20260202161535.png]]
+- ![](<../Photos/Pasted image 20260202161535.png>)
 - Practical team based - main activity happens in the lab 
 - Lab is used to do the coursework - need to go
-- ![[Pasted image 20260202161808.png]]
+- ![](<../Photos/Pasted image 20260202161808.png>)
 - Week 1 and 2 are used to learn an industrial IDE  - Eclipse and java
 - Going to use web frameworks such Spring
 	- Spring has a steep learning curve
@@ -12,32 +12,32 @@
 - Week 5 and week 8 are the checkpoints - oppurtunites to check on team and see if contributions are balanced
 
 - #### Format
-	- ![[Pasted image 20260202162226.png]]
+	- ![](<../Photos/Pasted image 20260202162226.png>)
 	- Important to do the lecture before the lab
 	- My lab is on Tuesday
 	- Team study can be industrial activities - employability
 	- Some weeks will have readings that will be examined
 
-- ![[Pasted image 20260202162431.png]]
-- ![[Pasted image 20260202162456.png]]
+- ![](<../Photos/Pasted image 20260202162431.png>)
+- ![](<../Photos/Pasted image 20260202162456.png>)
 - Learning pills - things we should know and critical to be familiar with like using eclipse and git workflows
 - Dont make progress before asking GTAS
-- ![[Pasted image 20260202162653.png]]
+- ![](<../Photos/Pasted image 20260202162653.png>)
 - Try to simulate industrial settings
 - We will have a mentor that is actually an engineer to bridge the gap between what we do and what is actually done in the industry - very useful - can network send CV
-- ![[Pasted image 20260202162936.png]]
+- ![](<../Photos/Pasted image 20260202162936.png>)
 - Minimum number of commits and issues resolved
 	- If we they are not met you will be asked why if so remaining members have to say why or have a valid reason
 	- Must go to checkpoints
 	- SHowcase asked about specific commits
-- ![[Pasted image 20260202163214.png]]
+- ![](<../Photos/Pasted image 20260202163214.png>)
 - They use gitlab analtyics to see if you contributing throughout.
 - Even if you have lots of commits - team members could say you actually did nothing in them
-- ![[Pasted image 20260202163320.png]]
-- ![[Pasted image 20260202163540.png]]
-- ![[Pasted image 20260202163638.png]]
-- ![[Pasted image 20260202163810.png]]
-- ![[Pasted image 20260202164036.png]]
+- ![](<../Photos/Pasted image 20260202163320.png>)
+- ![](<../Photos/Pasted image 20260202163540.png>)
+- ![](<../Photos/Pasted image 20260202163638.png>)
+- ![](<../Photos/Pasted image 20260202163810.png>)
+- ![](<../Photos/Pasted image 20260202164036.png>)
 
 #### Preparation week 1
 - Setup SSH keys
@@ -63,7 +63,7 @@
 - This is a convention used in software projects to organise files and directories in a consistent and predictable structure
 - Ensure you can navigate and manage the project
 - Especially useful in structures adhering to Maven or gradle systems
-- ![[Pasted image 20260202171327.png]]
+- ![](<../Photos/Pasted image 20260202171327.png>)
 - - **`src/main/java/`** contains the main application source code organised into packages.
 - **`src/main/resources/`** stores resources required by the application, such as configuration files
 - - **`src/main/webapp/`** used in web projects to store web-specific resources like HTML, JSP, JavaScript, CSS, and images.
@@ -218,7 +218,7 @@
 			- This sets up the requirements and prerequisities for the test such as initialising objects
 		- #### Assertions
 			- These are just statements to evaluate test outcomes. JUnit assertions are citical for validating expected outcomes in unit tests typical ones are
-				- ![[Pasted image 20260203082414.png]]
+				- ![](<../Photos/Pasted image 20260203082414.png>)
 	- #### Mocking
 		- This replacing real dependencies with fake, controllable objects
 		- Why?
@@ -230,22 +230,22 @@
 			- So now its
 				- Controller -> Mock service -> no database
 		- #### Example
-			- ![[Pasted image 20260203082715.png]]
+			- ![](<../Photos/Pasted image 20260203082715.png>)
 			- @WebMvcTest (greeting controller.class) loads only the web layer (controller and related components) without starting the full spring context
 			- MockMvc provides a way to simulate HTTP requests and validate responses withing running a real server - its a fake browser
 			- Then we create a fake greeting object
 			- We create a mock greetingService and thisreplaces the real service 
 			- #### Stubbing
-				- ![[Pasted image 20260203083055.png]]
+				- ![](<../Photos/Pasted image 20260203083055.png>)
 				- We define behaviour for a particular behaviour so 
 					- `when(greetingService.findById(1)).thenReturn(Optional.of(greeting));`
 					- If the controller asks the service for ID 1 pretend it found something
 					- No Db query happens no real service code runs 
 				#### Simulating HTTP get
-				- ![[Pasted image 20260203083310.png]]
+				- ![](<../Photos/Pasted image 20260203083310.png>)
 				- We simulate a real browser request
 			- #### DO some validations
-				- ![[Pasted image 20260203083428.png]]
+				- ![](<../Photos/Pasted image 20260203083428.png>)
 				- Did we return the correct view? SO not an error page
 				- Was the request handled by the correct method in the controller?
 			- #### SO overall what we doing?
@@ -282,7 +282,7 @@
 			- **Feature branches**: Created from `develop` to implement new features, then merged back into `develop`.
 			- **Release branches**: Used to prepare and stabilise a release before merging into `main`.
 			- **Hotfix branches**: Created from `main` to quickly fix critical production bugs and then merged back into both `main` and `develop`.
-			- ![[Pasted image 20260203084732.png]]
+			- ![](<../Photos/Pasted image 20260203084732.png>)
 	- #### Github flow
 		- This simplifies gitflow by assuming every merged feature is ready for immediate deployment.
 		- Removes the need for separate release and hotfix branches 
@@ -310,7 +310,7 @@
 				- Create an entity
 				- Create a repository
 				- Let spring generate queires for you
-					- ![[Pasted image 20260203085838.png]]
+					- ![](<../Photos/Pasted image 20260203085838.png>)
 			- #### Method naming follows a pattern
 				- findby + fieldName + condition
 				- You dont need to memorise all the keywords you look them up hence the table which is referenced when I need it
@@ -321,7 +321,7 @@
 				- Is it too long?
 				- Is the number within range?
 			- The way you do it is you add annotations directly to fields and spring will validate and detect errors and send them back to view
-				- ![[Pasted image 20260203090117.png]]
+				- ![](<../Photos/Pasted image 20260203090117.png>)
 			- You need this to stop invalid data reaching your database or business logic
 		- #### Flash attributes
 			- How do I show messages after a redirect?
@@ -334,12 +334,12 @@
 			- Flash attributes will store data temporarily
 			- Survive one redirect 
 			- Disappear automatically
-			- ![[Pasted image 20260203090358.png]]
+			- ![](<../Photos/Pasted image 20260203090358.png>)
 - #### Closing issues automatically
 	- Gitlab allows issues ot be automatically closed through commit messages
 	- You can include specific words followed by an issue number in a commit message
 	- Gitlab will link the commit to the issue and marks it resolved
-	- ![[Pasted image 20260203090608.png]]
+	- ![](<../Photos/Pasted image 20260203090608.png>)
 - To download the code you can use git perspective or using package explorer
 
 
@@ -388,7 +388,7 @@ Java Search -> Searches **Java-specific elements** in your source code.
 	- Hierarchical view of the current file
 		- Classes methods and inner classes/types
 	- Naviagte quicjly without scrolling
-	- ![[Pasted image 20260203124921.png]]
+	- ![](<../Photos/Pasted image 20260203124921.png>)
 		- Abstract class
 		- A package
 		- A method or constructor that is public
@@ -428,7 +428,7 @@ Java Search -> Searches **Java-specific elements** in your source code.
 - #### Running the code
 
 - #### Curl Stuff
-	- ![[Pasted image 20260203132525.png]]
+	- ![](<../Photos/Pasted image 20260203132525.png>)
 	- -H stuff -> Adds a header to your request telling the server
 	- Send me JSON data please
 	- Without it the server assumes you want HTML by default
@@ -437,7 +437,7 @@ Java Search -> Searches **Java-specific elements** in your source code.
 	- You can pipe the output using json_pp or use json_xs if that des not work
 	- If you tried to send the same request without the header it will try to ask for HTML and since the api endpoint does not send HTML you would get an error 
 - #### Adding new greeting using the rest interface
-	- ![[Pasted image 20260204204712.png]]
+	- ![](<../Photos/Pasted image 20260204204712.png>)
 	- The first bit `-X POST` this tells curl we want to perform a POST as by default it uses GET
 	- The second bit -H `"Accept: application/json"` sets the accept header which we have already addressed what this does
 	- The third bit `-H "Content-Type: application/json"` To add a new greeting we need to tell the server what that greeting and what format we are sending in think of content type as how to read the data I am sending you

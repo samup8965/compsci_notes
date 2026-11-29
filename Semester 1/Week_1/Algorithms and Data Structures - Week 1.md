@@ -99,7 +99,7 @@ We are given two textbooks and where possible be given a choice of reading betwe
 		- Determinstic performance - Is the time and space cost of operations is predictable like always O(1) and not variable depending on hidden factors like maybe hash collisions
 
 - ### Describing Algorithms
-	- ![[Pasted image 20250930204113.png]]
+	- ![](<../Photos/Pasted image 20250930204113.png>)
 	- With pseudocode we assume quite a few operations are done in constant time like adding and the primitive operations
 	- We assume infinite memory so very abstract
 	- While obviously with code these do not apply

@@ -12,12 +12,12 @@
 				- Directed links or arrows connect pairs of nodes
 				- If there is an arrow from node X to node Y, X is said to be a parent of Y 
 				- Has no cycles so acyclic
-				- Each node has a probability![[Pasted image 20251030153006.png]]
+				- Each node has a probability![](<../Photos/Pasted image 20251030153006.png>)
 					- Probability of the variable given its parents
 			- Topology -> the set of nodes and links specify the conditional independence
 	- #### Example from last week
 		- We have Toothache, Cavity, Catch, and Weather. We argued that weather is independent of the other variables and toothache and Catch are conditionally independent given Cavity
-			- ![[Pasted image 20251030153619.png]]
+			- ![](<../Photos/Pasted image 20251030153619.png>)
 		- The conditional independence is given by the absence of the link between toothache and catch
 		- While Cavity is a direct link of Toothache 
 - #### Burglar Alarm Scenario
@@ -45,7 +45,7 @@
 			- The alarm state gives you information about the possible burglary
 			- But john does not give you info about the burglary
 		- #### Modelled
-			- ![[Pasted image 20251030154819.png]]
+			- ![](<../Photos/Pasted image 20251030154819.png>)
 		- If a node has no parents like burglary or Earthquake, it has just one row showing the prior probabilities 
 		- Alrarm has 2 parents so 2^2 rows
 		- #### The Uncertainty
@@ -63,12 +63,12 @@
 	- Syntax: The structure (graph with nodes, plus CPTs)
 	- Semantics: What the structure means - how it corresponds to a joint probability
 	- #### The Key Formula:
-		- ![[Pasted image 20251030161411.png]]
+		- ![](<../Photos/Pasted image 20251030161411.png>)
 	- What is this saying
 		- A generic entry in the joint distribution is then 
-			- ![[Pasted image 20251030161738.png]]
+			- ![](<../Photos/Pasted image 20251030161738.png>)
 			- But this is also written as 
-			- ![[Pasted image 20251030161838.png]]
+			- ![](<../Photos/Pasted image 20251030161838.png>)
 	- #### What this means
 		- Instead of specifying every entry in a massive joint table you
 		- Take each variable one at a time
@@ -82,7 +82,7 @@
 			- There is no Burglary (¬b)
 			- There is no Earthquake (¬e)
 		- Using the formula
-			- ![[Pasted image 20251030162420.png]]
+			- ![](<../Photos/Pasted image 20251030162420.png>)
 		- #### Breaking it down
 			- **P(j|a)**: Probability John calls given alarm = 0.90
 			- **P(m|a)**: Probability Mary calls given alarm = 0.70
@@ -91,19 +91,19 @@
 				- - **P(¬b)**: Prior probability of no burglary = 0.999
 				- **P(¬e)**: Prior probability of no earthquake = 0.998
 		- #### Why this Works
-			- ![[Pasted image 20251030162909.png]]
+			- ![](<../Photos/Pasted image 20251030162909.png>)
 			- The notation with the comma is just and
-		- ![[Pasted image 20251030163401.png]]
+		- ![](<../Photos/Pasted image 20251030163401.png>)
 		- We have this because our Bayesian network has other variables too like john and Mary to get the formula above we need to account for ALL possible values of those other variables hence
-			- ![[Pasted image 20251030163516.png]]
+			- ![](<../Photos/Pasted image 20251030163516.png>)
 			- y represents the other varaibles
 			- What does the sum do it just adds up probabilties over ALL possible combinations of values for those other variables 
 			- Say 
-				- ![[Pasted image 20251030163805.png]]
+				- ![](<../Photos/Pasted image 20251030163805.png>)
 			- #### Denominator
-				- ![[Pasted image 20251030163911.png]]
+				- ![](<../Photos/Pasted image 20251030163911.png>)
 	- Take an example
-		- ![[Pasted image 20251030163947.png]]
+		- ![](<../Photos/Pasted image 20251030163947.png>)
 #### Toplological Ordering
 - Nodes must be ordered so that the parents come before the children following the arrows this is known as a topological order
 - This ordering is why the network is acyclic
@@ -114,7 +114,7 @@
 - Step 2
 	- Choosing parents?
 		- What is the smallest set of previous variables such that if I know their values X_i becomes independent of all other previous variables
-		- ![[Pasted image 20251030165222.png]]
+		- ![](<../Photos/Pasted image 20251030165222.png>)
 		- Take alarm in the previous example what do I need to determine if the alarm goes off? Well burglary and Earthquake we choose the minimal set
 		- Draw these arrows from parents to X_i
 - Step 3
@@ -127,7 +127,7 @@
 	- Answer: No, only indirectly through the Alarm
 	- Burglary causes Alarm, Alarm causes MaryCalls
 	- So now given we know that the only thing that affects MaryCalls is alarm
-		- ![[Pasted image 20251030165740.png]]
+		- ![](<../Photos/Pasted image 20251030165740.png>)
 		- Once we know the alarm state all the others give me no additional information
 - #### Why is it powerful?
 	- Its Acyclic -> we only connect to earlier nodes
@@ -149,14 +149,14 @@
 	- Each variable needs a CPT of 2^k entries
 	- So total is n x 2^k which is linear in n since k is constant
 	- While full joint is 2^n parameters and this is exponential in n
-		- ![[Pasted image 20251030171037.png]]
+		- ![](<../Photos/Pasted image 20251030171037.png>)
 - #### Visual example of this
-	- ![[Pasted image 20251030171128.png]]
+	- ![](<../Photos/Pasted image 20251030171128.png>)
 - Going through the Bad ordering so M,J,E,B,A 
 	- Going through good ordering we have M,J,A,B,
 - The difference is what parents we have available as we go through
 - #### Reasoning
-	- ![[Pasted image 20251030172053.png]]
+	- ![](<../Photos/Pasted image 20251030172053.png>)
 	- The reasoning for earthquake is if the alrarm is on it is more likely there has been an earthquale as earthquakes can trigger alarms
 	- If we know the alarm is on and there might have been an earthquake 
 		- The burglary already gives us good reason for why the alarm went off so the probability would only be slightly above normal so it almost explains away the earthquake
@@ -168,7 +168,7 @@
 	- #### Example
 		- In the burglary network JohnCalls is independent of burglary is independent of Burglary Earthquake and maryCalls given the value of Alarm
 		- Why? Once we know that the alarm is on or off learning about the others does not give us new information about whether John calls
-		- ![[Pasted image 20251031082457.png]]
+		- ![](<../Photos/Pasted image 20251031082457.png>)
 		- X here is conditionally independent of its non-descendents which are the Z nodes given its parents the U nodes
 		- Right diagram shows that a node X is conditionally independent of ALL other nodes given its Markov Blanket which is the purple circle which describes
 			- - X's **parents**
@@ -176,7 +176,7 @@
 			- X's children's **other parents** (the co-parents)
 		- #### The d-separation Process
 			- If needed in more detail here it is
-			- ![[Pasted image 20251031083248.png]]
+			- ![](<../Photos/Pasted image 20251031083248.png>)
 			- This is to see if X is conditionally independent of another set Y given a third set Z
 - #### Bayesian nets with continuous variables
 	- Continuous variables like height, temperature and money can take infinitely many possible values so we cant explicitly list probabilities for each
@@ -192,7 +192,7 @@
 			- Two types of distributions
 				- - **Conditional distribution for continuous variable given discrete or continuous parents**
 				- **Conditional distribution for discrete variable given continuous parents**
-				- ![[Pasted image 20251031084212.png]]
+				- ![](<../Photos/Pasted image 20251031084212.png>)
 				- Refer back if needed
 	- #### Some special properties
 		- Linear-Gaussian Netwroks have special properties when a network only contains cintinuous variables with linear gaussian the joint distribution is multivariate Gaussian
@@ -213,17 +213,17 @@
 		- Hidden variables -> Everything else denoted as Y
 	- #### Example 
 		- Query -> What is the probability of a burglary given that JohnCalls is true and MaryCalls is true
-		- ![[Pasted image 20251031090018.png]]
+		- ![](<../Photos/Pasted image 20251031090018.png>)
 	- #### Inference by Enumeration
 		- Course we could look this up from the full joint distribution 
 		- Or we we sum them up appropiately
-		- ![[Pasted image 20251031090803.png]]
+		- ![](<../Photos/Pasted image 20251031090803.png>)
 		- Normalisation constant is just 1/ P(e)
 		- We consider all the probabilities of y so hidden unobserved variables and we sum them out so we just consider all outcomes and add them together
-		- ![[Pasted image 20251031090955.png]]
+		- ![](<../Photos/Pasted image 20251031090955.png>)
 		- This relates to the example with john and mary we consider all the possible outcomes of the hidden variables which are earthquake and alarm and we add all the conditional probabilities together "summing them out"
 	- Look back of my notes for the semantics of bayes nets but we then apply it here we just do burglary = true and we get
-		- ![[Pasted image 20251031091450.png]]
+		- ![](<../Photos/Pasted image 20251031091450.png>)
 		- What are we summing over?
 			- Since earthquake can be true or false
 			- Alarm can be true or false
@@ -246,7 +246,7 @@
 - #### Clustering Algorithms - Join tree algorithms
 	- Variable elimation is effcient for answering single queies but if you want posterior probabilities for all variables in a polytree network is big O n squared
 	- It combines nodes into mega nodes and multiplies the probabilties
-		- ![[Pasted image 20251031103206.png]]
+		- ![](<../Photos/Pasted image 20251031103206.png>)
 		- Once its in polytree form a special purpose inference algorithm is required as ordinary ones cannot handle meganodes that share variables with each other
 		- This dosent solve NP hardness problem if a network requires exponential time and space with varaible elimnation the the CPT in the clustered network will be too
 

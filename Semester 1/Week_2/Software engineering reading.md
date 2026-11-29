@@ -155,7 +155,7 @@ More code ≠ better product. Without understanding the code or the problem, we 
 - Verification
 	- Are we building the product right
 
-- ![[Pasted image 20251010132438.png]]
+- ![](<../Photos/Pasted image 20251010132438.png>)
 
 
 #### Video on Wat

@@ -10,12 +10,12 @@
 - Culture shapes employee behaviour and motivation
 	- It provides the rules of the game the shared beliefs and assumptions that guide how employees think act and interact
 - Example
-	- ![[Pasted image 20251006102039.png]]
+	- ![](<../Photos/Pasted image 20251006102039.png>)
 - Culture affects how people interpret management actions
 	- Even the same management action can be understood differently across cultural contexts
-		- ![[Pasted image 20251006102139.png]]
+		- ![](<../Photos/Pasted image 20251006102139.png>)
 - #### What is Organisational Culture
-	- ![[Pasted image 20251006102207.png]]
+	- ![](<../Photos/Pasted image 20251006102207.png>)
 
 
 #### Formation of Corporate Cultures
@@ -35,7 +35,7 @@
 - #### What makes a strong culture
 	- One this is internally consistent, is widely shared and makes it clear what it expects and how it wishes people to behave
 		- #### A comparison
-			- ![[Pasted image 20251006103114.png]]
+			- ![](<../Photos/Pasted image 20251006103114.png>)
 - #### The issues with Weak culture
 	- Lack of Direction and Identity
 		- Decisions vary widely between departments or managers
@@ -44,9 +44,9 @@
 		- Without shared norms, people rely om personal preferences rathe than organizational values
 		- Leads to mixed customer experiences and unpredicatble service quality
 	- Weak Culture = Weak execution
-		- ![[Pasted image 20251006103331.png]]
+		- ![](<../Photos/Pasted image 20251006103331.png>)
 - ### National Cultures
-	- ![[Pasted image 20251006103412.png]]
+	- ![](<../Photos/Pasted image 20251006103412.png>)
 	- Egalitarian - we are all equal type of thinking - treating everyone the same
 	- Collectivist - individualist - thinking about the general group or just thinking about yourself
 	- Normative repression - dont show too emotion or happy you are
@@ -54,24 +54,24 @@
 #### National Cultures- 
 
 - Dimensions and what questions to ask based on the dimension
-	- ![[Pasted image 20251006103647.png]]
+	- ![](<../Photos/Pasted image 20251006103647.png>)
 	- Here are some nations that have some of these properties
-		- ![[Pasted image 20251006103722.png]]
+		- ![](<../Photos/Pasted image 20251006103722.png>)
 - #### Globe Project
 	- A massive cross cultural study involving 170+ researches and 62 societies
 	- The goal was to identify which leadership styles are seen as effectuve across cultures and which vary by context
 	- It was built on Hofstedes work
 	- Here are the 9 dimensions
-		- ![[Pasted image 20251006103922.png]]
+		- ![](<../Photos/Pasted image 20251006103922.png>)
 		- look up as is scores and should be scores??
 - #### Some examples
 	- Who is more likely to trust members of the other group?
-		- ![[Pasted image 20251006104033.png]]
+		- ![](<../Photos/Pasted image 20251006104033.png>)
 - #### Org Culture Activity: Case Study
 	- More on this in reading notes here is a basic scenario of it
-		- ![[Pasted image 20251006104207.png]]
+		- ![](<../Photos/Pasted image 20251006104207.png>)
 		- Examples of cultural clashes with Germans and Americans
-			- ![[Pasted image 20251006104403.png]]
+			- ![](<../Photos/Pasted image 20251006104403.png>)
 - In the example I have a picture in my notes - need to write these down
 
 
@@ -88,15 +88,15 @@
 - #### What were his key principles
 	- Study each task scientifically
 	- Select and train workers scientifically (no more rule of thumb)
-		- ![[Pasted image 20251006111318.png]]
+		- ![](<../Photos/Pasted image 20251006111318.png>)
 
 
 	- #### Example 1 - Look at reading for more depth
-		- ![[Pasted image 20251006111355.png]]
+		- ![](<../Photos/Pasted image 20251006111355.png>)
 		- Argued more easily that it was worker exploitation 
 			- The breaks were not really breaks these are the dangers of scientific management
 	- #### Example 2
-		- ![[Pasted image 20251006111605.png]]
+		- ![](<../Photos/Pasted image 20251006111605.png>)
 		- Here is another example of Scientific Management movement
 	- #### Example 3
 		- This was a time and motion study
@@ -112,21 +112,21 @@
 - #### After this followed Classical Theorists
 	- Henri Fayol: The Administrative (Classical) Approach
 	- #### What was his goal?
-		- ![[Pasted image 20251006112038.png]]
+		- ![](<../Photos/Pasted image 20251006112038.png>)
 		- There is 7 in the next slide which were amended by Gulick
-	- ![[Pasted image 20251006112132.png]]
+	- ![](<../Photos/Pasted image 20251006112132.png>)
 - #### Why does Fayol matters
 	- Shifted attention from the shop floor (taylor) to the broader management process
 	- Emphasized managerial skills that could be applied to all organisations
 	- Laid the foundations of modern management functions taught today
 - #### Max Weber and what he did
-	- ![[Pasted image 20251006112255.png]]
+	- ![](<../Photos/Pasted image 20251006112255.png>)
 	- DId not believe in owner managers and entrepreurns
 
 - #### From Bureaucracy to Human Relations
 	- How Management thinking Evolved
 		- #### What were the limitations
-			- ![[Pasted image 20251006112415.png]]
+			- ![](<../Photos/Pasted image 20251006112415.png>)
 - #### Elton Mayos Hawthorne studies
 	- In this period of management they wanted to move beyond structure so what else affects it?
 	- It tests whether good lighting improves performance
@@ -135,16 +135,16 @@
 	- Examples with teachers doing better practices if they are being watched
 
 #### The findings from it?
-- ![[Pasted image 20251006112724.png]]
+- ![](<../Photos/Pasted image 20251006112724.png>)
 
 #### Human relations and other important people
-- ![[Pasted image 20251006112803.png]]
+- ![](<../Photos/Pasted image 20251006112803.png>)
 - This was the human relations period of management this had a big impact on hospitals and sylums and the care of other people
 
 #### We move from Human relations to System theory
 
 - The timeline
-	- ![[Pasted image 20251006113009.png]]
+	- ![](<../Photos/Pasted image 20251006113009.png>)
 - #### What were the limitations that led to Systems theory
 	- Too much focus on harmony and beloging ignoring conflict power and structure
 		- Didnt know how to handle people who abused their power
@@ -152,11 +152,11 @@
 	- Didnt explain how organizaitions adapt to changes in technology markets environments
 
 #### Systems Theory
-- ![[Pasted image 20251006113239.png]]
+- ![](<../Photos/Pasted image 20251006113239.png>)
 - Example of closed systems could maybe be the government
 
 #### How it works
-- ![[Pasted image 20251006113345.png]]
+- ![](<../Photos/Pasted image 20251006113345.png>)
 - It works with a constant feedback loop. Its an iterative process
 
 #### Additional features of the theory
@@ -172,9 +172,9 @@
 	- But contingency theory asks how they should adapt
 - It was developed by scholars like Joan Woodward, Paul Lawrence and Jay Lorsch and Fred Fiedler
 - #### More on the Theory
-	- ![[Pasted image 20251006114015.png]]
+	- ![](<../Photos/Pasted image 20251006114015.png>)
 - #### Examples of what each of these people believed
-	- ![[Pasted image 20251006114102.png]]
+	- ![](<../Photos/Pasted image 20251006114102.png>)
 
 
 # Reading - The organizational Context
@@ -302,7 +302,7 @@
 			-   the pattern of basic assumptions that a given group has invented discovered or
 				developed and therefore taught to new members as the correct way to perceive think and feel in relation to problems.
 		- It is intagible and tangible
-			- ![[Pasted image 20251012130146.png]]
+			- ![](<../Photos/Pasted image 20251012130146.png>)
 	- #### Advantages of it
 		- They help integrate the organisation and make sure that all the members are on the same wavelength
 		- Help communication and give a sense of purpose
@@ -325,9 +325,9 @@
 			- Jobs are **loosely defined** and **rules are often informal**.
 			- Well-suited to a **fast-changing world**.
 	- #### Dimensions of organisational culture
-		- ![[Pasted image 20251012121238.png]]
+		- ![](<../Photos/Pasted image 20251012121238.png>)
 		- #### Strong and weak cultures
-			- ![[Pasted image 20251012121320.png]]
+			- ![](<../Photos/Pasted image 20251012121320.png>)
 			- What is groupthink
 				- The desire for harmony and agreement is so strong that it prevents people from thinking critically or challenging
 			- Quick discussion on strong and weak cultures
@@ -339,7 +339,7 @@
 	- The second dimension is Internal vs External Orientation
 		- - **External orientation** – organisation focuses on **competitors and the outside environment**.
 		- **Internal orientation** – organisation focuses on **unity, integration, and internal processes**.
-		- ![[Pasted image 20251012122427.png]]
+		- ![](<../Photos/Pasted image 20251012122427.png>)
 		- Clan Culture
 			- - **Focus:** Internal, integration
 			- **Flexibility:** High
@@ -448,7 +448,7 @@ a long time. Things do not need to be rushed and another opportunity is to be ex
 		- **Economically**: Countries trade more goods, services, and money across borders.
 		- **Culturally**: Ideas, music, food, and lifestyles spread around the world.
 		- **Technologically**: Communication, travel, and the internet make it easier to connect globally.
-	- ![[Pasted image 20251012141248.png]]
+	- ![](<../Photos/Pasted image 20251012141248.png>)
 - #### Reasons for and advantages of globalisation
 	- Different countries have different advantages that allow them to make things more cheaply and better than other countries and so it good for trade and things are cheaper
 	- #### At an organisational level
@@ -634,16 +634,16 @@ a long time. Things do not need to be rushed and another opportunity is to be ex
 #### Systems Theory
 - Types of organisational systems
 	- Closed system - it operates in isolation to its environment. Events occur as management plans them without too much interference from the outside environment. Assuming the outside environment is stable 
-	- ![[Pasted image 20251012160503.png]]
+	- ![](<../Photos/Pasted image 20251012160503.png>)
 	- Open systems - the defining characteristic is that it interacts with its environment via feedback loops
-		- ![[Pasted image 20251012160558.png]]
+		- ![](<../Photos/Pasted image 20251012160558.png>)
 		- With actual inputs and output
-		- ![[Pasted image 20251012160614.png]]
+		- ![](<../Photos/Pasted image 20251012160614.png>)
 		- #### A more complex system
-			- ![[Pasted image 20251012160821.png]]
+			- ![](<../Photos/Pasted image 20251012160821.png>)
 	- Open systems contain feedback loops
 		- This is where the output or result of a system affects future actions or decisions within that system
-		- ![[Pasted image 20251012161203.png]]
+		- ![](<../Photos/Pasted image 20251012161203.png>)
 		- Excessive feedback is dysfunctional because the level of noise that you get from every choice is so great that its intolerable 
 - #### Entropy
 	- is the tendency for a system to run down, decay and become chaotic unless it receives energy, regular inputs and maintenance.
@@ -668,7 +668,7 @@ a long time. Things do not need to be rushed and another opportunity is to be ex
 - **Purpose**: To see which **leadership styles worked best** for different types of groups.
 - **Outcome**: Groups were categorised into **eight types** based on these factors, and preferred leadership styles varied depending on the group’s relationships, task clarity, and leader power.
  **In short:** Fiedler’s study showed that **the effectiveness of a leadership style depends on group and task characteristics**, not just the leader’s personal traits
-	- ![[Pasted image 20251012162311.png]]
+	- ![](<../Photos/Pasted image 20251012162311.png>)
 
 ### Contingency Theory Woodward
 - - **Purpose**: To support the **contingency view of management** – that management practices should fit the type of organisation.
@@ -680,4 +680,4 @@ a long time. Things do not need to be rushed and another opportunity is to be ex
     - **Continuous process**: High complexity → managers supervise **fewer employees**.
     - **Mass production**: Low complexity → managers supervise **more employees**.
  Woodward showed that **management style and structure must match the type and complexity of production**, supporting the **contingency approach**.
-- Here it shows ![[Pasted image 20251012162640.png]]
+- Here it shows ![](<../Photos/Pasted image 20251012162640.png>)

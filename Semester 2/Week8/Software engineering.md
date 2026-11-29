@@ -1,4 +1,4 @@
-- ![[Pasted image 20260326202931.png]]
+- ![](<../Photos/Pasted image 20260326202931.png>)
 - #### Core rationale
 	- We look at the motivation for using external resources in software engineering and it centers on these key points
 		- - **Best Practice & Efficiency:** Reusing existing resources is considered a best practice because it avoids "reinventing the wheel."
@@ -17,7 +17,7 @@
 			- **Architectural Integration:** Determining how to fit these third-party resources into the existing **MVC (Model-View-Controller) architecture**.
 			    
 			- **Component Mapping:** Deciding where the external resources should reside within the three main components of the architecture.
-- ![[Pasted image 20260326203600.png]]
+- ![](<../Photos/Pasted image 20260326203600.png>)
 - Finding the right API is primarily a search problem. To navigate this, you must define precisely what functionality you are looking for. When faced with multiple providers or choices, you must evaluate  them based on specific criteria
 	- #### Documentation Criteria
 		- - **Availability:** Is there documentation provided at all?
@@ -36,8 +36,8 @@
 		    
 		- **Costs:** Exceeding quotas often results in additional fees. Many services offer a "free version" with a reduced number of resources.
 	- #### Evaluation Scenarios
-		- ![[Pasted image 20260326204041.png]]
-- ![[Pasted image 20260326204103.png]]
+		- ![](<../Photos/Pasted image 20260326204041.png>)
+- ![](<../Photos/Pasted image 20260326204103.png>)
 - #### Core requirement for this week
 	- We want to display the location of events on a map given the street name of the venue
 	- In the eventlite system venues are populated with street names and postcodes. To display these events, the system must perform two distinct technical steps
@@ -62,7 +62,7 @@
 			- External Call: Give this address to an external API service
 			- Coordinate Retrieval: Receive the longitude and latitude
 			- Rendering: Pass these coordinates to the map rendering system to display the markers
-- ![[Pasted image 20260326204728.png]]
+- ![](<../Photos/Pasted image 20260326204728.png>)
 - Here we show how the google maps API is presented as a big eco system where identifying the right functionality is a significant search problem
 - ##### Google maps API ecosystem
 	- Its divided into three primary cateogories each containing multiple specific APIs
@@ -73,7 +73,7 @@
 		- Web
 			- FOcused for rendering maps within the broweser
 			- **JavaScript API:** Specifically mentioned as the one used for the "view" in previous iterations of the course.
-- ![[Pasted image 20260326205127.png]]
+- ![](<../Photos/Pasted image 20260326205127.png>)
 - The Mapbox API is a simpler ecosystem with fewer choices compared to previous options and to meet the current requirements, two specific components have been identified
 - #### Key components
 	- Search (Geocoding API)
@@ -85,7 +85,7 @@
 		- **Role:** It provides the functionalities needed to render the map and display the information visually to the user.
 	- Since we identified these two specific parts the developer avoids the complexity of the navigation and routing features which are not required
 
-- ![[Pasted image 20260326205517.png]]
+- ![](<../Photos/Pasted image 20260326205517.png>)
 - Now we see how the Mapbox API is integrated into the MVS (Model-View-Controller) architecture in Spring boot
 - The journey is a bit like
 	- **External Library $\rightarrow$ Model $\rightarrow$ Controller $\rightarrow$ View.**
@@ -101,7 +101,7 @@
 		- The view is the final destination in the data journey
 			- Extraction -> The view extracts the longitude and latitiude directly from the events objects
 			- Interaction: It interfaces with the Mapbox JS library to render the visual map based on those coordinates
-- ![[Pasted image 20260326210436.png]]
+- ![](<../Photos/Pasted image 20260326210436.png>)
 - Programming By example is introduced as the art of transferring identified third-party code into your own codebase
 - #### Concept
 	- It is the practice of reusing existing code by identifying best practices and integrating them into your own project
@@ -109,9 +109,9 @@
 		- **Analogy and Templates:** It involves finding analogies between the example code and your specific problem, treating the example as a **template**.
 		- **Gap Analysis:** You must identify the "gaps" in the example code and add your own specific pieces of code to extend it so that it works for your system.
 	- #### Two polarized Strategies
-		- ![[Pasted image 20260326210803.png]]
+		- ![](<../Photos/Pasted image 20260326210803.png>)
 
-- ![[Pasted image 20260326210834.png]]
+- ![](<../Photos/Pasted image 20260326210834.png>)
 - Here is a snipper that acts as a template for retrieving cooridinates from an address. The goal is to identify which parts of this foreign code must be replaced with your own specific data
 - #### Key components
 	- By reading the template, we can identify two primary arguments that must be passed to the `MapboxGeocoding` object:
@@ -127,12 +127,12 @@
 	2. **Understanding the "Why":** Instead of understanding every single line, the goal is to have a **rough idea** of how it works.
 	    
 	3. **Gap Filling:** You must identify the "gaps" -> specifically where to pass your own system's variables (like the venue address) into the methods identified above.
-1. ![[Pasted image 20260326211248.png]]
+1. ![](<../Photos/Pasted image 20260326211248.png>)
 	1. Dont use this example but the same principle applies for the code we looked at above
 
 
 - #### Lab this week
-	- ![[Pasted image 20260326211406.png]]
+	- ![](<../Photos/Pasted image 20260326211406.png>)
 
 ## Not required to Test the API Functionality
 

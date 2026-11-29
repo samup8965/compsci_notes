@@ -1,13 +1,13 @@
 #### Video 1 - Introduction to Fault Tolerance
 - #### Into on what this is about
-	- ![[Pasted image 20260423100817.png]]
+	- ![](<../Photos/Pasted image 20260423100817.png>)
 	- The core problem is inevitable failures. In decentralized architectures failures are inevitable and unlike centralized systems, distributed systems must be designed with the assumption that components fail
 		- Our goal is to ensure high availability and reliability
 	- So we go over some categories of failures
 	- We introduce failure models which are formal descriptions of failure behaviours
 	- We go into how redundancy is a key technique for handling failures 
 - ### Basic Concepts
-	- ![[Pasted image 20260423100901.png]]
+	- ![](<../Photos/Pasted image 20260423100901.png>)
 	- We define the four core attributes of dependability in distributed systems and these provide a framework for evaluating how well a system handles faults
 	- #### Availability
 		- Availability is the property of a system being ready for immediate use
@@ -37,7 +37,7 @@
 		- **Impact on Availability:** Highly maintainable systems often have high availability because they can be fixed (sometimes automatically) very quickly.
 		    
 		- **Car Analogy:** How easy it is to change the oil, replace a tire, or find parts. A car requiring specialized tools and rare parts has low maintainability.
-- ![[Pasted image 20260423101636.png]]
+- ![](<../Photos/Pasted image 20260423101636.png>)
 - Now we describe the chain between faults errors and failures and we categorize the different types of faults encountered in distributed system
 - #### The relationship chain: Fault -> Error -> Failure
 	- Fault is the root cause of the problem like a buggy line of code a loose cable or bad weather
@@ -65,7 +65,7 @@
 			    
 			- **Example:** A burnt-out CPU chip, a software bug in the logic, or a physical disk head crash.
 
-- ![[Pasted image 20260423102631.png]]
+- ![](<../Photos/Pasted image 20260423102631.png>)
 - #### Crash Failure
 	- A server halts and becomes completely unresponsive
 		- **Key Characteristic:** The server works **perfectly correctly** right up until the moment it stops.
@@ -86,17 +86,17 @@
 	- The most complex and dangerous failure type
 		- **Behaviour:** The server produces arbitrary, unpredictable responses at any time.
 		- **The "Insidious" Nature:** A Byzantine server might provide a response that **looks correct** but is internally flawed or malicious.
-- ![[Pasted image 20260423103506.png]]
+- ![](<../Photos/Pasted image 20260423103506.png>)
 - In asynchronous model the system makes zero assumptions about time
 	- **Characteristics:** No assumptions on process execution speed or message delivery latency.
 	- Processes may appear unresponsive due to slow performance or message loss so its impossible to distinguish between a crashed process and one that is simply running slowly
-- ![[Pasted image 20260423103520.png]]
+- ![](<../Photos/Pasted image 20260423103520.png>)
 - A synchronous model assumes strict, predictable bounds on all operations
 	- **Characteristics:** Process speeds and message delivery times are known and guaranteed.
 	- **Failure Detection:** If a process does not respond within a specific timeout, you can conclude with **100% certainty** that it has crashed.
 	- Purely sync systems are theoretical and do not exist i the real world due to unpredictable network jitter
 	- - Tr**ain Station Analogy:** Every train follows an exact schedule. If the 3:00 PM train isn't there by 3:01 PM, you know for certain it has failed.
-- ![[Pasted image 20260423103421.png]]
+- ![](<../Photos/Pasted image 20260423103421.png>)
 - This is the realistic model for most distributed systems. It assumes the system is synchronous most of the time but allows for periods of asynchrony
 	- Behaves like a sync system most of the time 
 	- Occasionally operates in an async way due to network issues 
@@ -104,7 +104,7 @@
 		- A design challenge is that fault tolerance mechanisms must account for false crash detections -> cases where a process is labelled as "dead" but is actually just slow 
 		- **Train Station Analogy:** Trains usually follow the schedule, but bad weather or track obstacles occasionally cause delays. If a friend is late, you assume a delay, but you have to be prepared for the rare case that the train actually broke down.
 
-- ![[Pasted image 20260423104728.png]]
+- ![](<../Photos/Pasted image 20260423104728.png>)
 - Halting failures which occue when a process stops functioning entirely. These failures are classified not just by the fact that they stop, but by how detectable they are to the rest of the system this determines how a distributed system responds and how complex the fault-tolerance mechanism needs to be
 	- Fail-Stop
 		- **Behavior:** The process crashes and stops immediately.
@@ -129,7 +129,7 @@
 		- **Detectability:** **Extremely difficult.** There is no guarantee of detection or reliable behavior.
 		    
 		- **Relationship:** This is the most severe type of failure and is synonymous with the **Byzantine failure** mentioned earlier.
-- ![[Pasted image 20260423110006.png]]
+- ![](<../Photos/Pasted image 20260423110006.png>)
 - Failure masking is the process of hiding faults from the rest of the system so that services appear to continue without interruption. The primary mechanism for masking is redundancy, categorized into three distinct types
 	- #### Information Redundancy
 		- Involves adding extra bits to the data itself to protect its integrity during transmission or storage
@@ -150,11 +150,11 @@
 			    - **Software Level:** Running multiple instances of the same process or service (Process Replication). If one instance hangs or crashes, the others continue to process the workload.
 			- - **Lecturer's Analogy:** Having two professors for one course. If one gets sick, the other takes over, masking the "failure" from the students.
 - ## Process Resilience - Video 2
-	- ![[Pasted image 20260423111059.png]]
+	- ![](<../Photos/Pasted image 20260423111059.png>)
 	- We now look at structural and algorithmic approaches to achieving fault tolerance so we move from what failure to the how of architrctual resilience
 	- We will then look at all the concepts above
 
-	- ![[Pasted image 20260423111422.png]]
+	- ![](<../Photos/Pasted image 20260423111422.png>)
 	- One of the key properties of prcoess groups is that when an external process "P" sends a single message to the group, all members of that group receive it
 		- The redundancy factor here is that this ensures that if one member crashes, others still have the necessary information (the message) to carry out the required task
 	- Dynamic Nature of groups
@@ -170,7 +170,7 @@
 				- The individual identities so like Q1..Qn
 				- Where the members are phyiscially located in the network
 
-- ![[Pasted image 20260423112055.png]]
+- ![](<../Photos/Pasted image 20260423112055.png>)
 - We discuss two ways to organize members within a process group, detailing the trade offs between resilience and coordination efficiency
 - #### Flat groups
 	- In a flat organization, all processes are equal. There is no central authority or leader.
@@ -188,7 +188,7 @@
 	- Hierarchical groups are better for high-performance systems that can afford the complexity of a leader election system 
 
 
-- ![[Pasted image 20260423112904.png]]
+- ![](<../Photos/Pasted image 20260423112904.png>)
 - Now we talk about how distributed systems track which processes belong to which groups. There are two primary architectural patterns for membership management, each with advantages and disadvantages
 	- #### Centralised Group management
 		- In this model, a dedicated **Group Server** acts as the authoritative registry for all group-related activities.
@@ -203,7 +203,7 @@
 			- **Joining:** A process wishing to join sends a multicast message to all current members of the group.
 			- **Leaving:** A process leaves by multicasting a "goodbye" message to the group
 
-- ![[Pasted image 20260423113627.png]]
+- ![](<../Photos/Pasted image 20260423113627.png>)
 - While the distributed group model offers higher resilience by removing a single point of failure, there are some challenges the happen when you dont have central authority
 	- Fault detection
 		- Unlike a standard leave where a process sends goodbye a crash is silent
@@ -221,7 +221,7 @@
 				- **The Solution:** Systems often use a **Leader Election algorithm** to pick one specific process to lead the reconstruction, ensuring a single, consistent recovery path.
 		- #### TLDR
 			- Without a central server the surviving members must perform "dectective work" to identify crashes and use "consensus" to ensure everyone sees the same group membership at the same time
-- ![[Pasted image 20260423114842.png]]
+- ![](<../Photos/Pasted image 20260423114842.png>)
 - We look at the mathematical requirements for achieving failure masking so the ability of a process group to hide the fact that a component has failed from the rest of the system - so we look at the replication straetgies and how much we need to replicate
 	- #### Replication Strategies
 		- Tbh take a look in the the book about replication stratgeies struggling to see how they fit in all of this
@@ -253,7 +253,7 @@
 			- **The Limit:** Once the number of failed components exceeds $k$, the group has reached its **Failure Threshold**.
 			- **The Result:** The group can no longer be trusted. The results become unreliable, and the entity ceases to function as a "fault-tolerant" unit.
 
-- ![[Pasted image 20260423121002.png]]
+- ![](<../Photos/Pasted image 20260423121002.png>)
 - Now we address the core challenge of distributed consensus, ensuring that all healthy nodes in a group agree on the exact same sequence of actions, even when some nodes are crashing
 	- The goal
 		- For a process group to act as a single reliable entity, every **non-faulty** process must follow the **same order** of commands.
@@ -267,7 +267,7 @@
 			- **Step 2: Merge:** Each process collects all the lists it received from others and merges them into one large master list of "available commands."
 			- **Step 3: Select:** Each process uses a **Deterministic Selection Algorithm**. Because the algorithm is identical on every server and they are working from the same merged list, they will all pick the exact same command to execute next.
 	- Consensus is the glue that keeps replicas identical while simple sequencers work when everything is perfect. Flooding algorithms allow nodes to compare notes so share and merge and use pre set rules to agree on the next step even if some nodes have dropped out (This does not handle when nodes send incorrect stuff this is just when nodes stop working)
-- ![[Pasted image 20260423122117.png]]
+- ![](<../Photos/Pasted image 20260423122117.png>)
 - Here we see a situation where a process crashes in the middle of a communication round leaving the remaining nodes with inconsistent information
 - #### The scenario
 	- The diagram illustrates a group of four processes ($P_1$ through $P_4$) during **Round $r$**:
@@ -291,7 +291,7 @@
 - We use propagation so making sure that eventually a decision made by one is known by all
 - We also use redundancy -> rebroadcasts and retransmissions ensuring that messages get through even if links are flaky
 	- The big message of this diagram is that consensus requires patience. If a node crashes and creates an information gap, the remaining nodes must use the subsequent round to fill the gap by sharing decisions already made, ensuring the group never diverges
-- ![[Pasted image 20260423124449.png]]
+- ![](<../Photos/Pasted image 20260423124449.png>)
 - Paxos is the foundational algorithm for reaching consensus in non ideal systems. While previous models like "Fail-stop" are simple, Paxos is designed for the messy reality of networked environments
 - Fail-Stop -> This assumes processes are either 100% correct or they crash and stay dead
 - Fail-Noisy (More realistic) -> Processes might restart, behave erractically or have communication delays. In this model we can eventually detect a crash but there is much more uncertainty in the mean time
@@ -302,7 +302,7 @@
 			- Restart -> Go offline and then come back with a blank or outdated memory
 			- Behave Erratically -> Exhibit unpredictable timing or communication issues 
 	- But it is difficult and hard to understand 
-- ![[Pasted image 20260423125249.png]]
+- ![](<../Photos/Pasted image 20260423125249.png>)
 - The three roles in Paxos
 	- While a single physical server can play all three roles simultaneously, logically they are distinct
 		- Proposers: The "active" participants. They suggest values (commands) that they want the group to agree upon
@@ -311,14 +311,14 @@
 	- Two phase executution
 		- Unique numbering: A proposer picks a unique proposal number (n) and sends a prepare request to a majority of acceptors
 		- The promise: If an acceptor receives a request with a number n higher than any they have seen before, they promise never to accept any future proposals numbered lower than n why?
-			- ![[Pasted image 20260423130502.png]]
+			- ![](<../Photos/Pasted image 20260423130502.png>)
 			- So older delayed proposals are discarded in favour of the most recent one
 		- Phase 2 Accept phase
 			- The request -> If the proposer gets promises from a majority, it sends an accept request with the actual value it wants decided
 			- The majority -> If a majority of acceptors sign off on this (meaning they havent made a newer promise to a different proposer in the meantime) the value is officialy chosen
 		- #### Why is it hard
-			- ![[Pasted image 20260423130812.png]]
-- ![[Pasted image 20260423130905.png]]
+			- ![](<../Photos/Pasted image 20260423130812.png>)
+- ![](<../Photos/Pasted image 20260423130905.png>)
 - ##### Beyond Crash failures
 	- The lecturer emphasizes that protocols like standard **Paxos** are designed for **Crash Failures** (nodes stop working). In the real world, we must account for **Arbitrary Failures**, where a node continues to run but behaves unpredictably.
 
@@ -337,7 +337,7 @@
 			- **Examples:** Sending the wrong data, sending different values to different peers, or misbehaving against the protocol rules.
 			    
 			- **Impact:** This is much more dangerous than omission because it can lead to **incorrect decisions** that compromise the entire system's integrity.
-- ![[Pasted image 20260423150231.png]]
+- ![](<../Photos/Pasted image 20260423150231.png>)
 - We go through the most common scenarios for Arbitrary failures and the math bounds to survive them
 - We have two diagrams which show how system state diverges (so nodes no longer agree on truth)
 	- Case A
@@ -361,7 +361,7 @@
 	- **Raft:** Primarily built for **Crash failures** (like Paxos). While it is easier to understand and can be "adapted" to handle some arbitrary failures, it is inherently **less robust** against active malice than PBFT
 
 
-- ![[Pasted image 20260423150920.png]]
+- ![](<../Photos/Pasted image 20260423150920.png>)
 - We go through some of the difficulties in designing distributed systems that are resistant to Byzantine (Arbitrary) Failures. Because these systems cannot rely on nodes being honest, the logic must be significantly more defensive
 - ##### Detecting Malicious Behaviour
 	- The first challenge is simply knowing that a fault has occurred. In a crash-failure model, silence is the signal. In an arbitrary model, the signal is **Inconsistency**.
@@ -388,7 +388,7 @@
 	        
 	    - Multiple rounds of peer-to-peer voting to confirm a leader's message is consistent.
 
-- ![[Pasted image 20260423153858.png]]
+- ![](<../Photos/Pasted image 20260423153858.png>)
 - We outline now the formal requirements for Byzantine Agreement (BA), which is the consensus when you cant trust that every participant is telling the truth
 - #### System Setup and Assumptions
 	- We set up a primary backup model, but with a highly defensive set of network assumptions
@@ -417,7 +417,7 @@
 	- #### TLDR
 		- BA1 says we must all agree even if the boss is a liar
 		- BA2 says if the boss is honest we must agree with the boss
-- ![[Pasted image 20260423154913.png]]
+- ![](<../Photos/Pasted image 20260423154913.png>)
 - We show explicitly why 3K processes are not enough to handle k arbitrary Byzantine failures
 	- Scenario A The faulty primary P is malicious
 		- - **The Action:** $P$ tells Backup 1 ($B_1$) "**True**" and tells Backup 2 ($B_2$) "**False**."
@@ -440,7 +440,7 @@
 	- If we add a 4th node so 3k + 1 we have the tie breaker we need
 	- SO you dont just need a majority you need a super majority
 
-- ![[Pasted image 20260423155744.png]]
+- ![](<../Photos/Pasted image 20260423155744.png>)
 - Reliability is never free. The more resilient a system is, the slower it becomes
 	- **Message Overhead:** To reach consensus—especially in Byzantine models—processes must "gossip" extensively.
 	- Decision-making is throttled by the need to wait for a majority or super-majority of responses. EVery operation that takes one step in a centralized system now takes multiple rounds of network communication
@@ -451,7 +451,7 @@
 		- **Resource Demands:** Achieving high levels of $k$-fault tolerance (like $3k+1$ for Byzantine) requires massive amounts of hardware and bandwidth.
 		- **Impossible Scenarios:** In highly asynchronous or extremely large-scale systems, the sheer volume of message exchanges required for BFT can make it technically impossible to provide a responsive service.
 
-- ![[Pasted image 20260423160320.png]]
+- ![](<../Photos/Pasted image 20260423160320.png>)
 - #### Some key points on reaching Consensus
 	- We reinforce the 2k + 1 majority rule for crash failures, but adds a critical real-world nuance:
 		- Independence -> The math works because we assume faulty processes fail randomly and independently
@@ -469,7 +469,7 @@
 	- While consensus is "straightforward" in an ideal system in the real word wheres theres imperfect real world communication and process failures it makes it one of the most studided and difficult problems in distributed computing
 
 
-- ![[Pasted image 20260423161225.png]]
+- ![](<../Photos/Pasted image 20260423161225.png>)
 - Here we define a sort of possibility space for consensus and it explains that consensus is not always mathematically possible it depends entirely on the combination of your system timing and communication behaviour
 	- #### The four dimensions of a system
 		- **Processor Behaviour (Synchronous vs. Asynchronous):*
@@ -500,7 +500,7 @@
 		- To make async with unicast work we would need to add some layers
 			- TCP for ordering 
 			- Could use timeouts to pretend the system is sync although we could be wrong (False crash detection)
-- ![[Pasted image 20260423162517.png]]
+- ![](<../Photos/Pasted image 20260423162517.png>)
 - Consistency (Safety)
 	- Consistency guarantees that every read receives the most recent write or an error.
 	- **The Goal:** To the client, the distributed cluster should be indistinguishable from a single, perfectly reliable node.
@@ -522,7 +522,7 @@
 		- **Outcome:** The system is available but "inconsistent." Nodes on different sides of the partition may provide different answers.
 		- Use case Social media
 
-- ![[Pasted image 20260423163258.png]]
+- ![](<../Photos/Pasted image 20260423163258.png>)
 - Without a reliable way to tell if a node is dead or alive, all the consensus and replication protocols we discussed cannot function
 	- ## Active vs. Passive Detection
 
@@ -561,10 +561,10 @@
 		    - If the neighbours can talk to Q, P knows it's just a **network link failure** on its end. If nobody can talk to Q, it's confirmed as a **node crash**.
 
 - #### Reliable Client-Server Communication
-	- ![[Pasted image 20260423170009.png]]
+	- ![](<../Photos/Pasted image 20260423170009.png>)
 	- We look at point to point communication failures,RPC semantics, dseign tradeoffs so now we are looking at how processes physically talk to each other
 
-- ![[Pasted image 20260423170346.png]]
+- ![](<../Photos/Pasted image 20260423170346.png>)
 -  To transmit data from one point to another. We require a protocol that establishes communication between the two endpoints. 
 - This is provided by the transport Layer protocols, which are responsible for setting up and managing end to end communication. 
 	- TCP
@@ -576,7 +576,7 @@
 		- - - **Application Responsibility:** If the system needs reliability, the programmer must build that logic manually into the application itself, as the protocol won't help.
 	- TCP is a managed connection that fixes its own mistakes like packet loss whereas UDP is a raw connection that prioritzes speed over guaranteed delivery leaving error handling to the developer
 
-- ![[Pasted image 20260423171009.png]]
+- ![](<../Photos/Pasted image 20260423171009.png>)
 - TCP
 	- TCP uses a specific set of handshakes to ensure that both the client and server are perfectly in sync during and after data transfer
 		- Three way Handshake (setup)
@@ -588,7 +588,7 @@
 	- **Connectionless:** There is no "session." Each packet (datagram) is treated as an independent entity with no relationship to the one before or after it.
 	- **Manual Labor:** If your distributed system uses UDP but needs the data to arrive in order, you cannot rely on the protocol; you must write the code to handle sequence numbers and retransmissions yourself.
 
-- ![[Pasted image 20260423171611.png]]
+- ![](<../Photos/Pasted image 20260423171611.png>)
 - We discuss the two primary ways communication breaks down in distributed systems and how different protocols can handle them
 	- #### Omission Failures (lost data)
 		- - **How it works (The Timer Logic):** As shown in the slide's visual, a process **transmits** data and starts a clock. If the **timer expires** before an acknowledgement is received, the protocol assumes the message was lost and triggers a **retransmit**.
@@ -602,7 +602,7 @@
 		- **TCP's Role:** While TCP is "reliable," it cannot fix a dead server. If the connection breaks, TCP will eventually throw a **transmit exception** or error. This alerts the application that the "logical connection" is dead.
 		    
 		- **UDP's Role:** Because UDP is connectionless, it won't throw an exception. The application will simply stop receiving data and must figure out on its own (through its own timeouts) that the other side has crashed.
-- ![[Pasted image 20260423172135.png]]
+- ![](<../Photos/Pasted image 20260423172135.png>)
 - Remote Procedure Calls (RPC) are designed to make a call across the globe feel as simple as a call across your local CPU. However, while a local call usually only fails if the entire machine dies, RPC introduces "partial failure" modes where the network or one end of the connection fails while the other stays healthy.
 - SO here we go into the five specific failure classes that break that local illusion
 	- Unable to locate server
@@ -620,7 +620,7 @@
 	- Client Crashed After Sending Request
 		- The server completes the work and sends a reply, but the client is no longer alive to receive it. These are often referred to as **orphans**—computations that continue to run and consume resources for a "dead" requester.
 
-- ![[Pasted image 20260423174119.png]]
+- ![](<../Photos/Pasted image 20260423174119.png>)
 - Why cant the server be located
 	- This isnt always as simple as a "server crash" it can be caused by several factors
 		- **Discovery & Binding Issues:** The server might be physically down, or the network could be so unreliable that the location request fails.
@@ -635,7 +635,7 @@
 		- **The Exposure:** By forcing the programmer to write code that handles "Server Not Found" errors, the system **exposes the network**. This breaks the illusion of transparency and reminds the developer that the call is, in fact, remote.
 	- Even with advanced tools like replication the inability to locate a server cannot be fully hidden from an application 
 		- The need for error handling is the leak in the RPC abstraction that proves remote calls are different from local ones
-- ![[Pasted image 20260423174900.png]]
+- ![](<../Photos/Pasted image 20260423174900.png>)
 - #### Retransmission Mechanism
 	- The standard way to handle a lost request is conceptually simple but relies on a "guessing" game:
 
@@ -662,7 +662,7 @@
 			- **Example:** Transferring money between bank accounts. If a "Withdraw $50" request is executed twice, the balance is reduced by $100 instead of $50.
 	- TCP handles lost packets at the network layers but it does not solve the problem of duplicate execution at the application layer -> Designers must either ensure operations are idempotent or implement duplicate detection 
 
-- ![[Pasted image 20260423175504.png]]
+- ![](<../Photos/Pasted image 20260423175504.png>)
 - ## 1. The Uncertainty Problem
 
 When a client sends a request and never receives a reply, they are stuck between two indistinguishable scenarios:
@@ -702,7 +702,7 @@ To manage this uncertainty, designers choose a set of rules—known as execution
     
 - **The Reality:** The client doesn't know if the work was done once, ten times, or not at all. This is rarely used in critical systems but has the lowest overhead.
 
-![[Pasted image 20260423181347.png]]
+![](<../Photos/Pasted image 20260423181347.png>)
 This slide identifies why **Exactly-Once** semantics is the "Holy Grail" of distributed systems—it is what every developer wants, but is mathematically impossible to guarantee with 100% certainty in the presence of crashes.
 
 The difficulty stems from the fact that a client cannot "see" inside the server to know exactly when it died relative to when it performed the work.
@@ -716,7 +716,7 @@ The two diagrams at the top illustrate the two ways a server can "lie" to the cl
     
 - **Right Diagram (Execute before Reply):** The server does the work first, then tries to send the confirmation. If it crashes _after_ execution but _before_ the reply reaches the client, the client thinks the job failed and will likely **retry**, causing the work to happen twice.
 
-- ![[Pasted image 20260423181732.png]]
+- ![](<../Photos/Pasted image 20260423181732.png>)
 - ## 3. How We Solve This in Practice
 
 Since we cannot achieve **Exactly-Once** through pure communication logic, we use specific engineering techniques to _simulate_ it:
@@ -728,7 +728,7 @@ Since we cannot achieve **Exactly-Once** through pure communication logic, we us
 - **Distributed Transactions:** Using complex protocols to ensure that the work and the reply happen as a single, atomic unit—either both happen, or neither does.
 
 
-- ![[Pasted image 20260423181827.png]]
+- ![](<../Photos/Pasted image 20260423181827.png>)
 - ## 1. The Client's Uncertainty
 
 When a reply never arrives, the client is blind to the actual cause. From their perspective, the following three events are **indistinguishable**:
@@ -772,7 +772,7 @@ The major drawback of these solutions is that they require the server to **maint
 To handle lost replies, the server must become a **Stateful** entity. It can no longer just process a request and forget it; it must "remember" what it did just in case the network swallowed the confirmation.
 
 
-![[Pasted image 20260423182246.png]]
+![](<../Photos/Pasted image 20260423182246.png>)
 An orphan occurs when a client crashes after sending a request but before receiving the reply. The server continues to grind away on a task that no one is listening to anymore.
 ### Why Orphans are Dangerous:
 

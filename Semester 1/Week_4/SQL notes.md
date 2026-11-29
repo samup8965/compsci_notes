@@ -20,47 +20,47 @@ If you want to control the ascending or descending property so ORDER BY column n
 - The grouping lets you apply those aggregate functions per category rather than the whole table
 - So it will apply the aggregate function to each group
 - You can also add filters before grouping so a where statement before you group
-	- ![[Pasted image 20251027145155.png]]
+	- ![](<../Pasted image 20251027145155.png>)
 - After grouping you can do where you only show the results that meet a certain criteria
 - ### More depth in Group BY
 	- Suppose we have
-	- ![[Pasted image 20251028115242.png]]
+	- ![](<../Photos/Pasted image 20251028115242.png>)
 	- When we do group by what this will do is create piles of rows with that property
 	- So here
-	- ![[Pasted image 20251028115310.png]]
+	- ![](<../Photos/Pasted image 20251028115310.png>)
 	- We will make piles of rows with the same group in this case its department notice how they all have the same department
 	- Then it collapses each group into one row and calculates aggregates
-	- ![[Pasted image 20251028115410.png]]
+	- ![](<../Photos/Pasted image 20251028115410.png>)
 	- You cannot select indivdual row details like name because each group has multiple names
-- ![[Pasted image 20251027145230.png]]
+- ![](<../Pasted image 20251027145230.png>)
 - #### Example
 	- Show which customers have placed more than 2 orders, with a count of their orders sorted by count
-	- ![[Pasted image 20251027150020.png]]
+	- ![](<../Pasted image 20251027150020.png>)
 - #### Multiplying
 	- Take two columns like select unit_price * quantity AS revenue for example
-		- ![[Pasted image 20251027150855.png]]
+		- ![](<../Pasted image 20251027150855.png>)
 - #### Another aggregation example
 	- Show which product categories have an average price above 10 dollars with the average price sorted highest first
-		- ![[Pasted image 20251027151546.png]]
+		- ![](<../Pasted image 20251027151546.png>)
 - #### Joins
 	- List the attributes you want but also specify the table 
 	- Then from the table you are originally at
 	- The type of join you with the table
 	- On the two field that connect
-	- ![[Pasted image 20251027153249.png]]
-	- ![[Pasted image 20251027153928.png]]
+	- ![](<../Pasted image 20251027153249.png>)
+	- ![](<../Pasted image 20251027153928.png>)
 	- In this example here I could have done o.id and o.order_date  and then in the from section done FROM orders o
 	- Same for customers
-	- ![[Pasted image 20251027160026.png]]
+	- ![](<../Pasted image 20251027160026.png>)
 	- #### Example 12
-		- ![[Pasted image 20251027161815.png]]
+		- ![](<../Pasted image 20251027161815.png>)
 		- I use just first name to identify the customer
 		- Then I count the order_id 
 		- Then I do left join as I need all the customers even those who do not have an order hence customer is on the left and order on the right
-- ![[Pasted image 20251027162251.png]]
-	- ![[Pasted image 20251027164739.png]]
+- ![](<../Pasted image 20251027162251.png>)
+	- ![](<../Pasted image 20251027164739.png>)
 	- In group by I group multiple rows into one by merging the id and the name
-	- ![[Pasted image 20251027171546.png]]
+	- ![](<../Pasted image 20251027171546.png>)
 	- For question 14
 		- I need to get the employee first and last names the product name and order quantity
 		- The only way to link employee to connect is through employee -> order -> order_details
@@ -74,17 +74,17 @@ If you want to control the ascending or descending property so ORDER BY column n
 
 
 #### Subqueries Week 4 tasks
-- ![[Pasted image 20251029122931.png]]
+- ![](<../Photos/Pasted image 20251029122931.png>)
 
 ##### 15
-- ![[Pasted image 20251029124610.png]]
+- ![](<../Photos/Pasted image 20251029124610.png>)
 - Pretty self explanatory
 
 #### 16
 - My version 
-	- ![[Pasted image 20251029130252.png]]
+	- ![](<../Photos/Pasted image 20251029130252.png>)
 - ANother answer
-	- ![[Pasted image 20251029130329.png]]
+	- ![](<../Photos/Pasted image 20251029130329.png>)
 - #### Some differences to note
 	- In my version the subquery runs once and returns a list of all customer IDs
 	-  my subquery does not know or care about the outer query it just produces the list then mainquery checks is this id in that list
@@ -93,9 +93,9 @@ If you want to control the ascending or descending property so ORDER BY column n
 		- exisits is better because it stops as soon as it find one match  imagine if we had a list of millions
 
 #### 17
-- ![[Pasted image 20251029132900.png]]
+- ![](<../Photos/Pasted image 20251029132900.png>)
 - Attempt one the issue is I go line by line I dont calculate the total for the order
-- ![[Pasted image 20251029134001.png]]
+- ![](<../Photos/Pasted image 20251029134001.png>)
 - First of all you almost treat these subqueries as join in away because in the inner queries we reference different tables
 - First we just return the id and the date from the orders table
 - Then we calculate the sum so total order for each order id now we only return if
@@ -105,16 +105,16 @@ If you want to control the ascending or descending property so ORDER BY column n
 		- so we create this table using GROUP BY and return it to the select
 		- Note derived tables need there alias otherwise they do not work
 #### 18
-- ![[Pasted image 20251029141059.png]]
+- ![](<../Photos/Pasted image 20251029141059.png>)
 - Above I show an incorrect solution because i didnt read purchase 
 - This is one way to note originally I did 
-	- ![[Pasted image 20251029141434.png]]
+	- ![](<../Photos/Pasted image 20251029141434.png>)
 	- A subquery cannot return multiple columns I need to either use exists or in or some comparison I need conditions however conceptually the idea makes sense and if you look at the one above its almost similar
 	- Here is the real correct answer taking into accountthe purchase order route
-		- ![[Pasted image 20251029142556.png]]
+		- ![](<../Photos/Pasted image 20251029142556.png>)
 	- ### NOTE
 		- In the lab model answer he gives you
-			- ![[Pasted image 20251029142634.png]]
+			- ![](<../Photos/Pasted image 20251029142634.png>)
 			- These both give the same result 
 - #### 19
 	- I needed to reason about this one before actually doing it
@@ -129,7 +129,7 @@ If you want to control the ascending or descending property so ORDER BY column n
 	- The where clause in this statement confuses me we product_id = od.product_id what is the technical here as product_id is not reffering to a table
 
 - UNION example
-	- ![[Pasted image 20251029151740.png]]
+	- ![](<../Photos/Pasted image 20251029151740.png>)
 	- You’ll get all customers and employees in a single list, and `UNION` removes any **exact duplicates** across both (e.g., if the same person appears in both tables with identical info).
-	- ![[Pasted image 20251029152206.png]]
+	- ![](<../Photos/Pasted image 20251029152206.png>)
 	

@@ -14,21 +14,21 @@
 			- Apply logical rules and transformations on functions
 		- Just a gist because next week we go into it more
 	- #### C++ is not functional
-		- ![[Pasted image 20260208104252.png]]
+		- ![](<../Photos/Pasted image 20260208104252.png>)
 		- So here he says it can treat functions like data but it cannot reason about them
 		- C++ is not functional language but there are some features we go into
 	- #### Standard library Algorithms as an example
-		- ![[Pasted image 20260208104444.png]]
+		- ![](<../Photos/Pasted image 20260208104444.png>)
 		- C++ has functions that can take functions as input like the ones above 
 		- #### Bit more info on them
-			- ![[Pasted image 20260208104825.png]]
-		- ![[Pasted image 20260208104847.png]]
+			- ![](<../Photos/Pasted image 20260208104825.png>)
+		- ![](<../Photos/Pasted image 20260208104847.png>)
 			- These functions map to the functional programming name equivalent
 			- The functions rely on anonymous functions these are 
 				- Functions that re just meant to be inputs to other functions
 				- Not to be called by name because we are just passing them to another function
 		- #### Lambda Expressions
-			- ![[Pasted image 20260208105115.png]]
+			- ![](<../Photos/Pasted image 20260208105115.png>)
 			- The structure of a lambda is this
 				- [capture list] (parameters) -> return_type { body }
 				- He says he will explain capture list later
@@ -41,7 +41,7 @@
 			- Second is a lambda
 			- Third onwards is how we can simplify it so removing the return type as compiler can deduce it
 			- Argument types can be auto and this is a generic lambda which is a template 
-		- ![[Pasted image 20260208105745.png]]
+		- ![](<../Photos/Pasted image 20260208105745.png>)
 		- Lambdas are far more convenient for functional programming because
 			- **Easy to pass as arguments to functions**
 				- You **literally just pass the lambda as an argument** like any other variable
@@ -51,22 +51,22 @@
 				- You can **easily store them in some data structure**
 			- When we say first class citizens it means you can do with it everything you can do with regular data types - no workarounds
 		- #### More on capture list
-			- ![[Pasted image 20260208110107.png]]
+			- ![](<../Photos/Pasted image 20260208110107.png>)
 			- #### Without capture list
-				- ![[Pasted image 20260208110520.png]]
+				- ![](<../Photos/Pasted image 20260208110520.png>)
 					- The lambda does not know what threshold is
 			- The capture list contains variables from the local environment that are captured by the lambda so it goes hey you can also use this variable from the outside
 			- What does it do?
 				- It binds a name from the surrounding environment to a name inside the lambdas body without passing it as an argument so now it can go
-					- ![[Pasted image 20260208110623.png]]
+					- ![](<../Photos/Pasted image 20260208110623.png>)
 			- The threshold inside lambda gets its value from the threshold outside lambda
 			- Important note
 				- If we change the threshold to a different value the lambda will not change too because its captured its not a reference
 			- Closure
 				- The capability of packaging together some anonymous code with some local state more simply
-					- ![[Pasted image 20260208110911.png]]
+					- ![](<../Photos/Pasted image 20260208110911.png>)
 	- #### More on lambda capture
-		- ![[Pasted image 20260208110957.png]]
+		- ![](<../Photos/Pasted image 20260208110957.png>)
 		- Lambda captures are useful because standard library algorithms require lambdas with a specific number of arguments
 			- find if -> if we were to pass a function to find if
 				- It must be a unary operator so take one argument
@@ -74,19 +74,19 @@
 			- For sort and reduce its two
 			- So we cant add extra arguments hence we use the capture list to add those parameters
 	- #### Some syntax
-		- ![[Pasted image 20260208111712.png]]
-		- ![[Pasted image 20260208111841.png]]
+		- ![](<../Photos/Pasted image 20260208111712.png>)
+		- ![](<../Photos/Pasted image 20260208111841.png>)
 		- #### Few clarifications
 			- When I say everything this means all the variables from outside the lambda that you actually use inside the lambdas body not every variable that exists
 			- If its equals its by value 
 			- If its & its be reference
-	- ![[Pasted image 20260208113356.png]]
+	- ![](<../Photos/Pasted image 20260208113356.png>)
 - The third one requires you to know that member functions access class variables directly like a reference and so the closest equivalent is capture by reference
 - Without more context about whether `s` might change or needs to be independent, both `[s]` and `[&s]` could work, but `[&s]` is considered the "closest equivalent" to how member functions work. s could work if it was a global variable
 
 
 - ## Range Views
-	- ![[Pasted image 20260208113838.png]]
+	- ![](<../Photos/Pasted image 20260208113838.png>)
 	- Range views are another layer of abstraction - basically a handle through which we can access ranges
 	- Range views completely hide the implementation details of the encapsulated range inside a view there may be
 		- - A **container**
@@ -98,20 +98,20 @@
 		- Treat anything that has **range semantics** as if it was a proper range
 		- If its just a recipe the view will create that range if and when its needed
 			- This is called lazy evaluation and common in functional programming languages like Haskell
-		- ![[Pasted image 20260208114504.png]]
+		- ![](<../Photos/Pasted image 20260208114504.png>)
 		- #### Going deeper on these differences
-			- ![[Pasted image 20260208115305.png]]
-			- ![[Pasted image 20260208115353.png]]
+			- ![](<../Photos/Pasted image 20260208115305.png>)
+			- ![](<../Photos/Pasted image 20260208115353.png>)
 - #### Example
-	- ![[Pasted image 20260208114556.png]]
+	- ![](<../Photos/Pasted image 20260208114556.png>)
 	- In this we want to square all numbers in vector v and save to vector s
 	- Method 1 - traditional
-		- ![[Pasted image 20260208114828.png]]
+		- ![](<../Photos/Pasted image 20260208114828.png>)
 	- Method 2 Range View Algorithm
-		- ![[Pasted image 20260208115002.png]]
+		- ![](<../Photos/Pasted image 20260208115002.png>)
 	- The difference with the view is no actual squared values exist its just a recipe 
 - #### Scenario on why we use them and why?
-	- ![[Pasted image 20260208115605.png]]
+	- ![](<../Photos/Pasted image 20260208115605.png>)
 	- Suppose we need tto find the first 8 Mersenne Primes
 		- Calculate the Mersenne numbers
 		- Check if they are prime
@@ -129,7 +129,7 @@
 		- Then we resize so it only has 8
 		- This is verbose and a bit inefficient 
 	- #### Solution with Range View Algorithms
-		- ![[Pasted image 20260208120542.png]]
+		- ![](<../Photos/Pasted image 20260208120542.png>)
 		- First we create a view of all natural numbers we dont actually generate them its just a reciepe for creating all natural numbers
 			- In theory its infinite
 		- Then we transform the natural numbers view into a view of all mersenna numbers
@@ -137,15 +137,15 @@
 		- Then we filter for a new view of just the mersenne primes again still lazy
 		- Then we limit to just 8 numbers and at this point we still have done no calulcations
 		- The very last line is where the work happens
-			- ![[Pasted image 20260208121029.png]]
+			- ![](<../Photos/Pasted image 20260208121029.png>)
 		- This is better because we only compute as many Mersenne numbers as needed to find 8 primes we dont do all 63.
 	- ### Even better?
-		- ![[Pasted image 20260208121139.png]]
+		- ![](<../Photos/Pasted image 20260208121139.png>)
 		- Same thing but a bit more concise using the pipes
 	- #### Comparison
-		- ![[Pasted image 20260208121244.png]]
+		- ![](<../Photos/Pasted image 20260208121244.png>)
 		- He addresses stuff we already said above
-	- ![[Pasted image 20260208121424.png]]
+	- ![](<../Photos/Pasted image 20260208121424.png>)
 	- View based code its high level operations
 		- How they feed into each other
 		- The programmers intention
@@ -160,8 +160,8 @@
 		- When you do a=b it does a copy assignment which will take every single piece of data in b and duplicate it into a for big objects this is slow and wasteful
 		- This is what this video goes into
 	- #### New considered harmful and RAII - revision really
-		- ![[Pasted image 20260208122343.png]]
-		- ![[Pasted image 20260208122420.png]]
+		- ![](<../Photos/Pasted image 20260208122343.png>)
+		- ![](<../Photos/Pasted image 20260208122420.png>)
 		- As we know manual memory management like new/malloc requires manual cleanup
 			- You can forget to deallocate
 			- Deallocate to early (use after free)
@@ -177,7 +177,7 @@
 				- Creating and returning large objects
 				- Dynamic lifetime patterns that cannot be determined at compile time
 		- #### Returning large objects
-			- ![[Pasted image 20260208123235.png]]
+			- ![](<../Photos/Pasted image 20260208123235.png>)
 			- Say you write a function that loads a file into a vector and returns it
 			- The line at the bottom which is where we assign the return value
 				- C++ performs a copy
@@ -185,21 +185,21 @@
 				- For large vectors, this copy is expensive
 				- Which is why old code rarely returned large vectors
 				- Whats happening under the hood is 
-					- ![[Pasted image 20260208123517.png]]
+					- ![](<../Photos/Pasted image 20260208123517.png>)
 			- #### Workarounds
 				- #### Reference
-					- ![[Pasted image 20260208123604.png]]
+					- ![](<../Photos/Pasted image 20260208123604.png>)
 					- We could create a vector before the call and pass it by reference
 					- Function will fill the already made vector and return nothing
 					- Issue with this is it hides the functions intent
 				- #### Return a pointer
-					- ![[Pasted image 20260208123747.png]]
+					- ![](<../Photos/Pasted image 20260208123747.png>)
 					- Alloocate vector on heap inside the function
 					- initalise it 
 					- return the pointer after 
 					- Clearer intent but requires manual memory management
 			- #### Returning Large objects
-				- ![[Pasted image 20260208125012.png]]
+				- ![](<../Photos/Pasted image 20260208125012.png>)
 				- He mentions that there is no good reason to copy the return vector
 				- The return value is temporary, it gets deleted immediately after copying
 				- This data wont be used elsewhere so copying is wasteful
@@ -209,7 +209,7 @@
 					- When readFile exits, everything on its stack frame stops existing 
 					- After the assignment the return value does not exist anymore
 					- We cant fix this directly without completely redesigning the language
-				- ![[Pasted image 20260208125509.png]]
+				- ![](<../Photos/Pasted image 20260208125509.png>)
 				- Standard containers have most of their data on the heap, not stack
 				- The vectors actual structure has 3 variables 
 					- Data pointer
@@ -223,7 +223,7 @@
 						- Now the caller vector points to the same heap data - no copying needed
 						- We transfer ownership of the heap allocated data by simply copying the pointer rather than copying all the elements
 		- #### Move Semantics
-			- ![[Pasted image 20260208125959.png]]
+			- ![](<../Photos/Pasted image 20260208125959.png>)
 			- In move semantics we have normal references to objects &
 			- Then we have references to objects about to be deleted which are r value references &&
 			- #### R values
@@ -240,8 +240,8 @@
 						- Move it to the new object
 						- Avoid these copies
 		- #### Do we need to define them??
-			- ![[Pasted image 20260208130720.png]]
-			- ![[Pasted image 20260208130755.png]]
+			- ![](<../Photos/Pasted image 20260208130720.png>)
+			- ![](<../Photos/Pasted image 20260208130755.png>)
 			- **Most of the time, you don't need to write them:**
 				- The compiler provides a **default move constructor**
 				- It moves member variables **one-by-one** from old to new object
@@ -249,7 +249,7 @@
 			- #### When do we need to write custom moves
 				- Only if you are manually managing dynamic resources in your object 
 					- The rule of 5 is if you define or delete ANY of these five operations
-						- ![[Pasted image 20260208131037.png]]
+						- ![](<../Photos/Pasted image 20260208131037.png>)
 					- Then you need to define or delete ALL five
 			- What we actually need to know is that they exist and your classes will automatically use them when 
 				- Returning a value
@@ -257,16 +257,16 @@
 			-  Need to know when this will happen
 			- Dont need to understand full how
 	- ### Container move constructors
-		- ![[Pasted image 20260208131237.png]]
+		- ![](<../Photos/Pasted image 20260208131237.png>)
 		- Standard library has proper move constructors that do the right thing
 		- If you use dynamic memory through the standard library you dont need to worry about moving resources
 		- Example up top
-		- ![[Pasted image 20260208131606.png]]
+		- ![](<../Photos/Pasted image 20260208131606.png>)
 		- In the original example when you return a vector from a function it will be return as a r-value
 		- So the vector move constructor is called not the copy one
 		- This is almost as fast as returning a pointer but much safer and cleaner
 		- Unless you have a specific reason like data genuinely needs to be on the heap just return values directly
-		- ![[Pasted image 20260208132446.png]]
+		- ![](<../Photos/Pasted image 20260208132446.png>)
 		- The first one is a straightforward case of returning an r value so is correct as it returns v
 		- Option 3 is correct explictly calls move
 		- Option 2 is wrong becasue v is gloabl which means v[0] referes to an exisitng element and so v[0] is not going anywhere so we cant steal its data
@@ -275,12 +275,12 @@
 
 - ## Smart pointers
 	- The other case where we use new is objects with dynamic life time patterns so dynamic creation or destruction
-	- ![[Pasted image 20260208142001.png]]
+	- ![](<../Photos/Pasted image 20260208142001.png>)
 	- Code above highlighted shows that you need a pointer that can point to different types based on runtime conditions
 	- The pointer handles polymorphism such that
 		- ptr is statically Base* but dynamically can point to either type
 	- The challenge is what if you want to create the object based on the condition, not just point to existing ones
-	- ![[Pasted image 20260208142059.png]]
+	- ![](<../Photos/Pasted image 20260208142059.png>)
 	- Here we show different attempts
 		- Attempt 1 - Create both objects
 			- This does not work well - you are creating both objects even though you only need one
@@ -290,12 +290,12 @@
 			- Temporaries only exist for the duration of that expression, then they are immediately destroyed. Even if you could ptr would be a dangling pointer and point to deleted memory
 		- Attempt 3
 			- That is correct but dynamically chosen must be dynamically allocated so we cannot avoid new
-	- ![[Pasted image 20260208142141.png]]
+	- ![](<../Photos/Pasted image 20260208142141.png>)
 	- The least we can do is manage the new object using RAII
 	- So we need to associate the lifetime of dynamic resources with automatically managed objects by encapsulating dynamic resources in stack objects
 	- This is what smart pointer do
 - ### Smart pointers
-	- ![[Pasted image 20260208143222.png]]
+	- ![](<../Photos/Pasted image 20260208143222.png>)
 	- So these pointers can be used like normal pointers so using * and -> operators
 	- But they are full objects, not just addresses
 	- They have constructors and destructors that automatically manage the lifetime of the memory they own
@@ -309,7 +309,7 @@
 		- Weak pointers - no ownership
 			- Not really discussed
 - #### Idea of ownership in context of heap data
-	- ![[Pasted image 20260208143758.png]]
+	- ![](<../Photos/Pasted image 20260208143758.png>)
 	- Ownership means a pointer owns the data when there is a possibility that it could be the last pointer pointing to that data
 		- If an owning pointer becomes the last one pointing to the data
 		- And then it goes out of scope
@@ -318,7 +318,7 @@
 		- Hence
 			- Ownership = responsibility to clean up the data when you're done with it. An owning pointer must deallocate the memory when it's the last one using it.
 	- #### Exclusive ownership example
-		- ![[Pasted image 20260208144148.png]]
+		- ![](<../Photos/Pasted image 20260208144148.png>)
 		- In example 1 obj is the only pointer to the allocated object
 			- When obj goes out of scope -> delete the data
 		- In example 2 
@@ -331,11 +331,11 @@
 			- When `obj2` goes out of scope → **delete the data**
 			- Even though `obj1` is still alive, it **no longer owns** anything
 		- The keypoint is that ownership can transfer between pointers but there is always one owner responsible for cleanups
-	- ![[Pasted image 20260208144701.png]]
+	- ![](<../Photos/Pasted image 20260208144701.png>)
 		- Notes on this
-			- ![[Pasted image 20260208144900.png]]
+			- ![](<../Photos/Pasted image 20260208144900.png>)
 - #### Shared Ownership example
-	- ![[Pasted image 20260208145010.png]]
+	- ![](<../Photos/Pasted image 20260208145010.png>)
 	- Multiple owning pointers can point to the same data
 	- Need to delete only when all owners are gone
 	- Example 1
@@ -347,7 +347,7 @@
 	- Example 3
 		- Conditionally new owner in vector or remove ownership
 		- We delete only when all potential owners are unavailable
-	- ![[Pasted image 20260208145130.png]]
+	- ![](<../Photos/Pasted image 20260208145130.png>)
 	- Shared pointers use reference counting like python
 	- Tracks how many shared pointers point to the same location
 	- Destructor: Decrements count when pointer goes out of scope
@@ -356,17 +356,17 @@
 	- Slower than unique_ptr due to the reference counting overhead
 	- It decrements when yuo reassign pointer because you are replacing the pointers target not adding to it - was confused on this
 	- ### Make unique and Make shared
-		- ![[Pasted image 20260208150225.png]]
+		- ![](<../Photos/Pasted image 20260208150225.png>)
 		- We show how to create smart pointers here and they internally do the new for us and wrap it in an object
 	- #### Using smart pointers
-		- ![[Pasted image 20260208150627.png]]
+		- ![](<../Photos/Pasted image 20260208150627.png>)
 		- Can use * to dererfernce and -> to call methods on that object
 		- We can use get to retireve the raw pointer and the smart pointer still owns it
 		- Reset deletes current object and pointer becomes null
 		- release -> Smart pointer gives up ownership and returns raw pointer
 		- swap -> exchanges the contents of two smart pointers
 	- #### Smart vs Raw pointers
-		- ![[Pasted image 20260208150958.png]]
+		- ![](<../Photos/Pasted image 20260208150958.png>)
 		- Smart pointers -> when you need to manage ownersip (who is responsible for deleting)
 		- Raw pointers -> WHen you just need access no ownership transfer
 		- Example 1
@@ -378,15 +378,15 @@
 			- Extends the objects lifetime
 			- Need smart pointer - ownership is transferred
 		- How to call make unique and make shared
-			- ![[Pasted image 20260208151556.png]]
+			- ![](<../Photos/Pasted image 20260208151556.png>)
 - #### Modern C++ does not need new?
 	- Library code might still use new internally for performance
 	- You still need heap objects but smart pointers handle the memory management
 	- Basically the code we right we never really need new there are workarounds that are better
-		- ![[Pasted image 20260208152000.png]]
+		- ![](<../Photos/Pasted image 20260208152000.png>)
 
 - ## Compile-Time Evaluation
-	- ![[Pasted image 20260208173644.png]]
+	- ![](<../Photos/Pasted image 20260208173644.png>)
 	- For the top piece of code you get just 5 instructions + static array so 32 instructions
 		- Everything is calculated when you compile
 		- Super efficient
@@ -397,20 +397,20 @@
 	- His point is that compilers love constants because they can do the math ahead of time
 	- Generate much simpler code
 - Weak application of optimisation -01 optimization 
-	- ![[Pasted image 20260208174354.png]]
+	- ![](<../Photos/Pasted image 20260208174354.png>)
 	- When applied the first section get optimised and the compiler pre calculates everything and the entire code is just a single instruction
 	- Bottom code is shorter than before btu still lots of code
 	- His point is that with optimization constant expressions get completely eliminated but runtime still need to do some work
 - ### constexpr
 	- People used to do something called template metaprogramming to try and force this calculations at compile time but this was really bad instead we have constexpr
-	- ![[Pasted image 20260208174730.png]]
+	- ![](<../Photos/Pasted image 20260208174730.png>)
 	- Instead of making the compiler guess whats constant you tell it explictly
 	- Its a promise to a compiler that this can be calculated at compile time
-	- ![[Pasted image 20260208175014.png]]
+	- ![](<../Photos/Pasted image 20260208175014.png>)
 	- If we made the fibonacci function constexpr then the compiler will calculate
 	- it at compile time
 	- The assembly goes from hundreds of lines to much simpler code
-		- ![[Pasted image 20260208175336.png]]
+		- ![](<../Photos/Pasted image 20260208175336.png>)
 		- We can use std::array instead of vector.
 			- Vectors allocate memory on the heap at runtime which is more flexible but slower and has overhead for managing memeory dynamically
 			- An array is known at compile time and is allocated on the stack simpler and less overhead
@@ -418,7 +418,7 @@
 		- #### Where do you use them?
 			- Since they are compile time constants, you can use them anywhere you would normally need a literal
 			- The guideline is not to use macros when contxpr works instead
-		- ![[Pasted image 20260208175811.png]]
+		- ![](<../Photos/Pasted image 20260208175811.png>)
 		- There are restrictions on what constexpr but dont worry too much about them
 		- Basic rules are
 			- The types need to simple
@@ -428,12 +428,12 @@
 		- Dont overthink it mark it as contexpr and try to compile and if complains you know it cant be done
 
 - ## Modern C++
-	- ![[Pasted image 20260208180133.png]]
+	- ![](<../Photos/Pasted image 20260208180133.png>)
 	- Basically saying lots of new features as C++ has progressed
 	- Out of all this these are some we are likely to encounter
-		- ![[Pasted image 20260208180255.png]]
+		- ![](<../Photos/Pasted image 20260208180255.png>)
 	- ### Null is bad
-		- ![[Pasted image 20260208180426.png]]
+		- ![](<../Photos/Pasted image 20260208180426.png>)
 		- Null is not a real language feature
 		- The preprocessor just replaces null with 0 before compliation
 		- The compiler never sees the word NULL
@@ -445,19 +445,19 @@
 			- Now NULL means 1 instead of 0
 			- This will silently break any code using that header
 	- ### Nullptr
-		- ![[Pasted image 20260208180919.png]]
+		- ![](<../Photos/Pasted image 20260208180919.png>)
 		- nullptr is a real keyword not a macro
 			- Its part of the C++ language itself
 			- The compiler understands it directly
 		- Its a pointer type so type safe
 		- It cannot be redefined 
 	- ### Auto
-		- ![[Pasted image 20260208181116.png]]
-		- ![[Pasted image 20260208181227.png]]
+		- ![](<../Photos/Pasted image 20260208181116.png>)
+		- ![](<../Photos/Pasted image 20260208181227.png>)
 		- We use it to avoid writing long types for example
-			- ![[Pasted image 20260208181416.png]]
+			- ![](<../Photos/Pasted image 20260208181416.png>)
 		- We use it with generic lambdas again type stuff covered before
-			- ![[Pasted image 20260208181454.png]]
+			- ![](<../Photos/Pasted image 20260208181454.png>)
 		- Auto return types
 			- No need to write the return type when its obvious
 		- Named functions with auto parameters
@@ -468,13 +468,13 @@
 			- Compiler deduces the type of the template value
 		- Everything still has a type, C++ is still strongly typed auto just means compiler you figure it out
 	- #### decltype
-		- ![[Pasted image 20260208181808.png]]
+		- ![](<../Photos/Pasted image 20260208181808.png>)
 		- auto says -> compiler deduce the type from what I am assigning
 		- decltype -> use the exact same type as this other expression
-		- ![[Pasted image 20260208182302.png]]
-		- ![[Pasted image 20260208182337.png]]
+		- ![](<../Photos/Pasted image 20260208182302.png>)
+		- ![](<../Photos/Pasted image 20260208182337.png>)
 - #### if/switch/range-for initialisation
-	- ![[Pasted image 20260208182423.png]]
+	- ![](<../Photos/Pasted image 20260208182423.png>)
 	- Often times you will need to create a variable just to check it in a condition like the one on the far left
 	- on the far left
 		- We have two separate statements that are logically one thing
@@ -488,28 +488,28 @@
 		- c only exists within the if block
 	- This works for switch statements and for statements its a small feature but makes code neater and fixes potential performance and scope issues
 - ### Returning multiple values
-	- ![[Pasted image 20260208183046.png]]
+	- ![](<../Photos/Pasted image 20260208183046.png>)
 	- C/C++ functions can only return one value directly. When you need multiple return values, the old approach is
 	- The picture above which is not clear and theres no convention where values go in which
 	- You cant tell from the prootype what the function actually does
 	- #### C++ kinda containers
-		- ![[Pasted image 20260208183450.png]]
-		- ![[Pasted image 20260208183553.png]]
+		- ![](<../Photos/Pasted image 20260208183450.png>)
+		- ![](<../Photos/Pasted image 20260208183553.png>)
 		- They are like anonymous structs so quick composite types without defining a full strut
 		- a pair holds 2 elements
 		- A tuple holds 3+
 		- Compiler can auto detect them but you can be explicit with std::make_pair if you want
 	- #### Structured binding
-		- ![[Pasted image 20260208183859.png]]
+		- ![](<../Photos/Pasted image 20260208183859.png>)
 		- Eventhough you can return a pair accessing values is clunky
-			- ![[Pasted image 20260208184011.png]]
+			- ![](<../Photos/Pasted image 20260208184011.png>)
 			- With structured bindings we can do
-				- ![[Pasted image 20260208184433.png]]
+				- ![](<../Photos/Pasted image 20260208184433.png>)
 			- Compiler automatically decomposes the pair
 			- first element goes into ret1
 			- Second element goes into ret2
 - #### Smaller and Clearer language
-	- ![[Pasted image 20260208192010.png]]
+	- ![](<../Photos/Pasted image 20260208192010.png>)
 - - **Old C++** was already huge and complicated
 - **C++11 and later** added tons of new features
 - **Backward compatibility** - almost nothing was removed
@@ -537,11 +537,11 @@ The **C++ Core Guidelines** exist to tell you:
 - How to write modern, safe, clean C++ without needing to master the entire language
 
 #### Not discussed before
-- ![[Pasted image 20260208192237.png]]
+- ![](<../Photos/Pasted image 20260208192237.png>)
 - ### Some guidelines
-	- ![[Pasted image 20260208192432.png]]
-	- ![[Pasted image 20260208192454.png]]
-	- ![[Pasted image 20260208192543.png]]
+	- ![](<../Photos/Pasted image 20260208192432.png>)
+	- ![](<../Photos/Pasted image 20260208192454.png>)
+	- ![](<../Photos/Pasted image 20260208192543.png>)
 - #### Guidelines and the exam
 	- Dont need to memorise them
 	- Using them
@@ -550,7 +550,7 @@ The **C++ Core Guidelines** exist to tell you:
 		- Learn how to write better code
 		- Apply that knowledge going forward
 - #### Guidelines enforcement
-	- ![[Pasted image 20260208192757.png]]
+	- ![](<../Photos/Pasted image 20260208192757.png>)
 	- Guidelines are optional you can ignore them and the compiler will not complain
 	- Some guidelines cannot even be checked automatically
 	- Tools available
@@ -558,12 +558,12 @@ The **C++ Core Guidelines** exist to tell you:
 		- **CppCoreCheck** (Microsoft) - another checking tool
 		- IDEs integrate these or have their own checks
 	- #### Clang-Tidy
-		- ![[Pasted image 20260208193051.png]]
+		- ![](<../Photos/Pasted image 20260208193051.png>)
 		- Example of it being used
 		- There are other checks apart from cppcoreguidelines
-		- ![[Pasted image 20260208193205.png]]
+		- ![](<../Photos/Pasted image 20260208193205.png>)
 	- Style guides
-		- ![[Pasted image 20260208193238.png]]
+		- ![](<../Photos/Pasted image 20260208193238.png>)
 		- - Additional rules for clearer/safer code
 		- **NOT universally accepted** because:
 		    - Some are domain-specific
@@ -574,9 +574,9 @@ The **C++ Core Guidelines** exist to tell you:
 			- BUT **consistency** is crucial
 			- Everyone using the **same style** makes code cleaner and easier to maintain
 - C++ good practices follow on from C too
-	- ![[Pasted image 20260208193511.png]]
+	- ![](<../Photos/Pasted image 20260208193511.png>)
 
 
 - ## Lecture stuff
-	- ![[Pasted image 20260413162604.png]]
-	- ![[Pasted image 20260413163603.png]]
+	- ![](<../Photos/Pasted image 20260413162604.png>)
+	- ![](<../Photos/Pasted image 20260413163603.png>)

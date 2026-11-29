@@ -1,4 +1,4 @@
-- ![[Pasted image 20251028125904.png]]
+- ![](<../Photos/Pasted image 20251028125904.png>)
 - This is a runtime error and has nothing to do with segmentation it is just a legacy error message 
 - This means when you are trying to read and write somewhere you are not supposed to
 - More specifically trying to read and write some virtual address that is not mapped to physical memory
@@ -13,7 +13,7 @@
 		- Types of errors are out of bound array accesses and bad pointer dereference - mistakes in pointer arithmetic
 		-
 		- Failure to initialise stack/heap-allocated variable before read access
-			- ![[Pasted image 20251028131325.png]]
+			- ![](<../Photos/Pasted image 20251028131325.png>)
 			- When you declare a variable without initialising it the memory location contains whatever garbage was there before
 
 
@@ -41,30 +41,30 @@
 - It contains sensitive data: a password
 - An attacker has access to the binary only and aims to figure out the password but no source code
 - Original code
-	- ![[Pasted image 20251028132438.png]]
+	- ![](<../Photos/Pasted image 20251028132438.png>)
 	- SO this will just print the welcome message and then tell you to print the password
 	- If you print the correct password you get success message otherwise you dont
 	- Suppose someone wanted to update the welcome message to only have 11 characters but then forgot to update the loop
-		- ![[Pasted image 20251028132745.png]]
+		- ![](<../Photos/Pasted image 20251028132745.png>)
 		- so the loop still iterates 27 times over an array of 11 characters and the compiler will say nothing
-		- ![[Pasted image 20251028132850.png]]
+		- ![](<../Photos/Pasted image 20251028132850.png>)
 		- Because global variables belong to the same segment of memory which is the data segment so not stakc or heap
 		- The loop is going to leak the value of the password
-		- ![[Pasted image 20251028133100.png]]
+		- ![](<../Photos/Pasted image 20251028133100.png>)
 		- This is a data leak to stdout
 - #### Example 2: Sensitive Data tampering
-	- ![[Pasted image 20251028133152.png]]
+	- ![](<../Photos/Pasted image 20251028133152.png>)
 	- Takes one command line argument which is the password
 	- It then copies it to user_input
 	- It then compares the length of the password with the user input
 	- It prints success or failure based on this
 	- So what if I pass a string that is bigger than the size of user_input so bigger than 32 bytes
-		- ![[Pasted image 20251028133608.png]]
+		- ![](<../Photos/Pasted image 20251028133608.png>)
 		- What happens is that string copy will start overwriting the password since they are close to each other in memory
 		- I could potentially overwrite the whole thing
-		- ![[Pasted image 20251028133736.png]]
+		- ![](<../Photos/Pasted image 20251028133736.png>)
 		- I could do this in such a way so that when the length is compared we get login success as given here
-		- ![[Pasted image 20251028133809.png]]
+		- ![](<../Photos/Pasted image 20251028133809.png>)
 
 #### Example 3 Stack smashing
 - Classic control flow hijacking attack
@@ -77,13 +77,13 @@
 		- This is the address in the programs code that the CPU will jump to one the function returns
 		- #### Idea of stack smashing
 			- The idea is to overwrite the return address of a function f with the address of code the attacker wishes to execute (e.g the successful branch of a password check) when f returns rather to jumping to f's caller it jumps to the target code
-		- ![[Pasted image 20251028134800.png]]
+		- ![](<../Photos/Pasted image 20251028134800.png>)
 		- When we get to line g we create a new stack frame for g  and the stack grows in a downward fashion
 		- But before we add this we need to add the return address of g so when g returns where should the CPU go? and this is the address of the instruction right after g
-		- ![[Pasted image 20251028135134.png]]
+		- ![](<../Photos/Pasted image 20251028135134.png>)
 		- Then when we return from g we can remove the stack frame and pop the return address then jump back
-		- ![[Pasted image 20251028135310.png]]
-		- ![[Pasted image 20251028140122.png]]
+		- ![](<../Photos/Pasted image 20251028135310.png>)
+		- ![](<../Photos/Pasted image 20251028140122.png>)
 		- Again we have the global password storage 
 		- Go into the function
 		- We go into main and check if we have one command line argument being the password
@@ -94,18 +94,18 @@
 			- We do not check the size of the input of the password so we have a similar overflow vunerability
 			- This is specifically not checked at strcpy
 		- #### Lets look at the stack
-			- ![[Pasted image 20251028141027.png]]
+			- ![](<../Photos/Pasted image 20251028141027.png>)
 			- The local buffer which we can overflow which is located somewhere in the stackframe of preprocess
-			- ![[Pasted image 20251028141134.png]]
+			- ![](<../Photos/Pasted image 20251028141134.png>)
 			- Firstly although the stack frame grows down the buffer grows up so if we overflow data flows up towards the higher memory addresses and eventually we can overwrite the return address stored above it
-			- ![[Pasted image 20251028141502.png]]
+			- ![](<../Photos/Pasted image 20251028141502.png>)
 			- If we can create a payload so that the return address can be overwritten by the address we want it to jump to so that it does not return into main but whatever happens to be there which would the security critical function
 			- So the difficulty really is what to put in the payload and the distance between the local buffer and the return address
 			- he then goes through an example of it 
-				- ![[Pasted image 20251028141945.png]]
+				- ![](<../Photos/Pasted image 20251028141945.png>)
 
 #### Use-After-Free
-- ![[Pasted image 20251028142729.png]]
+- ![](<../Photos/Pasted image 20251028142729.png>)
 - We have a struct with two doubles and a function pointer
 - We have some helper functions
 - So in main we allocate some memory for a struct
@@ -125,10 +125,10 @@
 	- Always set pointers to null after freeing them and never dereference a freed pointer
 - #### Some pictures to visualise
 	- We have originally 
-		- ![[Pasted image 20251028143426.png]]
-		- ![[Pasted image 20251028143506.png]]
+		- ![](<../Photos/Pasted image 20251028143426.png>)
+		- ![](<../Photos/Pasted image 20251028143506.png>)
 		- Now its free and ready to be reused
-		- ![[Pasted image 20251028143555.png]]
+		- ![](<../Photos/Pasted image 20251028143555.png>)
 		- malloc will possibly assign the same location so if we can
 
 
@@ -136,10 +136,10 @@
 - Because of its proximity with the hardware and performance
 - C is heavily used in OS kernels
 - We discuss two key OS operations system call and context switch and how they are implemented
-- ![[Pasted image 20251028172414.png]]
+- ![](<../Photos/Pasted image 20251028172414.png>)
 
 - #### System calls in a nutshell
-	- ![[Pasted image 20251028172514.png]]
+	- ![](<../Photos/Pasted image 20251028172514.png>)
 	- When a user space task is executing on the processor the CPU state of this task consists in the values present in the processor registers
 	- There are general purpose registers for computations 
 	- But also special purpose ones such as stack and instruction pointers
@@ -149,32 +149,32 @@
 	- #### What happens when a system call happens?
 		- So when say syscall is called the CPU switches to supervisor mode or known as kernel mode giving it permission to execute every operation supported by the CPU
 		- CPU jumps to a predefined system call handler in kernel so switches to kernel stack
-			- ![[Pasted image 20251028173124.png]]
+			- ![](<../Photos/Pasted image 20251028173124.png>)
 		- First we save application state by pushing all registers on the kernel stack
 		- Then the kernel determines which system call is invoked looking at %rax and starts processing it.
 		- When the system call has been processed the kernel restores the task state by popping all the registers
 		- Then user space execution resumes at the next instruction
-			- ![[Pasted image 20251028173444.png]]
+			- ![](<../Photos/Pasted image 20251028173444.png>)
 - #### Context switches in a Nutshell
 	- We have a single core CPU with a task running on the CPU called task A
 	- Task B is sleeping so not schedules
 	- Each task has its code and data so its stack in memory
 	- We also have the kernel stack for each stack A and B
-	- ![[Pasted image 20251028173620.png]]
+	- ![](<../Photos/Pasted image 20251028173620.png>)
 	- Context switches are done by the kernel so lets sya at some point theres a trap to the kernel by system call or interrupt
 	- Lets just say after the interrupt we decide to run Task B
 	- #### Process
 		- First we save the state of the task getting scheduled out of the CPU
 		- Do this by pushing all of its registers values on its kernel stack so the kernel execution of task A is stored which is different
-		- ![[Pasted image 20251028174041.png]]
+		- ![](<../Photos/Pasted image 20251028174041.png>)
 		- Next the state of task B is restored from its own kernel stack where it was previosuly saved the last time it was scheduled out
-		- ![[Pasted image 20251028174201.png]]
+		- ![](<../Photos/Pasted image 20251028174201.png>)
 		- Then the execution of B can resume in kernel mode first
 		- Then the kernel returns to user space and B resumes
 - #### System call and Context switch implementation in a real OS
 	- We are going to study the code path in the kernel when an application calls the sleep function. This will invoke the nanosleep system call to ask the kernel to put the calling program to sleep which will force a context switch on the CPU to schedule in another task to ready to run
 	- #### Scenario
-		- ![[Pasted image 20251028175356.png]]
+		- ![](<../Photos/Pasted image 20251028175356.png>)
 		- The kernel defines the system call entry point as the label [`entry_SYSCALL_64`](https://elixir.free-electrons.com/linux/v6.10.3/source/arch/x86/entry/entry_64.S#L87) in an assembly file.
 		- Save the user stack pointer in scratch space
 		- Switch the stack pointer register rsp to a kernal stack
@@ -188,9 +188,9 @@
 	- Also in rdi the stack pointer which again is apointer to the task user state pt_regs that was just pushed mentioned above is written in rdi
 	- And the system call identifier is usually set in rax we take the lower 32 bits aliased as eax and these are moved to rsi 
 	- A summary of the two bullets shown in the picture
-		- ![[Pasted image 20251029082529.png]]
+		- ![](<../Photos/Pasted image 20251029082529.png>)
 	- Once this is set up the system call entry point can jump to the C code by calling the do_syscall_64 function
-		- ![[Pasted image 20251029082734.png]]
+		- ![](<../Photos/Pasted image 20251029082734.png>)
 - #### Mixing C and assembky
 	- When yuo write assembly you can use an assembler to turn it into an object file 
 	- You write C you can use the compiler to turn into an onject file
@@ -199,9 +199,9 @@
 
 - #### Back to the program
 	- as we mentioned before do_syscall_64 takes the register state and system call identifier as parameters
-	- ![[Pasted image 20251029083110.png]]
+	- ![](<../Photos/Pasted image 20251029083110.png>)
 	- This function itself calls x64_sys_call which looks like
-		- ![[Pasted image 20251029083140.png]]
+		- ![](<../Photos/Pasted image 20251029083140.png>)
 	- What this is basically is the kernels switchboard it looks up the system call number and runs the right kernel function for it
 	- #### Implementation of nanosleep
 		- So the switch table will be directed to sys_nanosleep which calls hrtimer_nanosleep which then calls do_nansleep and this will contain the core logic of the sleep operation
@@ -213,9 +213,9 @@
 		- When a user explicitly blocks so like with nanosleep
 		- Upon return from interrupt or system call
 	- This function reecives a struct of type task_struct which is just the current task into a variable called prev
-	- ![[Pasted image 20251029085105.png]]
+	- ![](<../Photos/Pasted image 20251029085105.png>)
 	- The cpu here identifies the core executing code and rq is it runqueue so the list of tasks ready to run
-	- ![[Pasted image 20251029085158.png]]
+	- ![](<../Photos/Pasted image 20251029085158.png>)
 	- Now the scheduler gets the task struct of next task that should run on this core
 	- #### Note 
 		- Now from now on the current task on the CPU that will scheduled out will be referred to as prev and the task to be scheduled as next
@@ -234,14 +234,14 @@
 		- pointers to previous and next tasks
 		- some flags
 	- Then it checks what type of task we are switching to
-	- ![[Pasted image 20251029090644.png]]
+	- ![](<../Photos/Pasted image 20251029090644.png>)
 	- Tasks can be either user space programs or kernel threads
 	- Now note that switching to a kernel thread this is when `next->mm` is `0` does not require a page table switch as they already use the kernels memory
 	- User programs do have their own memory map  so we do need to switch
 		-  [`switch_mm_irqs_off`] - does some stuff which bascially changes the register holding the root of the page table held in %cr3
 - #### Now switching Stack pointer and General Purpose registers
-	- ![[Pasted image 20251029091240.png]]
-	- ![[Pasted image 20251029091728.png]]
+	- ![](<../Photos/Pasted image 20251029091240.png>)
+	- ![](<../Photos/Pasted image 20251029091728.png>)
 	
 	
 	First we save the current tasks CPU state so we can come back later
@@ -253,7 +253,7 @@
 - Switches from kernel stack to user stack
 - sysretq changes the CPU mode from kernel to user
 - B runs like normal and we are done
-- ![[Pasted image 20251029121112.png]]
+- ![](<../Photos/Pasted image 20251029121112.png>)
 - The first one is simply wrong 
 - The third one is what happens during a context switch but its not the mechanism use to save context
 
@@ -270,15 +270,15 @@
 	- We can use sizeof() to know the size
 	- Unsigned integers wont overflow but wrap around and overflowing signed leads to undefined behaviour
 	- Compiler has some functions that help
-		- ![[Pasted image 20251029093941.png]]
+		- ![](<../Photos/Pasted image 20251029093941.png>)
 		- Places the result of a and b in pointer res and returns true if overflow 
 	- ### Some unsafe libs functions
-		- ![[Pasted image 20251029094245.png]]
+		- ![](<../Photos/Pasted image 20251029094245.png>)
 			- Quick note on strlen although on its own it is not unsafe it may return larger sizes than the string if that string is not properly terminated
 - #### Libc: String Manipulation Functions
 	- Use n versions that make you indicate a maximum number of characters to process
 	- Not perfect as strncopy wont add a termination character "/0" at the end of a buffer
-	- ![[Pasted image 20251029094855.png]]
+	- ![](<../Photos/Pasted image 20251029094855.png>)
 	- #### What is the issue?
 		- strncopy will only add a terminator if the number of characters copied is less than the limit
 		- Here we copy exactly the limit so the terminator is not added
@@ -293,13 +293,13 @@
 		- If it fails it returns null but the original memory is still valid
 		- What is the danger
 			- If you overwrite your only pointer directly like
-			- ![[Pasted image 20251029095722.png]]
+			- ![](<../Photos/Pasted image 20251029095722.png>)
 			- Then realloc fails you will lose your only reference to the original block. And you cannot free it anymore
-			- ![[Pasted image 20251029120819.png]]
+			- ![](<../Photos/Pasted image 20251029120819.png>)
 			- So this wrong for the same reason the fact we have no other pointer pointing to it makes it incorrect we need some sort of temp
 	- #### Another thing about malloc
 		- Lets say you allocate some memory with malloc
-		- ![[Pasted image 20251029095941.png]]
+		- ![](<../Photos/Pasted image 20251029095941.png>)
 		- This gives you space for 5 integers but the contents themselves are undefined at this point 
 		- If you were to print them you will see random numbers because malloc does not clear was originally in them 
 		- If you were to then use that data and send it somewhere you mist accidentally leak private information
@@ -323,9 +323,9 @@
 	- #### Where are they implemented?
 		- Implemented at the level of the compiler so as a start enable the degrees of compiler warnings increasing from -Wall -> -Wextra -> -pedantic
 - #### An example Clang Static Analyser
-	- ![[Pasted image 20251029101123.png]]
+	- ![](<../Photos/Pasted image 20251029101123.png>)
 	- The errors are pointed out in the code with 2 overflows and and use after free error if we use the clang static analyser we get
-		- ![[Pasted image 20251029101240.png]]
+		- ![](<../Photos/Pasted image 20251029101240.png>)
 		- It can detect the use after free but not the others and for that we use dynamic
 - #### Dynamic analysis
 	- Again trying to detect errors while running the program
@@ -334,7 +334,7 @@
 	- A popular type is called compiler based instrumentation and these are called sanitisers most widespread is ASan this will detect a whole range of memory errors that would not be caught at compile or runtime without it
 	- UBSan which detects things like integer overflows, invalaid casts 
 	- run like
-		- ![[Pasted image 20251029101633.png]]
+		- ![](<../Photos/Pasted image 20251029101633.png>)
 - #### Valgrind
 	- There are other types
 	- We touched on this when we used it to report memory leaks well it can also detect memory errors but sanitisers also detect memory leaks Valgrind is quite redundant
@@ -348,7 +348,7 @@
 		- Fuzzing consists in blasting a trust boundary with malformed inputs with the hope to trigger bugs
 		- A trust bound is a place where data comes from outside your program like user input, files network messages or APIs
 	- #### Example
-		- ![[Pasted image 20251029102322.png]]
+		- ![](<../Photos/Pasted image 20251029102322.png>)
 		- So like here we open a file and read it to a buffer however it reads 512 bytes into a 32 byte buffer
 		- By fuzzing we inject many different types of files and hope that we trigger a bug
 
@@ -396,12 +396,12 @@
 - #### Stack Canaries
 	- So if you look at the lecture on where we overwrite return addresses on the stack this is a technique that we use that aims to protect the return address on the stack
 	- The idea is that we place a magic value called the canary before the return address in a callee's stack frame and to compare the value to a ground truth upon return
-	- ![[Pasted image 20251029105659.png]]
+	- ![](<../Photos/Pasted image 20251029105659.png>)
 	- So for example at build time the compiler generates code to push the canary on the stack upon certain function calls here its 0x1234
-	- ![[Pasted image 20251029105746.png]]
+	- ![](<../Photos/Pasted image 20251029105746.png>)
 	- When the callee returns the canarys value is checked to make sure it is still 0x1234
 	- The key idea is that when we exploit overflows we want to rewrite the return address but in the process we also overwrite the canary
-	- ![[Pasted image 20251029105847.png]]
+	- ![](<../Photos/Pasted image 20251029105847.png>)
 	- Hence the check of an overwritten canary value would fail which would detect the attack and stop the program
 	- By default it only protects some functions if we use 
 		- **`-fstack-protector-strong`:** Protects more functions
@@ -415,7 +415,7 @@
 
 ### Other Common Hardening Techniques
 - #### Stripping Binaries
-	- ![[Pasted image 20251029110533.png]]
+	- ![](<../Photos/Pasted image 20251029110533.png>)
 	- What this does is it removes symbols and debug information from your compiled binary
 	- What are symbols?
 		- These are like human readable names that help you understand the program
@@ -453,7 +453,7 @@
 		- The risk is it may break some programs and cause false positives
 - #### Checksec
 	- You can have a binary check for the presence or absence of all the hardening techniques we covered using the checksec tool 
-		- ![[Pasted image 20251029111857.png]]
+		- ![](<../Photos/Pasted image 20251029111857.png>)
 
 ### Control Flow Integrity
 - The problem that CFI solves is that attackers hijack control flow to make the program execute unintended code paths
@@ -472,16 +472,16 @@
 	- #### Backwards Edge CFI
 		- This is related to protecting the return address on the stack and it is achieved for CFI with what is called a shadow stack it uses a simliar concept to the canary thing
 		- We start of with this 
-			- ![[Pasted image 20251029113736.png]]
+			- ![](<../Photos/Pasted image 20251029113736.png>)
 		- When f1 calls f2 it pushes the return address on the stack normally but also a copy
-			- ![[Pasted image 20251029113837.png]]
+			- ![](<../Photos/Pasted image 20251029113837.png>)
 			- Repeat again
 
-				- ![[Pasted image 20251029113850.png]]
+				- ![](<../Photos/Pasted image 20251029113850.png>)
 				- Then when we check if there was an overflow they would be different f3 returns in f2 and we get another check
-				- ![[Pasted image 20251029113954.png]]
+				- ![](<../Photos/Pasted image 20251029113954.png>)
 				- Then f2 returns in f1
-					- ![[Pasted image 20251029114047.png]]
+					- ![](<../Photos/Pasted image 20251029114047.png>)
 				- If they match all good but if there was an overflow then there would be an issue
 			- It is clear that the shadow stack need to be placed by the compiler at a location in memory that is very hard for an attacker to read or write
 	- All of these methods need a low performance overhead.

@@ -39,10 +39,10 @@ $$\mathbf{A} = \begin{bmatrix} 1.2 & 4 & -0.4 \\ 3 & 0 & 1 \end{bmatrix}$$
 		- The **transpose** is formed by "flipping" the rows and columns.
 	- #### Sum operation
 		- To add two matrices they must be the same size and you just add corresponding positions
-			- ![[Pasted image 20260308152341.png]]
+			- ![](<../Photos/Pasted image 20260308152341.png>)
 	- #### Multiplication
 		- Scalar multiplication just multiplying everything by the same thing
-			- ![[Pasted image 20260308152525.png]]
+			- ![](<../Photos/Pasted image 20260308152525.png>)
 		- Matrix multiplication
 			- **Rule of Dimensions**: To multiply $\mathbf{X}$ and $\mathbf{Y}$, the **number of columns** in $\mathbf{X}$ must match the **number of rows** in $\mathbf{Y}$.
 			- If $\mathbf{X}$ is $m \times n$ and $\mathbf{Y}$ is $n \times p$, the resulting matrix will be $m \times p$.
@@ -80,7 +80,7 @@ $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad \mathbf{B} = 
 		- **Inverse ($\mathbf{X}^{-1}$):** The inverse is a unique matrix that, when multiplied by the original, gives you the Identity matrix: $\mathbf{XX}^{-1} = \mathbf{X}^{-1}\mathbf{X} = \mathbf{I}$.
 		- Not all square matrices have an inverse. If one doesn't exist, we call the matrix **singular** or **non-invertible**.
 	- #### Inner dot product
-		- ![[Pasted image 20260308153941.png]]
+		- ![](<../Photos/Pasted image 20260308153941.png>)
 		- We have explored this already
 	- #### Norms: Measuring length
 		- In ML, we often need to know how big a vector or matrix is. We use norms for this
@@ -118,7 +118,7 @@ $$\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad \mathbf{B} = 
 	- The top-left entry of the gradient is the partial derivative with respect to the top-left entry of the weights ($\frac{\partial f}{\partial x_{11}}$).
 	- The bottom-right entry of the gradient is the partial derivative with respect to the bottom-right weights ($\frac{\partial f}{\partial x_{mn}}$).
 	- #### How do we calculate it
-		- ![[Pasted image 20260308160230.png]]
+		- ![](<../Photos/Pasted image 20260308160230.png>)
 	- #### Example
 		- ### 1. The Setup
 
@@ -128,7 +128,7 @@ $$\mathbf{X} = \begin{bmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{bmatrix}$
 			- And our function $f(\mathbf{X})$ is:
 
 $$f(\mathbf{X}) = x_{11}^2 + x_{12}^2 + x_{21}^2 + x_{22}^2$$
-			- ![[Pasted image 20260308160420.png]]
+			- ![](<../Photos/Pasted image 20260308160420.png>)
 			- $$\nabla_{\mathbf{X}} f = \begin{bmatrix} 2x_{11} & 2x_{12} \\ 2x_{21} & 2x_{22} \end{bmatrix}$$
 - #### Linear and Quadratic functions
 	- #### Linear
@@ -138,7 +138,7 @@ $$f(\mathbf{X}) = x_{11}^2 + x_{12}^2 + x_{21}^2 + x_{22}^2$$
 
 $$\nabla_{\mathbf{x}} f(\mathbf{x}) = \mathbf{w} \text{}$$
 
-			- ![[Pasted image 20260308160848.png]]
+			- ![](<../Photos/Pasted image 20260308160848.png>)
 	- #### Quadratic
 		- In matrix terms a quadratic function is written as
 			- $$f(\mathbf{x}) = \mathbf{x}^T\mathbf{A}\mathbf{x} = \sum_{i=1}^n \sum_{j=1}^n a_{ij}x_ix_j \text{}$$
@@ -156,4 +156,4 @@ $$\nabla_{\mathbf{x}} f(\mathbf{x}) = \mathbf{w} \text{}$$
 						- $$\mathbf{A} = \begin{bmatrix} 5 & 0 \\ 0 & 8 \end{bmatrix}$$
 					- The slide says the gradient is $\nabla_{\mathbf{x}} f(\mathbf{x}) = \mathbf{A}^T\mathbf{x} + \mathbf{A}\mathbf{x}$. Because our matrix $\mathbf{A}$ is **symmetric** (it looks the same if you flip it), we use the shortcut: **$2\mathbf{Ax}$**.
 					- $$\text{Gradient} = 2 \times \begin{bmatrix} 5 & 0 \\ 0 & 8 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
-					- ![[Pasted image 20260308162449.png]]
+					- ![](<../Photos/Pasted image 20260308162449.png>)

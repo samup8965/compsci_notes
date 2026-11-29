@@ -1,17 +1,17 @@
 #### Lecture
 - This week we cover machine learning models, the basics before we can train a model on certain tasks using data
 - To build a what? To make the predictions
-	- ![[Pasted image 20260227084712.png]]
+	- ![](<../Photos/Pasted image 20260227084712.png>)
 - We introduce some general approaches of constructing classification and regression models
 - #### We have built one before
-	- ![[Pasted image 20260227085129.png]]
+	- ![](<../Photos/Pasted image 20260227085129.png>)
 	- The machine learning workflow here is that we do a manual version of building a model into four distinct steps
 		- The task: We want to perform regression as we want to predict a continuous value here it is force
 		- Data Collection: Measuring the weight (force) and the displacement (Distance/X) multiple times to create a dataset of (x,y) coords
 		- Model selection (Hypothesis): We decided the linear model is best fit because the data points look like they form a straight line
 		- Optiomization - Finding the best parameter in this case the slope k by minimising the distance between the line and the actual points.
 	- We want to find a systematic way to choose a model class and optimize parameters to minimize error
-- ![[Pasted image 20260227085921.png]]
+- ![](<../Photos/Pasted image 20260227085921.png>)
 - This formally breaks down what he already said so
 	- Data(X): Referred to as a collection of experience E. In the spring example this was the set of measured force and distance values
 	- Model(f): Called the prediction function or target function. It is a function $f(\theta, x)$ that provides answers or solutions to a specific Task T
@@ -22,10 +22,10 @@
 	- In the physics example we used simple observation or empirical calculation in CS we do this mathematically through programming
 	- the notation $f(\theta, x)$ is often simplified to just $f(x)$ for brevity.
 - #### Classification: Discriminant Function
-	- ![[Pasted image 20260227090457.png]]
+	- ![](<../Photos/Pasted image 20260227090457.png>)
 	- The discriminant function is a mapping function that an input and assigns it directly to a class
 	- If the task is identifying pets, the function $f$ takes an image as input and outputs a discrete label, such as "dog" or "cat".
-- ![[Pasted image 20260227090948.png]]
+- ![](<../Photos/Pasted image 20260227090948.png>)
 - For binary classification the discriminant function can be broken down into two steps
 	- Step 1
 		- **Construct a real-valued function $f(x)$.** This function takes your input and spits out a continuous number.
@@ -38,14 +38,14 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 			Often, **$t = 0$** is used
 			- The threshold $t$ is considered a **hyper-parameter**, meaning you can adjust it based on your specific task.
 
-- ![[Pasted image 20260227095004.png]]
+- ![](<../Photos/Pasted image 20260227095004.png>)
 - Here we use a birds eye view to look at the geometry of these decisions
 	- **Level Set:** The set of all input variables where $f(\mathbf{x}) = t$.
 	- **Contour Lines:** In 2D space, this level set forms a curve or contour line.
 	- **Analogy:** Think of this as **sea level**. The contour line is the shore; everything above sea level (positive) is Class B, and everything below (negative) is Class A.
 		- the level set $f(x_1, x_2) = 0$
 - #### Classification by Probabilistic Inference
-	- ![[Pasted image 20260227095433.png]]
+	- ![](<../Photos/Pasted image 20260227095433.png>)
 	- Now this another approach to classification which is probabilistc inference so when dealing with more than two classes or quanitfying something uncertain
 		- Instead of a simple "yes/no" threshold, this approach calculates the **posterior class probability**denoted as $p(\text{class } k | x)$.
 			- **Definition of "Post":** The lecturer explains "post" means "after". It is the probability of a class **after** you have observed the evidence (the input $x$, like an image).
@@ -54,7 +54,7 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 				    
 				- **$\text{argmax}$** is the specific class ($k$) that provides that highest value.
 		- Dependency and Bayes theorem - covered in intro to AI if you want to recap
-	- ![[Pasted image 20260227100318.png]]
+	- ![](<../Photos/Pasted image 20260227100318.png>)
 	- Approach one
 		- **Discriminant Function:** Maps input directly to a class using thresholding.
 		- Linear classifiers with a fixed threshold.
@@ -73,12 +73,12 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 		    
 		- **Normalizing Factor ($p(x)$):** Ensuring the probabilities sum to 1; the lecturer notes this is essentially the image itself, which acts as a constant
 - #### Non-probabilistic Regression
-	- ![[Pasted image 20260227101122.png]]
+	- ![](<../Photos/Pasted image 20260227101122.png>)
 	- **Definition:** You find a mapping function that directly maps an input ($x$) to an output value ($\hat{y}$).
 	- So similar to approach 1 for classification we use a direct fixed calculation
 	- We dont deal with likelihoods or any probabilities
 - #### Regression by Probabilistic Inference
-	- ![[Pasted image 20260227101411.png]]
+	- ![](<../Photos/Pasted image 20260227101411.png>)
 	- Instead of a single predicted value you estimate the output using the **conditional mean**: $\hat{y} = E_f[f|x]$.
 	- **Approach II**: Involves directly modeling the posterior probability $p(f|x)$.
 	- **Approach III**: Uses **Bayes' Theorem** to compute the posterior by constructing the **likelihood** $p(x|f)$ and the **prior** $p(f)$.
@@ -87,13 +87,13 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 		- **Likelihood**: The probability of the data occurring given a specific model.
 		    
 		- **Posterior**: The updated belief about the model after seeing the data.
-	- ![[Pasted image 20260524094245.png]]  
+	- ![](<../Photos/Pasted image 20260524094245.png>)  
 - #### Regression using these approaches
-	- ![[Pasted image 20260227101953.png]]
+	- ![](<../Photos/Pasted image 20260227101953.png>)
 	- This is using approach one we have a single point and we calculate using the function like the spring example
 	- Its a point estimate so based on this input the answer is this number
 	- #### Approach 2,3
-		- ![[Pasted image 20260227102058.png]]
+		- ![](<../Photos/Pasted image 20260227102058.png>)
 		- When we switch to a probabilistic approach the process becomes fancy because you arent just looking for one number you are looking for a distribution of the prediction
 			- Distribution over mean
 				- Instead of a single point you compute a range of possible values with an associated probability each
@@ -101,13 +101,13 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 					- The most important quantity is the mean estimation or conditional mean. The weighted average of that distribution representing the best bet prediction
 				- Uncertainity
 					- A wider distribution means the model is less certain about its prediction whereas a narrow distribution means its confident
-		- ![[Pasted image 20260227102132.png]]
+		- ![](<../Photos/Pasted image 20260227102132.png>)
 		- Agian the black x is the conditional mean which is the mean estimation and is the most important quantity
 		- We repeat the process
-		- ![[Pasted image 20260227102912.png]]
-	- ![[Pasted image 20260227102948.png]]
+		- ![](<../Photos/Pasted image 20260227102912.png>)
+	- ![](<../Photos/Pasted image 20260227102948.png>)
 - ## Part 2
-	- ![[Pasted image 20260227104159.png]]
+	- ![](<../Photos/Pasted image 20260227104159.png>)
 	- We start with linear models to illustrate the core differences between determinstic and probabilistic approaches
 		- We see this through two primary tasks
 			- **Linear Model for Classification**:
@@ -115,10 +115,10 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 				    
 				- **Probabilistic**: This uses **logistic regression** to estimate the likelihood of a class membership.
 			- This is used to further clarify the distinction between non-probabilistic and probabilistic methodologies.
-	- ![[Pasted image 20260227104626.png]]
+	- ![](<../Photos/Pasted image 20260227104626.png>)
 	- Just going over the same bit
 - #### Functions and Notations
-	- ![[Pasted image 20260227104753.png]]
+	- ![](<../Photos/Pasted image 20260227104753.png>)
 	- Single output function
 		- This is common for tasks like standard regression (Predicting a single housing price)
 		- **Structure**: There is exactly **one output variable** ($\hat{y}$), but there can be **multiple input variables** ($x_1, x_2, \dots, x_d$).
@@ -128,13 +128,13 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 		- This is often used for complex tasks like multi-class classification.
 		- **Structure**: You have **multiple output variables** ($\hat{y}_1, \hat{y}_2, \dots, \hat{y}_c$) and **multiple input variables** ($d$ total).
 - #### Functions and Notations
-	- ![[Pasted image 20260227105244.png]]
+	- ![](<../Photos/Pasted image 20260227105244.png>)
 	- We organise multiple varaibles into vectors
 		- **Input Vector ($\mathbf{x}$)**: Instead of listing every individual feature $x_1, x_2, \dots, x_d$ (like every pixel in a face image), they are stored in a single vector $\mathbf{x}$. This represents a data point in a $D$-dimensional space.
 		- - **Output Vector ($\mathbf{y}$)**: For multi-output functions, output variables $y_1, y_2, \dots, y_c$ are similarly grouped into a vector $\mathbf{y}$.
 		- **Notation Style**: In these equations, bold lowercase fonts (e.g., **x** or **y**) represent vectors, whereas standard fonts typically represent individual scalar numbers.
 - #### Example 
-	- ![[Pasted image 20260227105621.png]]
+	- ![](<../Photos/Pasted image 20260227105621.png>)
 	- Here we a construct a parametric model like
 		- When building a model like the spring example ($F = kx$), the "slope" $k$ is represented by the **parameters ($\mathbf{w}$)**.
 		- **Model Parameters ($\theta$ or $\mathbf{w}$):** These variables control the model's behaviour and are the values you want to "learn" during training
@@ -142,7 +142,7 @@ $$\hat{y} = \begin{cases} \text{class A,} & f(x) \geq t \\ \text{class B,} & f(x
 $$f(\mathbf{x}) = w_0 + w_1x_2 + w_2x_2 + \dots + w_dx_d$$
 		- **Simplified Notation:** By storing features in a vector $\mathbf{x}$, the function is written compactly as $f(\mathbf{x})$
 - ### Linear model Single ouput
-	- ![[Pasted image 20260227110012.png]]
+	- ![](<../Photos/Pasted image 20260227110012.png>)
 	- In a single output linear model the predicted output is calculated as a weighted sum (linear combination) of the input variables
 	- #### Components of linear model
 		- **Weights ($w_1, w_2, \dots, w_d$)**: These represent the "slope" or coefficients for each input variable. Training the model involves finding the optimal settings for these weights, which are stored in a vector $\mathbf{w} = [w_0, w_1, \dots, w_d]$.
@@ -160,7 +160,7 @@ $$f(\mathbf{x}) = w_0 + w_1x_2 + w_2x_2 + \dots + w_dx_d$$
 							$$\mathbf{w}^T \tilde{\mathbf{x}} = [w_0, w_1] \begin{bmatrix} 1 \\ x \end{bmatrix} = (w_0 \times 1) + (w_1 \times x)$$
 
 #### Store the Data by Vectors/Matrices
-- ![[Pasted image 20260227111544.png]]
+- ![](<../Photos/Pasted image 20260227111544.png>)
 - To handle many samples at once we stack individual vectors into matrices
 	- **Feature Vector ($\mathbf{x}$):** A single list of features for one specific sample.
 	- **Feature Matrix ($\mathbf{X}$):** You take $N$ samples and stack them **row by row**. This creates a "data matrix" where each row is a different person or object and each column is a different feature.
@@ -178,7 +178,7 @@ $$f(\mathbf{x}) = w_0 + w_1x_2 + w_2x_2 + \dots + w_dx_d$$
 		- #### Example
 			- **Example (Force = kx):** If you measured $4$ points ($N=4$), your matrix $\tilde{\mathbf{X}}$ would have $4$ rows. Each row would be $[1, \text{distance}]$. When you multiply this by your vector $\mathbf{w} = [w_0, w_1]$, the computer calculates all $4$ force predictions in one single step.
 - ## Linear Model: Multi-output
-	- ![[Pasted image 20260227112644.png]]
+	- ![](<../Photos/Pasted image 20260227112644.png>)
 	- When dealing with multiple outputs the complexity increases because you are no longer predicting a single value but a set of them
 	- #### From Vector to Matrix
 		- The single output vector $\mathbf{y}$ used for $N$ samples expands into an **output matrix $\mathbf{Y}$**.
@@ -223,7 +223,7 @@ $$f(\mathbf{x}) = w_0 + w_1x_2 + w_2x_2 + \dots + w_dx_d$$
 				1. In our example we had n as 1 but if n was 2 we would have 2x2 matrix
 			2. **$\hat{\mathbf{Y}} = \tilde{\mathbf{X}}\mathbf{W}$** creates an **$N \times 2$ output matrix**, giving you both predictions for every house in your dataset instantly.
 - #### His example of multi output
-	- ![[Pasted image 20260227114354.png]]
+	- ![](<../Photos/Pasted image 20260227114354.png>)
 	- Building the Prediction Matrix ($\mathbf{\hat{Y}}$)
 		- **Rows ($1 \dots N$):** Each row represents a different **sample** (e.g., a different house).
 		- **Columns ($1 \dots c$):** Each column represents a different **output variable** or class (e.g., predicted price, predicted time on market).
@@ -267,7 +267,7 @@ Then each column of the weights matrix is a linear model so for house 1 the weig
 
 
 - ## Linear Model for classification
-	- ![[Pasted image 20260227120041.png]]
+	- ![](<../Photos/Pasted image 20260227120041.png>)
 	- In binary classification so we have only two possible classes we use a single output linear model to create a discriminant function
 		- **The Model:** We calculate $f = w_0 + w_1x_1 + w_2x_2 + \dots$
 		- **Thresholding ($t=0$):** We check if that result is positive or negative.
@@ -312,7 +312,7 @@ Then each column of the weights matrix is a linear model so for house 1 the weig
 				    
 				- **Banana:** $+10 \geq 0 \rightarrow$ **Yes** (+1)
 - ### Separating Hyperplane
-	- ![[Pasted image 20260227121404.png]]
+	- ![](<../Photos/Pasted image 20260227121404.png>)
 	- A hyperplane is the decision boundary created by your linear model. Mathmatically it is what you get when you set your linear function to zero ($f(\mathbf{x}) = 0$)
 	- **In 2D Space ($w_1x_1 + w_2x_2 + w_0 = 0$):** The hyperplane is just a **straight line**. This line "cuts" the 2D plane into two halves.
 	- **In 3D Space ($w_1x_1 + w_2x_2 + w_3x_3 + w_0 = 0$):** The hyperplane is a **flat plane**. Think of it like a sheet of paper slicing through a cube.
@@ -320,19 +320,19 @@ Then each column of the weights matrix is a linear model so for house 1 the weig
 		- **Class 1 (+1):** If you plug your data into the function and the result is $\geq 0$, the point is on the "positive" side of the line.
 		    
 		- **Class 2 (-1):** If the result is $< 0$, the point is on the "negative" side.
-	- ![[Pasted image 20260227122911.png]]
+	- ![](<../Photos/Pasted image 20260227122911.png>)
 	- The direction of hyperplane
 		- The weight vector w is crucial because it defines the direction of the hyperplane
 		- Mathematically, this vector is **normal** (perpendicular) to the hyperplane itself.
 		- Essentially, $\mathbf{w}$ points toward the "positive" side of the boundary
-	- ![[Pasted image 20260227123319.png]]
+	- ![](<../Photos/Pasted image 20260227123319.png>)
 	- in 3d its a cut
 	- The direction w points to is the positive side always
 - #### Example 1
-	- ![[Pasted image 20260227123412.png]]
+	- ![](<../Photos/Pasted image 20260227123412.png>)
 	- **The Black Line:** This is exactly where $f = 3 + 5x_1 - x_2 = 0$. This line is your **decision boundary** or **classification boundary**.
 	- The "direction" is the model's way of saying "This way is Class A, and that way is Class B." Without a direction, a line is just a line; with a direction, it becomes a **decision**.
-	- ![[Pasted image 20260227123655.png]]
+	- ![](<../Photos/Pasted image 20260227123655.png>)
 	- This shows how the hyperplane is defined entirely by the values of weights and bias
 		- - **Example I:** $f = 3 + 5x_1 - x_2$.
     
@@ -350,7 +350,7 @@ Then each column of the weights matrix is a linear model so for house 1 the weig
 	- **Learning** is simply the process of finding the _right_ set of weights so that the hyperplane correctly separates your specific data points (e.g., separating apples from oranges).
 
 - #### Classification  by Probabilistic Inference
-	- ![[Pasted image 20260227124025.png]]
+	- ![](<../Photos/Pasted image 20260227124025.png>)
 	- In probabilistic Inference Approach 2 we do not want just a hard yes or no we want to know the probability that an input belongs to a certain class called the class posterior
 	- Instead of looking at the raw score from our linear model $f = \mathbf{w}^T\tilde{\mathbf{x}}$ we pass that score through a function that squashes it into a range between 0 and 1
 		- - **Logistic Sigmoid:** Used for binary classification.
@@ -362,7 +362,7 @@ Then each column of the weights matrix is a linear model so for house 1 the weig
 		- It uses a mathematical expression (like the one in the slide) to **normalize** the result.
 		- This yields a **probability** (e.g., "85% Red," "10% Green," "5% Purple").
 - #### Logistic Regression with binary CLassification
-	- ![[Pasted image 20260227124619.png]]
+	- ![](<../Photos/Pasted image 20260227124619.png>)
 	- For binary classification we pass the output of our linear model through the logistic sigmoid function denoted as $\sigma(f)$
 	- **Memorize this by heart:**
 $$\sigma(f) = \frac{1}{1 + e^{-f}}$$
@@ -381,7 +381,7 @@ $$\sigma(f) = \frac{1}{1 + e^{-f}}$$
 		    
 		- **Class 2 ($c_2$):** $p(c_2|\mathbf{x}) = 1 - \sigma(\mathbf{w}^T\tilde{\mathbf{x}})$.
 - #### Logistic Regression Multi-Class Classification
-	- ![[Pasted image 20260227125236.png]]
+	- ![](<../Photos/Pasted image 20260227125236.png>)
 	- In a multi class setup we have a separate linear model (a separate weight vector $\mathbf{w}_k$) for every single class
 	- **Raw Scores:** For an input $\tilde{\mathbf{x}}$, we calculate a "score" for each class: $f_1 = \mathbf{w}_1^T\tilde{\mathbf{x}}$, $f_2 = \mathbf{w}_2^T\tilde{\mathbf{x}}$, up to $f_c = \mathbf{w}_c^T\tilde{\mathbf{x}}$.
 	- We want to turn these raw scores into probabilities that all add up to 1
@@ -392,11 +392,11 @@ $$\sigma(f) = \frac{1}{1 + e^{-f}}$$
 		- If you set c = 2 it will mathematically reduce back down to the logistic sigmoid function
 		- **Homework Tip:** The lecturer specifically asked you to try deriving how Softmax becomes Sigmoid for $c=2$ at home
 - #### More on Softmax function
-	- ![[Pasted image 20260227130519.png]]
+	- ![](<../Photos/Pasted image 20260227130519.png>)
 	- Goes over what we said above nothing extra
-	- ![[Pasted image 20260227130758.png]]
+	- ![](<../Photos/Pasted image 20260227130758.png>)
 	- An example calculation
-	- ![[Pasted image 20260227130829.png]]
+	- ![](<../Photos/Pasted image 20260227130829.png>)
 	- When we talk about regression we are predicting a single continuous number rather than a category. We can approach this in two ways by simply taking the models output as the answer
 	- Or by treating it as a probabilistic approach where we account for real world uncertainity
 	- #### Probabilistic approach
@@ -412,15 +412,15 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
 
 
 ## More Methods for Constructing a model function
-- ![[Pasted image 20260227132851.png]]
+- ![](<../Photos/Pasted image 20260227132851.png>)
 - So far, we have looked at simple linear models like $y = w_1x_1 + w_2x_2 + w_0$. The problem is that these can only represent **straight lines** or flat planes.
 - A **basis function ($\phi$)** allows us to apply a non-linear transformation to our features while keeping the overall model "linear" with respect to the weights.
-- ![[Pasted image 20260227134032.png]]
+- ![](<../Photos/Pasted image 20260227134032.png>)
 - Cant handle non linear data patterns we could draw a hyperplane like this
-	- ![[Pasted image 20260227134119.png]]
+	- ![](<../Photos/Pasted image 20260227134119.png>)
 	- But this is not a linear model anymore
 - #### Handle Nonlinear data patterns
-	- ![[Pasted image 20260227134211.png]]
+	- ![](<../Photos/Pasted image 20260227134211.png>)
 	- In your original input space, you might have data points that require a curved boundary to separate.
 		- **Linear Model Limitation:** A standard linear model can only draw a straight line (hyperplane).
     
@@ -439,7 +439,7 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
     - #### What are we doing?
 	    - Instead of trying to invent a curved model which is hard to optimise we keep the model linear but we massage the data until it fits a straight line in a higher dimensional world
 - #### Linear basis function model
-	- ![[Pasted image 20260227134920.png]]
+	- ![](<../Photos/Pasted image 20260227134920.png>)
 	- ### **Transforming the Feature Space**
 
 		- Instead of using your original features ($x_1, x_2, \dots, x_d$), you transform them into a new set of **$D$ basis functions**.
@@ -462,7 +462,7 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
 				    
 				- **Optimal Choice:** If you "luckily" choose the true basis function (like $\sin(x)$), your weight vector becomes **sparse**.
 				- **Sparsity:** This means most of your weights are zero, and only a few are non-zero.
-- ![[Pasted image 20260227135920.png]]
+- ![](<../Photos/Pasted image 20260227135920.png>)
 - You have total freedom to choose your masaage technique based on the problem
 	- **Polynomial:** $\phi_j(x) = x^j$. Great for curves and Taylor-like approximations.
 	- **Gaussian:** $\phi_j(x) = \exp\left\{-\frac{(x-\mu_j)^2}{2\sigma^2}\right\}$. These act like "local" feature extractors that focus on specific regions of the data.
@@ -471,7 +471,7 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
 
 
 - #### Example 1
-	- ![[Pasted image 20260227140250.png]]
+	- ![](<../Photos/Pasted image 20260227140250.png>)
 	- You take your original features ($x_1, x_2$) and apply a "massage" to create two new features:
 
 		- **Feature 1 ($\phi_1$):** Just the original $x_1$.
@@ -482,7 +482,7 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
 		- **The Shape:** Setting $f=0$ results in a **nonlinear separating boundary**.
 	- Summary
 		- **Input Space**The boundary is a **curve** ($f = 1 + 2x_1 - 3x_1x_2 = 0$).**Feature Space**The boundary is a **straight line** ($f = 1 + 2\phi_1 - 3\phi_2 = 0$).
-- ![[Pasted image 20260227140804.png]]
+- ![](<../Photos/Pasted image 20260227140804.png>)
 - ### **Mapping to a Higher Dimension**
 	In this case, you take a **2D** input and "massage" it into a **3D** feature space
 	- **Original Space (2D):** You have two features: $x_1$ and $x_2$.
@@ -494,7 +494,7 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
 	- **The Model:** $f = 1 - 2x_1 - 2x_2 + 4x_1x_2 = 0$.
 	- **The Visualization:** If you look at the 3D plot in your slide, the boundary looks like a curved "saddle" surface. When you project that down to your 2D grid, it partitions the space into four distinct "checkered" regions of positive and negative classes.
 - ## Kernel Method
-	- ![[Pasted image 20260227141205.png]]
+	- ![](<../Photos/Pasted image 20260227141205.png>)
 	- The kernel method is a way to handle complex data by focusing on the relationships (correlations) between data points rather than just the features of the points themselves
 	- #### Core concept
 		- The foundation of the kernel method is the **inner product** between two data points, $\mathbf{x}_i$ and $\mathbf{x}_j$.
@@ -518,10 +518,10 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
     
 		- **Why it works**: The kernel function gives you the exact same "correlation" result as if you had moved to the high-dimensional space, but you do all the math in your original, simple input space. It **avoids** the need to ever explicitly define or compute the complex transformation $\phi(\mathbf{x})$.
 - ## Kernel Method
-	- ![[Pasted image 20260227142014.png]]
+	- ![](<../Photos/Pasted image 20260227142014.png>)
 	- The lecturer noted that the Gaussian (RBF) kernel is particularly vital because it provides a "solid prediction" with precise **uncertainty quantification**—a key feature in advanced methods like Gaussian Processes.
 - ### Express A Function with Kernel
-	- ![[Pasted image 20260227142420.png]]
+	- ![](<../Photos/Pasted image 20260227142420.png>)
 	- When using the **Kernel Method**, you can express a function and its weight vector without ever explicitly knowing the high-dimensional mapping $\phi(\cdot)$. This leads to a powerful way of representing models through **Representative Points**.
 	- ### Expressing functions with kernels
 		- In a new feature space induced by a kernel, the linear function is defined by a weight vector $\mathbf{w}$ and the mapped features $\phi(\mathbf{x})$:
@@ -536,7 +536,7 @@ It has a **zero mean**, meaning the noise doesn't consistently push the result h
 
 $$\mathbf{w} = \sum_{i=1}^{n} a_i\phi(\mathbf{x}_i)$$
 	- By using this representation, you reduce the problem from finding an infinite number of weights to finding just **$n$ coefficients** ($a_1 \dots a_n$), where $n$ is your number of training samples.
-	- ![[Pasted image 20260227143226.png]]
+	- ![](<../Photos/Pasted image 20260227143226.png>)
 	- The coefficients $\mathbf{a} = [a_1, a_2, \dots, a_n]^T$ represent the "weights" assigned to each training sample $\mathbf{x}_i$
 	- When you use a kernel, your final prediction function $f(\mathbf{x})$ is rewritten to depend entirely on these coefficients and the kernel function $k(\mathbf{x}_i, \mathbf{x})$:
 	- $$f(\mathbf{x}) = \sum_{i=1}^{n} a_i k(\mathbf{x}_i, \mathbf{x}) + w_0$$

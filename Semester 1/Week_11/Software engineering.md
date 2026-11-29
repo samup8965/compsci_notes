@@ -7,11 +7,11 @@
 	- A package is a way to organise your python code
 	- In a package, you would (normally) group modules together
 	- Packages are installable by you (and by others, if you want) upload it to repositories if you want
-	- ![[Pasted image 20251212203516.png]]
+	- ![](<../Photos/Pasted image 20251212203516.png>)
 	- Module -> collection of functions
 	- Packages -> collection of modules
 - #### Distributing packages
-	- ![[Pasted image 20251212203655.png]]
+	- ![](<../Photos/Pasted image 20251212203655.png>)
 	- pip is a great package manager 
 	- No further notes needed
 - #### Package Structure
@@ -33,11 +33,11 @@
 			- Dont need to compile anything and is usually smoother
 	- TOML file gives information for your project to be built (PEP621)
 	- Back end (many available) actually does the heavy lifting (PEP517)
-	- ![[Pasted image 20251212205430.png]]
+	- ![](<../Photos/Pasted image 20251212205430.png>)
 - #### Practical section
-	- ![[Pasted image 20251212205612.png]]
+	- ![](<../Photos/Pasted image 20251212205612.png>)
 	- He then follows the tutorial
-- ![[Pasted image 20251212210003.png]]
+- ![](<../Photos/Pasted image 20251212210003.png>)
 	- PYPI is the main repository where python packages are published
 	- TOML file for metadata. Modern python projects use a pyproject.tomo file to specify things like the project name, version, dependencies and which build to use
 	- Build front end -> This is the tool that reads your TOML configuration and orchestrates the building process
@@ -47,12 +47,12 @@
 
 
 - ### Lecture 2 Quality Management
-	- ![[Pasted image 20251212212029.png]]
+	- ![](<../Photos/Pasted image 20251212212029.png>)
 - #### Quality management
 	- Origins in manufacturing industry:
 		- Quality assurance: define processes that will get quality product
 		- Quality control: Apply the processes to remove bad quality products
-	- ![[Pasted image 20251214133144.png]]
+	- ![](<../Photos/Pasted image 20251214133144.png>)
 	- Applying quality management from manufacturing to software is harder 
 	- Fit for purpose means it meets the user needs its efficient and reliable
 		- Done in time
@@ -60,7 +60,7 @@
 	- Some quality metrics may conflict like you may want maximum performance but many want to minimise the cost of producing
 	- Formal QM is vital for long-lifetime products
 - #### QM in software industry
-	- ![[Pasted image 20251214133720.png]]
+	- ![](<../Photos/Pasted image 20251214133720.png>)
 	- What the first bullet means?
 		- It means QAs role is limited to creating documentation writing down procedures, standards checklists and guide lines
 		- Saying how things should be done rather than actually ensuring quality
@@ -72,7 +72,7 @@
 	- The product manager has constraints given by the company may have an incentive to sacrifice quality and if they are involved in the quality management process there is a conflict of interest
 
 - #### Software quality
-	- ![[Pasted image 20251214134508.png]]
+	- ![](<../Photos/Pasted image 20251214134508.png>)
 	- Software quality is hard to measure because unlike manufactured goods software quality is hard to assess
 	- Quality often only emerges after long term use 
 		- example: Windows ME looked fine initially but crashed frequently over time
@@ -81,51 +81,51 @@
 	- Quality assessment is largely subjective and manual
 
 - #### Determining Software Quality
-	- ![[Pasted image 20251214135148.png]]
+	- ![](<../Photos/Pasted image 20251214135148.png>)
 	- Highlights that its a manual and subjective process again
 - #### Is functionality king?
-	- ![[Pasted image 20251214135428.png]]
+	- ![](<../Photos/Pasted image 20251214135428.png>)
 	- Quality considers both functional and non functional characteristics -> so what it does and how well it does it
 	- Companies tend to prioritize functional until non-functional breaks
 - #### Being Process driven
-	- ![[Pasted image 20251214135647.png]]
+	- ![](<../Photos/Pasted image 20251214135647.png>)
 	- Key assumption: If the development process is good , the product will be good -> this is not always true
 	- External factors like commercial pressure novelty can influent this
 	- We should create a quality culture: unit tests, test driven development
 	- Use standards based on past successful practices
 	- Involve software engineers when creating standards (not just management imposed)
 - #### Quality Plans
-	- ![[Pasted image 20251214140118.png]]
+	- ![](<../Photos/Pasted image 20251214140118.png>)
 	- Not relevant in todays development
 - #### Setting Standards
-	- ![[Pasted image 20251214140240.png]]
+	- ![](<../Photos/Pasted image 20251214140240.png>)
 
 - #### Selecting Standards
-	- ![[Pasted image 20251214140343.png]]
+	- ![](<../Photos/Pasted image 20251214140343.png>)
 	- 	- Involve software engineers when creating standards (not just management imposed)
 	- But also dont let developers decide their own standards because they will end up abandoning them
 - #### Quality Reviews
-	- ![[Pasted image 20251214140522.png]]
+	- ![](<../Photos/Pasted image 20251214140522.png>)
 	- - **Pair reviews** (2 people) are super effective at preventing bugs
 	- Proven in software engineering literature
 	- Can do line-by-line code inspections
 	- Easier to review testing code than implementation code
-	- ![[Pasted image 20251214140809.png]]
+	- ![](<../Photos/Pasted image 20251214140809.png>)
 - #### Program Inspections
-	- ![[Pasted image 20251214140840.png]]
+	- ![](<../Photos/Pasted image 20251214140840.png>)
 
-- ![[Pasted image 20251214140945.png]]
+- ![](<../Photos/Pasted image 20251214140945.png>)
 
 - #### Can we really measure external qualities
-	- ![[Pasted image 20251214141213.png]]
+	- ![](<../Photos/Pasted image 20251214141213.png>)
 	- External qualities (maintainability, reliability, usability) are hard to measure, so we use **internal attributes**:
 
 		- Depth of inheritance trees (in OOP)
 		- **Cyclomatic complexity** (measures code complexity)
 		- Lines of code (longer programs = more bugs typically)
 		- **Code coverage** (shown to help find more bugs)
-		- ![[Pasted image 20251214141304.png]]
-- ![[Pasted image 20251214141452.png]]
+		- ![](<../Photos/Pasted image 20251214141304.png>)
+- ![](<../Photos/Pasted image 20251214141452.png>)
 - ### 1. **"Difficult to quantify ROI on metrics"**
 
 - **Sub-point**: "Software has improved without metrics!"
@@ -152,7 +152,7 @@
 This slide is presenting the **counter-argument** to using metrics. It's saying: "Yes, metrics sound good in theory, but in practice they have these problems that might make them not worth the effort
 
 
-![[Pasted image 20251214141627.png]]
+![](<../Photos/Pasted image 20251214141627.png>)
 
 ### 1. **Low defects**
 

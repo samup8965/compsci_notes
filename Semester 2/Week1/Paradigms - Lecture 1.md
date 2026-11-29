@@ -6,7 +6,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 
 #### Video 1 - Why Templates
 - Generic programming is not C++ exclusive but C++ made it mainstream
-- ![[Pasted image 20260204211446.png]]
+- ![](<../Photos/Pasted image 20260204211446.png>)
 - Generic programming is where instead of writing code for specific data type like integers or strings, you write code using placeholder types. 
 - Like a reciepe template you dont specify the exact ingredient just protein or vegetable
 - When you actually compile the program the compiler takes your template and automatically generates specific versions for whatever types you are actually using
@@ -17,7 +17,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 	- No performance penalty
 	- This is how the C++ standard library works providing generic containers and algorithms that work with any type you need
 - #### Example
-	- ![[Pasted image 20260204212004.png]]
+	- ![](<../Photos/Pasted image 20260204212004.png>)
 	- We have a vector class definition with its member variables so its data pointer size capacity then some methods
 		- Handles the dynmaic array mangement dont need to do it yourself RAII concept
 	- readData from file
@@ -26,12 +26,12 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- Adds each number to the vector using push back
 		- Returns vector
 - #### Why is this Meh
-	- ![[Pasted image 20260204212409.png]]
+	- ![](<../Photos/Pasted image 20260204212409.png>)
 	- Only works for int and we need to make multiple copies of practically the same code
 	- He would need a folder of all the different vector types
 	- #### Wider problem
-		- ![[Pasted image 20260204212451.png]]
-		- ![[Pasted image 20260204212602.png]]
+		- ![](<../Photos/Pasted image 20260204212451.png>)
+		- ![](<../Photos/Pasted image 20260204212602.png>)
 		- This problem is not just vectors but all data structures so linked lists etc
 		- Data structure code does not care what type it holds. eg a linked list works the same way whether it stores integers or strings
 		- But in C/C++ without templates you must specify a type and so you can only use one type
@@ -40,8 +40,8 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- But you have to write separate versions just because the type signature is different
 			- You end up wating writing the same code over and over
 			- We discuss here why we need templates
-	- ![[Pasted image 20260204213025.png]]
-	- ![[Pasted image 20260204213200.png]]
+	- ![](<../Photos/Pasted image 20260204213025.png>)
+	- ![](<../Photos/Pasted image 20260204213200.png>)
 	- C macros work okay for simple things like min but become more complicated
 	- Python and java do not have this issue at all why?
 		- They have extra layers of indirection
@@ -49,7 +49,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- Instead you are storing references (pointers) to the objects
 			- The list itself does not contain integer values but pointers to where those integers are stored in memory
 			- This adds overhead like extra memory, derefercing steps
-		- ![[Pasted image 20260204213537.png]]
+		- ![](<../Photos/Pasted image 20260204213537.png>)
 		- Python uses a C array of PyObject* pointers which are references to pythons base object type
 		- Java essentially uses pointers to objects
 		- Advantages
@@ -73,7 +73,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 				- #### Something to realise
 					- We have always talked about arrays being contiguous stores of memory and they are but what is contiguous is the pointers but the data they point to are not 
 - ### Solution - Generic Programming
-	- ![[Pasted image 20260204214157.png]]
+	- ![](<../Photos/Pasted image 20260204214157.png>)
 	- Writing algorithms ONCE using abstract "metatypes" (placeholder types)
 	- - The compiler automatically produces optimized code for each specific type you use
 	- Works even for types that didn't exist when you wrote the generic code
@@ -85,67 +85,67 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 
 
 ### C++ Templates
-- ![[Pasted image 20260204214822.png]]
+- ![](<../Photos/Pasted image 20260204214822.png>)
 - He just describes what a template is again so using generic programming
 - Key thing is an example of it at the bottom 
 - #### Some examples with function templates
-	- ![[Pasted image 20260204215034.png]]
+	- ![](<../Photos/Pasted image 20260204215034.png>)
 	- template keyword tells the compiler that what comes next is a template
 	- angle typename T angle - the template parameters
 		- typename means the parameter represents a type not a value
 		- T is just the name for this placeholder type
 		- T is a variable that holds a type instead of a value wherever you write int or float you write T
 			- T in this case is the metatype as its the placeholder
-	- ![[Pasted image 20260204215521.png]]
+	- ![](<../Photos/Pasted image 20260204215521.png>)
 	- Here is just an example of using it in the code he makes a point that if the compiler can deduce the type we can even remove some of this. The example above it the explict type way
-	- ![[Pasted image 20260204215715.png]]
+	- ![](<../Photos/Pasted image 20260204215715.png>)
 	- In this example we do some type deduction if its obvious and the compiler can figure it out automatically
 	- The compiler sees you use min with in so it generates a concrete min function for in
 	- If it was with float exact same thing but generates it with float
 	- If it was with myint it generates min with MyInt
-		- ![[Pasted image 20260204220016.png]]
+		- ![](<../Photos/Pasted image 20260204220016.png>)
 - #### What about classes
-	- ![[Pasted image 20260204220058.png]]
+	- ![](<../Photos/Pasted image 20260204220058.png>)
 	- This shows on the left the two examples of vector implementations with different types
 	- Then turning this into a template notice how size and capacity will always be integer no matter what so they stay the same
 	- Any place where int or float would go we just replace with T 
-	- ![[Pasted image 20260204220315.png]]
+	- ![](<../Photos/Pasted image 20260204220315.png>)
 	- Member function implementations can get quite tricky
 		- When you implement member functions OUTSIDE the class the syntax gets awkwards
 		- In the picture we dont mark the function as templated instead we need
-		- ![[Pasted image 20260204220643.png]]
+		- ![](<../Photos/Pasted image 20260204220643.png>)
 		- Now that we did that we get another mistake the class name is not longer just Vector its Vector(T) (but angled brackets) because the class itself is templated
 		- He notes that syntax for implementing member functions outside the class definition is a bit cumbersome
 		- The correct way would be
-			- ![[Pasted image 20260204220859.png]]
-	- ![[Pasted image 20260204220932.png]]
+			- ![](<../Photos/Pasted image 20260204220859.png>)
+	- ![](<../Photos/Pasted image 20260204220932.png>)
 	- Compiler generates a complete vector class for the type
 	- This works for built in types
 	- Uder defined types so your own classes
 	- Even other data structures so `Vector<Vector<int>>`
 
-	- ![[Pasted image 20260204221112.png]]
+	- ![](<../Photos/Pasted image 20260204221112.png>)
 	- T is just a convention you could put T TYPE Foo whatever but T is most common
 	- So far we have been using one type parameter but we can have more
-		- ![[Pasted image 20260204221325.png]]
+		- ![](<../Photos/Pasted image 20260204221325.png>)
 		- Useful when you need to work with multiple different types
 	- Variadic templates
 		- Templates can accept a variable number of parameters
 	- Value parameters
 		- This is new. Templates can be parameterized not just by types but also by actual values
-		- ![[Pasted image 20260204221455.png]]
+		- ![](<../Photos/Pasted image 20260204221455.png>)
 		- When you use it for example T becomes int and size becomes 10 this size must be known at compile time
 			- You get the user to input the number for you
 			- Different values give us different type
-			- ![[Pasted image 20260204221731.png]]
+			- ![](<../Photos/Pasted image 20260204221731.png>)
 			- We cover why this will be useful laters
 - #### C++ Concepts
-	- ![[Pasted image 20260204222021.png]]
+	- ![](<../Photos/Pasted image 20260204222021.png>)
 	- We address some stuff added in C++ 20 -> a feature that helps solve a major problem with templates
 	- Templates are too powerful they will accept any type you give them
-		- ![[Pasted image 20260204222204.png]]
+		- ![](<../Photos/Pasted image 20260204222204.png>)
 		- This is shorthand syntax for writing
-			- ![[Pasted image 20260204222311.png]]
+			- ![](<../Photos/Pasted image 20260204222311.png>)
 		- If the type works then great code compiles
 		- If it does not work
 			- Compilation fails and you get horrible cryptic messages
@@ -154,46 +154,46 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- The compiler loses track of what was a template
 			- When something breaks the error appears in some seemingly unrelated part of the code
 			- The error message cannot connect the problem back to your template
-			- ![[Pasted image 20260204222853.png]]
+			- ![](<../Photos/Pasted image 20260204222853.png>)
 	- #### Concepts help with these
-		- ![[Pasted image 20260204223051.png]]
+		- ![](<../Photos/Pasted image 20260204223051.png>)
 		- Without concepts the error message for doubled("hello") would be cryptic 
 		- So we define a concept
 			- Which says a Type T is addable IF you can write a + b where a and b are of type T we use requires keywords
 			- Then the error message immediately tells you the problem and points to the constraints that failed
-		- ![[Pasted image 20260204223525.png]]
+		- ![](<../Photos/Pasted image 20260204223525.png>)
 		- This is just writing the code a bit more concicely but syntactially equivalent 
-		- ![[Pasted image 20260204223621.png]]
+		- ![](<../Photos/Pasted image 20260204223621.png>)
 		- General process for using concepts
 			- 1.You define the concept specifically what constrains/requirements a type must meet
-				- ![[Pasted image 20260204223827.png]]
+				- ![](<../Photos/Pasted image 20260204223827.png>)
 			- 2. Apply the concept - use it to constrain your template
-				- ![[Pasted image 20260204223908.png]]
+				- ![](<../Photos/Pasted image 20260204223908.png>)
 				- Two main ways to define them with requires so
-					- ![[Pasted image 20260204223941.png]]
+					- ![](<../Photos/Pasted image 20260204223941.png>)
 					- Also with logical operations on other concepts but we dont cover it
 				- Course barely touches concepts and if it does its with the syntax mentioned
 				- There are other syntax options but dont need to learn them
 		- #### Java Generics how similar is it with this?
-			- ![[Pasted image 20260204224202.png]]
+			- ![](<../Photos/Pasted image 20260204224202.png>)
 			- Both look similar but how they actually work is different
 			- For templates
-				- ![[Pasted image 20260204224312.png]]
+				- ![](<../Photos/Pasted image 20260204224312.png>)
 			- For java generics
-				- ![[Pasted image 20260204224335.png]]
+				- ![](<../Photos/Pasted image 20260204224335.png>)
 			- A clearer example
-				- ![[Pasted image 20260204224409.png]]
+				- ![](<../Photos/Pasted image 20260204224409.png>)
 				- Uses object no mateer what T is and then uses automatic casting
 			- The exception to this rule
 				- If you T extends some type then instead of using object java will use the class it needs to extend but again only generates one implementation
 		- #### Why does this matter
-			- ![[Pasted image 20260204224542.png]]
+			- ![](<../Photos/Pasted image 20260204224542.png>)
 			- Type Erasure
-				- ![[Pasted image 20260204224851.png]]
+				- ![](<../Photos/Pasted image 20260204224851.png>)
 				- And for bounded types
-					- ![[Pasted image 20260204224907.png]]
+					- ![](<../Photos/Pasted image 20260204224907.png>)
 				- This is just runtime polymorhism
-					- ![[Pasted image 20260204225037.png]]
+					- ![](<../Photos/Pasted image 20260204225037.png>)
 					- At compile time the code only knows the base class then at runtime it needs to figure out the actual type
 				- Major limitation
 					- It means you can only use base class methods
@@ -202,28 +202,28 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 						- Eventhough you know what type is the generic code does not
 					- Second limitation
 						- You cannot write generic code that creates a new instance of whatever type T is
-						- ![[Pasted image 20260204225350.png]]
+						- ![](<../Photos/Pasted image 20260204225350.png>)
 						- Because of type erasure the compiler sees
-							- ![[Pasted image 20260204225414.png]]
+							- ![](<../Photos/Pasted image 20260204225414.png>)
 				- #### Okay so what do java generics give us?
 					- Not a performance improvement
 					- Not new capabilities
 					- They give you type safety by that I mean they help you catch erros before they become crashes. Java generics help you catch wront type errors at compile time instead of runtime
 					- Example
-						- ![[Pasted image 20260204230018.png]]
+						- ![](<../Photos/Pasted image 20260204230018.png>)
 						- Then when you retrieve
-							- ![[Pasted image 20260204230038.png]]
+							- ![](<../Photos/Pasted image 20260204230038.png>)
 						- This is what generics give you so you catch errors an you dont write the casts yourself 
 				- #### TLDR of java way
-					- ![[Pasted image 20260204230213.png]]
+					- ![](<../Photos/Pasted image 20260204230213.png>)
 		- ##### C templates however
-			- ![[Pasted image 20260204230248.png]]
-			- ![[Pasted image 20260204230357.png]]
-			- ![[Pasted image 20260204230418.png]]
+			- ![](<../Photos/Pasted image 20260204230248.png>)
+			- ![](<../Photos/Pasted image 20260204230357.png>)
+			- ![](<../Photos/Pasted image 20260204230418.png>)
 			- Again zero overhead abstraction
 				- You dont pay for what you dont use and for what you do use its as efficient as if you wrote it by hand
 - ### Standard Template Library Overview
-	- ![[Pasted image 20260205082754.png]]
+	- ![](<../Photos/Pasted image 20260205082754.png>)
 	- #### Not optional
 		- It's Part of the Language**
 		- You can't have C++ without the standard library
@@ -238,7 +238,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- Its huge 12.7MB of header files just text
 		- 30 times larger than the C stanadard library
 	- The core parts of this will cover the bits thats heavily use templates 
-	- ![[Pasted image 20260205083328.png]]
+	- ![](<../Photos/Pasted image 20260205083328.png>)
 	- The development of templates and the STL intertwined as the same people who pushed for adding templates to C++ also developed the STL
 	- You cannot have one without the other
 	- We discussed its advantages but again the issue is imagine if we have a library without templates we would need for example
@@ -251,7 +251,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- **ONE generic vector** that works with any type
 		- The it reduces to maybe 50 generic algorithm implementations + 20 containers
 	- #### Core design - 4 parts
-		- ![[Pasted image 20260205083928.png]]
+		- ![](<../Photos/Pasted image 20260205083928.png>)
 		- Containers - Data structures that hold your data
 			- Common data structures: vector, list, map, set
 			- Each one stores and organizes data differently
@@ -274,7 +274,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- They work on iterators not containers directly -IMPORTANT
 		- Functions - skipped this week - covered better next week
 	- #### Beyond that core
-		- ![[Pasted image 20260205084505.png]]
+		- ![](<../Photos/Pasted image 20260205084505.png>)
 		- Other important features like
 			- - Things like `new` and `delete` operators are partially defined in the library (not just the language)
 			- Memory management utilities
@@ -285,7 +285,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- Parallel and Concurrent Programming:
 			- All of this is template based throughout
 - ## Containers
-	- ![[Pasted image 20260205084826.png]]
+	- ![](<../Photos/Pasted image 20260205084826.png>)
 	- Again containers are collections of data organised in some structure
 	- They are templated classes and the type of data is a template parameter
 	- #### Some limitations
@@ -294,16 +294,16 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- The container knows exactly how much space each element needs
 			- Can store elements contiguously for vectors
 			- No need to for type information
-			- ![[Pasted image 20260205085144.png]]
+			- ![](<../Photos/Pasted image 20260205085144.png>)
 			- No need to check what type and you have direct access to the data 
 			- Type safefy too so compiler checks you only put the right type in
 		- Works with any type
 			- Even nested containers
 		- Different containers, have different trade offs quick example he did not mention
-			- ![[Pasted image 20260205085353.png]]
+			- ![](<../Photos/Pasted image 20260205085353.png>)
 		- Despite their differences all containers provide some common function and this common abstraction allows you to write generic code that works with any container
 	- #### Three categories of Containers
-		- ![[Pasted image 20260205085550.png]]
+		- ![](<../Photos/Pasted image 20260205085550.png>)
 		- Sequence containers
 			- Store elements in a linear sequence
 			- Order matters
@@ -322,7 +322,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- Classes that hold data but do not fit the container definition
 			- Cover next week
 	- #### Some examples
-		- ![[Pasted image 20260205090013.png]]
+		- ![](<../Photos/Pasted image 20260205090013.png>)
 		- Include the header file for each container you want 
 		- Declare as a variable using the type that you want
 			- std - standard template library
@@ -331,7 +331,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- D t0he same for the others 
 	- #### Useful but he will only mention the ones that we need for the exam
 		- #### Sequence
-			- ![[Pasted image 20260205090328.png]]
+			- ![](<../Photos/Pasted image 20260205090328.png>)
 			- The vector is the most important sequence container
 			- This is a variable sized array
 			- Encapsulates a raw heap array and its size
@@ -341,7 +341,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- We see we have a pointer to a dynamically allocated array on the heap
 			- size so how many elements are in it
 			- #### Ways to initailise
-				- ![[Pasted image 20260205090721.png]]
+				- ![](<../Photos/Pasted image 20260205090721.png>)
 				- We could do just the empty vector
 				- We could do vector with specific size
 				- We could do vector with initial values
@@ -363,7 +363,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 					- The at function does the same but with bounds checking but is slower
 					- Guidelines say its better to be safe than fast
 		- ## Array Container
-			- ![[Pasted image 20260205091512.png]]
+			- ![](<../Photos/Pasted image 20260205091512.png>)
 			- This is a fixed sized array
 			- It encapsulates a raw stack array not a heap like array 
 			- The size is a template parameter so its known at compile time
@@ -375,44 +375,44 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 				- T data[N] -> a raw C style array stored directly in the object so dtack
 				- Unline vectors which uses T* data which is a pointer to heap
 			- Using it
-				- ![[Pasted image 20260205091847.png]]
+				- ![](<../Photos/Pasted image 20260205091847.png>)
 				- So initialising and accessing work in the same way as vectors
 				- Major difference is it cannot grow its fixed
 					- Hnece push_back is not valid
 			- He recommends to just vector unless you know you need something else
 		- #### Comparison summary
-			- ![[Pasted image 20260205092147.png]]
+			- ![](<../Photos/Pasted image 20260205092147.png>)
 			- Big differences here 
 				- Vector is resiable
 				- Has a rich interface for working with the rest of the library
 				- RAII - compatible which is the biggest one
 				- C-like arrays are harmful and dangerous because if you do decide to manage them dynamically you must do it
 				- #### Why are they harmful
-					- ![[Pasted image 20260205092729.png]]
+					- ![](<../Photos/Pasted image 20260205092729.png>)
 					- C-arrays are completely manual so forgetting causes memory leaks
 					- Exceptions can cause you to skip delete, leading to memory leaks
 					- While eith std::vector - automatic memory management so RAII
 					- Function passing behaviour
 						- When you pass a C array to a function it automatically converts into a pointer
-						- ![[Pasted image 20260205093027.png]]
+						- ![](<../Photos/Pasted image 20260205093027.png>)
 						- While with vectors it remains a vector in the function and you can still call .size() on it 
 				- #### Corner cases for C like arrays
-					- ![[Pasted image 20260205093132.png]]
+					- ![](<../Photos/Pasted image 20260205093132.png>)
 					- Potential advantage is it might be slightly faster and more efficient than vectors in some cases
 					- The reason being vectors are dynamically allocated on the heap so they have the same overheads as raw heap arrays
 					- Stack arrays avoid this heap allocation overhead
 					- #### What are these heap allocation overheads?
-						- ![[Pasted image 20260205093419.png]]
+						- ![](<../Photos/Pasted image 20260205093419.png>)
 					- Also compile time size knowledge enables some compiler optimizations
 					- But 95 percent of the time we do not care and its usually neglibable
-					- ![[Pasted image 20260205093523.png]]
+					- ![](<../Photos/Pasted image 20260205093523.png>)
 					- Instead of those C-arrays you should use std::array instead as it has the benefits of not being heap allocated but it does not suffer from the limitations that a C array does
 						- Has bounds checking
 						- Does not decay to a pointer when passed
 						- Retains the size information
 						- RAII compatible
 		- ## C++ Associative Containers
-			- ![[Pasted image 20260205093747.png]]
+			- ![](<../Photos/Pasted image 20260205093747.png>)
 			- These work like python dictionaries and he skips major details
 			- Two categories
 				- Ordered containers
@@ -426,25 +426,25 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 					- **Unordered containers:** Usually **faster** for random access (looking up individual elements)
 					- But they use memory
 		- ## Views
-			- ![[Pasted image 20260205094306.png]]
+			- ![](<../Photos/Pasted image 20260205094306.png>)
 			- A span is similar to python slide
 			- A view lets you access a specific range of elements stored elsewhere
 			- It does NOT contain the data itself it just provides a way to look at data that exists somewhere else
 			- How it helps
-				- ![[Pasted image 20260205094549.png]]
+				- ![](<../Photos/Pasted image 20260205094549.png>)
 				- If you have a raw C array that you cannot remove
 				- Create a span view
 				- Now you can access the C-array data through standard C++ container operations like size etc and safely with bounds checking
 		- #### Interface
-			- ![[Pasted image 20260205094731.png]]
+			- ![](<../Photos/Pasted image 20260205094731.png>)
 			- Do not need to memorise all the specific functions for each container type
 			- The common interface includes 
 				- The first line which is for size status here is a picture
-				- ![[Pasted image 20260205095153.png]]
+				- ![](<../Photos/Pasted image 20260205095153.png>)
 				- The ones at the bottom are very useful which will be described later
 
 - #### Iterators
-	- ![[Pasted image 20260205124304.png]]
+	- ![](<../Photos/Pasted image 20260205124304.png>)
 	- Iterators is what the functions begin and end return
 	- They emulate the semantics of using pointers on arrays
 	- How do pointers work on arrays?
@@ -461,7 +461,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- For other data structures like linked lists trees the next memory address contains unrelate data
 			- So we setup why we need iterators
 	- #### How iterators solve the problem
-		- ![[Pasted image 20260205144227.png]]
+		- ![](<../Photos/Pasted image 20260205144227.png>)
 		- Iterators are generalised pointers
 		- Instead of being raw memory addresses (like pointers), iterators are objects with logic that matches the structure of their associated container
 		- They have the same interface as pointers so
@@ -476,8 +476,8 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- Vector iterator when you increment ++ it moves the internal pointer to the next memory location because vector store data contiguosly 
 			- List iterator when you increment ++ it moves the internal pointer to the next element in the list but following the link to the next node not just the next memory address
 			- So same syntax ++ but different behaviour depending on the container
-	- ![[Pasted image 20260205144832.png]]
-	- ![[Pasted image 20260205144911.png]]
+	- ![](<../Photos/Pasted image 20260205144832.png>)
+	- ![](<../Photos/Pasted image 20260205144911.png>)
 	- We rewrite the fund function so it uses iterators instead of pointers
 	- You can use this single find function with 
 		- - `vector<int>`
@@ -485,24 +485,24 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- `list<UserDefinedObject`
 		- And more
 	- Your code does not need to know how the container are structured internally. It just uses the iterator interface ++, * etc and each containers iterators handles the details of navigating its specific structure
-	- ![[Pasted image 20260205145231.png]]
+	- ![](<../Photos/Pasted image 20260205145231.png>)
 	- begin() - returns an iterator pointing to the first element
 	- end() - returns an iterator pointing past the last element 
 	- The standard way to traverse any data structure is given in the picture but he points out its tedious
-	- ![[Pasted image 20260205145747.png]]
+	- ![](<../Photos/Pasted image 20260205145747.png>)
 	- Auto means - the type should be obvious at compile time, I will let the compiler figure it out
 		- The variables still have a type
 		- auto does not remove them it just lets the compiler deduce what the type should be
 		- Works here because we know what type begin and end return
 		- So its convenient 
 	- #### Even better if
-		- ![[Pasted image 20260205150102.png]]
+		- ![](<../Photos/Pasted image 20260205150102.png>)
 		- This syntactic sugar for the standard way of iterating containers
 		- Under the hood its using begin and end
 		- Instead of manually getting begin and end iterators you are saying get all the elements in the container one by one
 			- Same as other languages like python and java
 	- #### Iterator loop vs range for
-		- ![[Pasted image 20260205150333.png]]
+		- ![](<../Photos/Pasted image 20260205150333.png>)
 		- Range for is preferred when you just want to access elements
 		- You dont need to modify the container structure itself 
 		- You need iterators when you are operating on the container itself like changing the containers structure
@@ -512,10 +512,10 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- Using standard library algorithms 
 			- Many algorithms operate on iterators 
 			- If you need to use these algorithms you will need iterator based loops
-		- ![[Pasted image 20260205150717.png]]
+		- ![](<../Photos/Pasted image 20260205150717.png>)
 		- at() is safe as we know but is slower
 		- [] is fast but unsafe as it has no bounds checking
-		- ![[Pasted image 20260205150939.png]]
+		- ![](<../Photos/Pasted image 20260205150939.png>)
 		- Iterator access - the iterator dereference operation is inherently safe and fast because iterators can be easily determined to be withing bounds
 		- Range for cannot do out of bounds accesses
 		- Both have no performance overhead
@@ -524,19 +524,19 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- These bundle a begin and end iterator into a single object
 		- Sounds pointless but there is a benefit
 		- Ranges can be constructed automatically from any container that has begin and end functions we dont need to generate them so this
-		- ![[Pasted image 20260205151417.png]]
+		- ![](<../Photos/Pasted image 20260205151417.png>)
 		- Will then turn into this first we merge the first two iterator objects into one range object
-		- ![[Pasted image 20260205151547.png]]
+		- ![](<../Photos/Pasted image 20260205151547.png>)
 		- Then we define 
-			- ![[Pasted image 20260205151627.png]]
+			- ![](<../Photos/Pasted image 20260205151627.png>)
 			- the first variable and the last variable
 			- Then we do
-				- ![[Pasted image 20260205151659.png]]
+				- ![](<../Photos/Pasted image 20260205151659.png>)
 				- We dont need to call c.begin or end just the container
 				- The compiler implicitly extracts a range from it
 - ## Algorithms
 	- Only need to be familiar with the algorithms he mentions in the videos lectures and labs
-	- ![[Pasted image 20260205152126.png]]
+	- ![](<../Photos/Pasted image 20260205152126.png>)
 	- There are 12 broad categories with 2 major ones
 	- 1. Non modifying sequence operations
 		- They traverse a sequence using begin/end iterators or a range
@@ -562,13 +562,13 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- **`accumulate`** - calculates the sum of a range
 		- **`reduce`** - applies an arbitrary binary operation iteratively to produce a single result from a sequence
 		- All of these are generic 
-	- ![[Pasted image 20260205152846.png]]
+	- ![](<../Photos/Pasted image 20260205152846.png>)
 	- Standard algorithms work the same way as our find example from before
 	- They operate on them through the common interface (increment, decrement)
 	- Algorithms use the common iterator interface
 		- Work on any container and even custom ones you build yourself as long as your custom one implement iterators properly 
 	- Example with find
-		- ![[Pasted image 20260205153157.png]]
+		- ![](<../Photos/Pasted image 20260205153157.png>)
 		- We are saying that std::find is simple but you should still use the standard algorithm 
 			- Clearer code
 				- Algorithm based code is more readable 
@@ -578,7 +578,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 			- Lower chance of errors
 				- Less error prone than re implementing from scratch
 			- So eventhough you could write the code yourself, using standard algorithms 
-		- ![[Pasted image 20260205153621.png]]
+		- ![](<../Photos/Pasted image 20260205153621.png>)
 		- Special category of algorithms: Some algorithms do something special- they operate on user defined functions
 		- Regular functions the behaviour is predetermined by the algorithm itself
 		- Functions like
@@ -596,7 +596,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- C++ is not a functional programming language but it allows functional like programming through STL algorithms - more next week
 
 - ### Library Utilities
-	- ![[Pasted image 20260205162121.png]]
+	- ![](<../Photos/Pasted image 20260205162121.png>)
 	- Beyond the core functionalities the standard library offers utilities that abstract common programming patterns
 	- But C++ takes a different approach than other languages
 	- #### Pythons approach - "Batteries included"
@@ -612,7 +612,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- Hence the C++ standard library is not as extensive 
 	- So we cover the tiny set of utilities that are likely to be useful to you (the most commonly needed ones)
 - ### Std:: string
-	- ![[Pasted image 20260205162853.png]]
+	- ![](<../Photos/Pasted image 20260205162853.png>)
 	- This is the most important utility in the standard library
 	- Essentially an encapsulated C string
 	- Contains a null terminated array of characters and the size of the array
@@ -621,24 +621,24 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- Provides some vector functionality
 	- But has some string specific features
 		- Which are in the picture above
-		- ![[Pasted image 20260205163339.png]]
+		- ![](<../Photos/Pasted image 20260205163339.png>)
 	- #### Comparison
-		- ![[Pasted image 20260205163418.png]]
+		- ![](<../Photos/Pasted image 20260205163418.png>)
 		- std string manage its own memory automatically so in the example above we see how we do not need to manually allocate or delete
 		- No point using C strings then
 	- #### String view
-		- ![[Pasted image 20260205163721.png]]
+		- ![](<../Photos/Pasted image 20260205163721.png>)
 		- Behaves a bit like a constant string 
 		- It does not contain the actual sequence of characters
 		- Just refers to another object that contains those characters
 		- Its a view into existing string data
 		- #### Useful properties
 			- Can refer to any sequence of character bytes 
-			- ![[Pasted image 20260205164140.png]]
+			- ![](<../Photos/Pasted image 20260205164140.png>)
 		- No copying just a handle
-			- ![[Pasted image 20260205164216.png]]
+			- ![](<../Photos/Pasted image 20260205164216.png>)
 			- These properties when passing our strings
-		- ![[Pasted image 20260205164328.png]]
+		- ![](<../Photos/Pasted image 20260205164328.png>)
 		- Passing strings to functions
 		- Using the setName method from circle class
 		- The problem with the left version
@@ -651,16 +651,16 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		- But string view is just a lightweight handle it just points to circle
 		- No character copying happens but its faster and more efficient
 - #### std::format
-	- ![[Pasted image 20260205164827.png]]
+	- ![](<../Photos/Pasted image 20260205164827.png>)
 	- Formatting in C++ was awkward nobody liked using cout and people kept using printf
 	- The solution is std::format which was recently added and provides python like formatting
 		- You get a format string and {} placeholders so what you do
-		- ![[Pasted image 20260205165240.png]]
+		- ![](<../Photos/Pasted image 20260205165240.png>)
 			- The world will go in the brackets 
-		- ![[Pasted image 20260205165321.png]]
+		- ![](<../Photos/Pasted image 20260205165321.png>)
 		- Like f strings
 - #### iostream
-	- ![[Pasted image 20260205165449.png]]
+	- ![](<../Photos/Pasted image 20260205165449.png>)
 	- iostream is a general high level I/O abstraction
 	- Allows you to treat any kind of input/output as a stream
 	- A stream is an object where you can use stream in >> and stream out << operators
@@ -677,7 +677,7 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 		    - Checking stream state (errors, end-of-file, etc.)
 	- Iosstream is an abstraction/interface different types of I/O have different concrete implementations of the interface we go into them now
 - #### fstream
-	- ![[Pasted image 20260205165822.png]]
+	- ![](<../Photos/Pasted image 20260205165822.png>)
 	- This is the stream implementation for files
 	- ifstream is the input file for reading
 	- ofstream- output file stream for writing
@@ -688,11 +688,11 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 	- When the stream goes out of scope the file automatically closes no manual cleanup
 	- This is an example of RAII
 - #### sstream
-	- ![[Pasted image 20260205170915.png]]
+	- ![](<../Photos/Pasted image 20260205170915.png>)
 	- This allows you to maniplulate strings using the same stream interface
 	- Reads the formatted input from the string using >>
 	- Set the underlying string using .str()
-	- ![[Pasted image 20260205171148.png]]
+	- ![](<../Photos/Pasted image 20260205171148.png>)
 
 
 
@@ -758,13 +758,13 @@ Remember that the lectures have big quizzes perhaps not important for now but fo
 	- Test your code after every single change !!!!
 - Marking Scheme
 	- Correctness scaling so they multiple your result by this if you fail some correctness
-		- ![[Pasted image 20260208101925.png]]
+		- ![](<../Photos/Pasted image 20260208101925.png>)
 	- Memory - Safety - 2 marks
-		- ![[Pasted image 20260208102010.png]]
+		- ![](<../Photos/Pasted image 20260208102010.png>)
 	- RAII
-		- ![[Pasted image 20260208102032.png]]
+		- ![](<../Photos/Pasted image 20260208102032.png>)
 	- Standard library types
-		- ![[Pasted image 20260208102055.png]]
+		- ![](<../Photos/Pasted image 20260208102055.png>)
 	- Modern C++ and clarity
-		- ![[Pasted image 20260208102126.png]]
-	- ![[Pasted image 20260208102231.png]]
+		- ![](<../Photos/Pasted image 20260208102126.png>)
+	- ![](<../Photos/Pasted image 20260208102231.png>)

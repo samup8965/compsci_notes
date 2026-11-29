@@ -2,7 +2,7 @@
 
 
 #### Video 1 - How easy is it to find Prime numbers?
-- ![[Pasted image 20260421173101.png]]
+- ![](<../Photos/Pasted image 20260421173101.png>)
 - The objective here is to be able to find large prime numbers efficiently
 - The prime counting function $\pi(n)$ -> this specifies the total count of prime numbers less than or equal to a given value n so for example
 	- $\pi(10) = 4$
@@ -14,7 +14,7 @@
 	- $$\pi(n) \approx \frac{n}{\ln n}$$
 	- The helps us determine the expected density of primes
 
-- ![[Pasted image 20260421174034.png]]
+- ![](<../Photos/Pasted image 20260421174034.png>)
 - The strategy for finding large primes relies on the density of primes within a given rage
 	- Initial probability -> If we pick a large number of n the probability that it is prime is defined by the ratio of primes up to over the total count of numbers up to n given as
 		- $$\text{Probability} = \frac{\pi(n)}{n}$$
@@ -27,13 +27,13 @@
 		- Value of n is $2^{1024}$
 		- $$\ln(2^{1024}) \approx 710 \text{ attempts}$$
 		- SO we check 710 random numbers
-	- ![[Pasted image 20260421174641.png]]
+	- ![](<../Photos/Pasted image 20260421174641.png>)
 	- We conclude that the feasibility of generating large primes is reliant on factor which is checking whether a random number is prime because we have shown we can calculate how many attempts we need to do but not shown how we actually check
 
 
 ## Trial Division, Fermat's Little Theorem and Carmichael Numbers
 - #### Trial Division
-	- ![[Pasted image 20260421175505.png]]
+	- ![](<../Photos/Pasted image 20260421175505.png>)
 	- Most basic way is to try dividing it by every number smaller than it 
 	- The optimisation
 		- If x is a composite so not prime it can be written as $x = a \times b$.
@@ -52,7 +52,7 @@
 		- Since a number x with n bits has a value $2^n$ the complexity becomes
 			- $$O(2^{n/2})$$
 			- This is exponential complexity
-	- ![[Pasted image 20260421180227.png]]
+	- ![](<../Photos/Pasted image 20260421180227.png>)
 	- Need to revise this theroem but basically
 		- If p is a prime number and x is any integer such that $x \pmod p \neq 0$ so x is not a multiple of p then 
 			- $$x^{p-1} \equiv 1 \pmod p$$
@@ -71,7 +71,7 @@
 		- #### The strategy
 			- SO say we have a p that results in so it may be prime what we do is we then try another new random value $x_2$ if p is 1 again our confidence increases we the repeat this for k rounds
 - #### Carmichael numbers
-	- ![[Pasted image 20260421181717.png]]
+	- ![](<../Photos/Pasted image 20260421181717.png>)
 	- A carmichael number is a compiste number that sucessfuly passes the fermet primality test for almost every possible base x
 	- In the definition we that $$x^{n-1} \equiv 1 \pmod n$$
 	- for all integers such that $1 \le x \le n-1$ where x is relatively prime to n but n is actually a compisite
@@ -82,7 +82,7 @@
 			- We need some sort of additional check
 
 - #### Randomized Primality Testing
-	- ![[Pasted image 20260421182735.png]]
+	- ![](<../Photos/Pasted image 20260421182735.png>)
 	- Assume we have a black box function that tests a number n using a random value x
 		- If n is prime: The function always returns false
 			- SO false means I have found no evidence that this is a composite
@@ -92,7 +92,7 @@
 		- If it returns false n may be prime 
 			- Look at the relation n is prime implies false
 			- But false does not imply n is prime
-	- ![[Pasted image 20260421183303.png]]
+	- ![](<../Photos/Pasted image 20260421183303.png>)
 	- The algorithm takes two inputs
 		- n -> The number being tested for primality
 		- k -> The confidence parameter which represents the level of certainity required for how sure we want to be correct
@@ -105,7 +105,7 @@
 			- If the witness returns false -> the number might n might be prime and we continue onto the next iteration by picking a new random x
 		- If the loop completes all t iterations without ever returning true the algorithm returns false
 			- This result signifies that we are confident based on the parameter k that n is a prime number
-- ![[Pasted image 20260421184321.png]]
+- ![](<../Photos/Pasted image 20260421184321.png>)
 - In cryptograpgy we accept that we may never 100 percent correct so we set a target for how much error we are willing to tolerate 
 	- We want the algorithm to return false meaning prime incorrectly with a max error probability of
 		- $$2^{-k}$$
@@ -115,7 +115,7 @@
 		- After going through the loop t times, the probability that the composite number tricked us every single time is $q^t$ 
 		- The goal of the algorithm is to make sure our actual error $q^t$ is less than or equal to our target error $2^{-k}$
 			- $$q^t \le 2^{-k}$$
-- ![[Pasted image 20260421185617.png]]
+- ![](<../Photos/Pasted image 20260421185617.png>)
 - We break down how many times t we must run a primality test to reach a specific confidence level k 
 - Our condition is -> $q^t \le 2^{-k}$ we want to solve for t 
 	- $t = \log_q(2^{-k})$
@@ -128,9 +128,9 @@
 - We cant run a fraction of a test loop so we use the ceiling function so least upper bound
 
 
-- ![[Pasted image 20260421190506.png]]
+- ![](<../Photos/Pasted image 20260421190506.png>)
 - 
-- ![[Pasted image 20260421190522.png]]
+- ![](<../Photos/Pasted image 20260421190522.png>)
 -  If our k = 3 this means we want an error probability of 2^-3 so 1/8 or 0.125
 - Our error probability per round is 0.5 so this assumes a weak witness function that is wrong 50% of the time if we plug the numbers into the formula which is all that the slides are doing tbh we get 3
 - Some observations
@@ -139,7 +139,7 @@
 
 
 - ## Rabin-Miller Algorithm
-	- ![[Pasted image 20260421193352.png]]
+	- ![](<../Photos/Pasted image 20260421193352.png>)
 	- Here we move from the general witness framework to the specific mathematical implementation 
 		- We need a concrete function for witness(x,n) that satisfies our earlier requirements
 			- If n is prime -> returns false (never fails)
@@ -148,7 +148,7 @@
 		- **Step 1:** Check if $x^{n-1} \equiv 1 \pmod n$.
 		- The carmichael risk is that if we stopped here we would be vunerable to these types of numbers that mimic primes by passing this test for almost all x
 		- Instead of living with that Miller-Rabin test performs additional math work if the fermet test passes
-- ![[Pasted image 20260421193824.png]]
+- ![](<../Photos/Pasted image 20260421193824.png>)
 - Now we go through the mathematical logic used to catch Carmichael numbers by looking at the properties of square roots in modular arithmetic
 - #### Square root of 1 modulo p
 	- The miller-rabin test relies on a special property that only prime numbers have regarding the equation $x^2 \equiv 1 \pmod p$.
@@ -175,7 +175,7 @@
 		- We do this so we create the chain now we can start at that odd part $x^m \pmod n$.
 			- Then we square it (this is where the $2^t$ comes in) and we repeat until we have done it t times
 - ### Example
-	- ![[Pasted image 20260421195823.png]]
+	- ![](<../Photos/Pasted image 20260421195823.png>)
 	- We start with $x^{n-1} \pmod n$, which we've rewritten as $x^{2^t m} \pmod n$. We then look at its square roots by reducing the power of 2:
 
 $$x^{2^t m} \to x^{2^{t-1} m} \to x^{2^{t-2} m} \to \dots \to x^m$$
@@ -185,7 +185,7 @@ $$x^{2^t m} \to x^{2^{t-1} m} \to x^{2^{t-2} m} \to \dots \to x^m$$
 - And the last example is the trivial which is you start with not 1 and get other numbers so obviously a composite
 
 
-- ![[Pasted image 20260421200954.png]]
+- ![](<../Photos/Pasted image 20260421200954.png>)
 - We go through the specific witness function
 - First we break down the exponent down to create the squaring chain 
 	- **Step:** Write $n - 1 = 2^t m$, where $m$ is odd.
@@ -199,9 +199,9 @@ $$x^{2^t m} \to x^{2^{t-1} m} \to x^{2^{t-2} m} \to \dots \to x^m$$
 - How this links with rule 3 from the previous slide 
 	- So i wondered since we are going the other way around how does this work with the third rule say we have 42 50 80 then 1
 		- When we arrive at a 1 the algorithm will check the one before being 80 and its not -1 or 1 so it fails
-		- ![[Pasted image 20260421202525.png]]
+		- ![](<../Photos/Pasted image 20260421202525.png>)
 		- Case 2 -> the sequence is valid if a -1 is followed 1 thats fine the rule is you can only reach a 1. 45 -> -1 -> 1-> 1 is valid
-- ![[Pasted image 20260421203521.png]]
+- ![](<../Photos/Pasted image 20260421203521.png>)
 - Now we define exactly how strong the miller-rabin test is and how many iterations (t) are needed to reach your target security level (k)
 - We mentioned that q is the chance a composite number tricks the test and for miller rabin algo we have a mathematically proven upper bound for this error
 	- Fact -> If n is composite there are at most **most** $\frac{n-1}{4}$ values of $x$ that will incorectly return false
@@ -212,7 +212,7 @@ $$x^{2^t m} \to x^{2^{t-1} m} \to x^{2^{t-2} m} \to \dots \to x^m$$
 			- If you want a confidence level of $k=100$ (an error probability of $2^{-100}$), you only need to run the Miller-Rabin loop **50 times**.
 	- #### Putting it together
 		- By combining the prime number theorem so knowing how many numbers to guess with the miuller rabin test (checking those guesses with k/2 rounds) we can generate primes quickly
-	- ![[Pasted image 20260421204145.png]]
+	- ![](<../Photos/Pasted image 20260421204145.png>)
 	- The core operation is modular exponentiation we rely heavily on calculating values like $x^{2^t m} \pmod n$.
 		- These are done with fast modular exponentiation
 		- Each modular exponentiation operation is linear in the size of input but since we are expressing as bits its $O(\log n)$ we will do this k/2 times

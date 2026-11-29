@@ -19,7 +19,7 @@ By the end of this week, you should be able to do the following:
 
 
 #### Video 1 - Reductions Recap
-- ![[Pasted image 20260507104021.png]]
+- ![](<../Photos/Pasted image 20260507104021.png>)
 - A reduction is a method used to compare the relative hardness of two problems by mapping one into another and it is a foundation for establishing NP-completeness
 	- The goal here is to reduce Problem A to problem A
 	- We do this by having a function f that transforms instances of A into instances of B
@@ -37,14 +37,14 @@ By the end of this week, you should be able to do the following:
 	- If we have an efficient way to solve problem B a reduction allows us to solve problem A by mapping it to B
 
 - #### Video 2 on NP-Completeness
-	- ![[Pasted image 20260507104909.png]]
+	- ![](<../Photos/Pasted image 20260507104909.png>)
 	- We recap on the boolean satisfiability problem. It asks the question -> given a boolean formula, is there at least one way to assign values 0 or 1 to its variables so that the entire formula is true
 		- We see examples of where it is and is not satisfiable
 	- The truth table approach: For small formulas, we can simply build a truth table but if there are n variables there are $2^n$ possible assignments to check
 	- This grows exponentially
 	- SAT is an NP complete problem
 	- No known way to solve in polynomial time
-- ![[Pasted image 20260507105324.png]]
+- ![](<../Photos/Pasted image 20260507105324.png>)
 - The 3SAT problem is a specific variation of the general boolean satisfiability problem
 	- General SAT can have any structure while 3SAT requires a specific format called conjuctive normal form
 	- Despite the restricted structure 3SAT remains NP complete
@@ -56,8 +56,8 @@ By the end of this week, you should be able to do the following:
 	- To satisfy the formula you just need to ensure that for each clause at least one of the three literals is true
 	- So we can just focus on satisfying individual clauses independently
 
-- ![[Pasted image 20260507110029.png]]
-- ![[Pasted image 20260507110059.png]]
+- ![](<../Photos/Pasted image 20260507110029.png>)
+- ![](<../Photos/Pasted image 20260507110059.png>)
 - Determining if a level in super mario bros can be completed is a NP hard problem
 	- Given a specific mario level layout is there a sequence of moves that allows the player to reach the end
 	- If you could create an efficient polynomial time algorithm to decide if any mario level is beatable you could solve any problem in the NP class
@@ -77,16 +77,16 @@ By the end of this week, you should be able to do the following:
 		- A gadget is a specific component or section of the mario level that represents a logical part of a 3SAT formula and by combining them you build the level;
 		- Variable gadgets: Parts of the level that make mario to make a choice (representing a variable being true or false)
 			-  For example, a path that splits where Mario can only take one route, and taking that route "activates" a certain state in the game.
-			- ![[Pasted image 20260507112249.png]]
+			- ![](<../Photos/Pasted image 20260507112249.png>)
 			- So if he goes left we can set a variable to true and if goes right we set it to false
 		- Clause gadgets: Areas of the level that can only be bypassed if at least one of the variable choices unlocked the path
-		- ![[Pasted image 20260507112408.png]]
+		- ![](<../Photos/Pasted image 20260507112408.png>)
 		- This gadget features three distinct spaces corresponding to the three literals in a 3SAT caluse
 		- If mario has a variable value that satisfies a literal in that clause he can enter one of the tree spaces
 			- Inside he hits a power up block
 			- The start remains blocked
 			- Key point is that mario only needs to visit one of the three spaces
-- ![[Pasted image 20260507113207.png]]
+- ![](<../Photos/Pasted image 20260507113207.png>)
 - The reduction follows a specific path to ensure the mario level mimics the logic of a 3SAT formula. Process is divided into two distinct phases which is the variable assignment phase and clause check phase
 - ##### Phase 1
 	- Mario progresses through each variable gadget one by one
@@ -102,7 +102,7 @@ By the end of this week, you should be able to do the following:
 			- Mario grabs the star and runs through the next clause
 		- He must repeat this for every single clause and if he does not have the start then he cannot pass
 - #### Crossover gadget
-- ![[Pasted image 20260507114109.png]]
+- ![](<../Photos/Pasted image 20260507114109.png>)
 - In the previous image we see that paths or wires that connect variables to clauses often intersect. Without a specific mechanism Mario could cheat by jumping from one logical path to another such as moving from a clause back up to a variable gadget 
 - The crossover gadget is used to ensure that Mario can only move in the direction intended by the path 
 - #### How is this done
@@ -116,11 +116,11 @@ By the end of this week, you should be able to do the following:
 		- Because he is now small he can still jump across the horizontal gap to continue his jounrney but cant break the break the bricks below and above him
 		- So he cant go back and change his decisions
 - If it is satisfiable you can reach the end
-	- ![[Pasted image 20260507115303.png]]
+	- ![](<../Photos/Pasted image 20260507115303.png>)
 
 
 - #### Video 3 on Turing Machines
-	- ![[Pasted image 20260507115756.png]]
+	- ![](<../Photos/Pasted image 20260507115756.png>)
 	- To talk about algorithms and complexity we need to define formally what computation is
 		- A computational model provides a mathematical description of computation
 		- Without a model it is difficult to argue about
@@ -129,7 +129,7 @@ By the end of this week, you should be able to do the following:
 	- Turing machine is described as a simple but powerful model that serves as standard for reasoning about algorithms
 		- All "reasonable" computational models known are equivalent to a Turing machine.
 		- Quantum computer model is mentioned as the primary exception that is not considered equivalent in the same sence as classical resonable models
-- ![[Pasted image 20260507122050.png]]
+- ![](<../Photos/Pasted image 20260507122050.png>)
 - A turing machine is a mathematical abstraction of a computer consisting of three primary parts
 	- Finite control -> This acts as the "brain" or CPU of the machine. It contains the logic, rules, and the current internal **state** of the machine.
 	- Infinite Tape -> A read/write storage medium divided into discrete cells.
@@ -148,7 +148,7 @@ By the end of this week, you should be able to do the following:
 - ##### Deciders vs General machines
 	- **Decider:** A Turing machine that is guaranteed to **always halt**. It will either accept or reject every input and will **never** enter an infinite loop.
 	- **Deciding a Language:** A machine "decides" a language if it provides a definitive "Accept" or "Reject" answer for every possible string.
-- ![[Pasted image 20260507123156.png]]
+- ![](<../Photos/Pasted image 20260507123156.png>)
 - A deterministic turing machine is formally defined as a 7-tuple
 	- $$(Q, \Sigma, \Gamma, \delta, q_0, q_{accept}, q_{reject})$$
 	- **$Q$ (Set of States):** A finite set representing all possible internal conditions the machine can be in.
@@ -160,13 +160,13 @@ By the end of this week, you should be able to do the following:
 	- $\delta$ (Transition Function):
 		- $$\delta: Q \times \Gamma \to Q \times \Gamma \times \{L, R\}$$
 		- Transition function dictates how the machine reacts at each step based on two inputs
-			- ![[Pasted image 20260507123756.png]]
+			- ![](<../Photos/Pasted image 20260507123756.png>)
 	- **$q_0$ (Start State):** The specific state in $Q$ that the machine is in when it begins execution.
 	- **$q_{accept}$ (Accept State):** If the machine enters this state, the computation stops and the input is accepted.
 	- **$q_{reject}$ (Reject State):** If the machine enters this state, the computation stops and the input is rejected.
 	- **Constraint:** $q_{accept} \neq q_{reject}$.
-- ![[Pasted image 20260507123848.png]]
-- ![[Pasted image 20260507124114.png]]
+- ![](<../Photos/Pasted image 20260507123848.png>)
+- ![](<../Photos/Pasted image 20260507124114.png>)
 - We go through an example with the setup in the picture
 - Initial state
 	- STate is q0 and head reads 1
@@ -182,7 +182,7 @@ By the end of this week, you should be able to do the following:
 - The machine halts as we entered the reject state and the computation ends and the input is rejected
 
 
-- ![[Pasted image 20260507124616.png]]
+- ![](<../Photos/Pasted image 20260507124616.png>)
 - The chruch turing thesis is a hypothesis that links our abstract understanding of logic to ohysical machines
 - The core idea -> The intuitive notion of an algorithm is exactly equivalent to what can be performed by a turing machine
 	- Universal expression-> Any algorithm that a human can conceive or implement on a modern computer can be expressed as a Turing machine algorithm.
@@ -196,7 +196,7 @@ By the end of this week, you should be able to do the following:
 		- Polynomial equivalence -> There are many versions of turing machines and other computational models however all *deterministic* versions are polynomially related
 			- **Polynomial Loss:** Switching between models only results in a polynomial loss in efficiency.
 			- So if a problem cannot be solved in polynomial time on a turing machine we do not know how to solve it in polynomial time on any reasonable computational model
-- ![[Pasted image 20260507125254.png]]
+- ![](<../Photos/Pasted image 20260507125254.png>)
 - The difference with this turing machine is the transition function
 	- **Deterministic:** For any (state, symbol) pair, there is exactly **one** rule to follow.
 	- **Non-deterministic:** For a single (state, symbol) pair, there can be **multiple possible transitions**.
@@ -214,7 +214,7 @@ By the end of this week, you should be able to do the following:
 
 
 ## Turing machine Configuration
-- ![[Pasted image 20260507125736.png]]
+- ![](<../Photos/Pasted image 20260507125736.png>)
 - To track a turing machines computation over time we need a way to record its exact status at any single moment. This is called a configuration
 - A configuration must capture three critical pieces of data:
 	- **Tape Contents:** Every symbol currently written on the infinite tape.
@@ -229,19 +229,19 @@ By the end of this week, you should be able to do the following:
 - Everything after the head ($ca$): Symbols to the right of the head.
 
 #### Example
-- ![[Pasted image 20260507130446.png]]
+- ![](<../Photos/Pasted image 20260507130446.png>)
 - We stack configuration strings into a table
 - Each row represents the configuration of the machine at a specific point intime and moving from one row to the next represents a single computation step
 - Although the TM tape is theoretically infinite we
 	- **Width (Tape Size):** Since a decider halts in finite time, it can only ever visit a finite number of cells. We only need enough columns to cover the maximum distance the head travels.
 	- Height (running time) -> The number of rows corresponds to the total number of transitions the machine makes before reaching a halting state
-- ![[Pasted image 20260507130831.png]]
+- ![](<../Photos/Pasted image 20260507130831.png>)
 - Entire table is the computation history
 
 
 #### Cook Levin theorem
 
-- ![[Pasted image 20260507151152.png]]
+- ![](<../Photos/Pasted image 20260507151152.png>)
 - We define formally what NP complete is
 - A problem B is defined as NP-complete if it satisifies two things
 	- **$B \in NP$:** The problem must belong to the class $NP$, meaning any "Yes" instance has a certificate that can be verified by a deterministic Turing machine in polynomial time.
@@ -253,7 +253,7 @@ By the end of this week, you should be able to do the following:
 - Any discovery regarding the efficency of an NP complete problem applies to every other NP class problem
 - We now go into the SAT problem and we use the cook-levin theorem which is the proof used to show that the SAT problem is NP complete
 
-- ![[Pasted image 20260507152908.png]]
+- ![](<../Photos/Pasted image 20260507152908.png>)
 - We say that SAT is at least as hard as all problems in NP
 - The implication is that if you find a polynomial time algorithm for SAT you have solved P vs NP question for every problem in the NP class
 - ##### To prove its NP complete
@@ -261,18 +261,18 @@ By the end of this week, you should be able to do the following:
 		- **Showing $B \in NP$ (Easy):** Demonstrate that a given certificate (solution) can be checked in polynomial time.
 		- Showing B is NP hard: You must prove that every single problem currently in the NP class can be reduced to B
 			- This is what the diagram shows the entire blob of NP directly into SAT
-- ![[Pasted image 20260507153004.png]]
+- ![](<../Photos/Pasted image 20260507153004.png>)
 - Since SAT was the first problem to be NP-complete it is the starting point for other complexity proves
 	- **Transitivity of Reductions:** Reductions are transitive. If $A \leq_p B$ and $B \leq_p C$, then $A \leq_p C$.
 	- SO once SAT is established as the root you dont need to reduce every NP problem to a new problem 
 		- You reduce SAT to the new problem
 		- $$NP \text{ Problems} \leq_p SAT \leq_p 3SAT \leq_p \text{Clique} \leq_p \dots \leq_p \text{Super Mario Bros.}$$
-- ![[Pasted image 20260507153644.png]]
+- ![](<../Photos/Pasted image 20260507153644.png>)
 - We know what this is 
 - He explains what SAT is again dont need to go over
 
 
-- ![[Pasted image 20260507153857.png]]
+- ![](<../Photos/Pasted image 20260507153857.png>)
 - **$SAT \in NP$ (Confirmed):** This is the "easy" part. If you are provided with an assignment of variables (a certificate), a deterministic machine can simply plug those values into the formula $\phi$ and verify in polynomial time if $\phi = 1$.
 - Then the second requirement is that for every possible problem A in the class NP, there must be a polynomial time reduction such that $A \leq_p SAT$.
 - ##### Why is this hard?
@@ -283,21 +283,21 @@ By the end of this week, you should be able to do the following:
 	- Since $A \in NP$, we can rely on the formal definition of the $NP$ class:
 		- There exists some **Non-deterministic Turing Machine (NTM)**, let's call it $M$, that decides problem $A$.
 		- This machine M is guaranteed to run in polynomial time $n^k$ 
-- ![[Pasted image 20260507155142.png]]
+- ![](<../Photos/Pasted image 20260507155142.png>)
 - So we know this machine M exists
 - We then build a reduction function f that takes any input w to problem A and converts it into a logical formula φ_M,w the two ingredients of this formula are
 - ##### WHat does f take as input?
 	- Problem A is just a decision problem
 	- w is a specific instance of the problem you are trying to solve
-	- ![[Pasted image 20260507160830.png]]
+	- ![](<../Photos/Pasted image 20260507160830.png>)
 - The mapping functrion takes that specific instance and converts into a logical formula
-	- ![[Pasted image 20260507160904.png]]
+	- ![](<../Photos/Pasted image 20260507160904.png>)
 - M -> the NDTM that decides A
 - w -> the specififc input we are asking about
 - The formula is built to simulate what M does on input w, but expressed entirely as boolean logic rather than an actual running machine
 
 
-- ![[Pasted image 20260507160933.png]]
+- ![](<../Photos/Pasted image 20260507160933.png>)
 - The NDTM can branch into many paths but we just pick the branch that leads to acceptance and record that
 - The size is nᵏ × nᵏ
 	- The machine runs in polynomial time so it can only take n^k steps limiting the rows
@@ -313,16 +313,16 @@ By the end of this week, you should be able to do the following:
 	- The tableau is the bridge between the machine and the formula φ_M,w. The next step is coming up a way to encode the entire table as a boolean formula so that the formula is satisifiable if and only if a valid accepting tableau exists
 - One line summary
 	- Finding a satisfying assignment for φ_M,w = Finding a valid accepting tableau for M on w
-- ![[Pasted image 20260507161706.png]]
+- ![](<../Photos/Pasted image 20260507161706.png>)
 	- We want to build a formula φ_M,w that is satisfiable **if and only if** a valid accepting tableau exists. If the formula has a solution, that solution _is_ the accepting tableau.
 	- The formula is split into four parts joined by AND
 		- ΦM,w​=Φcell​∧Φstart​∧Φmove​∧Φaccept​ 
 		- Every part of the formula must be satisifed
 	- What each part does
-		- ![[Pasted image 20260507162339.png]]
-- ![[Pasted image 20260507162434.png]]
+		- ![](<../Photos/Pasted image 20260507162339.png>)
+- ![](<../Photos/Pasted image 20260507162434.png>)
 - Examples of what it could be
-	- ![[Pasted image 20260507162515.png]]
+	- ![](<../Photos/Pasted image 20260507162515.png>)
 	- So we see how a cell contains a symbol like a, _, q2_ but boolean variables can only be true or false so how do we encode a symbol
 	- The answer is we create one boolean variable per possible symbol per cell
 		- - **Notation:** $x_{i,j,s}$
@@ -337,30 +337,30 @@ By the end of this week, you should be able to do the following:
 		- At Least One Symbol
 			- The cell cant be empty so we need at least one of the possible variables for that cell to be true
 				- $$(x_{i,j,s_1} \vee x_{i,j,s_2} \vee \dots \vee x_{i,j,s_m})$$
-				- ![[Pasted image 20260507163706.png]]
+				- ![](<../Photos/Pasted image 20260507163706.png>)
 		- At most one symbol
 			- This is done by creating pairs for every combination of symbols and saying they cant be true at the same time
 			- $$(\neg x_{i,j,s_a} \vee \neg x_{i,j,s_b})$$
 			- Or he does it as this
-				- ![[Pasted image 20260507163740.png]]
+				- ![](<../Photos/Pasted image 20260507163740.png>)
 				- This evaluates to true when just one variable is true
 		- Then we and it for every cell
-			- ![[Pasted image 20260507163825.png]]
-- ![[Pasted image 20260507170829.png]]
+			- ![](<../Photos/Pasted image 20260507163825.png>)
+- ![](<../Photos/Pasted image 20260507170829.png>)
 - φ_start simply checks that the **first row of the tableau is a valid starting configuration**. It does this by directly looking at specific cells in row 1.
 - The formula is above
-	- ![[Pasted image 20260507171032.png]]
+	- ![](<../Photos/Pasted image 20260507171032.png>)
 - For the φ_accept — Checking the Last Row
 	- This is even simpler it just checkts that q_accepts appears somewhere in the last row of the tableau
 	- It's an OR across all columns in the last row — we don't care _where_ q_accept appears, just that it's **somewhere** in that final row
-		- ![[Pasted image 20260507171153.png]]
+		- ![](<../Photos/Pasted image 20260507171153.png>)
 - The last bit is the move of the formula
-- ![[Pasted image 20260507171251.png]]
+- ![](<../Photos/Pasted image 20260507171251.png>)
 - Instead of checking entire rows at once we check small 2x3 windows of snapshots between them
 - The window slides across every pair of adjacent rows left to right then moves down one
 - If each of these is valif the whole thing is
-- ![[Pasted image 20260507171323.png]]
-- ![[Pasted image 20260507171341.png]]
+- ![](<../Photos/Pasted image 20260507171323.png>)
+- ![](<../Photos/Pasted image 20260507171341.png>)
 - First: head was at q3 over b, machine moved left and wrote c 
 - Second: head is elsewhere, nothing in this window changes 
 - Third: head moved into this window from the right
@@ -373,30 +373,30 @@ By the end of this week, you should be able to do the following:
 	- You need 3 columns to see the cell beng acted on plus its immediate nehighbour
 
 
-- ![[Pasted image 20260507172113.png]]
+- ![](<../Photos/Pasted image 20260507172113.png>)
 - Each 2x3 window has exactly 6 celss and the formula names each
-	- ![[Pasted image 20260507172239.png]]
+	- ![](<../Photos/Pasted image 20260507172239.png>)
 	- The OR means this window must match at least one pattern from the list of all valid windows
-- ![[Pasted image 20260507172407.png]]
-- ![[Pasted image 20260507172642.png]]
+- ![](<../Photos/Pasted image 20260507172407.png>)
+- ![](<../Photos/Pasted image 20260507172642.png>)
 - However we have the big OR because we need to list all the legal patterns from M transitions and check against them
-	- ![[Pasted image 20260507172755.png]]
-- ![[Pasted image 20260507172822.png]]
+	- ![](<../Photos/Pasted image 20260507172755.png>)
+- ![](<../Photos/Pasted image 20260507172822.png>)
 - We go through every sinle window positions and check it against all valid ones and all of them must be valid
 
 
-- ![[Pasted image 20260507173010.png]]
+- ![](<../Photos/Pasted image 20260507173010.png>)
 - We have constructed a reduction f that takes any input w and maps it for a formula φ_M,w:
-	- ![[Pasted image 20260507173204.png]]
+	- ![](<../Photos/Pasted image 20260507173204.png>)
 - Reduction f works for any problem A in NP 
 	- So SAT is **at least as hard** as every problem in NP. That's exactly what NP-hardness means.
-- ![[Pasted image 20260507173250.png]]
+- ![](<../Photos/Pasted image 20260507173250.png>)
 ####  Summary
 - We took any arbitrary NP problem A, used the fact that some NDTM M solves it in polynomial time, and built a formula that perfectly captures M's computation as boolean logic. The formula is satisfiable precisely when M accepts -> so solving SAT solves A. Since this works for every NP problem, SAT sits at the very top of NP, making it NP-complete. This is the Cook-Levin theorem.
 
 
 #### Quick note on revision lecture
-- ![[Pasted image 20260530121451.png]]
+- ![](<../Photos/Pasted image 20260530121451.png>)
 
 part 5 draws on any part of the unit
 - Theres 2 of them they can draw on any part of the course but they geerally focus on

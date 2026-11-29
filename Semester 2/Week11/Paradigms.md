@@ -1,6 +1,6 @@
 notes from revision session
 
-- ![[Pasted image 20260508192053.png]]
+- ![](<../Photos/Pasted image 20260508192053.png>)
 - for C++ thre is no question that relies on remembering something on standard functions
 	- Like remember replace back has this syntac
 	- and push back has this syntax
@@ -9,7 +9,7 @@ notes from revision session
 - quizes are not the same the difficulty but we have seen them before -> for c++ we have been given canvas quizzes and lecture quizzes
 
 
-- ![[Pasted image 20260508192946.png]]
+- ![](<../Photos/Pasted image 20260508192946.png>)
 - Question types
 	- Multiple choice -> multiple choice questions  so exactly one is correct
 	- Multiple answer -> a subset of them is correct

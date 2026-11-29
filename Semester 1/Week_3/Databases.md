@@ -4,12 +4,12 @@
 	- Tables are accessed and linked together with keys
 	- A relation and a table are sort of interchangeable
 - #### Table (aka relation) Schema
-	- ![[Pasted image 20251014101224.png]]
+	- ![](<../Photos/Pasted image 20251014101224.png>)
 	- The faded orange colour tells us the datatype something not included in excel
 	- We can see the definition in the picture R being student and the attributes being name, stuid, age, major 
 	- The schema does not include any actual data
 	- #### Table with data and its anatomy
-		- ![[Pasted image 20251014101454.png]]
+		- ![](<../Photos/Pasted image 20251014101454.png>)
 		- header is a list of all attributes
 		- We have attributes aka columns
 		- rows can be called tuples
@@ -23,36 +23,36 @@
 			- Candidate Key
 			- Foreign Key
 	- #### Primary Keys
-		- ![[Pasted image 20251014101722.png]]
+		- ![](<../Photos/Pasted image 20251014101722.png>)
 		- How do we choose a primary key?
 			- First identify a set of candidate keys and then select the PK from that set
 		- #### Candidate keys
-			- ![[Pasted image 20251014101838.png]]
+			- ![](<../Photos/Pasted image 20251014101838.png>)
 			- These are a set of attributes that can uniquely identify a row so each of these could be the PK
 			- In the picture there are some examples 
 			- It needs to be unique but not overly complex 
 			- #### Referring back to the table
-				- ![[Pasted image 20251014102014.png]]
+				- ![](<../Photos/Pasted image 20251014102014.png>)
 				- Here we look at all the attributes and we do some pairs for composite keys and determine which we can label primary
 				- Why not age?
 					- Could be a clash of ages
 					- But also null values which are fine but PK cannot have a null value
 				- We could have major and student id but would we use that over just just student id?
-					- ![[Pasted image 20251014102246.png]]
+					- ![](<../Photos/Pasted image 20251014102246.png>)
 					- Remember that our goal is to make it as simple as possible
 					- We could use any combination of stuid and another field
 			- #### Golden rules
-				- ![[Pasted image 20251014102355.png]]
+				- ![](<../Photos/Pasted image 20251014102355.png>)
 - ### Linking tables together
-	- ![[Pasted image 20251014102512.png]]
+	- ![](<../Photos/Pasted image 20251014102512.png>)
 	- So at the top we have a table Tutour and we identify tutid as the primary key of this table
 	- We have a table Student the way we link it with the use of a foriegn  key is that we use the primary key of the other table in the student table
 - #### Back to database Schema
-	- ![[Pasted image 20251014102743.png]]
+	- ![](<../Photos/Pasted image 20251014102743.png>)
 	- So we repeat that these schemas defines the structure of each table and their relationships but not the actual data
 
 - #### Clear definition of foreign key
-	- ![[Pasted image 20251014103004.png]]
+	- ![](<../Photos/Pasted image 20251014103004.png>)
 	- The second rule establishes a key thing about foreign keys for any value in the parent a corresponding value must exist in the child
 - #### Integrity Constraints
 	- The DMBS will apply key integrity constraints for you 
@@ -60,7 +60,7 @@
 		- prevent you from trying to have two PKs with the same value in the table
 		- prevent a parents FK having a value which does not occur in the child table
 - ### Our MySQL Database Cloud Setup
-	- ![[Pasted image 20251014103457.png]]
+	- ![](<../Photos/Pasted image 20251014103457.png>)
 	- MySQL is setup in the cloud which we have access too
 	- Then we use phpAdmin which provides GUI and SQL programming access through a webpage
 		- So here we can do things like defining database structure
@@ -76,8 +76,8 @@
 	 - is a constraint between two sets of attributes in a relation from a database
 	 - More clearly when one attribute or set of attributes precisely determines the value of another attribute in a database
 	 - Math term
-		 - ![[Pasted image 20251014104006.png]]
-		 - ![[Pasted image 20251014104025.png]]
+		 - ![](<../Photos/Pasted image 20251014104006.png>)
+		 - ![](<../Photos/Pasted image 20251014104025.png>)
 - Why we care what are the advantages
 	- It prevents data redundancy
 		- Because we can see which attributes functionally determine others 
@@ -87,10 +87,10 @@
 
 
 - #### Rules and Axioms
-	- ![[Pasted image 20251014104409.png]]
+	- ![](<../Photos/Pasted image 20251014104409.png>)
 	- Pretty simple rules
 - #### Secondary rules
-	- ![[Pasted image 20251014104459.png]]
+	- ![](<../Photos/Pasted image 20251014104459.png>)
 	- Union
 		- If x determines Y and x determines Z we can merge these into one relation
 	- Decomposition
@@ -105,12 +105,12 @@
 		- Trivial because this properties is gained inherently
 	- Non trivial FD
 		- If X determines Y and Y is not a subset of X
-		- ![[Pasted image 20251014105434.png]]
+		- ![](<../Photos/Pasted image 20251014105434.png>)
 	- Multivalued FD
 		- If X dertmines {Y,Z} but Y and Z are not dependent on each other
-		- ![[Pasted image 20251014105529.png]]
+		- ![](<../Photos/Pasted image 20251014105529.png>)
 	- Transitive FD
-		- ![[Pasted image 20251014105600.png]]
+		- ![](<../Photos/Pasted image 20251014105600.png>)
 		- Self explanatory by the transitive rule.
 
 - ## Functional dependencies - Part 2
@@ -119,7 +119,7 @@
 		- Using this closure we normalise our databases
 		- Bear in mind this is all for good database design
 	- #### Attribute Closure
-		- ![[Pasted image 20251014110010.png]]
+		- ![](<../Photos/Pasted image 20251014110010.png>)
 		- X+ is the set of ALL attributes that can be functionally determined from attributes set X
 		- #### What that actually means?
 			- Its saying starting with X what else can I figure out using the functional dependencies
@@ -130,12 +130,12 @@
 			- Candidate key should be minimal
 				- This means you cannot remove any attribute from it and still have it determine everything
 		- #### Proving it
-			- ![[Pasted image 20251014110445.png]]
+			- ![](<../Photos/Pasted image 20251014110445.png>)
 			- Using just letters we note that take X each letter can functionally determine itself
 			- But then looking at the relations we follow the relations for example X determines X and Y but since Y determines nothing we stop
 			- The best example is N it determines itself E and X but then since these letters determine Y and Z N also determines them
 		- #### An example where it is not explicitly given
-			- ![[Pasted image 20251014110746.png]]
+			- ![](<../Photos/Pasted image 20251014110746.png>)
 			- So here its quite obvious that the ID determines everything but lets do a quick run through on why the others cannot be
 			- #### Type
 				- Type guitar appears twice with different names and ZIPS so no dependency here
@@ -152,10 +152,10 @@
 					- Knowing the country wont tell you the specific zip
 			- #### Knowing all this how do we get the PK
 				- Given the dependencies if we apply FD
-				- ![[Pasted image 20251014111738.png]]
+				- ![](<../Photos/Pasted image 20251014111738.png>)
 				- But bear in mind we could combine multiple attributes together like this
-				- ![[Pasted image 20251014112137.png]]
-				- ![[Pasted image 20251014112228.png]]
+				- ![](<../Photos/Pasted image 20251014112137.png>)
+				- ![](<../Photos/Pasted image 20251014112228.png>)
 				- #### What is a super key?
 					- This is just a set of attributes that can uniquely identify a row in a relation but it might have extra uneeded attributes
 					- Candidate key is a minimal super key 
@@ -166,9 +166,9 @@
 	- We use FDs to help identify redundancy in relations and their attributes
 - ### The three normal forms
 	- We do 3 because they address the 3 data modification anomalies
-		- ![[Pasted image 20251014113248.png]]
+		- ![](<../Photos/Pasted image 20251014113248.png>)
 		- #### Lets go through these with an example
-			- ![[Pasted image 20251014113448.png]]
+			- ![](<../Photos/Pasted image 20251014113448.png>)
 			- #### Insertion Anomaly
 				- Omission of data during insertion due to absence of other data
 				- In the table what if we wanted to add a new scientific group machine learning employee is assigned to it yet
@@ -198,24 +198,24 @@
 	- It contains no repeating groups
 	- The values in each column are atomic cannot be divided so no composite attributes
 		- Like delivery addresses may have street name postcode and street number
-	- ![[Pasted image 20251014114614.png]]
+	- ![](<../Photos/Pasted image 20251014114614.png>)
 	- That value is not atomic and so we can do
-	- ![[Pasted image 20251014114652.png]]
+	- ![](<../Photos/Pasted image 20251014114652.png>)
 - ### The second Normal Form
 	- It has to be in 1NF
 	- There are no partial dependencies
 		- Every non key attribute is functionally dependent on the PK
-		- ![[Pasted image 20251014114824.png]]
+		- ![](<../Photos/Pasted image 20251014114824.png>)
 		- We see that the training course determines the fee and not the employee ID so in order to fix this we must split the table
-		- ![[Pasted image 20251014114955.png]]
+		- ![](<../Photos/Pasted image 20251014114955.png>)
 		- We keep training course as the foriegn key but make it the primary key in the new table
 - ### Third Normal form
 	- It is in 2NF
 	- There are no transitive dependencies for non key attributes
 		- Here is a reminder of what one is
-			- ![[Pasted image 20251014115220.png]]
+			- ![](<../Photos/Pasted image 20251014115220.png>)
 	- Example
-		- ![[Pasted image 20251014115453.png]]
+		- ![](<../Photos/Pasted image 20251014115453.png>)
 		- We can see that C determines D and so
 		- A is indirectly determined through birth_state
 		- We have a transitive dependency A -> C -> D
@@ -223,7 +223,7 @@
 		- Employee 1 and 2 are from Ohio and store US twice for Ohio if we have 100 employees from Ohio we store US 100 times
 		- If Ohio somehow changed country we would need to make this change 100 times
 	- #### Solution is this 
-		- ![[Pasted image 20251014115915.png]]
+		- ![](<../Photos/Pasted image 20251014115915.png>)
 - #### What is the difference between a partial dependency and a transitive dependency
 	- Partial dependency
 		- A non key attribute depends on only part of a composite key not the whole key 
@@ -232,7 +232,7 @@
 		- A non key attribute depends on another non key attribute not dirrectly on the primary key
 		- Can occur with any type of key single or composite
 
-![[Pasted image 20251014134952.png]]
+![](<../Photos/Pasted image 20251014134952.png>)
 
 
 

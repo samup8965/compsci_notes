@@ -18,7 +18,7 @@ Staffing is broken down into four main topics selecting ,training, motivating an
 
 #### Definition and Introduction to the Staffing Process
 - The purpose of the staffing process is to produce effective workers here is the main design
-	- ![[Pasted image 20251102115519.png]]
+	- ![](<../Photos/Pasted image 20251102115519.png>)
 - Makes a point that workers may not use their abilities to the full and the managers need to motivate them and lead them for their potential to be released
 
 
@@ -76,7 +76,7 @@ Staffing is broken down into four main topics selecting ,training, motivating an
 			- Correlate about 0.4 with future job success
 			- Honesty tests are a part of personality
 - #### The use and accuracy of methods of selection
-	- ![[Pasted image 20251102123055.png]]
+	- ![](<../Photos/Pasted image 20251102123055.png>)
 
 #### Work samples
 - These are carefully worked out exercises which aim to be mini trials of the job these could include

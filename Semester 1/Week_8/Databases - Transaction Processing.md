@@ -2,7 +2,7 @@
 - We do not want one transaction to interfere with another transaction -> if it did it would lead to erroneous data
 
 - Some learning objectives
-	- ![[Pasted image 20251119155542.png]]
+	- ![](<../Photos/Pasted image 20251119155542.png>)
 
 - #### What is a transaction
 	- A transaction is a mechanism for describing logical units of database processing
@@ -23,7 +23,7 @@
 			- This is done by the use of context switching and this one example using the operating system and CPU
 		-  Database systems create a transaction schedule consisting of different transactions that do not interfere with each other
 - #### Interleaving
-	- ![[Pasted image 20251119161119.png]]
+	- ![](<../Photos/Pasted image 20251119161119.png>)
 	- Processes are added to the ready queue
 	- Operating system has some scheduling algorithm that schedules a process in to a running state then after some CPU cycles an interrupt occurs and its switched to ready
 	- Interrupts could occur based on I/O events so waiting for a user to input something and while it waits the scheduler dispatch can switch in and run another process
@@ -50,7 +50,7 @@
 	- Here we think of a data item as a field within a table
 
 #### Read and Write Operations in DBMS
-- ![[Pasted image 20251119162213.png]]
+- ![](<../Photos/Pasted image 20251119162213.png>)
 - There are three places data exists
 	- Disk -> permanent storage -> actual database
 	- DBMS buffer -> temporary memory managed by the database system
@@ -71,18 +71,18 @@
 		- Writes are delayed until commit so they can be rolled back if needed
 		- Multiple operations work on buffered data before touching disk
 - #### A big Example
-	- ![[Pasted image 20251119162945.png]]
+	- ![](<../Photos/Pasted image 20251119162945.png>)
 	- First we have an assignemet which has nothing to do with the databases so in program memory N = 100
-	- ![[Pasted image 20251119163112.png]]
+	- ![](<../Photos/Pasted image 20251119163112.png>)
 	- Then we have a read into X so we look at whats in the buffer and X becomes equal to nothing because item x is not in the buffer
 	- Then we take a look at permanent storage and we put item X into the buffer
-	- ![[Pasted image 20251119163241.png]]
+	- ![](<../Photos/Pasted image 20251119163241.png>)
 	- Then we get another program instruction which has nothing to do with the database
-	- ![[Pasted image 20251119163321.png]]
+	- ![](<../Photos/Pasted image 20251119163321.png>)
 	- Then we have a write so X becomes 0
-	- ![[Pasted image 20251119163523.png]]
+	- ![](<../Photos/Pasted image 20251119163523.png>)
 	- We read Y since there is nothing in the buffer we read from physical to get into the buffer and we read it into the variable Y
-	- ![[Pasted image 20251119163631.png]]
+	- ![](<../Photos/Pasted image 20251119163631.png>)
 	- The add N to Y
 	- We write item Y in the buffer
 - One important thing to mention is that in the buffer x and y are 0 and 1600
@@ -91,12 +91,12 @@
 
 
 - #### Motivation for Concurrency
-	- ![[Pasted image 20251119163920.png]]
+	- ![](<../Photos/Pasted image 20251119163920.png>)
 	- Makes a point that allowing concurrency can come with its issues and we need some concurrency control
 	- If something does go wrong we go back to a consistent state but ideally the original state should not have changed in the first place hence the use of the buffer
 
 - #### Example with context
-	- ![[Pasted image 20251119164243.png]]
+	- ![](<../Photos/Pasted image 20251119164243.png>)
 - A key point here
 	- When we talk about a database item we are talking about what unit of data we are locking or controlling access to
 	- The item could be the entire thing so if you lock this you lock it all
@@ -113,13 +113,13 @@
 			- The Incorrect Summary
 			- The Unrepeatable Read
 - #### Lets see an example of how things could go wrong
-	- ![[Pasted image 20251119165530.png]]
-	- ![[Pasted image 20251119165636.png]]
+	- ![](<../Photos/Pasted image 20251119165530.png>)
+	- ![](<../Photos/Pasted image 20251119165636.png>)
 	- Transaction 1 if you look at what is going on we transfer N reservations from X and then give them to Y
 	- Transaction 2 just shows the reservation of M seats for the first flight
 	- We want these transactions to run concurrently
 	- #### Lost update problem
-		- ![[Pasted image 20251119170055.png]]
+		- ![](<../Photos/Pasted image 20251119170055.png>)
 		- We have X which are the current reservations on a flight
 		- N = 5 which are seats to transfer
 		- M = 4 seats to reserve on this flight
@@ -129,7 +129,7 @@
 			- Transaction P 
 				- Reserves M seats on this flight so X + M = 84
 			- #### Look at the timeline
-				- ![[Pasted image 20251119170407.png]]
+				- ![](<../Photos/Pasted image 20251119170407.png>)
 				- T1 reads  x = 80
 				- Then we subtract N and now X is 75 in the local memory of T1 but not the database buffer
 				- Then T2 reads 80 and then it adds 4 this is stored in its local memory
@@ -155,7 +155,7 @@
 	- One transaction updates the database item
 	- That transaction fails for some reason
 	- Meanwhile the updated item is accessed before it can be rolled back to the original
-	- ![[Pasted image 20251119172603.png]]
+	- ![](<../Photos/Pasted image 20251119172603.png>)
 	- Here we see how t2 uses the data that was updated from t1
 	- If you look at the bottom of t1 though the transaction fails
 	- We see there how transaction 2 writes 79 to the buffer
@@ -170,7 +170,7 @@
 
 
 - #### Transaction States and Additional Operations
-	- ![[Pasted image 20251119173102.png]]
+	- ![](<../Photos/Pasted image 20251119173102.png>)
 	- Assuming all transactions happen successfully they are partially committed not fully then we perform some additional checks and then we fully commit however if at this point if there is a hardware failure then it goes to failure
 
 
@@ -180,7 +180,7 @@
 - If a transaction violates serializability they will be aborted
 	- This is because if they do they could interfere with one another
 - We look at schedules and serializability
-- ![[Pasted image 20251120130946.png]]
+- ![](<../Photos/Pasted image 20251120130946.png>)
 - #### Desirable properties of Transactions
 	- Transactions should possess several properties which are called the ACID properties
 	- Stands for
@@ -208,10 +208,10 @@
 	- When reading and writing we include the database item in parenthesis
 	- To identify the transaction we include it in subscript
 - #### Example
-	- ![[Pasted image 20251120134505.png]]
+	- ![](<../Photos/Pasted image 20251120134505.png>)
 	- He makes a point that when reading this we do not include the stuff that is not a database operation so it does not appear in the schedule
 	- For each one we include the database item in brackets too
-	- ![[Pasted image 20251120135048.png]]
+	- ![](<../Photos/Pasted image 20251120135048.png>)
 	- Here is another example again just tracing through it and ignoring the none database operations
 	- we put a subscript 1 too in order to show the abort was in transaction 1
 - ### Conflicting Operations in a Schedule
@@ -221,7 +221,7 @@
 		- Condition 3 -> At least one of the operations is write
 	- Conflicting Operations in a Schedule could result in inconsistent data
 - #### Example of this
-	- ![[Pasted image 20251120135707.png]]
+	- ![](<../Photos/Pasted image 20251120135707.png>)
 	- If we look at each one and compare the conditions we see how they are examples of conflicting operations
 	- The third one is a bit different because they are both write operations
 - #### What is a complete Schedule?
@@ -236,24 +236,24 @@
 		- Conflicts must be ordered, not simultaneous
 			- If two operations conflict the schedule must decide who goes first they cannot happen at the same time
 - #### The easy approach to making them
-	- ![[Pasted image 20251120141038.png]]
+	- ![](<../Photos/Pasted image 20251120141038.png>)
 	- In the two approaches we do one instance where all of transaction 1 runs. In the second instance we have it where transaction 2 runs first
 	- This is an example of serial schedules because one runs after the other in series
 	- With two transactions there can only be two possible schedules using a serial schedule
 	- In practice its not great as there is long I/O waits and a large transaction might hog the CPU
 - #### Non Serial Schedules
-	- ![[Pasted image 20251120141347.png]]
-- ![[Pasted image 20251120141437.png]]
+	- ![](<../Photos/Pasted image 20251120141347.png>)
+- ![](<../Photos/Pasted image 20251120141437.png>)
 - The difficulty though is that when we interleave items we could potentially come across the lost update problem 
 - We would need to determine this through running through these schedules
 - Lets take the first one
 	- This is serial so it is correct
-	- ![[Pasted image 20251120141633.png]]
+	- ![](<../Photos/Pasted image 20251120141633.png>)
 	- x = 89 and y = 93
 - Second one 
-	- ![[Pasted image 20251120141744.png]]
+	- ![](<../Photos/Pasted image 20251120141744.png>)
 - Third one
-	- ![[Pasted image 20251120141926.png]]
+	- ![](<../Photos/Pasted image 20251120141926.png>)
 	- SOmething went wrong here and you can tell from the top
 	- We read subtract but then we do not write back to the buffer so the transaction 2 reads the old value and basically that update is ignored because transaction 1 uses its value
 
@@ -275,14 +275,14 @@
 	- Result equivalent = the final database state is the same
 	- This sounds good but has a huge problem
 	- Final states can match by coincidence he then proceeds to give an example
-		- ![[Pasted image 20251120142826.png]]
+		- ![](<../Photos/Pasted image 20251120142826.png>)
 		- If X = 100 then we get 110 and 110 
 		- If you take 20 then we do not get the same value
 		- The point is just because two schedules produce the same final value for one specific input does not mean they are equivalent
 		- They must be equivalent for all possible database states
 		- Hence result equivalence is not strong enough
 - #### Safe and General Approach to Equivalence
-	- ![[Pasted image 20251120143429.png]]
+	- ![](<../Photos/Pasted image 20251120143429.png>)
 	- Inside a transaction there may be many internal operations like read x then do some maths then write x
 	- But when checking whether schedules are equivalent we ignore the internal maths and only look at 
 		- Reads
@@ -298,39 +298,39 @@
 			- They contain the same operations
 			- Every pair of conflicting operations happen in the same order in both schedules
 - #### More on conflict equivalence
-	- ![[Pasted image 20251120144250.png]]
+	- ![](<../Photos/Pasted image 20251120144250.png>)
 
 - #### Examples
 	- S is serializable if its conflict equivalent to some serial schedule
 	- Therefore by reordering the operations in a schedule it could become serializable
-		- ![[Pasted image 20251120144556.png]]
+		- ![](<../Photos/Pasted image 20251120144556.png>)
 		- We get X = 10 for schedule A now we do the non serial ones
-		- ![[Pasted image 20251120144713.png]]
-		- ![[Pasted image 20251120144818.png]]
+		- ![](<../Photos/Pasted image 20251120144713.png>)
+		- ![](<../Photos/Pasted image 20251120144818.png>)
 		- We see how the order of how we interleave these things can give us the correct result and we determine if its serializable if it is equivalent to the Serial schedule
-		- ![[Pasted image 20251120144939.png]]
+		- ![](<../Photos/Pasted image 20251120144939.png>)
 		- Here X is 10 in both but remember we said that we should not determine serializability this using final states
 - #### Use graph theory to test the serializability of a Schedule
-	- ![[Pasted image 20251120145842.png]]
+	- ![](<../Photos/Pasted image 20251120145842.png>)
 	- Here we work from top to bottom
 		- We remember the three rules so 
 			- Different transaction
 			- Same item
 			- At least one write operation
 		- These satisfy these conditions and we have a read write conflict 
-		- ![[Pasted image 20251120150148.png]]
+		- ![](<../Photos/Pasted image 20251120150148.png>)
 		- Here he draws a graph as we go from one transaction to another showing the conflict
 		- However the fact we have this conflict does not mean its not serializable so we continue
-		- ![[Pasted image 20251120150336.png]]
+		- ![](<../Photos/Pasted image 20251120150336.png>)
 		- We get another if you look at the table and we get this cycle
 		- When we get a cycle this means its not serializable
 - #### Examples of this 
-	- ![[Pasted image 20251120150706.png]]
-	- ![[Pasted image 20251120150800.png]]
+	- ![](<../Photos/Pasted image 20251120150706.png>)
+	- ![](<../Photos/Pasted image 20251120150800.png>)
 	- In this example we see two instanced where we get a conflict from transaction 1 to transaction 2 but since we already drew the one line he says it does not matter
 	- So once we found one for that transaction we can essentially skip the rest
 	- In this example it is serializable
 - #### More complicated example
-	- ![[Pasted image 20251120151119.png]]
-	- ![[Pasted image 20251120151451.png]]
+	- ![](<../Photos/Pasted image 20251120151119.png>)
+	- ![](<../Photos/Pasted image 20251120151451.png>)
 	- Here we find a cycle does not matter that it does not cover all the nodes as long as you find one you can conclude that is not serializable

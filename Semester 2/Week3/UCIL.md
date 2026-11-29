@@ -18,28 +18,28 @@
 	- **What Makes Machine Learning Different** Machine learning bridges these two ideas by developing computer systems that learn rules from data themselves, rather than being explicitly programmed with them. This mirrors the human learning process more closely.
 	- **Why It's Increasingly Relevant** Two major developments have made machine learning highly practical today  the explosion of available data (the "big data" revolution) and the dramatic increase in computing power. Together, these have turned machine learning from a theoretical concept into a widely applicable real-world tool.
 - #### Three main steps
-	- ![[Pasted image 20260219153500.png]]
+	- ![](<../Photos/Pasted image 20260219153500.png>)
 	- #### Video 1
-		- ![[Pasted image 20260219153719.png]]
-		- ![[Pasted image 20260219153751.png]]
-		- ![[Pasted image 20260219153807.png]]
-		- ![[Pasted image 20260219153818.png]]
+		- ![](<../Photos/Pasted image 20260219153719.png>)
+		- ![](<../Photos/Pasted image 20260219153751.png>)
+		- ![](<../Photos/Pasted image 20260219153807.png>)
+		- ![](<../Photos/Pasted image 20260219153818.png>)
 		- **The Setup** The example uses a dataset of items that are either blue circles or green squares, each with a numerical value. Some items have also been given a "star" and some haven't. The goal is to build a model that can predict whether a new item would receive a star or not.
 
 		**The Approach** This is a classic classification problem in machine learning. The dataset is split into two parts a training set, which the algorithm learns from, and a test set, which is used to evaluate how well the trained model performs on data it hasn't seen before.
 		
 		**The Key Point** The test set acts as a real-world check  it tells us whether the classifier has genuinely learned the underlying pattern (what makes something likely to get a star) or has simply memorised the training examples. Good performance on the test set suggests the model could be useful in practical applications.
 - #### Video 2
-	- ![[Pasted image 20260219154115.png]]
-	- ![[Pasted image 20260219154130.png]]
-	- ![[Pasted image 20260219154204.png]]
+	- ![](<../Photos/Pasted image 20260219154115.png>)
+	- ![](<../Photos/Pasted image 20260219154130.png>)
+	- ![](<../Photos/Pasted image 20260219154204.png>)
 	- **How Training Works** The algorithm is repeatedly shown examples from the training set over and over until it identifies a pattern  a rule that explains the data. In this case, the rule the machine learned was: _give something a star if it is blue and has a value greater than six._
 
 		**Performance on Training Data** When this rule was applied back to the training data, it got 19 out of 20 correct a 95% accuracy rate. The only mistake was misclassifying one green item.
 		
 		**The Critical Question** The section ends on an important open question  just because the model performs well on data it has already seen doesn't mean it will perform well on new, unseen data. This is the fundamental challenge in machine learning: a model that has simply memorised training examples may struggle when faced with real-world data it hasn't encountered before. This is why testing on a separate test set is so important
 - #### Video 3
-	- ![[Pasted image 20260219154512.png]]
+	- ![](<../Photos/Pasted image 20260219154512.png>)
 	- **Applying the Rule to Test Data** The learned rule  give something a star if it is blue and greater than six  was applied to the test dataset (data the model had never seen during training). Working through each example, the model correctly classified most items, only making one mistake: a item with a value of 9 that did have a star, but which the model incorrectly predicted would not.
 
 		**The Results** The model achieved 90% accuracy on the test data, compared to 95% on the training data. The slight drop is normal and expected  models typically perform marginally better on data they were trained on.

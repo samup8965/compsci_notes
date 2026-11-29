@@ -1,6 +1,6 @@
 
 #### Parametric vs ad-hoc polymorphism
-- ![[Pasted image 20260309193924.png]]
+- ![](<../Photos/Pasted image 20260309193924.png>)
 - The function f says - I dont care what a is it can be a number, string a custom user object -> the function will work the same way regardless. a is a type variable which means any type at all
 	- f _ = true just means no matter the input output true 
 - Why it works for different input
@@ -11,7 +11,7 @@
 	- The definition of must be the same for every type
 		- This specific kind of polymorphism where the function logic must be identical regardless of the input type is parametric polymorphism
 - #### Reading polymorphic types
-	- ![[Pasted image 20260309194936.png]]
+	- ![](<../Photos/Pasted image 20260309194936.png>)
 	- #### Implicit for all
 		- When you see a type variable like `a` or `b` in a signature, the speaker explains that there is an **implicit "for all"** wrapped around the _entire_ thing.
 			- **Signature:** `f :: a -> Bool`
@@ -30,7 +30,7 @@
 			- The compiler has locked in a specific type for b
 			- You are trying to treat that rigid, single type as if it could be two different things (both a number and a boolean)
 	- #### Another example
-		- ![[Pasted image 20260309202110.png]]
+		- ![](<../Photos/Pasted image 20260309202110.png>)
 		- When you write `p :: (a, a)`, you are telling Haskell:
 			- You are saying that for any type a that anyone could ever choose I can give you a pair of that type
 				- This means `p` would need to simultaneously be:
@@ -40,12 +40,12 @@
 			- Why it fails
 				- You have only given Haskell a pair of booleans but your type signature promised a pair of anything
 		- Same problem with
-			- ![[Pasted image 20260309203025.png]]
+			- ![](<../Photos/Pasted image 20260309203025.png>)
 			- This fails for the exact same reason h is promised to work on any type b but you are calling it with both 7 (a number) and True (a Bool) that forces b to be two different types at once which is impossible
 		- Parametric polymorphism is more of a promise to the caller but not a convenience for the implementer
 - #### Ad-hoc Polymorphism
 	- More similar to the one we know which is where the same symbol does genuinely different things depending on the type like
-		- ![[Pasted image 20260309203448.png]]
+		- ![](<../Photos/Pasted image 20260309203448.png>)
 		- Under the hood these are completely different operations - the hardware instructions are different 
 - #### Practical difference
 	- With parametric polymorphism, Haskell can guarantee behaviour without knowing the type
@@ -55,9 +55,9 @@
 - ## TypeClasses
 	- Some more examples of ad hoc
 		- We establish how things work differently per type like for example in the print function
-		- ![[Pasted image 20260309204014.png]]
+		- ![](<../Photos/Pasted image 20260309204014.png>)
 		- Or in the equality symbol
-			- ![[Pasted image 20260309204031.png]]
+			- ![](<../Photos/Pasted image 20260309204031.png>)
 		- Each of these needs a different underlying implementation, but they all share the same interface which is a common name like print or ==
 	- The key question he asks
 		- How do we describe a collection of operations which certain types can implement but each type might implement in its own way?
@@ -69,50 +69,50 @@
 			- Functions do not support == (how do you compare two functions)
 		- The answer to this is type classes
 		- #### Example
-			- ![[Pasted image 20260309204808.png]]
+			- ![](<../Photos/Pasted image 20260309204808.png>)
 			- He defines a type class as
-				- ![[Pasted image 20260309205105.png]]
+				- ![](<../Photos/Pasted image 20260309205105.png>)
 				- This says: "A type a is Descriptive if it can provide a function called describe that takes a value of any type and returns a String"
 				- Its like a contract no implementation yet just a promise of what must exist
 			- Writing an instance
-				- ![[Pasted image 20260309205222.png]]
+				- ![](<../Photos/Pasted image 20260309205222.png>)
 				- This is Bool signing the contract -> it provides its own specific implementation of describe
 			- Then he uses it
 			- A class in this sense is more like a java interface rather than a java class
 		- He repeats the process for an Int
-			- ![[Pasted image 20260309205448.png]]
+			- ![](<../Photos/Pasted image 20260309205448.png>)
 			- Why do we need to specify the type of 1 as int?
 				- Its because numerical constants themselves are overloaded in haskell so without the annotation it would not work !!
-			- ![[Pasted image 20260309205826.png]]
+			- ![](<../Photos/Pasted image 20260309205826.png>)
 			- Here we can define a function that is polymorphic, but only works for types that have a Descriptive instance
-			- ![[Pasted image 20260309210110.png]]
+			- ![](<../Photos/Pasted image 20260309210110.png>)
 			- The way to read this is
 				- For any type a if a is Descriptive then descrLen takes an a and return an Int
 			- The => separates the constrains from the types so
-				- ![[Pasted image 20260309210215.png]]
-			- ![[Pasted image 20260309210502.png]]
+				- ![](<../Photos/Pasted image 20260309210215.png>)
+			- ![](<../Photos/Pasted image 20260309210502.png>)
 			- This fails and the error says "No instance for Descriptive a"
 			- Why does it fail?
 				- To describe a list you need to describe each element of the list. But the elements have type a, and a could be anything -> including types that have no describe function at all
 			- The fix?
 				- A Constrained instance
-				- ![[Pasted image 20260309211225.png]]
+				- ![](<../Photos/Pasted image 20260309211225.png>)
 				- Just like with a function you can constrain an instance
 				- If a is descriptive then lists of a are also descriptive
 - #### TypeClasses part 2
-	- ![[Pasted image 20260309212020.png]]
+	- ![](<../Photos/Pasted image 20260309212020.png>)
 	- We define a class that requires two function `===` and `=/=`
 	- But we give a default implementation for =/= which just says not equal means not (equal) so when you write an instance, you have to implement === and you get =/= for free
-	- ![[Pasted image 20260309212226.png]]
+	- ![](<../Photos/Pasted image 20260309212226.png>)
 	- This just spells out all the cases for comparing bools
 		- Only cases where its true is false === false and true === true
 		- Everything else is false
 	- Using it
-		- ![[Pasted image 20260309212430.png]]
+		- ![](<../Photos/Pasted image 20260309212430.png>)
 		- Notice =/= was never defined in the instance -> it came for free from the default implementation in the class
 
 - #### Functions with several class constrains
-	- ![[Pasted image 20260309212747.png]]
+	- ![](<../Photos/Pasted image 20260309212747.png>)
 	- Sometimes a function needs a type to satisfy more than one contract at once
 	- #### Breaking down the function signature
 		- (Descriptive a, MyEq a)
@@ -121,31 +121,31 @@
 			- It takes 4 things of type a and returns a string
 		- Then we define the function which is readable 
 
-	- ![[Pasted image 20260309213430.png]]
+	- ![](<../Photos/Pasted image 20260309213430.png>)
 	- The previous version forced all four arguments to be the same type a but when we look at what the function actually does
 		- We only ever compare w and x
 		- y and z are only ever described with describe
-	- ![[Pasted image 20260309213617.png]]
+	- ![](<../Photos/Pasted image 20260309213617.png>)
 
 - ### Built in Typeclasses
-	- ![[Pasted image 20260310131945.png]]
+	- ![](<../Photos/Pasted image 20260310131945.png>)
 	- What show is?
-		- ![[Pasted image 20260310132141.png]]
+		- ![](<../Photos/Pasted image 20260310132141.png>)
 		- Its exactly like the descriptive class we have already been working on but this is the real built in version that Haskell actually uses but instead of describe the function is called show
-	- ![[Pasted image 20260310132733.png]]
+	- ![](<../Photos/Pasted image 20260310132733.png>)
 	- so show [1,2,3,4,5,6] -> converts the list to the string `"[1,2,3,4,5,6]"`
 	- take 5 takes the first 5 characters of that string and then print displays it
-		- ![[Pasted image 20260311102145.png]]
-	- ![[Pasted image 20260311102244.png]]
+		- ![](<../Photos/Pasted image 20260311102145.png>)
+	- ![](<../Photos/Pasted image 20260311102244.png>)
 	- Gives us the length of the string 17
-- ![[Pasted image 20260311102520.png]]
+- ![](<../Photos/Pasted image 20260311102520.png>)
 - When you define your own data type, Haskell has no idea how to print it unless you tell it how so here when we call print(R)
 	- Internally we are calling show R but there is no show instance for Pcolour - you never wrote one so haskell simply does not know how to convert it to a String
 - Default implementations
-	- ![[Pasted image 20260311102858.png]]
+	- ![](<../Photos/Pasted image 20260311102858.png>)
 	- Just showing how we can just derive the default implementation of show and now we can actually print R
 - What if we do not want the default implementation
-	- ![[Pasted image 20260311103136.png]]
+	- ![](<../Photos/Pasted image 20260311103136.png>)
 	- Example of him creating his own and using red green blue
 - Explains that haskell does not automatically give the default implementation of the show type class because sometimes we have a better idea in mind about how to show an element of that type
 
@@ -160,12 +160,12 @@
 			- For most types two things are equal if they look exactly the same. 
 			- But mobiles are physically different - a stick cam rotate, swapping its left and right sides
 			- So for example
-				- ![[Pasted image 20260311104033.png]]
+				- ![](<../Photos/Pasted image 20260311104033.png>)
 		- #### Why we need the custom Eq
 			- The default equality would say these rotated mobiles are different because they dont match structurally. But physically they are the same mobile just rotated
 			- So you need to write a custom Eq instance that says
 				- Two sticks are equal if their children match in either order
-	- ![[Pasted image 20260311104717.png]]
+	- ![](<../Photos/Pasted image 20260311104717.png>)
 	- Toytype is simple -> just three possible toys. It uses deriving (Eq) which just means "just use normal equality"
 	- Mobile is recursive -> either a Toy holding a Toytype, or a stick holding two sub mobiles
 	- The Custom Eq instance
@@ -173,25 +173,25 @@
 		- Case 2 -> Two sticks are equal if their children match in either orders so normal orientation or rotated
 	- A toy and a stick can never be equal so we return false
 - So then he tests a simple case which is the mobile comparing to itself which will correctly return True
-- ![[Pasted image 20260311105215.png]]
-	- ![[Pasted image 20260311105255.png]]
+- ![](<../Photos/Pasted image 20260311105215.png>)
+	- ![](<../Photos/Pasted image 20260311105255.png>)
 	- So this also passes
-- ![[Pasted image 20260311105325.png]]
-- ![[Pasted image 20260311105419.png]]
+- ![](<../Photos/Pasted image 20260311105325.png>)
+- ![](<../Photos/Pasted image 20260311105419.png>)
 - Outer stick will hit the rotated case `(w==z && x==y)`:
 - `w` = `Toy Meteor` vs `z` = `Toy Meteor` ✅
 - `x` = `Stick (Toy Bird) (Toy Cloud)` vs `y` = `Stick (Toy Cloud) (Toy Bird)` here we need to check recursively
 	- `Bird` vs `Cloud` in swapped positions
 	- So works
-- ![[Pasted image 20260311105704.png]]
+- ![](<../Photos/Pasted image 20260311105704.png>)
 - This will not work because they are not longer swapped they are just not equal
 - Even though we have not defined non equality we can do
-	- ![[Pasted image 20260311105753.png]]
+	- ![](<../Photos/Pasted image 20260311105753.png>)
 - Inheritance not covered in the course for Haskell
 
 ### Paradigms Lectures Recap
 - #### 2nd lecture
-	- ![[Pasted image 20260315185635.png]]
+	- ![](<../Photos/Pasted image 20260315185635.png>)
 	- Int list is built using two parts. Any punctuation is arbitrary 
 		- **Base Case (B.C.):** The simplest possible version of the set.
 			- `[]` $\in$ `IntList` (The empty list is a list).
@@ -209,7 +209,7 @@
 			- **Step Case:** How do we sum a list with a head ($z$) and a tail ($L$)?
 				- `sum (z : L) = z + sum L`
 				- 
-	- ![[Pasted image 20260315190756.png]]
+	- ![](<../Photos/Pasted image 20260315190756.png>)
 	- In Haskell, the keyword `data` is used to define a new type (a set).
 		- **Finite Sets (Enumerations):** He uses the example of a traffic light: `data Light = Red | Green | Amber`. This just lists the possible values.
 		- He then translates the math definition from previous slide into this
@@ -224,7 +224,7 @@
 				- - **Mathematical version:** `2 : (-5 : [])`
 				- **Haskell version:** `Colon 2 (Colon (-5) Empty)`
 				- If in doubt bracket everything especially negatives
-	- ![[Pasted image 20260315191239.png]]
+	- ![](<../Photos/Pasted image 20260315191239.png>)
 	- - **Base Case:** `mySum Empty = 0`
 	    - This is a direct translation of "the sum of nothing is zero."
 	- **Step Case:** `mySum (Colon z l) = z + (mySum l)`
@@ -232,14 +232,14 @@
 	    - Haskell uses **Pattern Matching** here. When you pass a list to `mySum`, it checks: "Is it `Empty`? Or is it a `Colon` with a head (`z`) and a tail (`l`)?"
 	        
 	    - If it matches `Colon`, it adds the head to the result of calling `mySum` on the remaining tail.
-- ![[Pasted image 20260315191653.png]]
+- ![](<../Photos/Pasted image 20260315191653.png>)
 - We now show that the code above is how list works under the hood but in reality we should just be using list
 - The professor introduces `mySumb` to demonstrate the built-in list notation. It works exactly like the `IntList` he built, just with different "punctuation."
-	- ![[Pasted image 20260315191917.png]]
+	- ![](<../Photos/Pasted image 20260315191917.png>)
 - The lecturer notes that `[1, 2, 3]` is just a shorthand for `1 : 2 : 3 : []`. The computer sees them as the exact same structure.
 
 - #### Challenge in lecture
-	- ![[Pasted image 20260315192129.png]]
+	- ![](<../Photos/Pasted image 20260315192129.png>)
 	- He sets up this challenge to highlight the limitations of simple recursion. Basically trying to prove that some functions are harder to define than sum
 	- He wants you to create a function that calculates the average of a list.
 		- **Base Case:** `mean [] = 0` (defined this way just to avoid errors on empty lists).
@@ -256,7 +256,7 @@
 	- **Strategy:** If a function feels too complicated for code, try defining the logic on paper first.
 
 - ## Lecture 3
-	- ![[Pasted image 20260315193538.png]]
+	- ![](<../Photos/Pasted image 20260315193538.png>)
 	- Here the lecturer demonstrates that while you can try to do everything in one recursive block, it is often cleaner to break the problem into two tasks that we already know how to solve recursively: Sum and Length
 		- - **`mySum`**: Recursively visits every element to add them up. ($O(n)$ complexity).
 		- **`myLen`**: Recursively visits every element to count them. ($O(n)$ complexity).
@@ -270,7 +270,7 @@
 			    
 			- **The Refactor:** You write helper functions (`mySum` and `myLen`) to "hand you" that missing information.
 	- #### Why you would struggle
-		- ![[Pasted image 20260315194528.png]]
+		- ![](<../Photos/Pasted image 20260315194528.png>)
 		- He  uses the mean problem to show information loss and he explains that sometimes, the recursive call on the tail does not give you enough data to solve the problem for the head
 		- #### Why he go stuck
 			- - **The Scenario:** You have a list where $z$ is the head and $L$ is the tail. You want to find the `mean (z:l)`.
@@ -286,8 +286,8 @@
 		- #### Extra arguments
 			- Sometimes even a helper function is not enogh because the data is not in the input at all. We go into the next exercise where we will need accumalators (extra arguments passed along the recursive chain)
 - #### New problem
-	- ![[Pasted image 20260315195205.png]]
-	- ![[Pasted image 20260315195501.png]]
+	- ![](<../Photos/Pasted image 20260315195205.png>)
+	- ![](<../Photos/Pasted image 20260315195501.png>)
 	- #### Pmax Concept
 		- The goal is to transform a list so that every position stores the high water mark (the largest value seen from the start up to that point)
 		- Example is
@@ -306,7 +306,7 @@
 				- **`n`**: This is the **Accumulator**. It carries a piece of information (the "state") through every recursive step
 				- **For `pmax`**: You would pass the "current maximum" as that extra argument.
 	- #### Solution 
-		- ![[Pasted image 20260315200500.png]]
+		- ![](<../Photos/Pasted image 20260315200500.png>)
 		- #### Big haskell problem
 			- **Immutability:** In Haskell, you cannot "change" a list. If you have the list `[1, 2, 3]`, you can't reach in and turn the `1` into a `2`.
 			- **The Result:** To "change" a list, you must build an entirely **new** list based on the old one. This is why the recursive call doesn't just modify the current list—it creates a brand new structure element by element.
@@ -314,14 +314,14 @@
 			- **The Base Case:** `hrmax [] m = []`
 				- If the list is empty, we are done. We don't care what the current max (`m`) was.
 			- The step case
-				- ![[Pasted image 20260315200923.png]]
+				- ![](<../Photos/Pasted image 20260315200923.png>)
 				- If the current element z is bigger than our memory m, then z is the new high value. We put z in the new list and pass z as the memory for the rest of the list
 				- If m is still bigger
 					- We put m in the new list and keep passing m down the line
 		- #### Accumalator trick
 			- The lecturer emphasizes that this is a "general principle": **When you realize your recursive function doesn't have enough information to make a decision, add an extra argument to store that information and pass it along.**
 - #### Lecture 4
-	- ![[Pasted image 20260315201952.png]]
+	- ![](<../Photos/Pasted image 20260315201952.png>)
 	- The answer is 4,4,4,4 because no item is greater than it
 	- The Stuck strategy for the Lab
 		- - **Try it Naively:** Try to write the function with just the base case and step case.
@@ -334,14 +334,14 @@
 			- hrmax [1, 2, 3] 0 
 			- he problem is that the `0` is **internal logic**. The person using your code shouldn't have to know that the algorithm needs a `0` to start. They just want to pass a list and get a result. `rmax` hides that "internal" detail.
 		- Rmax is really like a wrapper which just hands it off to hmrax but with the starter memory value 
-			- ![[Pasted image 20260315203126.png]]
+			- ![](<../Photos/Pasted image 20260315203126.png>)
 - #### Another Strategy for the lab
-	- ![[Pasted image 20260315203833.png]]
+	- ![](<../Photos/Pasted image 20260315203833.png>)
 	- In a language like Python, you use a `for` loop and a variable (like `cmax` for the current max) to keep track of state. Haskell doesn't have "changing" variables, so the lecturer suggests this translation rule:
 
 	- **Every variable** in your pseudo-code becomes an **Extra Argument** in your Haskell function.
 	- #### Example
-		- ![[Pasted image 20260315204807.png]]
+		- ![](<../Photos/Pasted image 20260315204807.png>)
 		- The variables are the list itself and cmax then in haskell you turn those into -> hrmax list cmax
 	- #### Advice for lab
 		- The lecturer suggests using this as an **"Emergency Strategy."**
@@ -355,7 +355,7 @@
 		4. Once it works, **refactor** it. You’ll often realize that half of those arguments aren't actually doing anything useful once the recursion is running.
 
 - #### New example
-	- ![[Pasted image 20260315210927.png]]
+	- ![](<../Photos/Pasted image 20260315210927.png>)
 	- Now we start to model more complex, real world data structures in this case a branching plant
 	- #### Modelling the FL Data type
 		- The goal is to represent a tree structure where the "leaves" are flowers (either open or closed) and the "nodes" are branching points. He explores two ways to mathematically define this set.
@@ -381,8 +381,8 @@
 		    
 		- **The Logic:** Instead of `Branch L R`, your lab code will likely look like `Branch T1 T2 T3 T4`.
 	- #### Translating Strategy B
-		- ![[Pasted image 20260315212912.png]]
-		- ![[Pasted image 20260315212642.png]]
+		- ![](<../Photos/Pasted image 20260315212912.png>)
+		- ![](<../Photos/Pasted image 20260315212642.png>)
 		- Here we go with the implementation of a full binary tree to avoid logic of sticks
 		- - **`Stage`**: A simple enumeration of states.
     
@@ -400,9 +400,9 @@
     
 		- A `Branch (Flower Open) (Flower Closed)` is **not** symmetric because the leaves don't match.
 		- For a complex `Branch L R` to be symmetric, the sub-tree `L` must be the mirror of sub-tree `R`
-		- ![[Pasted image 20260315213315.png]]
+		- ![](<../Photos/Pasted image 20260315213315.png>)
 	- #### Strategies
-		- ![[Pasted image 20260315214449.png]]
+		- ![](<../Photos/Pasted image 20260315214449.png>)
 		- There is a mistake here stage should be flower
 		- #### The mirror helper function
 			- This will take two plants and checks if one is the reflection of the other
@@ -438,19 +438,19 @@
 				- **Logic:** When you hit a flower, you look at your stack. If the stack is all `Left`s or all `Right`s, it's an "extreme" flower.
 				- Pro: Very precise keeps all strucural information
 - #### His attempt at implementing
-	- ![[Pasted image 20260316102203.png]]
+	- ![](<../Photos/Pasted image 20260316102203.png>)
 	- The lecturer identifies a core problem with simple recursion for this specific task. He points out that if you just use shady (Flower x) = True, you lose the ability to tell where that flower actually is in the plant.
 	- Suppose the step case was shady (Branch l r) = (shady l) && (shady r)
-	- ![[Pasted image 20260316103155.png]]
+	- ![](<../Photos/Pasted image 20260316103155.png>)
 	- #### Useless information problem
 		- Imagine you have a small plant: Branch (Flower Open) (Flower Bud)
 		- #### The call
-			- ![[Pasted image 20260316102902.png]]
+			- ![](<../Photos/Pasted image 20260316102902.png>)
 		- ### Why?
 			- The sub tree l knows its a flower and knows its open but it only returns a single boolean True
 			- By the time True gets back to the parent Branch it has no idea which flower returned true so it is blind
 	- #### Another attempt at the problem
-		- ![[Pasted image 20260316103548.png]]
+		- ![](<../Photos/Pasted image 20260316103548.png>)
 		- Now we decide to give the function an extra argument to carry information
 		- We add a boolean argument called e
 			- Intent e stands for extreme
@@ -460,10 +460,10 @@
 				- - **`if e`**: "If I'm told I'm an extreme flower, I'm only happy (True) if I am `Open`."
 			    - **`else`**: "If I'm told I'm a middle flower, I'm only happy (True) if I am a `Bud`.
 			- #### The new issue
-				- ![[Pasted image 20260316104041.png]]
+				- ![](<../Photos/Pasted image 20260316104041.png>)
 				- Basically e is not enough information for certain cases including branching cases
 		- #### What if we use two booleans
-			- ![[Pasted image 20260316104415.png]]
+			- ![](<../Photos/Pasted image 20260316104415.png>)
 			- #### Base case
 				- - **`if (el || er)`**: "If I am on the extreme left **OR** the extreme right, I am an 'Edge' flower. I must be `Open`."
     
@@ -479,14 +479,14 @@
 					- It passes **`er`** (The right child is on the extreme right only if the parent was).
 			- He mentions that the ingenious solution is always related to figuring out what parameters to pass in the recursion so here we try zero then 1 then 2 and now it works. We only got to this solution from a series of misfortunes we didnt get to it straight away.
 			- Complete solution with the wrapper to get it started 
-				- ![[Pasted image 20260316105051.png]]
+				- ![](<../Photos/Pasted image 20260316105051.png>)
 
 - ## Other strategies
-	- ![[Pasted image 20260316105408.png]]
+	- ![](<../Photos/Pasted image 20260316105408.png>)
 	- The shady_l strategy is horrible so lets just ignore it lets look at shady_s
 	- Instead of squashing the tree you pass a stack (A list of moves) down through the recursion
 		- #### Step case
-			- ![[Pasted image 20260316105845.png]]
+			- ![](<../Photos/Pasted image 20260316105845.png>)
 			- When moving left we push true onto the stack
 			- When moving right we push false onto the stack
 		- #### Base case (using the path)

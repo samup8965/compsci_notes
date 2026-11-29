@@ -183,7 +183,7 @@ Discuss ways to avoid a future towards a more divided society where technologica
 		
 		The WEF's argument is essentially that AI governance cannot be left to individual governments acting alone — the stakes are too high and the effects too global for a piecemeal approach
 	- #### Emerging application domains
-		- ![[Pasted image 20260305201358.png]]
+		- ![](<../Photos/Pasted image 20260305201358.png>)
 		- Most interested in blockchain
 	- #### Framework for policy guidlines
 		- **Phase 1 — Opportunity Mapping (scoping phase)** Review what's already out there, identify what governments and industries actually need, and decide which areas to focus on.

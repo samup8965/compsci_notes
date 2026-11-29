@@ -3,7 +3,7 @@
 - What types of claims can we make?
 	- Functional vs Non functional
 	- Internal vs External
-![[Pasted image 20251007161417.png]]
+![](<../Photos/Pasted image 20251007161417.png>)
 Review on Silver bullet
 
 #### Argument of Silver Bullet
@@ -15,7 +15,7 @@ Review on Silver bullet
 - Many of the classical problems of devevloping software products derived from this essential complexity and its super linear increase with size
 
 Does the program below adhere to the 4 measures of essential complexity
-- ![[Pasted image 20251007161906.png]]
+- ![](<../Photos/Pasted image 20251007161906.png>)
 - Complexity - How much does it take to understand this problem fully?
 - Conformability?- well to adhere to the interfaces you need the if _name_ == main 
 - Changeability
@@ -27,11 +27,11 @@ Does the program below adhere to the 4 measures of essential complexity
 	- Its not a module because it does not have a clear associated file
 - He makes a point that writing the code is simple but understanding it fully under all these circumstances is more difficult
 
-- ![[Pasted image 20251007162723.png]]
+- ![](<../Photos/Pasted image 20251007162723.png>)
 - Imagine a x and y axis connecting these
 - These are the possible outcomes based on how much effort we put in and the cost
 
-![[Pasted image 20251007162814.png]]
+![](<../Photos/Pasted image 20251007162814.png>)
 Instead of seeing them as points we also consider uncertainty and we these ranges between these points
 Why is C scary?
 - C could lead to the oval at the bottom 
@@ -39,32 +39,32 @@ Why is C scary?
 
 
 
-![[Pasted image 20251007163014.png]]
+![](<../Photos/Pasted image 20251007163014.png>)
 
 #### The imperative
 - Steve McConnel 
 	- Softwares Primary Technical imperative has to be managing complexity - Need to read this
 
 #### Claims made by Users
-- ![[Pasted image 20251007163409.png]]
+- ![](<../Photos/Pasted image 20251007163409.png>)
 - Makes a point that it is difficult to investigate these claims
 
 - We need to understand how to categorize the claims so that we can investigate it
-- ![[Pasted image 20251007163648.png]]
+- ![](<../Photos/Pasted image 20251007163648.png>)
 - Functional being what it actually does and the solution the software provides
 - External - is more about the quality of service so quality of functionality
 - Both of these things matter
 - Makes another point that if the quality of functionality is so bad that it may as well not be functional at all 
 - There are no crisp boundaries between these but we can classify them
 
-- ![[Pasted image 20251007164359.png]]
+- ![](<../Photos/Pasted image 20251007164359.png>)
 
 #### External Qualities
 - Makes it external?
 	- Mconell says those that a suer of the software product is aware of 
 	- No under the hood view needed and those amenable to direct user observation
 - Example
-	- ![[Pasted image 20251007164635.png]]
+	- ![](<../Photos/Pasted image 20251007164635.png>)
 	- The top left is external and the bottom right is internal
 
 
@@ -107,8 +107,8 @@ Why is C scary?
 - This is important for third year project
 
 #### Quick look at third year assessment
-- ![[Pasted image 20251010152348.png]]
-- ![[Pasted image 20251010152537.png]]
+- ![](<../Photos/Pasted image 20251010152348.png>)
+- ![](<../Photos/Pasted image 20251010152537.png>)
 
 #### A metaphor to understand validation and verification
 - Verification is following the map
@@ -126,10 +126,10 @@ Why is C scary?
 - #### What is a Test case
 	- This is a repeatable execution situation of a software system that produces recordable outcomes
 	- Example
-		- ![[Pasted image 20251010153247.png]]
+		- ![](<../Photos/Pasted image 20251010153247.png>)
 - #### What is a test?
 	- A test is a particular attempt of a test case they can either pass fail or give a measurment
-		- ![[Pasted image 20251010153449.png]]
+		- ![](<../Photos/Pasted image 20251010153449.png>)
 - Test and test case can be used interchangeably we may say test suite or test set
 - #### Purpose of Testing
 	- Testing will show the presence of bugs
@@ -165,7 +165,7 @@ Why is C scary?
 	• We call these ‘units’
 
 #### Testability between two components
-- ![[Pasted image 20251010212444.png]]
+- ![](<../Photos/Pasted image 20251010212444.png>)
 - So on the left this code will run immediately when you import the file and the if p == "y" check at module level makes it hard to import without side effects
 - While the one on the right uses the extra if which separates definition from execution
 - #### Why this matters for testing

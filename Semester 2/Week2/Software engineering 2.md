@@ -3,7 +3,7 @@
 - Originally developed for desktop applications, MVC is now commonly used in web applications as well
 
 - #### MVC Components
-	- ![[Pasted image 20260210122011.png]]
+	- ![](<../Photos/Pasted image 20260210122011.png>)
 	- MVC splits a program into three connected parts so that
 		- the data and rules of the program
 		- the visual display of that data
@@ -32,7 +32,7 @@
 	- The **user sees the updated view**.
 
 - ### Another look
-	- ![[Pasted image 20260210122746.png]]
+	- ![](<../Photos/Pasted image 20260210122746.png>)
 	- In this view the model dosent just send data to view direclt instead responses from the model go back to the controller first
 	- MVC is not rigid so this is allowed
 	- Why the controller plays a bigger role on the web
@@ -60,25 +60,25 @@
 	- This happens in the hello.config.Security class
 	- Its listed in No auth so we dont need user authentication
 - #### Doing a test
-	- ![[Pasted image 20260210130524.png]]
+	- ![](<../Photos/Pasted image 20260210130524.png>)
 	- We are expecting a 404 error here so we throw exception
 	- First we mock the behaviour using when so
 		- If the controller asks the service for greeting 1 pretend it does not exist
 		- greeting service itself is a mock and it does not exist
 	- Then we perform the the real HTTP request but entirely in memory
 	- Then we add the expectations from it
-	- ![[Pasted image 20260210130913.png]]
+	- ![](<../Photos/Pasted image 20260210130913.png>)
 	- You only use when if the controller is expected to call a service and receive a value back
 	- Here in the post the service should never be called there is nothing to stub
 	- If the user is not authorised the service should not be called in this case
 	- #### What I actually did
 		- First we created a delete test in GreetingControllerAPI that looked like this
-		- ![[Pasted image 20260210164712.png]]
+		- ![](<../Photos/Pasted image 20260210164712.png>)
 		- This test checks for the path of status No content and a 204 message
 		- Accept tells us that the server must respond ina JSON format otherwise you may get  a 406 resource not found error
 		- We test this and obviously it fails because we just made the test so we then go to GreetingControllerAPI
 		- We create a method to satisfy this test
-			- ![[Pasted image 20260210165050.png]]
+			- ![](<../Photos/Pasted image 20260210165050.png>)
 			- This return an HTTP response 204 No content
 			- .build creates an empty response body
 		- Then we tested the functionality
@@ -155,5 +155,5 @@
 		
 		1. **Web server routing** (e.g., servlet container mapping URLs to handlers)
 		2. **Handler logic** (the code that fetches data from model, pushes to view, processes forms)
-	- ![[Pasted image 20260210173139.png]]
+	- ![](<../Photos/Pasted image 20260210173139.png>)
 	

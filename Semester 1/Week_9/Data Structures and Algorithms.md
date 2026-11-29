@@ -8,35 +8,35 @@
 			- Identify the one with the highest priority and remove it from the collection in order to do some processing
 			- We need to add items with an associated priority
 	- #### Defining the abstract data type
-		- ![[Pasted image 20251127135022.png]]
+		- ![](<../Photos/Pasted image 20251127135022.png>)
 		- we insert an element wit some sort of priority key and then the element itself
 		- RemoveMax so the highest priority element
-		- ![[Pasted image 20251127135121.png]]
+		- ![](<../Photos/Pasted image 20251127135121.png>)
 		- Could also consider peek so just to view the highest priority element
 		- Also build so to create a priority queue from an existing list of key value pairs
 		- Here we look at max but it could be min too does not change much 
 		- We could also not think about the elements themselves and just think about their keys and this is what he does
 - #### Possible strategies
-	- ![[Pasted image 20251127135330.png]]
+	- ![](<../Photos/Pasted image 20251127135330.png>)
 	- Keep everything in an unsorted list and then insertion in constant time as we add something to the head of the list and adjust the pointer
-	- ![[Pasted image 20251127135435.png]]
+	- ![](<../Photos/Pasted image 20251127135435.png>)
 	- Finding a minimal or maximal element would then be linear as we would need to start from the beginning and then traverse
 	- The removal would be reassignment of pointers and this would be constant time
-	- ![[Pasted image 20251127135553.png]]
+	- ![](<../Photos/Pasted image 20251127135553.png>)
 	- peeking would also involve searching and so would linear time
 - #### Sorted list
-	- ![[Pasted image 20251127135931.png]]
+	- ![](<../Photos/Pasted image 20251127135931.png>)
 	- Insertion is now linear as we would potentially need to search the entire list to add an items
 	- Here we would add 3 adjust the pointers
-		- ![[Pasted image 20251127140104.png]]
+		- ![](<../Photos/Pasted image 20251127140104.png>)
 	- However now we can fetch the maximal item in constant time assuming descending order
 - #### Using balanced trees
-	- ![[Pasted image 20251127140215.png]]
+	- ![](<../Photos/Pasted image 20251127140215.png>)
 	- Using a balanced search tree would keep our keys in order and the insertion would be log n
 	- Could do some book keeping and track of the maximal element so we could perform a find in constant time
 	- Removal may involve some rotations in order to preserve balance which is constant time on average but in worst case its logarithmic
 	- If we want to build this structure for a collection of pre exisiting items this requires n insertions each of which is logn so we get nlong 
-	- ![[Pasted image 20251127140554.png]]
+	- ![](<../Photos/Pasted image 20251127140554.png>)
 	- Can we do better than this?
 		- The important operation with a priority queue is to quickly get the maximum or minimum element
 		- We do not need the entire collection to be sorted
@@ -53,16 +53,16 @@
 			- In a min heap every nodes value is less than or equal to the values of its children
 	- This is a data structure that can be used to implement a Priority Queue
 	- Revises the definition of a complete binary tree which has been covered
-		- ![[Pasted image 20251127141645.png]]
+		- ![](<../Photos/Pasted image 20251127141645.png>)
 		- While a full binary tree is where each node has 0 or 2 children
-	- ![[Pasted image 20251127141741.png]]
+	- ![](<../Photos/Pasted image 20251127141741.png>)
 	- This is a complete binary tree and a full binary tree
-	- ![[Pasted image 20251127141807.png]]
+	- ![](<../Photos/Pasted image 20251127141807.png>)
 	- This is a complete binary tree but it is not a full binary tree
-	- ![[Pasted image 20251127141852.png]]
+	- ![](<../Photos/Pasted image 20251127141852.png>)
 	- This is an example of a tree which is not complete and not full 
 - Binary trees can be efficiently represented using an array here is the recap
-	- ![[Pasted image 20251127142046.png]]
+	- ![](<../Photos/Pasted image 20251127142046.png>)
 	- Since the tree is complete there are no gaps in the array and we have at most half of the array cells unused
 	- We have the idea of a next available slot so insertion can be done in constant time
 	- Locating and removing the last item can also be done in constant time with a bit of book keeping we just need to keep track of the size of the tree
@@ -72,7 +72,7 @@
 	- right 2i + 2
 	- parent (i-1) / 2
 - #### Not complete tree
-	- ![[Pasted image 20251127142902.png]]
+	- ![](<../Photos/Pasted image 20251127142902.png>)
 	- If a binary tree has height h then a complete tree uses
 		- 2^h so here the height is 4 so 16
 		- A sparse tree also uses the same formula and so its 16 even if many slots are empty
@@ -83,58 +83,58 @@
 			- Hence most positions in the array are empty and the array is mostly holes
 			- We have very wasteful memory usage
 	- #### Binary MAX heap
-		- ![[Pasted image 20251127143609.png]]
+		- ![](<../Photos/Pasted image 20251127143609.png>)
 		- We have a complete tree with an additional property
 		- Every node other than the root must be greater than its children in the definition it says every children key must be less than or equal to its parent
 		- This is unlike binary trees an example of a max heap
-			- ![[Pasted image 20251127144002.png]]
-		- ![[Pasted image 20251127144053.png]]
-		- ![[Pasted image 20251127144151.png]]
+			- ![](<../Photos/Pasted image 20251127144002.png>)
+		- ![](<../Photos/Pasted image 20251127144053.png>)
+		- ![](<../Photos/Pasted image 20251127144151.png>)
 		- A useful property is that the maximal element is the root and can be fetched in constant time or one of them anyway
 		- Next available slot can also be performed in constant time with some book keeping
-			- ![[Pasted image 20251127144446.png]]
+			- ![](<../Photos/Pasted image 20251127144446.png>)
 - #### How do we add items and what do we do if we want to remove the maximal element?
-	- ![[Pasted image 20251127144548.png]]
+	- ![](<../Photos/Pasted image 20251127144548.png>)
 	- We must ensure the max heap is property is maintained the new nodes value cannot be greater than its parent and check this with the bubbleUp operation or sift up
 		- This makes sure an element rises up the tree if its greater than its parent
-		- ![[Pasted image 20251127144817.png]]
+		- ![](<../Photos/Pasted image 20251127144817.png>)
 		- If we perform a swap we call the operation again with the new parent value
 - #### More on bubble up
 	- We need to understand that inserting at the end and then bubbling will always restore the heap property
 	- If we start with a valid max heap and then insert a new element in the next available slot this maintains the completeness property but may break the heap property as the new node may be bigger than the parent so we perform it.
 	- He wants us to prove why after applying bubble up the heap property is guaranteed to be restored
-	- ![[Pasted image 20251127145341.png]]
+	- ![](<../Photos/Pasted image 20251127145341.png>)
 - ### Removing the maximal element
-	- ![[Pasted image 20251127145604.png]]
+	- ![](<../Photos/Pasted image 20251127145604.png>)
 	- We know the maximal element is at the root so we will remove and return it
 	- We swap the root with the last item and then remove it
 	- However now the new item is at the root and it may not be the maximal element
 	- Hence we perform the bubbleDown operation
-		- ![[Pasted image 20251127145929.png]]
+		- ![](<../Photos/Pasted image 20251127145929.png>)
 		- If that new number is smaller than both children swap it with largest child and then call the function again
 		- If the node is smaller than one child c swap it with that one and call the function again
 	- #### Why do we swap with the larger child?
-		- ![[Pasted image 20251127150415.png]]
+		- ![](<../Photos/Pasted image 20251127150415.png>)
 		- What happens if we do not swap with the largest child so here we have dont the deletion and we swap with 8 and not 9
-		- ![[Pasted image 20251127150535.png]]
+		- ![](<../Photos/Pasted image 20251127150535.png>)
 		- But now 8 is not larger than 9 so the property is not held
 
 - #### Time complexity Analysis: Insert(e)
-	- ![[Pasted image 20251127151810.png]]
+	- ![](<../Photos/Pasted image 20251127151810.png>)
 	- Adding an element to this heap is constant time
 	- Performing bubbleUp at most h times where h is the height of the tree. O(log n)
 - #### Time complexity analysis: removeMax()
-	- ![[Pasted image 20251127152303.png]]
+	- ![](<../Photos/Pasted image 20251127152303.png>)
 	- The swapping and the removal is constant time
 	- Again the bubble down at most h times so O(log n)
 - What are we getting here that is better than a balanced search tree
 	- Balanced BSTs also give O(logn) for insert, find and remove and hence what is the advantage that we get from heaps over BSTs, is the complexities are the same
 - #### Main advantage
-	- ![[Pasted image 20251127153154.png]]
+	- ![](<../Photos/Pasted image 20251127153154.png>)
 	- We can build a heap from an entire list much faster than repeatedly inserting -> this is something BSTs cannot do efficiently
 	- Given an array of n values we can turn it into a valid max heap in O(n) time not O(n log n)
 - #### Understanding why its O(n)
-	- ![[Pasted image 20251127153521.png]]
+	- ![](<../Photos/Pasted image 20251127153521.png>)
 	- If a node N has two children L and R that are already max heaps then calling bubble down on N will make the whole tree a max heap
 	- #### How to turn an arbitrary complete binary tree into a max heap
 		- We visit every node and treat it as the root of a subtree and call bubble down on it 
@@ -144,7 +144,7 @@
 		- If we go backwards then by the time we reach a node
 		- Both of its children have already been processed
 		- and we know they are max heaps
-			- ![[Pasted image 20251127160144.png]]
+			- ![](<../Photos/Pasted image 20251127160144.png>)
 		- #### Basic inductive argument
 			- Base case
 				- The bottom level nodes (the leaves)
@@ -155,7 +155,7 @@
 					- When reach a node X
 					- both of its subtrees have already been fixed and are max heaps
 			- This is true because we are going backwards
-		- ![[Pasted image 20251127160417.png]]
+		- ![](<../Photos/Pasted image 20251127160417.png>)
 	- #### Efficiency
 		- In a complete binary tree:
 			- Lower levels have many nodes but each requires almost no work
@@ -181,14 +181,14 @@
 				- (n/8) x 2
 		- In general H-K
 			- N/2^k * k
-	- ![[Pasted image 20251127161219.png]]
+	- ![](<../Photos/Pasted image 20251127161219.png>)
 	- And get O(n)
-- ![[Pasted image 20251127161334.png]]
+- ![](<../Photos/Pasted image 20251127161334.png>)
 	- The top down construction using bubble up is less efficient
 	- The total number of swaps is N log N
 		- Bottom up exploits that most nodes are near the bottom so each does very little work
 		- Top down ignores that so the many nodes near the bottom each can move all the way to the top which is extra work
-	- ![[Pasted image 20251127164259.png]]
+	- ![](<../Photos/Pasted image 20251127164259.png>)
 - #### Can we use the heap to sort?
 	- Yes we can
 	- Take all the elements
@@ -217,23 +217,23 @@
 		- Take the express first (fast and few stops)
 		- Transfer to the local only near your destination
 	- This is how a skip list speeds up search
-	- ![[Pasted image 20251127210737.png]]
+	- ![](<../Photos/Pasted image 20251127210737.png>)
 	- The bottom level is like local roads so you visit every house
 	- Higher levels are like highways and they skip over many houses
 	- #### Searching 
-		- ![[Pasted image 20251127211117.png]]
+		- ![](<../Photos/Pasted image 20251127211117.png>)
 		- Each node has 4 pointers being right, left, down, up
 		- We start at the top left
 		- We keep going as long as there is a level below the current position
 		- We will drop down through levels until we reach the bottom
 		- We move one level immediately when entering the outer loop
 		- Then we look at the next node to the right if that node is less than or equal to our target keep moving right
-		- ![[Pasted image 20251127211742.png]]
+		- ![](<../Photos/Pasted image 20251127211742.png>)
 - #### Inserting
 	- SO first we would traverse the structure like before and see where 40 would go
-		- ![[Pasted image 20251127211841.png]]
+		- ![](<../Photos/Pasted image 20251127211841.png>)
 		- Then after its found we find the node to the bottom level
-		- ![[Pasted image 20251127211910.png]]
+		- ![](<../Photos/Pasted image 20251127211910.png>)
 		- To then build the towers we flip a coin or generate a random bit 
 		- If its heads we add another level to the tower
 		- If its tails you stop then you repeat and we have randomized tower heights which keeps the skip lists balanced on average
@@ -256,15 +256,15 @@
 		- SO what height h will the skip list likely not EXCEED
 		- DId it on One note
 - #### Worst case
-	- ![[Pasted image 20251127214831.png]]
+	- ![](<../Photos/Pasted image 20251127214831.png>)
 	- #### What is more likely?
-		- ![[Pasted image 20251127214913.png]]
+		- ![](<../Photos/Pasted image 20251127214913.png>)
 		- Why is it O(log n)
 			- The vertical cost (the levels we drop)
 			- The horizontal cost (how many nodes we visit at each level)
 		- The height of the towers will be distributed according to the analysis so
-			- ![[Pasted image 20251127215246.png]]
+			- ![](<../Photos/Pasted image 20251127215246.png>)
 			- Each level has approximately half the nodes of the level below
 			- The expected number of nodes we traverse at each level is 2 why?
-				- ![[Pasted image 20251127215552.png]]
-- ![[Pasted image 20251127215757.png]]
+				- ![](<../Photos/Pasted image 20251127215552.png>)
+- ![](<../Photos/Pasted image 20251127215757.png>)

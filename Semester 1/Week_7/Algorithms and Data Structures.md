@@ -1,9 +1,9 @@
 #### Video 1 Data Structures and Data Types
-- ![[Pasted image 20251113113642.png]]
+- ![](<../Photos/Pasted image 20251113113642.png>)
 - An abstract data type defines the possible values that a type can take
 - Along with the operations that can be performed with the behaviour of those operations
 - #### Stack as an example
-	- ![[Pasted image 20251113113819.png]]
+	- ![](<../Photos/Pasted image 20251113113819.png>)
 	- Its LIFO so last in first out
 	- This is an abstract datatype because we know what it does but not how it does it and we do not need to know those details
 
@@ -15,7 +15,7 @@
 - With abstract data types since we do not know how things are implemented we can not perform the assessment in the same way
 
 #### Why is it useful
-- ![[Pasted image 20251113114309.png]]
+- ![](<../Photos/Pasted image 20251113114309.png>)
 - The use of abstract data types insulates from the application the decision of what implementation is used
 
 
@@ -23,12 +23,12 @@
 - Maintains a list of objects
 - Each node has the data and then a pointer to the next item in the list
 - Pointer is null or empty for last item in the list
-- ![[Pasted image 20251113114534.png]]
+- ![](<../Photos/Pasted image 20251113114534.png>)
 - These have no order or index so retrieve an item you must traverse the entire linked list
 - To add items you create a node and then connect the pointers to include it 
 
 #### Dynamic arrays
-- ![[Pasted image 20251113114702.png]]
+- ![](<../Photos/Pasted image 20251113114702.png>)
 - Add items in the next possible slot until its full
 - Then copy its contents into a new bigger array
 - Amortized analysis gives us an average case of insertion time
@@ -40,21 +40,21 @@
 #### Looking at queues
 - When looking at an implementation with a linked list we need to keep track of two pointers one for the front and one for the back
 - SInce its FIFO we need to know where to remove from and where to add to
-- ![[Pasted image 20251113115545.png]]
+- ![](<../Photos/Pasted image 20251113115545.png>)
 - As we add values we move the back pointer and as we remove we move the front pointers
 - Again no more is mentioned on actual implementation
 
 #### Stack time complexity
-- ![[Pasted image 20251113115742.png]]
+- ![](<../Photos/Pasted image 20251113115742.png>)
 - Its constant time average due to amortized analysis mentioned last week since we may need to make a new entire copy of the array
 - Both require linear time space but linked lists require space for pointers so potentially larger constant factor there
 
-- ![[Pasted image 20251113115954.png]]
+- ![](<../Photos/Pasted image 20251113115954.png>)
 
 
 #### Introducing Hash Maps
 - Understand the ideas of Hash maps, hash functions and collisions
-- ![[Pasted image 20251113120447.png]]
+- ![](<../Photos/Pasted image 20251113120447.png>)
 - Looks at how we organise these animals into the correct place
 - Takes the first letter of the animal its position in the alphabet and then mods the amount of positions
 - Eventually we get a collision when two objects map to the same index
@@ -62,7 +62,7 @@
 	- Open addressing is where you put the object in the next available slot so just add one this is known as linear probing
 
 - #### Lookup tables
-	- ![[Pasted image 20251113120929.png]]
+	- ![](<../Photos/Pasted image 20251113120929.png>)
 	- We define it with an array and here the key in the key-value pair is just the index
 	- What happens when we keys that do not work like 15 well we do not have an index 15 now we could just extend it as its a dynamic array
 	- But then for 65536 it does not make sense to extend this far
@@ -70,7 +70,7 @@
 	- This is where hashing comes in
 		- It uses a function to take something anything and then maps it to an index which can be used in a has table
 	- In this example we use mod as our hash function but this will give us collisions hence the separate chaining in more detail
-	- ![[Pasted image 20251113121436.png]]
+	- ![](<../Photos/Pasted image 20251113121436.png>)
 	- Each element in the array is a pointer to a linked list
 	- what is get doing?
 		- We get the head of the linked list
@@ -89,7 +89,7 @@
 - Appreciate what a good hash function might look like
 - Know the different types of hash functions
 
-- ![[Pasted image 20251113122951.png]]
+- ![](<../Photos/Pasted image 20251113122951.png>)
 - #### What makes up the hash function?
 	- The hash code which converts the key into an integer
 	- Compression Function -> Reduces the hash code to fit within the array size
@@ -110,19 +110,19 @@
 		- We dont want wasted space
 
 #### Closer look on Hash functions
-- ![[Pasted image 20251113124114.png]]
+- ![](<../Photos/Pasted image 20251113124114.png>)
 - We have the universe which is whatever a key could be 
 - The hash code will map this to an integer
 - Then compression will take us to the particular range we want which here is the size of our hash table
 	- Commonly compression is just used with Modulo
-	- ![[Pasted image 20251113124404.png]]
+	- ![](<../Photos/Pasted image 20251113124404.png>)
 	- We need to be clever though to avoid clusters and so picking our N is important N being here the size of our hash table
 - #### Getting Uniformity in Compression
-	- ![[Pasted image 20251113125702.png]]
+	- ![](<../Photos/Pasted image 20251113125702.png>)
 	- If your hash code follows a pattern like a +bK and then use use modulo compression you will get a non uniform distribution
 	- When N is prime it has no common factors with most patterns in your data. This breaks up regularities and distributes values more evenly
 	- #### Alternative compression method
-	- ![[Pasted image 20251113130223.png]]
+	- ![](<../Photos/Pasted image 20251113130223.png>)
 		- Instead of doing prime numbers you could do powers of 2 so
 		- `hash_code % 2^k` (where N is a power of 2, like 16, 32, 64, 128)
 		- Why?
@@ -130,9 +130,9 @@
 			- bitwise operations are much faster than division modulo on processors
 			- #### Better explanation on this
 				- Powers of 2 in binary have exactly 1 bit
-					- ![[Pasted image 20251113130455.png]]
+					- ![](<../Photos/Pasted image 20251113130455.png>)
 					- 2^k - 1 has all 1s in the last k positions
-					- ![[Pasted image 20251113130528.png]]
+					- ![](<../Photos/Pasted image 20251113130528.png>)
 				- #### Example
 					- suppose we have 53 mod 16 which is 5 
 					- What we can do is covert 53 to binary giving 00110101
@@ -140,12 +140,12 @@
 					- 32 and 16 go into the quotient  but 4 and 1 are less than 16 so go into remainder
 					- so last 4 bits 0101
 					- Using bit wise AND we can do
-					- ![[Pasted image 20251113130810.png]]
+					- ![](<../Photos/Pasted image 20251113130810.png>)
 			- #### Issue
 				- We are indexing on the least siginificant bits and we throw away the high order bits
 			- #### What XOR does
 				- This will mix the high bits into the low bits before doing the AND operation
-				- ![[Pasted image 20251115122536.png]]
+				- ![](<../Photos/Pasted image 20251115122536.png>)
 				- We do XOR with a shifted key
 - #### Hash Codes
 	- The thing we want to hash can be seen as a sequence of integers
@@ -153,10 +153,10 @@
 	- You could do things like summation so sum all of the integers or XOR all of those integers
 	- #### Symmetry
 		- Both approaches are order independent 
-		- ![[Pasted image 20251115123119.png]]
+		- ![](<../Photos/Pasted image 20251115123119.png>)
 	- #### Avoiding Symmetry
 		- Polyomial based hash codes can help us avoid symmetry
-		- ![[Pasted image 20251115123248.png]]
+		- ![](<../Photos/Pasted image 20251115123248.png>)
 		- This creates space for each value in the sequence
 		- What is c? -> java uses 31
 
@@ -164,16 +164,16 @@
 #### Handling Collisions
 - Makes a point that you cant be mixing the ways you handle collisions in your implementation you must remain consistent with it
 - #### Separate chaining
-	- ![[Pasted image 20251115124135.png]]
+	- ![](<../Photos/Pasted image 20251115124135.png>)
 	- This can approach linear complexity as you could just get everything in a linked list at which point you may as well just use it
 - #### Open addressing
 	- This is where we move it in the next available slot well that is one version of it called linear probing
-	- ![[Pasted image 20251115124334.png]]
+	- ![](<../Photos/Pasted image 20251115124334.png>)
 	- #### Linear probing
 		- If a collision occurs we simply check the next available space he runs through an example of it 
-		- ![[Pasted image 20251115124458.png]]
+		- ![](<../Photos/Pasted image 20251115124458.png>)
 		- 15 will go in 7
-		- ![[Pasted image 20251115124534.png]]
+		- ![](<../Photos/Pasted image 20251115124534.png>)
 		- If we remove something we cant just leave it blank we have to copy it across
 		- You could insert a ? which means when searching go ahead use it and if you are searching carry on
 		- The problem with it
@@ -182,7 +182,7 @@
 		- Tries to resolve this but does create secondary clusters
 		- When there is collision at h(k) try 1^2 then 2^2 so on until i^2
 	- #### Double hashing
-		- ![[Pasted image 20251115125354.png]]
+		- ![](<../Photos/Pasted image 20251115125354.png>)
 		- The way this works if you try the first hash function if it leads to a collision you try the second hash function
 		- Simple as that really
 
@@ -191,7 +191,7 @@
 
 - #### Load Factor
 	- This is basically an equation
-	- ![[Pasted image 20251115125954.png]]
+	- ![](<../Photos/Pasted image 20251115125954.png>)
 	- n = number of items currently stored in the table 
 	- m = capacity (total number of slots in the array)
 	- So say you had an array of size 10 and items stored was 3 the load factor would be 30 percent
@@ -203,7 +203,7 @@
 - #### Complexity of hash maps
 	- In worst case all keys collide and collision mechanisms degenerate to linear search 
 	- Average case makes some assumptions on this as in why is it constant time for insert find and remove?
-	- ![[Pasted image 20251115130700.png]]
+	- ![](<../Photos/Pasted image 20251115130700.png>)
 	- #### Assumptions made
 		- Hash function is uniform -> well spread out no clusters
 		- Load factor is < 1 -> this means we avoid linear search in separate chaining 
@@ -215,14 +215,14 @@
 		- The 1 is there for the time to get to the bucket using the hashing function and then L for searching for what you want since this is less than one we get constant
 	- #### Open addressing Average Case
 		- This will not examined to be replicated but high level understanding helps
-		- ![[Pasted image 20251115131459.png]]
+		- ![](<../Photos/Pasted image 20251115131459.png>)
 		- Every cell has a L probability of being occupied
 		- L here is the load factor so if L is 0.5 each cell has 50% chance of being occupied
 		- This gives us L^i probability of performing i probes
 		- Why do we multiplty?
 			- to need i probes all of the first i-1 slots must be occupied
 		- If we sum over i as in add them all
-			- ![[Pasted image 20251115131844.png]]
+			- ![](<../Photos/Pasted image 20251115131844.png>)
 			- We get a geometric series and we can equate this to the equation in the picture
 			- Since L is constant 
 	- ### Rehashing?
@@ -278,9 +278,9 @@
 	- java uses 31 as a but primes work well like 33, 37,39,41
 - #### Separate Chaining
 	- Covered in videos but some code snippets 
-	- ![[Pasted image 20251115142840.png]]
+	- ![](<../Photos/Pasted image 20251115142840.png>)
 - #### Pseudo for Linear Probing
-	- ![[Pasted image 20251115143145.png]]
+	- ![](<../Photos/Pasted image 20251115143145.png>)
 - #### What is secondary clustering for Quadratic probing?
 	- In quadratic probing you have a specific pattern which you follow 1 4 so on. This pattern is predictab;e
 	- If two keys collide they will follow the the same exact sequence and they will check the exact same spot so we get this chain of related positions which is the secondary clustering
@@ -298,4 +298,4 @@
 		- Open addressing keeps everything in the table
 
 ### Quiz
-- ![[Pasted image 20260114164936.png]]
+- ![](<../Photos/Pasted image 20260114164936.png>)

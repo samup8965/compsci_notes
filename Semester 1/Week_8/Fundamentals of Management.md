@@ -47,7 +47,7 @@ which they operate
 - Management is about coping with complexity and managing things whereas leadership is about influencing people and coping with change 
 
 - #### Main components of leadership
-	- ![[Pasted image 20260115101605.png]]
+	- ![](<../Photos/Pasted image 20260115101605.png>)
 	- Components are leaders, followers, situation - leadership exists when these three things intersect
 
 ### 8.2 Leaders
@@ -199,7 +199,7 @@ which they operate
 		- Similar to skills
 		- Involve distal traits that have been modified by experience
 		- More developed and refined over time
-		- ![[Pasted image 20260115103743.png]]
+		- ![](<../Photos/Pasted image 20260115103743.png>)
 - ### Types of Leader
 	- One way of organising leader types is to categorize them according to three interrelated facets
 		- The leaders source of authority
@@ -388,7 +388,7 @@ which they operate
 		- Decisions made in participatory way
 		- Information flows in all directions
 - #### All four 
-	- ![[Pasted image 20260115111044.png]]
+	- ![](<../Photos/Pasted image 20260115111044.png>)
 - ### Advancement on one dimensional model
 	- **Two problems with one-dimensional approach:**
 
@@ -405,7 +405,7 @@ which they operate
 		1. Emphasis leader places on **people**
 		2. Emphasis leader places on **task**
 	- #### Blake and Mouton 1964 - Managerial grid
-		- ![[Pasted image 20260115111426.png]]
+		- ![](<../Photos/Pasted image 20260115111426.png>)
 		- **9,9 "Team Manager":**
 
 		- Stresses both personal side of team and the task
@@ -427,7 +427,7 @@ which they operate
 		
 		- Most leaders fall somewhere in the middle of the extremes
 - #### **Reddin (1970) - 3D Grid Adaptation:**
-	- ![[Pasted image 20260115111704.png]]
+	- ![](<../Photos/Pasted image 20260115111704.png>)
 
 	**Two Key Changes:**
 	
@@ -473,12 +473,12 @@ which they operate
 	
 	- Treated differently - like temporary employees
 	- Managed within formal guideline
-- ![[Pasted image 20260115112457.png]]
+- ![](<../Photos/Pasted image 20260115112457.png>)
 
 
 
 
-- ![[Pasted image 20260115111844.png]]
+- ![](<../Photos/Pasted image 20260115111844.png>)
 
 
 - #### **Dyadic Relationships - Self-Fulfilling Prophecy:**
@@ -511,7 +511,7 @@ which they operate
 		- **Low or high control:** Task-oriented style indicated
 		- **Moderate control:** Consideration-emphasizing style better
 		- Figure 8.8 illustrates influence of leader's situational control
-		- ![[Pasted image 20260115113427.png]]
+		- ![](<../Photos/Pasted image 20260115113427.png>)
 	- **Vroom and Jago (1988) - Decision-Making Analysis:**
 
 		- Situational variables are very important:

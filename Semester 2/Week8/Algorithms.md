@@ -17,7 +17,7 @@
 	12. Explain why the El Gamal decryption process works
 
 - #### El Gamal Encryption
-	- ![[Pasted image 20260323111000.png]]
+	- ![](<../Photos/Pasted image 20260323111000.png>)
 	- #### One way functions
 		- A one-way function is one that is easy to compute but hard to invert
 			- SO you can encrypt easily but its hard to recover the original message from the encrypted version
@@ -27,7 +27,7 @@
 				- Any polynomial time randomised algorithm F that tries to compute a pseudo-inverse for f succeeds with only negligible probability
 					- So even if an attacker tries a guessing game approach guessing what inverse might be and checking -> the probability of actually landing on the correct inverse is very small
 				- Important to note that the hardness applies not just in the worst case but also in the average case meaning its hard to invert on typical inputs not inputs that are made to be hard
-	- ![[Pasted image 20260323111610.png]]
+	- ![](<../Photos/Pasted image 20260323111610.png>)
 	- p is generally a prime number
 	- This is a one way function because
 		- computing y given a,b and p is easy
@@ -37,7 +37,7 @@
 		- You encrypt it and send it -> the result is y
 		- An interceptor may have access to y,a and p which are the public key components but cannot feasibly recover b
 		- However the intended recipient holds some additional information about the relationship between a and p which allows them to decrypt an recover p
-- ![[Pasted image 20260323112449.png]]
+- ![](<../Photos/Pasted image 20260323112449.png>)
 - #### Public Keys
 	- ElGamal encryption creates public keys by finding primitive roots modulo n of a prime number
 		- Concepts
@@ -47,7 +47,7 @@
 				- Required -> need to be able to do this
 		- To check whether two numbers are relatively prime we use 
 			- **Euclid's Algorithm**
-- ![[Pasted image 20260323112804.png]]
+- ![](<../Photos/Pasted image 20260323112804.png>)
 - To encrypt a message you need to
 	- 1. Find a number k that is relatively prime to p-1
 		- Where p is the prime number appearing in the recipients public key
@@ -57,7 +57,7 @@
 		- Naively computing a^b first generates **astronomically large numbers**
 		- This leads to **integer overflow** issues
 	- The solution is the Fast modular Exponentiation algorithm which avoids generating huge intermediate numbers by interleaving the exponentiation and modular reduction steps
-- ![[Pasted image 20260323113724.png]]
+- ![](<../Photos/Pasted image 20260323113724.png>)
 - To decrypt a message, the recipient needs to find the inverse modulo of a number such that
 	- a×b≡1(modp)
 		- Meaning that inverse modulo p -> given a number a, its inverse is a number b such that we get the equation at the top
@@ -71,7 +71,7 @@
 	- Decrypt a message
 
 - #### Using a calculator to Calculate Modulus
-	- ![[Pasted image 20260323114520.png]]
+	- ![](<../Photos/Pasted image 20260323114520.png>)
 	- Say you have 23 mod 20 
 	- 23 divided by 20 = 1.15
 	- Subtract the number before the decimal point which is 1 to get 0.15
@@ -79,19 +79,19 @@
 		- I do the same thing but instead I multiply by the one and then figure out whats left her way just tells you straight away
 - #### Euclids Algorithm
 	- We go through an example of using euclids algorthm to calculate the greatest common divisor/ Highest common factor of two numbers
-	- ![[Pasted image 20260323115532.png]]
+	- ![](<../Photos/Pasted image 20260323115532.png>)
 	- If the gcd(a,b) = 1 same thing for hcf then a, b are said to be relatively prime 
 	- The algorithm works in a recurisve way such that
 		- gcd(a,b)=gcd(b, amodb)
 	- So to find gcd(a,b) you reduce it to gcd(b, a mod b) and keep repeating until you reach a base case
 		- This involves lots of modulus calculations so its something to get comfortable with
-	- ![[Pasted image 20260323120406.png]]
+	- ![](<../Photos/Pasted image 20260323120406.png>)
 	- The straight forward algorithm is here
 	- Apparaently the reading has another variation with subtraction (The one I hated)
 	- #### Walkthrough example
-		- ![[Pasted image 20260323120827.png]]
+		- ![](<../Photos/Pasted image 20260323120827.png>)
 - ### Modular Arithmetic, Primitive Roots and Public keys
-	- ![[Pasted image 20260323121950.png]]
+	- ![](<../Photos/Pasted image 20260323121950.png>)
 	- We have the set  ℤₙ
 		${Z}_n = \{0, 1, \ldots, n-1\}$
 
@@ -104,7 +104,7 @@
 		- **Multiplicative inverses are integers**, not fraction
 		- Example in the picture
 	- In regular arithmetic you can always find a fractional inverse but in Zn there may be numbers where no integer in the set that multiplies with to to give 1 -> the multiplicative inverse does not exist
-- ![[Pasted image 20260323122707.png]]
+- ![](<../Photos/Pasted image 20260323122707.png>)
 - However if we have the set $\mathbb{Z}_p$ as the set of integers from $0$ up to $p-1$. Where p is a prime number this has a special property where every element except 0 has a multiplicative inverse
 - #### Role of greatest common divisor
 	- An element x has a multiplicative inverse in $\mathbb{Z}_n$ if and only if 
@@ -115,7 +115,7 @@
 		- By rearranging this to By rearranging this to $ax - 1 = (-y)n$ it shows that $ax - 1$ is a multiple of n
 		- And in modular arithmetic this means $ax \equiv 1 \pmod{n}$. -> because its one away right
 		- Hence the value a serves as the multiplicative inverse of x
-- ![[Pasted image 20260323123638.png]]
+- ![](<../Photos/Pasted image 20260323123638.png>)
 - We introduce some notation used to distinguish numbers that have multiplicative inverses from those that do not
 - The speaker defines $\mathbb{Z}_n^*$ as the subset of numbers less than n that possess multiplicative inverses modulo n
 	- In general modular arithmetic ($\mathbb{Z}_n$), not every number has an inverse.
@@ -129,8 +129,8 @@
     - Notice how 0 is not here
 
 - #### Generators
-	- ![[Pasted image 20260323125849.png]]
-	- ![[Pasted image 20260323125912.png]]
+	- ![](<../Photos/Pasted image 20260323125849.png>)
+	- ![](<../Photos/Pasted image 20260323125912.png>)
 	- Introduce the concept of the order of an element and how it relates to generators
 	- #### Example with 2
 		- - $2^1 = 2 \equiv 2 \pmod 7$
@@ -151,9 +151,9 @@
 		- $3^6 = 15 \equiv 1 \pmod 7$
 		- The order of 3 in $\mathbb{Z}_7^*$ is **6**.
 		- Because the order of 3 is equal to the total number of elements which is p -1 = 6, the number 3 is the generator as it hits every single number in the set before it cycles this is shown in the slide below
-			- ![[Pasted image 20260323130420.png]]
+			- ![](<../Photos/Pasted image 20260323130420.png>)
 		- Generators are useful because the increase the search someone would need to find your secret key
-	- ![[Pasted image 20260323130534.png]]
+	- ![](<../Photos/Pasted image 20260323130534.png>)
 	- Here we discuss how we create the public key which is easy to share but nearly impossible to pick without the owners secret using the concepts we have learned
 	- #### Building blocks
 		- We define the three main components needed for El Gamal
@@ -165,7 +165,7 @@
 			- Even if an attacker knows p,g and the result of $g^x \pmod p$ it is computationally complex to figure out what x is
 			- We could use brute force so checking every number to find x while in real cryptography, p is so large that even the fastest computer cannot finish in reasonable time
 		- #### Example
-			- ![[Pasted image 20260323131315.png]]
+			- ![](<../Photos/Pasted image 20260323131315.png>)
 			- Following the formula we assign the following values
 				- **Choose a Prime ($p$):** $p = 7$.
 				- Choose a generator which we know is 3 from before
@@ -184,7 +184,7 @@
 		- Why do we need fast modular exponentation
 			- Well in this example we calculated  $g^x \pmod p$ quite quickly but you can imagine if x was 2048 bits long this would take forever hence why we need this technique - we learn it below
 - ### Fast Modular Exponentiation and Discrete Logarithms
-	- ![[Pasted image 20260323132028.png]]
+	- ![](<../Photos/Pasted image 20260323132028.png>)
 	- We have two algorithms and the two textbooks have different representations of the fast modular exponentiation algorithm and these are actually the same algorithm but they look different
 	- We start on the one with the right - introduction to algorithms
 		- Both methods aim to calculate $a^b \pmod n$ (or $a^p \pmod n$ 
@@ -214,32 +214,32 @@
 		- Instead of doing 13 multiplications we did 4 squarings
 		- c just represents the running total of the exponent - needed for proofs
 		- Here she does a run through of another example
-			- ![[Pasted image 20260323135958.png]]
+			- ![](<../Photos/Pasted image 20260323135958.png>)
 		- #### What are we actually doing though
 			- When we have $a^{13}$ means $a \cdot a \cdot a \dots$ (13 times). but by using a binary representation $$13 = 8 + 4 + 1$$
 			- It changes the problem to $$a^{13} = a^8 \cdot a^4 \cdot a^1$$
 			- Instead of many multiplications we square the previous result which leads in 3 multiplications
 			- We also mod at every step so we ensure everytime we multiply we never go past n
 	- #### Left side 
-		- ![[Pasted image 20260323135614.png]]
+		- ![](<../Photos/Pasted image 20260323135614.png>)
 		- In this version we drill down to the base case and then perform the maths on the way out
 		- So we have
 			- - **Target:** $7^{11} \pmod{10}$
 			- **$a = 7, p = 11, n = 10$**
 		- The algorithm keeps calling itself over and over and halves itself depending on whether its even or odd
-			- ![[Pasted image 20260323140352.png]]
+			- ![](<../Photos/Pasted image 20260323140352.png>)
 			- Once were at the value t is returned by the previous call
 			- Then we do two bits of math depending on whether its even or odd
 		- #### How is it similar to the other algorithm
 			- In the other one we would also multiply by if we were at a 1 bit in this algorithm we multiply by a when its odd(theres some reasoning to why being a 1 bit and odd result is having to multiply by a but I am skipping that)
-- ![[Pasted image 20260323140950.png]]
+- ![](<../Photos/Pasted image 20260323140950.png>)
 - The discrete logarithm is the inverse of modular exponentiation
 - The goal is that if you are given the base b, the result y modulo n you must find an x such that
 	- $$b^x \equiv y \pmod n$$
 - The easy direction as we saw is the algorithm we used by squaring and multiplying to calculate y when we know x
 - There is no known algorithm to find x if you only know y
 - This imbalance makes modular exponentiation a one way function 
-- ![[Pasted image 20260323141513.png]]
+- ![](<../Photos/Pasted image 20260323141513.png>)
 - We explain the encryption phase so now that we have published the public key the sender uses it to hide the message M
 - #### Ingreidents
 	- To encrypt a message you need
@@ -279,11 +279,11 @@
 				- a -> this is the hint for the reciever 
 				- b -> The scrambled message
 - ## Calculating multiplicative inverse
-	- ![[Pasted image 20260323144235.png]]
+	- ![](<../Photos/Pasted image 20260323144235.png>)
 	- I cover the reasoning in the first four bullets in my notes
 	- We come the conclusion though that we need to use Euclids Extended algorithm to compute and i and j and then we can use it to find the multiplicty inverse of a number
 	- We also may need to do some transformations when we arrive at our numbers in case its negative 
-	- ![[Pasted image 20260323144456.png]]
+	- ![](<../Photos/Pasted image 20260323144456.png>)
 	- In this algorithm we keep track of those extra numbers i and j as we go along 
 		- Base case b = 0
 			- The greatest common divisor is a
@@ -294,10 +294,10 @@
 		- The new j is calculated as i - (j.r) where r is the quotient (a/b)
 - #### Example of this
 	- In the future doing this by hand would help
-		- ![[Pasted image 20260323150908.png]]
+		- ![](<../Photos/Pasted image 20260323150908.png>)
 		- Best way to learn this is just to trace on a piece of paper
 - #### Alternative way
-	- ![[Pasted image 20260323151015.png]]
+	- ![](<../Photos/Pasted image 20260323151015.png>)
 	- We present an alternative shortcut to finding a multiplicative inverse that specifically works when your modulus is a prime number p
 	- Fermat’s Little Theorem states that for any integer $a$ and prime $p$:
 
@@ -311,7 +311,7 @@ $$a \cdot a^{p-2} \equiv 1 \pmod p$$
 	- $p = 7$
 	- I have done it on paper but basically 
 	- a^p-2 is the number you use and you modulo p to get your inverse
-- ![[Pasted image 20260323153431.png]]
+- ![](<../Photos/Pasted image 20260323153431.png>)
 - #### Receiver perspective
 	- We recieved the pair (a,b)
 	- Where a is the hint ($g^k \pmod p$) and b is the message ($M \cdot y^k \pmod p$)
@@ -382,7 +382,7 @@ $$a \cdot a^{p-2} \equiv 1 \pmod p$$
 				    
 				- $3 \times 6 = 18 \equiv \mathbf{4} \pmod 7$
 				- **The Resulting Set:** $\{0, 3, 6, 2, 5, 1, 4\}$.
-			- ![[Pasted image 20260324102618.png]]
+			- ![](<../Photos/Pasted image 20260324102618.png>)
 			- Subgroups are different to generators because they repeat more quickly for example 3 repeats every 5 steps and 10 just flips
 		- When we mentioned ($Z_n^*$)
 			- **Property of Closure:** If you multiply two members of the club, the result is always another member of the club. They never "escape" the set.

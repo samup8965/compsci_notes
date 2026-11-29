@@ -4,10 +4,10 @@
 	- #### What is Data?
 		- Meaningful Information
 	- Abstract overview we have a DBMS system which just means Database Management system
-		- ![[Pasted image 20250930145309.png]]
+		- ![](<../Photos/Pasted image 20250930145309.png>)
 	- DBMS - Software for creating and maintaining a DB
 	- Broader Overview
-		- ![[Pasted image 20250930145446.png]]
+		- ![](<../Photos/Pasted image 20250930145446.png>)
 		- Database System is the DBMS software with the data itself
 
 #### SQL vs NoSQL
@@ -31,23 +31,23 @@
 	- DML - Data Manipulation Language
 	- (D)QL - Data Query Language
 - #### More on DDL
-	- ![[Pasted image 20250930145935.png]]
+	- ![](<../Photos/Pasted image 20250930145935.png>)
 - #### More on DML
-	- ![[Pasted image 20250930150018.png]]
+	- ![](<../Photos/Pasted image 20250930150018.png>)
 - #### More on DQL
-	- ![[Pasted image 20250930150043.png]]
+	- ![](<../Photos/Pasted image 20250930150043.png>)
 - All of these are forms of SQL it is the broad category
 
 ## Database Management Systems (DBMS)
 - What is one?
 	- We can use a diagram to describe it
-	- ![[Pasted image 20250930150242.png]]
+	- ![](<../Photos/Pasted image 20250930150242.png>)
 	- On the left we have a database and on the right we have a user
 	- The DBMS is how we communicate with the database
 	- The DBMS is defined for its ease of use and in the course we will use MySQL workbench
 
 - Another view of it
-	- ![[Pasted image 20250930150505.png]]
+	- ![](<../Photos/Pasted image 20250930150505.png>)
 - ### Definition of DBMS
 	- It is a software package designed to define manipulate retrieve and manage data in a database
 - #### Why do we need a DBMS?
@@ -76,14 +76,14 @@
 - Can summarise these as CRUD
 
 #### Why DBMS and not use Files
-- ![[Pasted image 20250930151757.png]]
+- ![](<../Photos/Pasted image 20250930151757.png>)
 - Explains scenarios when this can be tedious and not efficient
-- ![[Pasted image 20250930151846.png]]
+- ![](<../Photos/Pasted image 20250930151846.png>)
 - This is more efficient but of course what about the security concerns?
 	- This is why Database security is important and we can restrict access depending on the user
 
 - #### Levels of abstraction in DBMS
-	- ![[Pasted image 20250930152016.png]]
+	- ![](<../Photos/Pasted image 20250930152016.png>)
 	- How data is stored?
 		- Like hashing B+ trees are used
 	- Logical Level
@@ -116,4 +116,4 @@
 - SQL / NoSQL Injection attacks - Very common
 
 #### How do we prevent it?
-- ![[Pasted image 20250930153655.png]]
+- ![](<../Photos/Pasted image 20250930153655.png>)

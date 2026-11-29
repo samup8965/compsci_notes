@@ -5,7 +5,7 @@
 - Couchbase supports two types of acid transactions
 	- N1QL and Key-value
 	- The N1QL is very similar to transactional management in the SQL databases
-		- ![[Pasted image 20251209180629.png]]
+		- ![](<../Photos/Pasted image 20251209180629.png>)
 	- Key value has no single point of failure
 - Couchbase is  multi-model so all these properties in one
 	- Use it as a NoSQL database
@@ -59,10 +59,10 @@ Couchbase internals
 			- SDK keeps this locally
 	- #### Obtaining stuff
 		- Hash the key to find the shard which is the vbucket and then find the vbucket in the cluster map and we get the node
-		- ![[Pasted image 20251209183451.png]]
+		- ![](<../Photos/Pasted image 20251209183451.png>)
 		- Architecture is called master/master or master less
 		- Better performance that relational databases
-- ![[Pasted image 20251209183616.png]]
+- ![](<../Photos/Pasted image 20251209183616.png>)
 
 
 #### Data modelling with JSON
@@ -81,13 +81,13 @@ Couchbase internals
 	- Leads to why JSON document databases handle structure evolution better
 	- **Bottom line:** Relational databases require careful upfront planning because changing the structure later is painful. Every schema change = production migrations, constraint updates, and data movement
 - #### Contrast to document databases
-	- ![[Pasted image 20251209184630.png]]
+	- ![](<../Photos/Pasted image 20251209184630.png>)
 	- He then advances
-	- ![[Pasted image 20251209184713.png]]
+	- ![](<../Photos/Pasted image 20251209184713.png>)
 	- This is one way of doing it with JSON in one document and fi you wanted to evolve this
-		- ![[Pasted image 20251209184829.png]]
+		- ![](<../Photos/Pasted image 20251209184829.png>)
 - Says it would be nice to keep doing this and it embed everything into one document for some systems
-- ![[Pasted image 20251209184925.png]]
+- ![](<../Photos/Pasted image 20251209184925.png>)
 - Suppose we are modelling the android family with accounts
 - SO we have the customer id and the connection id and the type of relation
 - This is a many to many relationship
@@ -164,12 +164,12 @@ Why? Because documents are **isolated** - they don't depend on each other having
 
 
 #### Rules of thumb
-- ![[Pasted image 20251209191151.png]]
-- ![[Pasted image 20251209191210.png]]
+- ![](<../Photos/Pasted image 20251209191151.png>)
+- ![](<../Photos/Pasted image 20251209191210.png>)
 
 #### Accessing your data
-- ![[Pasted image 20251209191401.png]]
-- ![[Pasted image 20251209191527.png]]
+- ![](<../Photos/Pasted image 20251209191401.png>)
+- ![](<../Photos/Pasted image 20251209191527.png>)
 - #### Reads
 	- parent fields
 		- **Mostly reading parent fields only** (e.g., just name and date of birth) → **Store children as separate documents**
@@ -193,10 +193,10 @@ Why? Because documents are **isolated** - they don't depend on each other having
 	- Together in access = Together in storage
 	- Separate in access = Separate in storage
 - #### TLDR
-	- ![[Pasted image 20251209191934.png]]
+	- ![](<../Photos/Pasted image 20251209191934.png>)
 
 - #### Different ways of accessing data in Couchbase
-	- ![[Pasted image 20251209192102.png]]
+	- ![](<../Photos/Pasted image 20251209192102.png>)
 	- Extra step in N1QL and full text which is indexes so not as fast as key-value
 
 - #### Recommendations for keys
@@ -210,9 +210,9 @@ Why? Because documents are **isolated** - they don't depend on each other having
 		- **Deterministic** - You can calculate related document keys without lookups
 		- **Semantic** - Keys have meaning
 	- Example of this
-		- ![[Pasted image 20251209192856.png]]
+		- ![](<../Photos/Pasted image 20251209192856.png>)
 - Subdocument
-	- ![[Pasted image 20251209193201.png]]
+	- ![](<../Photos/Pasted image 20251209193201.png>)
 	- - Don't send large documents over the network unnecessarily
 	- Update one field without touching the rest
 	- Especially useful for large documents (imagine updating one boolean in a 20KB document)
@@ -236,7 +236,7 @@ Why? Because documents are **isolated** - they don't depend on each other having
 - **Bottom Line:** Queries give you flexibility but require careful index management. Specify only the fields you need and create appropriate indexes to avoid expensive full scans and unnecessary fetches
 
 
-- ![[Pasted image 20251209193940.png]]
+- ![](<../Photos/Pasted image 20251209193940.png>)
 
 
 #### SDK Overview
@@ -352,12 +352,12 @@ _Failure case:_
 **Bottom Line:** The normalized relational model creates the need for transactions. NoSQL's document model often reduces that need, but modern NoSQL databases support transactions anyway for when you do need them.
 
 
-- ![[Pasted image 20251209201418.png]]
+- ![](<../Photos/Pasted image 20251209201418.png>)
 - If you choose to use Nosql and stick in your ways with a 3NF design but then hear that ACID properties are not implemented then of course you would vote against it but you do not need to model data this way as shown below
-- ![[Pasted image 20251209201459.png]]
+- ![](<../Photos/Pasted image 20251209201459.png>)
 - - Model data into single documents (aggregate roots) when possible
 - Eliminates need for multi-document transactions
-- ![[Pasted image 20251209201918.png]]
+- ![](<../Photos/Pasted image 20251209201918.png>)
 - Quite an ambiguous term there are many defintions
 	- - Examples: Can't insert 6 columns into 5-column table; can't insert non-JSON into JSON database
 	- **Eventual consistency**: Data you read might not be latest version
@@ -386,10 +386,10 @@ _Failure case:_
 
 
 - #### Challenges of ACID transactions in a distributed database
-	- ![[Pasted image 20251209202942.png]]
-	- ![[Pasted image 20251209203055.png]]
-	- ![[Pasted image 20251209203212.png]]
-	- ![[Pasted image 20251209203630.png]]
+	- ![](<../Photos/Pasted image 20251209202942.png>)
+	- ![](<../Photos/Pasted image 20251209203055.png>)
+	- ![](<../Photos/Pasted image 20251209203212.png>)
+	- ![](<../Photos/Pasted image 20251209203630.png>)
 
 
 - **Major Problems & Solutions:**

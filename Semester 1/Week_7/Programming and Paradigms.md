@@ -91,7 +91,7 @@
 
 ### Structure of a Compiler
 - Source code -> Front end -> Intermediate Representation -> Back-End -> Target Code
-- ![[Pasted image 20251111124122.png]]
+- ![](<../Photos/Pasted image 20251111124122.png>)
 - #### Front end - Analysis of Source Language
 	- Recognizes legal and illegal programs and reports errors
 	- Understand the input and collects its semantics in an IR
@@ -109,7 +109,7 @@
 	- The way we write our programs isnt the best way for the compiler to perform these operations so IR makes it easier to analyse and optimize
 - #### What is the implication of this separation in building a compiler for say a new language
 	- Well its provides modularity and reusability 
-		- ![[Pasted image 20251111125340.png]]
+		- ![](<../Photos/Pasted image 20251111125340.png>)
 	- #### Efficiency gain
 		- Without IR -> (monolithic approach)
 			- Each combination requires a completely new compiler
@@ -122,7 +122,7 @@
 			- Standardized operations
 		- With this we have a marketplace where developers could mix and match these components
 - #### General Structure
-	- ![[Pasted image 20251111130435.png]]
+	- ![](<../Photos/Pasted image 20251111130435.png>)
 - #### Front end phases
 	- These have a clear sequential Order
 - 1. Lexical analysis
@@ -147,7 +147,7 @@
 		- Sequence repeats as needed
 
 #### Lexical analysis
-- ![[Pasted image 20251111131610.png]]
+- ![](<../Photos/Pasted image 20251111131610.png>)
 - The output of this is called a token which is a pair of the form <type, lexeme> or <token_class, attribute> example in the picture
 - Need to record each id attribute: keeps a symbol table
 - It will eliminate white space comments, indents
@@ -159,19 +159,19 @@
 - **Context-free grammars** formalize these recursive rules and guide syntax analysis
 - It produces an AST - a graphical representation of the program structure
 - #### Example of grammar
-	- ![[Pasted image 20251111132209.png]]
+	- ![](<../Photos/Pasted image 20251111132209.png>)
 	- Order of operations 
 	- How parentheses group expressions
 	- Recursive nature
 - #### Example output
-	- ![[Pasted image 20251111132327.png]]
+	- ![](<../Photos/Pasted image 20251111132327.png>)
 	- Here the leaves are the elements and everything else are the operations
 
 - #### Use of ASTs
 	- An abstract Syntax Tree is a more useful data structure for internal representation -> compressed version of the parse tree
 	- ASTS are one form of the IR
 - Once we finish with syntax analysis we get rid of the extra symbols
-	- ![[Pasted image 20251111132919.png]]
+	- ![](<../Photos/Pasted image 20251111132919.png>)
 
 #### Semantic Analysis (context handling)
 - It collects context (semantic information)
@@ -196,11 +196,11 @@
 - Different compilers argue for different IR
 - A criterion for the level of generality: it should be straight forward to generate the target code from the intermediate representation chosen
 - Example
-	- ![[Pasted image 20251111133515.png]]
+	- ![](<../Photos/Pasted image 20251111133515.png>)
 - #### Code optimization - middle end
 	- Modern compilers apply lots of aggressive and interesting optimizations leading to a three part structure
 	- Leading to a three part structure
-		- ![[Pasted image 20251111134104.png]]
+		- ![](<../Photos/Pasted image 20251111134104.png>)
 	- The goal with it is to improve intermediate code and the effectiveness of code generation and the performance of target code
 
 - #### Code generation
@@ -215,11 +215,11 @@
 
 LLVM is a compiler Infrastucture
 Compilers have influenced the development of programming languages
-- ![[Pasted image 20251111135549.png]]
+- ![](<../Photos/Pasted image 20251111135549.png>)
 
 - Advancements in compiler technology have influenced the way that programming languages are designed 
 
-- ![[Pasted image 20260402125515.png]]
+- ![](<../../Semester 2/Photos/Pasted image 20260402125515.png>)
 - line 6 -> semantic analysis will catch this in fact anything that is undeclared will be caught by semantic analysis
 - line 7 -> semantic
 - Line 7 -> } -> syntac

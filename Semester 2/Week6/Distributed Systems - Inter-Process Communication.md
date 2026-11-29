@@ -1,7 +1,7 @@
 - Here we talk about inter process communication.
 - We want to understand of how processes running on different nodes communicate in a distributed system
 
-- ![[Pasted image 20260311110639.png]]
+- ![](<../Photos/Pasted image 20260311110639.png>)
 - In a single machine processes can just share memory to communicate. But in a distributed system, processes are on different machines, so the only option is sending messages over a network. This is fundamentally harder
 - #### Why is it ? - Not covered in lecture just Context
 	- At its most basic level IPC relies on low level message passing
@@ -18,7 +18,7 @@
 		- RPC (Remote Procedure Call) - lets a process call a function on a remote machine almost as if it were local
 		- MOM (Message-Oriented Middleware) - a middleware layer that handles message passing between processes, decoupling the sender and receiver
 - ### Remote Procedure Call
-	- ![[Pasted image 20260311111850.png]]
+	- ![](<../Photos/Pasted image 20260311111850.png>)
 	- Remember how low level IPC forces developers to manually deal with send and receive commands at the network level? This makes the complexity of network communication very visible to the developer -> the opposite of communication transparency . RPC was designed specifically to fix this
 	- #### What is RPC
 		- The core idea is beautifully simple: what if calling a function on another machine felt exactly like calling a function on your own machine?
@@ -34,7 +34,7 @@
 		- The inputs (parameters) travel _to_ Machine B, the result travels _back_
 		- Machine A **resumes** with the result, as if the function just ran locally
 	- Developer never sees any message passing. It is completely hidden 
-- ![[Pasted image 20260311112634.png]]
+- ![](<../Photos/Pasted image 20260311112634.png>)
 - You have a program that wants to call append(data, dbList) this is a function that adds data to a list stored in a database on another machine. From the developers perspective, it looks like a normal function call but under the hood a lot is happening
 - #### Client stubs
 	- The client stub is essentially a stand in or imposter version of the append function that lives on the client machine
@@ -50,7 +50,7 @@
 	- The **reply** travels back up and the client resumes with the result ("Return from call
 	- 
 	- The client stub is the magic trick that makes this all possible it will intercept the call and handle all the messiness and return the result as if nothing happened.
-- ![[Pasted image 20260311114143.png]]
+- ![](<../Photos/Pasted image 20260311114143.png>)
 - #### The server stub
 	- Just like the client has a stub that hides the network complexity going out =, the server has a stub that hides the network complexity going in
 	- When the messages arrives at the server
@@ -59,13 +59,13 @@
 		- 3. The server stub called the actual procedure locally - so just a normal local function call at this point 
 		- 4. The procedure does it work and return the result to the server stub
 		- 5. The server stub packs up the result and sends it back to the client
-- ![[Pasted image 20260311114652.png]]
-- ![[Pasted image 20260311115635.png]]
+- ![](<../Photos/Pasted image 20260311114652.png>)
+- ![](<../Photos/Pasted image 20260311115635.png>)
 - In java RPC is done under the name called Remote Method Invocation (RMI)
 	- Makes sense because in java everything is object oriented so you call methods on objects
 
 - ## Video 2
-	- ![[Pasted image 20260311115853.png]]
+	- ![](<../Photos/Pasted image 20260311115853.png>)
 	- #### What is parameter marshalling
 		- Its simply the process of packing your functions parameters into a message so they can be sent over the network. The client stub does this before sending, and the server stub unmarshals (unpacks) on the other end
 	- #### Why this is not simple
@@ -79,7 +79,7 @@
 		- #### Second problem
 			- Well just include extra information in the message explaining how to interpret the bytes. But that creates a new problem
 				- "How does the server know which bytes are the actual data and which bytes are instructions for reading the data"
-- ![[Pasted image 20260311120540.png]]
+- ![](<../Photos/Pasted image 20260311120540.png>)
 - #### The solution - A neutral, Universal Format
 	- Instead of sending data in whatever format Machine A uses, you convert it into a machine and network independent format first - like a neutral common language that both sides agree on. Then the receiver converts it from the neutral format into whatever their machine uses
 - #### Two problems two solutions
@@ -97,7 +97,7 @@
 	- The interconnection network in the middle just sees neutral universally understood bytes
 	- **"Marshalling is all about transformation to neutral formats and forms"**
 
-- ![[Pasted image 20260311121701.png]]
+- ![](<../Photos/Pasted image 20260311121701.png>)
 - In normal programming, a pointer or reference is essentially a memory address so like the data you want is stored at location X in memory
 - #### The issue
 	- The memory address only makes sense on the machine it came from. If you send the send the address 0x7fff5abc to another machine, that address points to something completely different (or nothing at all). Its meaningless
@@ -115,7 +115,7 @@
 	- Here there is a delay and changes only come back when the call finishes
 
 
-- ![[Pasted image 20260311122803.png]]
+- ![](<../Photos/Pasted image 20260311122803.png>)
 - In everything we have covered so far, when the client makes an RPC call it stops and waits until the server finishes and sends the result back. Called blocking
 	- Imagine you're using an app and every time it needs to contact a server, the whole app **freezes** until the server responds. That's a terrible user experience — and in large distributed systems it's also a massive performance problem
 - #### Asynchronous RPC
@@ -128,8 +128,8 @@
 - #### Diagram
 	- Notice the difference from before  the client's "wait" line is now labelled **"Wait for acceptance"** not "Wait for result." It's a much shorter wait  just long enough to get the thumbs up, then the client is free
 - #### Real world analogy
-	- ![[Pasted image 20260311123250.png]]
-- ![[Pasted image 20260311123415.png]]
+	- ![](<../Photos/Pasted image 20260311123250.png>)
+- ![](<../Photos/Pasted image 20260311123415.png>)
 - Where RPC tries to make remote calls feel like local ones, MOM takes a completely different approach so instead of calling a function and waiting, you simply drop a message in a queue and move on
 - #### Key concept -> The queue
 	- The sender drops a message in the queue -> moves on
@@ -142,31 +142,31 @@
 		- You are okay with delivery taking  minutes rather than instantly
 		- Reliability of message delivery rather than speed
 - #### Real world analogy
-	- ![[Pasted image 20260311123952.png]]
+	- ![](<../Photos/Pasted image 20260311123952.png>)
 - Async RPC vs MOM
-	- ![[Pasted image 20260311124054.png]]
+	- ![](<../Photos/Pasted image 20260311124054.png>)
 
-- ![[Pasted image 20260311124115.png]]
+- ![](<../Photos/Pasted image 20260311124115.png>)
 - It is not just a single queue between sender and receiver. Messages actually hop through a series of communication servers on their way to their destination -> this is important because
 	- If the destination machine is down, the message just waits at the last server until it comes back up
 	- The sender gets a guarantee that the message will eventually reach the recipients queue 
 	- When the recipient reads it? -> Up to them
 	- Whether they ever read also up to them
-- ![[Pasted image 20260311124830.png]]
+- ![](<../Photos/Pasted image 20260311124830.png>)
 - #### Where is it commonly used?
 	- **Large scale database integration** -> connecting widely spread databases into one big information system where you can't guarantee everything is online simultaneously
 	- **Publish-subscribe systems** -> where publishers post messages and subscribers pick up what's relevant to them, like a notice board (think news feeds, stock price updates, notifications)
-- ![[Pasted image 20260311124952.png]]
+- ![](<../Photos/Pasted image 20260311124952.png>)
 
 
 - #### Lecture
-	- ![[Pasted image 20260311125442.png]]
+	- ![](<../Photos/Pasted image 20260311125442.png>)
 	- c and d are true
 	- for c why is it some extent why is it not completely?
 		- Fails to conceal the complexities when it does not work
 		- When the function returns an error
 		- Or when there is a long delay
-	- ![[Pasted image 20260311130632.png]]
+	- ![](<../Photos/Pasted image 20260311130632.png>)
 	- a -> true
 	- b -> true
 	- c -> true

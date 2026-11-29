@@ -28,7 +28,7 @@
 			- Used in embedded systems where timing is critical like in medical devices measuring blood oxygen
 			- Computations like multiplication with floating point numbers can be too slow so to optimise results of frequently used operations can be precomputed and stored in a lookup table
 			- Then later instead of performing the actual computation the system can just retrieve it
-		- ![[Pasted image 20251031113020.png]]
+		- ![](<../Photos/Pasted image 20251031113020.png>)
 		- Heres some examples of operations so
 			- Search given some table t and position we return the item
 			- Insert so again given some table t and an item
@@ -36,7 +36,7 @@
 			- Delete
 				- Given some table and item we delte the item
 				- Returns null if we then try to access it 
-	- ![[Pasted image 20251031113228.png]]
+	- ![](<../Photos/Pasted image 20251031113228.png>)
 	- Little intro to hashtables so here
 		- The number of keys is less than the items we want to store
 		- Hence the key which for a set is just the position now no longer makes sense to be a key hence we need a hash table
@@ -49,7 +49,7 @@
 		- Whenever the table overflows we grow it by allocating via malloc (which is for C) and new (which is for C++) a new larger table.
 		- We then move all items from the old table into the new one and free the storage for the old table
 - #### Example of this
-	- ![[Pasted image 20251031113835.png]]
+	- ![](<../Photos/Pasted image 20251031113835.png>)
 	- We insert an item no issues
 	- When we go to insert the second item we get an overflow what do we do
 		- Create a new table which is larger
@@ -57,12 +57,12 @@
 		- We free the memory allocated for the old table
 		- Store the element
 	- We can do this again
-		- ![[Pasted image 20251031114022.png]]
+		- ![](<../Photos/Pasted image 20251031114022.png>)
 		- Notice how it doubles in size
-			- ![[Pasted image 20251031114043.png]]
+			- ![](<../Photos/Pasted image 20251031114043.png>)
 			- Typical defintions of a dynamic table are ArrayList in Java
 - #### Some pseudocode to describe what we just said
-	- ![[Pasted image 20251031114401.png]]
+	- ![](<../Photos/Pasted image 20251031114401.png>)
 - #### Consider the worst case analysis 
 	- If we consider a sequence of n insertions. The worst case time to execute one insertion is O(n)
 	- Therefore the worst case solution for n insertion is O(n^2)
@@ -75,7 +75,7 @@
 			- Only a few take O(n)
 			- When you average the total cost over all n insertions the cost per insertion is still O(1)
 - #### Tighter analysis
-	- ![[Pasted image 20251031120116.png]]
+	- ![](<../Photos/Pasted image 20251031120116.png>)
 	- Okay so here we can determine the cost so take the first one
 		- 0 is not an exact power of 2 so cost is 1
 		- Then look at 2 => i -1 is 1. 1 is an exact power of 2 so cost is 2
@@ -83,7 +83,7 @@
 		- So on and so on
 		- The size doubles as we fill it up
 		- He captures this as an equation
-			- ![[Pasted image 20251031121156.png]]
+			- ![](<../Photos/Pasted image 20251031121156.png>)
 - #### Aggregate Method
 	- We use it on the stack push and pop
 - ##### Aggregate Analysis
@@ -98,7 +98,7 @@
 	- Basically explain them but makes a point that we have dynmaic tables in the case that we reach overflow and this usually works UNLESS you have ran out of memory on your computer
 - Anyway since these operations run in O(1) we consider the cost to be 1 each
 - The total cost of a sequence n PUSH and POP operations is n and the actual running time for n operations in theta n
-- ![[Pasted image 20251031125758.png]]
+- ![](<../Photos/Pasted image 20251031125758.png>)
 	- We introduce this which basically pops k objects
 
 #### The method itself
@@ -139,8 +139,8 @@
 - Consider the problem of implementing a k-bit binary counter that counts upward from 0
 - So if k is 4 the counter counts from 0 to 2^4
 - So you start with an arrayA(0.. k-1) bits and it would work like
-	- ![[Pasted image 20251031131658.png]]
-- ![[Pasted image 20251031131934.png]]
+	- ![](<../Photos/Pasted image 20251031131658.png>)
+- ![](<../Photos/Pasted image 20251031131934.png>)
 - The formula there is converting the binary representation to a decimal number
 - Suppose we have k is 5 so 5 bits which in binary is : 01101
 - Suppose this is already in the array we use this to get 13 so
@@ -148,15 +148,15 @@
 		- 1+0+4+8+0 giving 13
 - #### To increment by 1
 	- To add 1 to the value in the counter we do
-	- ![[Pasted image 20251031132240.png]]
+	- ![](<../Photos/Pasted image 20251031132240.png>)
 	- So we keep looping until we find a 0
 	- Then we add 1
 	- When we get overflows it just wraps back to 0 by converting everything to 0 but does not add the extra bit
 	- 00111 -> 01000
 - Here is a run of it running
-	- ![[Pasted image 20251031132954.png]]
+	- ![](<../Photos/Pasted image 20251031132954.png>)
 	- Interesting to see how LSB is changing every iteration then the one after it after 2 iterations and the one after that 3 and so on
-	- ![[Pasted image 20251031133405.png]]
+	- ![](<../Photos/Pasted image 20251031133405.png>)
 	- So firstly the cost of each increment = the number of bits flipped
 	- So the worst case for a single increment is when an array is all 1s and we have to flip k bits to get them all to 0
 	- Hence the cost is Θ(k)
@@ -175,14 +175,14 @@
 		- Total cost of n increments = sum of all bit flips but we get a geometirc series
 			- n x (sum of geometric series)
 		- Sum of geometric series is
-			- ![[Pasted image 20251031134452.png]]
+			- ![](<../Photos/Pasted image 20251031134452.png>)
 			- This is for infinite so since we have finite we can say 
-				- ![[Pasted image 20251031134715.png]]
-				- ![[Pasted image 20251031134743.png]]
+				- ![](<../Photos/Pasted image 20251031134715.png>)
+				- ![](<../Photos/Pasted image 20251031134743.png>)
 			- So total is 2n which is O(n) 
 			- The amortized cost is O(1)
-			- ![[Pasted image 20251031134913.png]]
+			- ![](<../Photos/Pasted image 20251031134913.png>)
 			- This expresses the same thing as above
 - Last video in One notes
 - SOme useful properties
-	- ![[Pasted image 20251031142117.png]]
+	- ![](<../Photos/Pasted image 20251031142117.png>)

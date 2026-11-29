@@ -16,8 +16,8 @@
 		- people are motivated by unfulfilled needs
 		- Needs are intrinsic, hierarchically organised and universal to every person
 		- Certain needs have priority over others
-		- ![[Pasted image 20251116125608.png]]
-		- ![[Pasted image 20251116125648.png]]
+		- ![](<../Photos/Pasted image 20251116125608.png>)
+		- ![](<../Photos/Pasted image 20251116125648.png>)
 	- Equity Theory (Adams)
 		- This suggests that people compare the effort they put into a job with the rewards they receive. They aim to keep this input-output balance fair
 			- If rewards are **lower** than their effort, they will **reduce effort** to restore balance.
@@ -41,7 +41,7 @@
 				- Clearly specify what performance is required
 				- Set realistic, attainable targets
 				- Ensure employees trust that meeting targets will lead to rewards-> never break reward promises
-			- ![[Pasted image 20251116131954.png]]
+			- ![](<../Photos/Pasted image 20251116131954.png>)
 	- Goal-Setting Theory (Locke)
 		- This argues that people are motivated and work harder when they are given clear, challenging, but achievable goals. 
 		- Goals help focus attention, direct effort, and increase commitment, meaning people often persist longer when facing difficulties

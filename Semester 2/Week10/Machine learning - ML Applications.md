@@ -1,16 +1,16 @@
 
 - Just need to do the first and second parts
 
-- ![[Pasted image 20260508091512.png]]
+- ![](<../Photos/Pasted image 20260508091512.png>)
 
 
 - ##### Putting it all together - Summary of the different chapters
-	- ![[Pasted image 20260508091629.png]]
-	- ![[Pasted image 20260508091915.png]]
-	- ![[Pasted image 20260508092114.png]]
-	- ![[Pasted image 20260508092208.png]]
-	- ![[Pasted image 20260508092421.png]]
-	- ![[Pasted image 20260508092606.png]]
+	- ![](<../Photos/Pasted image 20260508091629.png>)
+	- ![](<../Photos/Pasted image 20260508091915.png>)
+	- ![](<../Photos/Pasted image 20260508092114.png>)
+	- ![](<../Photos/Pasted image 20260508092208.png>)
+	- ![](<../Photos/Pasted image 20260508092421.png>)
+	- ![](<../Photos/Pasted image 20260508092606.png>)
 	- He goes through the machine learning pipeline so
 	- Step 1
 		- before coding you evaluate the nature of the task. Most tasks will fall into these four categories
@@ -44,7 +44,7 @@
 			- While a loss function (like MSE) can technically be used to evaluate a model, real-world tasks often require additional metrics.
 				- Loss functions minimise error during training
 				- Evaluation metrics -> Used by humans to judge real world utility
-- ![[Pasted image 20260508094727.png]]
+- ![](<../Photos/Pasted image 20260508094727.png>)
 - Then he goes through an example of the whole things so say we have a scenario where we have a dataset of images with labels (identifying each as a dog or cat)
 	- Step 1
 		- **Type:** This is a **Supervised Task** because the dataset contains labels (ground truth)
@@ -61,7 +61,7 @@
 			- **Loss Function:** Use **Cross-Entropy Loss**, as this is standard for classification tasks
 		- Model evaluation -> Primary metric is accuracy 
 - ### Now we move to Typical challenges
-	- ![[Pasted image 20260508095410.png]]
+	- ![](<../Photos/Pasted image 20260508095410.png>)
 	- These challenges are primarily associated with step 2 being data preparation and step 3 being model development
 	- Some typical challenges include
 		- We discussed limited data in previous weeks some others are
@@ -78,7 +78,7 @@
 	- For the exam we discuss -> data scaling, missing values and the advanced data and integration challenges
 
 
-- ![[Pasted image 20260508101313.png]]
+- ![](<../Photos/Pasted image 20260508101313.png>)
 - In real world health datasets, features often have different units and numeric ranges
 	- The risk of Raw data
 		- If features are fed into a model without processing, the model may overfit to features with larger numbers (insulin which ranges 0 to 800) and ignore features with smaller ranges like age. This unfairly biases the prediction toward the variable with the largest scale
@@ -92,12 +92,12 @@
 			- **Equation:** $x_{scale} = \frac{x - \mu}{\sigma}$
 			- When to use: Use this if your data or tsk has an underlying assumption of a specific distribution
 	- Whatever you do you must apply the transformation to both training and the test dataset
-- ![[Pasted image 20260508103312.png]]![[Pasted image 20260508103312.png]]
+- ![](<../Photos/Pasted image 20260508103312.png>)![](<../Photos/Pasted image 20260508103312.png>)
 - Missing values are common in real world health data like patients forgetting to record glucose levels. Leaving these unaddressed can lead to biased models and reduced performance
 - The goal -> Data imputation
 	- The objective is to find alternative values to replace the missing white circles in your data with estimated black circles so the model can process the dataset effectively
 - Potential Solutions: Three Categories
-	- ![[Pasted image 20260508103840.png]]
+	- ![](<../Photos/Pasted image 20260508103840.png>)
 - We see a case study in the slide it tells us that
 	- **Insulin:** Almost **50%** of rows have missing values.
 	- **Skin Thickness:** Roughly **30%** missing values
@@ -105,17 +105,17 @@
 - For exam be ready to identify the most appropiate method for a given feature based on its clinical relevance and the amount of data missing
 
 
-- ![[Pasted image 20260508104059.png]]
+- ![](<../Photos/Pasted image 20260508104059.png>)
 
 
-	- ![[Pasted image 20260508104705.png]]
-	- ![[Pasted image 20260508104720.png]]
-	- ![[Pasted image 20260508104742.png]]
-	- ![[Pasted image 20260508104755.png]]
+	- ![](<../Photos/Pasted image 20260508104705.png>)
+	- ![](<../Photos/Pasted image 20260508104720.png>)
+	- ![](<../Photos/Pasted image 20260508104742.png>)
+	- ![](<../Photos/Pasted image 20260508104755.png>)
 	- The key takeaway is that selection of an imputation method must be based on the characteristics and the needs of the task
 		- Always fit the imputation on the training data and apply the same transformation on validation/test
 
-- ![[Pasted image 20260508105228.png]]
+- ![](<../Photos/Pasted image 20260508105228.png>)
 - In complex fields like cancer research, a single patient provides data in many formats
 	- Text, images, biological data
 - The hurdle is that you cannot use one single model for everything. For example, a CNN is good for scans but not for text based medical records.
@@ -140,7 +140,7 @@
 	2. Understand timing and model count
 
 
-- ![[Pasted image 20260508110300.png]]
+- ![](<../Photos/Pasted image 20260508110300.png>)
 - Imbalanced data and outliers bias the model toward the **majority class**, leading to poor generalization and unreliable predictions for minority groups.
 	- In figure 2 we see the diabetes dataset there are 500 patients without diabetes but only 268 with it. Hence the model with favour the no-diabetes pattern because it sees it more often
 	- **Outliers (Fig 3):** In tumor cell data, "High Risk" cells typically have a cell fraction around **0.7**. However, some data points appear at **0.2** or **0.4**. These are outliers numbers that are abnormal for that specific class.
@@ -157,7 +157,7 @@
 			- You introduce a weight parameter before the loss item
 			- You assign a higher weight to the minority class. This forces the loss function to pay more attention to the minority class during the training process, even if there are fewer samples
 
-- ![[Pasted image 20260508111031.png]]
+- ![](<../Photos/Pasted image 20260508111031.png>)
 - Noisy data can mislead model training, cause overfitting and reduce reliability 
 	- Robustness paradox
 		- A small, slight amount of noise can actually help a model become more robust and generalize better.
@@ -173,7 +173,7 @@
 
 
 
-- ![[Pasted image 20260508112151.png]]
+- ![](<../Photos/Pasted image 20260508112151.png>)
 - High dimensionality occurs when a dataset has an extremely large number of input features. Common in advanced biological data
 	- Overfitting: Models may learn noise or specific details of the high dimensional data that dont generalize to new sets
 	- **Computational Burden:** Processing thousands of features per sample requires massive memory and power.
@@ -195,7 +195,7 @@
 
 
 - So now we move to challenges with model development
-- ![[Pasted image 20260508113638.png]]
+- ![](<../Photos/Pasted image 20260508113638.png>)
 - 
 	- So once the data is prepared, you must select the appropriate model. This decision is influenced by two factors
 		- Data type
@@ -207,11 +207,11 @@
 				- The training cost: Training state of the art models from scratch is extremely expensive
 					- _Example:_ To train a model at the level of **GPT-3 Large**, it would cost approximately **billions of pounds**.
 					- _Practical Reality:_ Because of these costs, most universities and research groups cannot train these large models from scratch.
-	- ![[Pasted image 20260508113710.png]]
+	- ![](<../Photos/Pasted image 20260508113710.png>)
 	- O
 
 
-- ![[Pasted image 20260508114300.png]]
+- ![](<../Photos/Pasted image 20260508114300.png>)
 - While performance is important, interpretability is critical for building trust and ensuring reliability. This is especially true in high stakes fields like clinical applications and disease prediction
 - Users like clnicians and docts and patients need to understand how a model reached a specific conclusion before they can trust and act on its results
 - The black box problem
@@ -222,13 +222,13 @@
 - So interpretability refers to how understandable the model structure is and we want to move it away from black box
 
 
-- ![[Pasted image 20260508115142.png]]
+- ![](<../Photos/Pasted image 20260508115142.png>)
 - White box modelling is a method where the internal logic and operations of the model are explicitly clear and understandable to humans 
 - Example of this
-	- ![[Pasted image 20260508115611.png]]
+	- ![](<../Photos/Pasted image 20260508115611.png>)
 
 
-- ![[Pasted image 20260508115644.png]]
+- ![](<../Photos/Pasted image 20260508115644.png>)
 - Last one is result interpretability
 	- SO while model interpretability focuses on the structure of the AI, result interpretability focuses on how understandable and actionable the output is for domain experts
 - Feature importance

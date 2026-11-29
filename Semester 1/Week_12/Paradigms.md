@@ -37,10 +37,10 @@ Starting C++
 	- C++ strives to be pragmatic and fast
 		- People want C++ to solve real world problems fast and efficiently
 		-  Elegant syntax and a fancy inheritance system is secondary
-		- ![[Pasted image 20260131155001.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131155001.png>)
 		- Pragmatic means here practical and results orientated so its about doing what works rather than rigid rules.
 		- This philosophy is that C++ does not force you into a single programming paradigm it has multiple paradigms
-		- ![[Pasted image 20260131155206.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131155206.png>)
 		- Zero-cost abstractions
 			- C++ gives you nice modern programming tools that make coding easier but the promise is that these nice tools produce a program that runs just as fast as if you'd had written uglier harder C code
 		- Unused -> No impact
@@ -49,7 +49,7 @@ Starting C++
 			- C++ tries to catch mistakes when you are writing code rather than while the program is running
 			- Hence it does it at compile time so the compiler catches errors beforehand
 	- #### Allows misuse
-		- ![[Pasted image 20260131155851.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131155851.png>)
 		- This philosophy means efficient code needs to do unsafe things like with C for better or worse
 	- #### RAII (Resource allocation is Initialisation)
 		- Good way to think about is resources clean themselves up automatically
@@ -62,7 +62,7 @@ Starting C++
 			- When the object goes out of scope it automatically releases the resource
 			- Fast and safe and you do not have to remember anything
 - #### More on why C++
-	- ![[Pasted image 20260131160441.png]]
+	- ![](<../../Semester 2/Photos/Pasted image 20260131160441.png>)
 	- Its extremely fast (order of magnitude) faster than python and its faster than java and sometimes even beats C
 	- Direct hardware control with minimal overhead
 	- Its speed + high level features make it the best of both worlds
@@ -73,8 +73,8 @@ Starting C++
 		- Web browsers
 		- Games etc
 - #### Why not C++?
-	- ![[Pasted image 20260131160955.png]]
-	- ![[Pasted image 20260131161112.png]]
+	- ![](<../../Semester 2/Photos/Pasted image 20260131160955.png>)
+	- ![](<../../Semester 2/Photos/Pasted image 20260131161112.png>)
 	- Complexity overhead
 		- Too many things to do the same thing
 		- Hundreds of library functions
@@ -97,20 +97,20 @@ Starting C++
 
 - ## Lecture 2- From C to C++
 	- #### Hello World example
-		- ![[Pasted image 20260131162255.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131162255.png>)
 		- This is some C code to run hello world he points out that it also runnable C++ code
 		- C++ is a superset and we just needs to change the file extension and the compiler to g++ not Gcc
-			- ![[Pasted image 20260131162401.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131162401.png>)
 			- Its valid C++ but its not really C++
 		- #### Real way
-			- ![[Pasted image 20260131162511.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131162511.png>)
 			- cout -> console output object (created by the compiler)
 			- std:: -> this indicates its from the standard library
 			- << -> stream output operator (sends data to the console)
 			- #include iostream // No .h extension needed!
 			- iostream handles console input/output
 	- #### Creating variables
-		- ![[Pasted image 20260131163214.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131163214.png>)
 		- #### Three types of variables like in C
 			- Global/Static variables
 				- Declared outside functions
@@ -130,10 +130,10 @@ Starting C++
 					- New automatically calculates the right size
 					- Initialises the variable not just raw memory
 						- Malloc just gives you a chunk of memory while new does this and puts stuff inside
-					- ![[Pasted image 20260131163922.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131163922.png>)
 					- Here we allocate and initialise a heap variable with 3
 	- #### Creating dynamic arrays
-		- ![[Pasted image 20260131164041.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131164041.png>)
 		- In C you need to remember to multiply size by the type of the data you want
 		- In C++
 			- `int* arr = new int[10]; // Much clearer!`
@@ -144,36 +144,36 @@ Starting C++
 			- Still works in C++ but says do not use malloc just use new
 			- Even new is considered harmful but we will use it
 - #### More on creating variables
-	- ![[Pasted image 20260131164624.png]]
+	- ![](<../../Semester 2/Photos/Pasted image 20260131164624.png>)
 	- there is a bool type in C++ that does not exist in C
 	- Simpler struct definition so in C you would need to put struct everytime like
-		- ![[Pasted image 20260131164757.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131164757.png>)
 	- While in C++
-		- ![[Pasted image 20260131164819.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131164819.png>)
 	- User defined types should behave like built in types is a philosophy being shown here
 - #### Initialising variables
-	- ![[Pasted image 20260131165122.png]]
+	- ![](<../../Semester 2/Photos/Pasted image 20260131165122.png>)
 	- Multiple ways to initalise in C++ so there is the C way
-		- ![[Pasted image 20260131165256.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131165256.png>)
 	- The problem with the equals is that its allowed but can lead to a loss of prcision like in his example int num = 5.5 will become 5
 	- C++ gives us two new initialisation methods
 		- Parenthesis
-			- ![[Pasted image 20260131165432.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131165432.png>)
 			- This is okay but it used more for calling a function 
 		- Curly braces
-			- ![[Pasted image 20260131165513.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131165513.png>)
 			- The reason why curly braces are preferred is because if you were to write
 			- int x{3.15} -> this would not compile while equals allows it
 			- Also with curlies you can initialise complex types easily
-				- ![[Pasted image 20260131165633.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260131165633.png>)
 	- #### Something to be made explicity (Initialisation vs Assignement)
-		- ![[Pasted image 20260131165721.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131165721.png>)
 		- When you are initlisaisng you have three options which we have discusses
-			- ![[Pasted image 20260131165820.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131165820.png>)
 		- But to assign a variable you only have one option which is using equals
 		- When you initalise you can still put a value in when you create the variable
-		- ![[Pasted image 20260131170033.png]]
-- ![[Pasted image 20260131170652.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131170033.png>)
+- ![](<../../Semester 2/Photos/Pasted image 20260131170652.png>)
 - So the first one allocates memory for 32 integers
 - Mallos does not initialise the memory so it leaves it with garbage values
 - sets the fourth to 32 and the others contain undefined garbage
@@ -186,32 +186,32 @@ Starting C++
 - ## Lecture 3 - C++ Features
 	- In what other ways does the C++ syntax differ from C? How does it help us write cleaner code?
 	- #### References
-		- ![[Pasted image 20260131171148.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131171148.png>)
 		- In C++ there are three ways to access data 
-			- ![[Pasted image 20260131171240.png]]
-			- ![[Pasted image 20260131171304.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131171240.png>)
+			- ![](<../../Semester 2/Photos/Pasted image 20260131171304.png>)
 		- There is a new way called reference which means alias for a variable
-			- ![[Pasted image 20260131171415.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131171415.png>)
 		- A reference is another name for an existing varaible like a nickname
 		- Your legal name is robert but nickname is bob and when bob gains 2 pounds so does robert -> they are the same person just different names
 		- References are not copies theyre the same thing with two names
 	- #### References vs pointers
-		- ![[Pasted image 20260131171603.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131171603.png>)
 		- The advantage is normal syntax
-			- ![[Pasted image 20260131171736.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131171736.png>)
 		- References must be initialised when declared they cannot be unitialised
 		- They must point to something valid
 		- They stay pointing to the same thing forever and cannot be changed
-		- ![[Pasted image 20260131171917.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131171917.png>)
 		- They are safer
 	- #### Why they are useful
-		- ![[Pasted image 20260131172137.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131172137.png>)
 		- In the first example when we pass by value you cannot modify the original variables and copying large data is slow and wasteful
 		- The first solution in the second example is pass by pointer
 			- There are lots of star symbols and its notation nightmare
 		- Solution 2 C++ way
 			- We use the references and then just treat them like normal variables this a lot more readable
-		- ![[Pasted image 20260131172428.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131172428.png>)
 		- When we pass by value we copy large objects potentially and this wastes time and memory
 		- The solution 1 is to pass by pointer but this is unclear
 			- Are we modifying the object or are we just avoiding the copy you must read the function to figure it out
@@ -219,133 +219,133 @@ Starting C++
 			- If you want to modify then pass the reference without the const keyword and if you dont want to modify put the const keyword like he does
 			- Shows clear intent
 		- #### Pointer applications do references cover all of these?
-			- ![[Pasted image 20260131172851.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131172851.png>)
 			- Pierre when we did covered 3 cases when we would use pointers
 				- 1. Modify function arguments - references cover this
 				- 2. Partially cover this 
 				- 3. the example we saw above passing large structs references cover this
 				- We use references most of the time instead of pointers
 	- ### Function overloading
-		- ![[Pasted image 20260131173159.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131173159.png>)
 		- Multiple functions with the same name as long as they take different parameters
 		- The compiler automatically picks the right function based on what you pass
 	- #### Casting
-		- ![[Pasted image 20260131173452.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131173452.png>)
 		- In C casting does many different things with one syntax 
-		- ![[Pasted image 20260131173646.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131173646.png>)
 		- C++ has 5 different cast types
-			- ![[Pasted image 20260131173731.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131173731.png>)
 			- We put the type we want in the angled brackets and we see why next week
-			- ![[Pasted image 20260131173807.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131173807.png>)
 			- Dynamic cast is used more with class hierarchies and inheritance stuff
-			- ![[Pasted image 20260131174025.png]]
-			- ![[Pasted image 20260131174059.png]]
-			- ![[Pasted image 20260131174124.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131174025.png>)
+			- ![](<../../Semester 2/Photos/Pasted image 20260131174059.png>)
+			- ![](<../../Semester 2/Photos/Pasted image 20260131174124.png>)
 	- #### Exceptions
-		- ![[Pasted image 20260131174247.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131174247.png>)
 		- Similar to java here but no finally
 - ### Lecture 4 - From Java Classes to C++ classes
 	- C++ classes are not that different than Java classes. The paradigm is the same, many of the approaches are the same, much of the syntax is also the same. But there are differences, some of them important, which we will examine in this part
 
 	- #### Review of what classes are
-		- ![[Pasted image 20260131175519.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131175519.png>)
 	- #### Circle class example
-		- ![[Pasted image 20260131175551.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131175551.png>)
 		- In C++ we have class keyword with the name then curlies
 			- Member variables are defined the same as java same with methods
 			- C++ puts public to modify the visibility of everything while in java its of certain things
 		- The biggest difference is what it means to declare an object
 		- #### Creating Objects
-			- ![[Pasted image 20260131175955.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131175955.png>)
 			- In C++ the object is created on the stack 
 			- The name is the object itself and its destroyed immediately when the scope ends just like any variable in a function
-			- ![[Pasted image 20260131180304.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131180304.png>)
 			- In java however
 				- The declaration creates an empty reference
 				- Then the object is created on the heap 
-				- ![[Pasted image 20260131180246.png]]
-			- ![[Pasted image 20260131180414.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260131180246.png>)
+			- ![](<../../Semester 2/Photos/Pasted image 20260131180414.png>)
 			- #### C++ Objects Stack vs Heap
 				- C++ gives you two ways to create objects and one is like java method 1 which is the one I showed earlier is just stack allocation 
-					- ![[Pasted image 20260131180612.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131180612.png>)
 				- The second way
-					- ![[Pasted image 20260131180633.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131180633.png>)
 				- The second way is exactly how it works in java `Circle c1 = new Circle();` so the pointer is on the stack and the object is in the heap
 				- The code in the his example show the exact same thing
 				- He mentions that java references are c++ pointers so new in java is new in C++ both create objects in the heap
 			- #### Some more stuff
-				- ![[Pasted image 20260131180901.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260131180901.png>)
 				- So for direct objects that are on the stack use dot
-					- ![[Pasted image 20260131181006.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131181006.png>)
 				- If you use the second way and the object is on the heap
-					- ![[Pasted image 20260131181030.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131181030.png>)
 				- There are two ways in C++ depending on the method you choose whiole in Java there is only one and it hides the pointer complexity 
 		- ### Is a class just a struct?
-			- ![[Pasted image 20260131181200.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131181200.png>)
 			- The similarities is that they are both collections of data and both uses the . and arrow operators the same way we described with classes
 			- Both can have member functions so structs in C++ can have functions
-			- ![[Pasted image 20260131181417.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131181417.png>)
 		- ### One difference
 			- Struct members are public by default while class members are private by default
-			- ![[Pasted image 20260131181504.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131181504.png>)
 			- To make class members accessible you must say public
 	- ### Constructors
-		- ![[Pasted image 20260131181858.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260131181858.png>)
 		- We need constructors because member variables are often private so we need a way to initialise these hidden variables which is what constructors do
 		- There is the basic constructor like in java
 		- So the constructor is same as class name and no return value not even void
 			- Problem is that x is ambiguous which x are we talking about the parameter or the variable
-			- ![[Pasted image 20260131182150.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260131182150.png>)
 			- So the difference with java with this 
 				- in java this is a reference 
 				- This is a pointer so we use arrows not dot
 				- Only use this for ambiguous names otherwise omit it
 			- #### There is a better way
-				- ![[Pasted image 20260131182336.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260131182336.png>)
 				- We give a colon that is highlighted which starts the list ad then curly braces for initilization not assignment
 				- Less boilerplate and is the preferred way
 				-
 			- #### Constructor step by step - Why do we need initilisation lists
-				- ![[Pasted image 20260131182619.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260131182619.png>)
 				- Before we looked at the distinction of objects being in the stack or not
 				- When the object is in the stack the x,y radius are actual bytes inside the circle object theyre not separate objects stored elsewhere they are part of the circle
 				- #### The problem
-					- ![[Pasted image 20260131183106.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131183106.png>)
 					- When you create an object in C++ these member varaibles inside it are created automatically so when Circle c runs what values do x,y,radius start with?
 				- #### Approach 1
-					- ![[Pasted image 20260131183254.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131183254.png>)
 					- This works but it is wasteful as we created variables with garbage, then changed them
 				- #### Approach 2
-					- ![[Pasted image 20260131183342.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131183342.png>)
 				- #### Why does it matter
-					- ![[Pasted image 20260131183407.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131183407.png>)
 					- This would fail because radius is created once as a const and then you are trying to change it while approach 2 works
-						- ![[Pasted image 20260131183445.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260131183445.png>)
 					- His example saying the same thing
-						- ![[Pasted image 20260131183619.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260131183619.png>)
 						- This fails however
-							- ![[Pasted image 20260131183635.png]]
+							- ![](<../../Semester 2/Photos/Pasted image 20260131183635.png>)
 			- #### Difference between new in java and C++
 				- In java it returns a refernce so you always use .notation to access memebers cant do any pointer arithmetic
 				- In C++ its a pointer so you use the arrow and you are responsible for deleting
-					- ![[Pasted image 20260131183858.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260131183858.png>)
 			- #### Quiz for this video
-				- ![[Pasted image 20260201124804.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201124804.png>)
 				- Uses initlisation for value and parent
 				- But it does assignement in the constructor body
-				- ![[Pasted image 20260201124924.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201124924.png>)
 				- Completely wrong no initialisation list 
 				- We also do the most common way which is assigning the parameter to itself which is ambiguous and it dosent even use this to make it more clear
 				- It uses &this which is just wrong should be this
-				- ![[Pasted image 20260201125057.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201125057.png>)
 				- This is uses the initlization list
 				- But the main issue is that references must be initialized when created and if you see at the top we do not do that.
-				- ![[Pasted image 20260201125304.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201125304.png>)
 				- - Uses **initialization list** for `value` and `parent` (best practice!)
 				- ✅ Uses **pointers** (not references) - pointers can be null
 				- ✅ Initializes `children` array inline with `{nullptr, nullptr}`
 				- ✅ Uses `this` correctly (not `&this` or `*this`)
-				- ![[Pasted image 20260201125423.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201125423.png>)
 				- This one is valid but we do not use the intialisation list
 				- #### The guidance
 					- So the correct approach is to intialise member variables in the initialisation list when possible but you must think. We cant use references because these cannot be null while pointers can
@@ -354,7 +354,7 @@ Starting C++
 	- ## Lecture 5 - Coding for Classes
 		- The core syntax for C++ classes is simple, but creating classes that properly follow the C++ philosophy is harder. Here we discuss some of the peculiarities of C++ classes
 		- Now we discuss 
-		- ![[Pasted image 20260201125842.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260201125842.png>)
 		- C++ has six special member functions that the compiler treats differently
 		- Default constructor -> creates an object with no arguments
 		- Copy constructor -> creates a new object as a copy of another
@@ -364,17 +364,17 @@ Starting C++
 		- Destructor - cleans up when object is destroyed
 		- #### Why do these exist?
 			- They allow C++ objects to follow C semantics what he means by that is 
-			- ![[Pasted image 20260201130414.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201130414.png>)
 			- A common problem is 
-			- ![[Pasted image 20260201130447.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201130447.png>)
 			- Do we copy the pointer so they just point to the same data or do we create new memory? Different classes need different behaviour and that is why these functions are class specific
-			- ![[Pasted image 20260201130550.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201130550.png>)
 			- The compiler will generate these functions for you (usually) even if we have not defined them
 			- These default versions are recursive and they are applied on every member variable
 			- Most of the time this default behaviour is sensible and we are encouraged not to define our own versions if the default ones work well
 			- Added benefit that they are very fast 
 		- ### Default Constructor
-			- ![[Pasted image 20260201131156.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201131156.png>)
 			- This is the no arguments constructor so you just declare a variable without explicitly initialising it so you call its default 
 			- Thanks to this we can just declare a circle object without arguments like C variables
 			- Its calls one by one the default constructors of its member variables
@@ -382,7 +382,7 @@ Starting C++
 			- If you still want to use the auto generated version you must tell the compiler explicitly using = default like in the picture
 			- Whenever you write `Circle() {..}` that is an example of an explicitly defined constructor
 		- #### His tangent
-			- ![[Pasted image 20260201131823.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201131823.png>)
 			- #### The problem
 				- Beginners often override the default constructor to make sure all member variables are initialized with specific values instead of the default ones
 				- The default constructor default initializes all the member variables which might not be what we want
@@ -392,30 +392,30 @@ Starting C++
 				- These initializers tell C++ what default value to give each member variable
 				- Therefore it does not use the default default value, it uses the default we gave it
 				- This is a better way
-			- ![[Pasted image 20260201132317.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201132317.png>)
 			- Says exactly that we should **avoid defining our own default constructor** if we can just do in-class initialization
 			- - Makes a related point that **with in-class initialization, our constructors only need to set variables that differ from the default**, not all of them
 			- So if the default value we set with in-class initialization works, then we **shouldn't re-initialize it differently**
-			- ![[Pasted image 20260201132506.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201132506.png>)
 			- This is a little thing but maybe in the lab we get assessed on whether we follow guidelines
 		- ### Copy Constructor
-			- ![[Pasted image 20260201132604.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201132604.png>)
 			- This creates a new object by copying another
 			- Takes as argument a reference to the other object, and that is its only argument 
 			- We know its a copy constructor because it only takes a reference to another object of the same type
 			- You may think well why do we need this its in scenarios like this
-				- ![[Pasted image 20260201132931.png]]
-				- ![[Pasted image 20260201133000.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201132931.png>)
+				- ![](<../../Semester 2/Photos/Pasted image 20260201133000.png>)
 				- In C++ when you create a new object from an existing one the compiler needs to know how to copy it thats why we need it
 			- #### Copy assignment
 				- Copy assignment is used when you already have an existing object and you want to copy another objects values into it
-				- ![[Pasted image 20260201133240.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201133240.png>)
 				- #### The difference
-					- ![[Pasted image 20260201133304.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201133304.png>)
 					- It re initialises an object by copying another objects values into it
 			- ### Cover move and move assignment in week 3
 			- ### Destructor
-				- ![[Pasted image 20260201133831.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201133831.png>)
 				- This is to do with what the compiler executes when an object is destroyed 
 				- This happens either because 
 					- The object went out of scope
@@ -433,15 +433,15 @@ Starting C++
 						- You want to close those files when your object stops existing
 					- If you are manually managing resources then write a destructor
 				- #### Examples
-					- ![[Pasted image 20260201134514.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201134514.png>)
 					- Class does not hold any dynamically allocated resources
-					- ![[Pasted image 20260201134622.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201134622.png>)
 					- The name array that was dynamically allocated will not be deleted so when the object goes out of scope the object is deleted along with the pointer
 					- The name array will exist will no way of getting to it and hence we get a memory leak
-					- ![[Pasted image 20260201134804.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201134804.png>)
 					- We dont need to call the constructor but we need to do define it so that the compiler knows
 			- #### Resource Allocation is Initialisation
-				- ![[Pasted image 20260201134906.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201134906.png>)
 				- This pattern is aimed at eliminating resource errors and it has three aspects which we have looked at
 				- 1. Constructors do all the initialization
 					- Including acquiring all dynamic resources
@@ -464,7 +464,7 @@ Starting C++
 					- Its saying getting the resource happens during object initialisation and only during initialisation not before or after only as part of creating the object in the constructor
 					- The pattern is to **bind the resource's lifetime to the object's lifetime**.
 			- #### What is RAII trying to avoid
-				- ![[Pasted image 20260201140546.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201140546.png>)
 				- When you allocate memory with new you need to manually call delete but this is much harder than it sounds due to the complexity of programs 
 				- You need to remember to add delete at every single one of those locations and if you forget just one you get a memory leak
 				- This is why the RAII solution wraps this in a RAII class
@@ -472,7 +472,7 @@ Starting C++
 					- ##### Benefit?
 						- You only manage the Circle object. Since the Circle has automatic lifetime (it's a stack variable), the compiler automatically destroys it when it goes out of scope. When Circle dies, the name array dies with it.
 		- ### Operator Overloading
-			- ![[Pasted image 20260201141248.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201141248.png>)
 			- In C operators like the ones shown in the picture only work on built in types like int,float,char. If you create your own custom struct you cannot use < to compare two of them the language does not know how
 			- In C++ they wanted custom types like your structs and classes to be just a s powerful as built in types so they let you define what operators mean for your types
 			- Every operator has a function name: The word operator followed by the symbol so
@@ -485,19 +485,19 @@ Starting C++
 				- Now when you write `myInt1 < myInt2`, the compiler calls your `operator<` function.
 			- Even though you can make operators do whatever you want you should make them do what people expect
 		- #### Example of operator overloading
-			- ![[Pasted image 20260201141857.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201141857.png>)
 			- The "<<" symbol is an operator called stream out and its been overloaded many times
 				- - One version that takes an `int` and knows how to print it
 				- Another version that takes a `float` and knows how to print it
 				- Another version that takes a `string` and knows how to print it
-				- ![[Pasted image 20260201142138.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201142138.png>)
 		- #### Code Organisation
 			- Up to know we have been putting all the class code in one place just to make examples simple but this is not the right way to do it
 			- #### Modular compilation
 				- Where we can compile different parts of your program separately without needing to know all the details of every other part
 				- For this to work you need header files that declare the interface so what is available separate from the source files with the actual implementation
 			- #### Example
-				- ![[Pasted image 20260201142720.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201142720.png>)
 				- The header file has
 					- - **Declarations** of the three member variables (the data the Circle has)
 					- **Prototypes** for constructors, destructor, and methods (just the function signatures, not the full code)
@@ -506,11 +506,11 @@ Starting C++
 				- #### The scope resolution Operator
 					- Circle::methodName is called the scope resolution operator it tells the compiler the next thing belongs to the Circle class scope - so like this is part of Circle
 		- #### Quiz
-			- ![[Pasted image 20260201144900.png]]
-			- ![[Pasted image 20260201144913.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201144900.png>)
+			- ![](<../../Semester 2/Photos/Pasted image 20260201144913.png>)
 			- The one with just circle C requires a default constructor which has not been defined
 			- #### Why the one I chose is wrong
-				- ![[Pasted image 20260201145108.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201145108.png>)
 				- First I think its important to understand what this is actually doing and what the braces mean to.
 				- We use the braces to highlight scope
 				- In the outer scope we create Circle which is fine bear in mind the name is a pointer
@@ -521,17 +521,17 @@ Starting C++
 				- c.name is a dangling pointer
 				- When the outer scope ends we try to free the name pointer when its already free so crash
 				- #### How would we fix it ?
-					- ![[Pasted image 20260201150136.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201150136.png>)
 					- We define in the equals the proper way release and then copy it over and return the pointer
 - ## C++ Inheritance
 	- Recap on Inheritance - its similar to python and java
-		- ![[Pasted image 20260201150721.png]]
-		- ![[Pasted image 20260201150802.png]]
+		- ![](<../../Semester 2/Photos/Pasted image 20260201150721.png>)
+		- ![](<../../Semester 2/Photos/Pasted image 20260201150802.png>)
 		- We introduce to classes that are very similar in what they can do and their characteristics
 		- We define a base class that can be inherited from
-			- ![[Pasted image 20260201150917.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201150917.png>)
 			- Then to actually inherit we do 
-				- ![[Pasted image 20260201151044.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201151044.png>)
 				- We use the : public to show inheritance
 				- This is an example of public inheritance but there are other examples like private and virtual we note they exist but dont cover them
 				- Then we define what is unique to them
@@ -540,9 +540,9 @@ Starting C++
 					- getCentre will be calclated sidderently
 					- We also define two constructors for circle
 					- Rectangle we do a similar thing
-				- ![[Pasted image 20260201151604.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201151604.png>)
 		- #### Its not that simple !!
-			- ![[Pasted image 20260201151901.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201151901.png>)
 			- When you create a Circle object the constructor must call a shape constructor first
 				- This will happen explicitly when you specify which shape constructor to call
 				- Or implicitly where the compiler automatically calls the default shape constructor which is just the one with no parameters
@@ -552,27 +552,27 @@ Starting C++
 				- Since the circle contains the shape part and the constructor must initialise all variables then it must initialise the shape part
 			- If you do not specify it the compiler will run the default one and if it does not exist you get a compiler error
 		- #### Example
-			- ![[Pasted image 20260201152618.png]]
+			- ![](<../../Semester 2/Photos/Pasted image 20260201152618.png>)
 			- In this picture the compiler will try to run the default constructor Shape() but we have no matching function for this call
 			- Even if we were to fox this if we look at what the circle constructor is doing its just duplicating what Shape already knows how to do this is wasteful
 			- #### Instead we can do 
-				- ![[Pasted image 20260201152934.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201152934.png>)
 				- We take out the duplicate code and in the initialisation list of the constructor you see that new syntac
 				- #### Something to point out
-					- ![[Pasted image 20260201153112.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201153112.png>)
 					- Normally we use variable names so like member variables but here we are using the class type
 					- We use the type because shape does not have a name its just embedded into the circle object
 			- #### Testing
-				- ![[Pasted image 20260201153404.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201153404.png>)
 				- We see how getCentre works differently which is an example of polymorphism 
 			- #### Basic polymorphism definition
-				- ![[Pasted image 20260201153518.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201153518.png>)
 				- In this example we do it here
-					- ![[Pasted image 20260201160631.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201160631.png>)
 					- This is pretty similar to java where we can have multiple functions with the same name and their distinction is in the argument types
 					- But there are some differences with C++ and it can be broken into two types that you see there
 					- #### Compile-time polymorphism
-						- ![[Pasted image 20260201160801.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260201160801.png>)
 						- Compile time polymorphism(default) - the decision about which function to call is made when you compile the code.
 						- In this example we declare our variable types as circle a pointer to a circle and a circle reference
 						- Even though the pointer could point to different things we declared it as this so thats how the compiler treats it
@@ -581,7 +581,7 @@ Starting C++
 						- We reiterate that C++ like zero overhead abstractions so you do not pay the price for using its features
 						- Only limitation is that the compiler only known static types if you behaviour that depends on what the object actually is at runtime not what it was declared as you need runtime polymorhism
 					- #### Runtime Polymorphism
-						- ![[Pasted image 20260201161736.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260201161736.png>)
 						- Runtime polymorphism uses the dynamic type so what the object actually is not what it was declared as
 						- For normal variables this is the same thing 
 						- The differences comes with pointers and references
@@ -589,60 +589,60 @@ Starting C++
 							- Same with references 
 						- #### Why do we use pointers/references to Base class
 							- The whole point is flexibility. A shape pointer can point to any kind of shape
-							- ![[Pasted image 20260201162315.png]]
+							- ![](<../../Semester 2/Photos/Pasted image 20260201162315.png>)
 							- The program must check at runtime was s3 actually points so
 						- #### Tradeoff
-							- ![[Pasted image 20260201162416.png]]
+							- ![](<../../Semester 2/Photos/Pasted image 20260201162416.png>)
 						- Javas default is runtime polymorphism because its more flexible
 				- #### Example
-					- ![[Pasted image 20260201162518.png]]
-					- ![[Pasted image 20260201162546.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201162518.png>)
+					- ![](<../../Semester 2/Photos/Pasted image 20260201162546.png>)
 					- First picture shows the classes that have getArea right and circle does one thing and rectangle does another thing
 					- The second picture shows how shape defines functionality by just returning 1 this is not really meaningful but its the best we can do
-					- ![[Pasted image 20260201163512.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201163512.png>)
 					- This part works as expected because c1 is a circle and r1 is a rectangle this is compile time polymorphism based on static types
-					- ![[Pasted image 20260201163637.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201163637.png>)
 					- Now we write a function sqArea that should work no matter the shape you pass in
-						- ![[Pasted image 20260201163719.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260201163719.png>)
 					- This is the point of polymorhism so it works for all derived types
 					- #### What is the problem
 						- When you do `sqArea(c1)` the compiler sees the parameter Shape& and returns 1 because the compiler uses compile time polymorphism by default in java this would work because it uses run time by default but with C++ it does not
 						- We have explained the need for virtual functions
 				- #### Virtual Functions
-					- ![[Pasted image 20260201164004.png]]
-					- ![[Pasted image 20260201164023.png]]
-					- ![[Pasted image 20260201164449.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201164004.png>)
+					- ![](<../../Semester 2/Photos/Pasted image 20260201164023.png>)
+					- ![](<../../Semester 2/Photos/Pasted image 20260201164449.png>)
 					- By simply adding the virtual keyword you tell the compiler to switch to runtime polymorphism
 					- So now when you do the same thing it will work
-					- ![[Pasted image 20260201164621.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201164621.png>)
 					- You should also add the override keyword as a safety check eventhough it does not change behaviour. If you missplelt anything or got the parameters wrong the compiler would catch it. As opposed to creating a new function instead of overriding and the code would compile but not work
 				- #### Some guidelines
-					- ![[Pasted image 20260201164816.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201164816.png>)
 					- He points out dont try to be too clever and avoid them for example casting like
-						- ![[Pasted image 20260201164956.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260201164956.png>)
 						- This is not actually faster and its ugly and hard to maintain so use virtual functions
 				- #### One case where you always need them
 					- Its always with destructors
-					- ![[Pasted image 20260201165106.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201165106.png>)
 					- So in the code snippet in the picture the issue with it is 
 						- It does not delete the circle members only destoys the shape members
 						- Result is undefined behaviour
 					- Every class has its own destructor and they are never inherited because each class has different members to clean up
 					- Default behaviour will use static so call `Shape::~Shape()`
 					- The Solution is to make it virtual always
-						- ![[Pasted image 20260201165749.png]]
+						- ![](<../../Semester 2/Photos/Pasted image 20260201165749.png>)
 			- #### Abstract classes
-				- ![[Pasted image 20260201165920.png]]
+				- ![](<../../Semester 2/Photos/Pasted image 20260201165920.png>)
 				- Base class implementations are barely never needed like in shape where it just returned 1
 				- The function only exists to establish a common interface for circle and rectangle
 				- We never want anyone to actually use `Shape::getArea()`
 				- #### Solution Pure virtual functions
-					- ![[Pasted image 20260201170151.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201170151.png>)
 					- This says the function must be overriden by derived classes and theres no implementation in base class
 				- #### Definition for abstract class
 					- A class with one or more pure virtual functions becomes **abstract**.
 					- You cannot instantiate it on its own  but you can still use it
-					- ![[Pasted image 20260201170315.png]]
+					- ![](<../../Semester 2/Photos/Pasted image 20260201170315.png>)
 				- Like java but C++ does not have the interface keyword
 			- #### Quick thing
 				- I wondered well in java we have abstract classes and interfaces

@@ -1,6 +1,6 @@
 - We cover specification by example
 
-- ![[Pasted image 20260305203337.png]]
+- ![](<../Photos/Pasted image 20260305203337.png>)
 - This is a way of developing software that creates a conversation between customers and the developer team
 - The main goal
 	- To bridge the gap between requirements and implementation. Requirements are typically high level statements, but specification by example refines them so developers better understand what the customer actually expects.
@@ -12,23 +12,23 @@
 		- Remove abstraction
 		- Create a shared understanding
 
-- ![[Pasted image 20260305203718.png]]
+- ![](<../Photos/Pasted image 20260305203718.png>)
 - Simple table showing how the shipping cost varies based on the order value to demonstrate the requirement
 - Simple example
-	- ![[Pasted image 20260305203822.png]]
+	- ![](<../Photos/Pasted image 20260305203822.png>)
 	- He mentions that specification by example is a good way to start developing tests
 	- In the picture there are some examples
 		- Create two units tests for each bullet
 	- By laying out the edges cases it provokes a conversation for say what if the price is 50 do they get it or not? Not clear from scratch
-	- ![[Pasted image 20260305204141.png]]
+	- ![](<../Photos/Pasted image 20260305204141.png>)
 	- Now implementing these tests
 
 - #### Harder example
-	- ![[Pasted image 20260305204225.png]]
+	- ![](<../Photos/Pasted image 20260305204225.png>)
 	- Now we have a second requirement -> self explanatory
 	- Now again we can extract some tests from this and implement them like before
 - #### Why are we doing this?
-	- ![[Pasted image 20260305204415.png]]
+	- ![](<../Photos/Pasted image 20260305204415.png>)
 	- He uses the example from before like
 		- a purchase pricing rule around the value of 50. The higher level requirement left unclear what happens when a purchase is _exactly_ 50. This ambiguity triggers a question from developers to the customer, which then gets clarified. We catch these errors early
 	- Focuses on outcomes not implementations
@@ -44,7 +44,7 @@
 		
 		This creates **traceability** -> you can follow a thread from a requirement all the way through to the tests that validate it.
 
-- ![[Pasted image 20260305204902.png]]
+- ![](<../Photos/Pasted image 20260305204902.png>)
 - These are some questions that we should ask ourselves
 - Field completeness
 	- - Do all fields have to be filled in?
@@ -62,14 +62,14 @@
 	- Should they be ordered in a particular way?
 	- If so what criteria should be used to order them?
 
-- ![[Pasted image 20260305205249.png]]
+- ![](<../Photos/Pasted image 20260305205249.png>)
 - We need new tests to test all these new requirements
 - So we need to make new tests to reflect all the requirements
 	- Need it be comprehensive and cover all requirements
 	- Correct and both incorrect
 
 - #### Validation in Spring
-	- ![[Pasted image 20260305205449.png]]
+	- ![](<../Photos/Pasted image 20260305205449.png>)
 	- Spring has powerful build in mechanism to check whether input data is valid. While you could do it with JS on the frontend, in this project we use Springs built in functionality
 		- **JSR380*
 		This is the Java specification that defines which annotations can be used to set constraints on properties. The annotations available include:
@@ -82,8 +82,8 @@
 		- **Pattern** — must follow a specific format
 	- Dont need to write it manually
 - #### Example
-	- ![[Pasted image 20260305205927.png]]
-	- ![[Pasted image 20260305210029.png]]
+	- ![](<../Photos/Pasted image 20260305205927.png>)
+	- ![](<../Photos/Pasted image 20260305210029.png>)
 	- Starting off with the first picture if you look at the template field it has 3 annotations above it
 		- They define the rules for the template field
 	- Now in the second picture we go to the controller which enforces these rules

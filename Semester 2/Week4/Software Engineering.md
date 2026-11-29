@@ -4,11 +4,11 @@
 	- Strive for consistency
 		- We build under interfaces that are consistent so similar layout and colour scheme
 		- To enable learnability and familiariaty an example is with amazon
-		- ![[Pasted image 20260223214840.png]]
+		- ![](<../Photos/Pasted image 20260223214840.png>)
 		- However this is a problem with this guidance that can be taken in the wrong way and it can be used in a malicious way - how can the guideline be used to take advantage of the user?
 			- Using the yellow button for tasks that I dont want to do - like signing up to the prime program and without much caution you could click on it without wanting to
 	- Seek universal usability
-		- ![[Pasted image 20260223215215.png]]
+		- ![](<../Photos/Pasted image 20260223215215.png>)
 		- Showing some empathy towards the user we typically develop user interfaces thinking we are the end users but we are not and its for people with different abilities who may not be as young with different abilities
 		- Should cater to those abilities
 			- Big font sizes for older people
@@ -17,36 +17,36 @@
 			- Cater to being stressed so you need just the right amount of information to make decisions
 	- Offer informative feedback
 		- Related to end users not being software engineers
-		- ![[Pasted image 20260223215606.png]]
+		- ![](<../Photos/Pasted image 20260223215606.png>)
 		- Using language thats not appropriate for users
 		- In order to give informative feedback there is three principles you need to follow
 			- Say what happened and why
 			- Suggest a next step 
 			- Find the right tone
 		- Which dialogues offer informative feedback
-			- ![[Pasted image 20260224082937.png]]
+			- ![](<../Photos/Pasted image 20260224082937.png>)
 			- Bing and twitter
 			- The others dont say what happened nor the next steps
 	- Design dialogues that bring closure
-		- ![[Pasted image 20260224083133.png]]
+		- ![](<../Photos/Pasted image 20260224083133.png>)
 		- Basically telling you what is done is done
 		- Like your transaction has been done or an action so like success messages
 	- Prevent Errors
-		- ![[Pasted image 20260224083226.png]]
+		- ![](<../Photos/Pasted image 20260224083226.png>)
 		- Here buying some tickets in the past but how would this improved?
 			- Just prevent users from selected dates in the past
-	- ![[Pasted image 20260224083331.png]]
+	- ![](<../Photos/Pasted image 20260224083331.png>)
 	- When you are in a text editor or a spreadsheet the undo button is very helpful isnt it
-		- ![[Pasted image 20260224083425.png]]
+		- ![](<../Photos/Pasted image 20260224083425.png>)
 		- Bad example here where it does not let you remove books in the basket
 		- Not allowing to undo is a dark pattern
-	- ![[Pasted image 20260224083523.png]]
+	- ![](<../Photos/Pasted image 20260224083523.png>)
 	- This means that you should only give information that is requested by users no more nor less
-		- ![[Pasted image 20260224083559.png]]
-	- ![[Pasted image 20260224083628.png]]
+		- ![](<../Photos/Pasted image 20260224083559.png>)
+	- ![](<../Photos/Pasted image 20260224083628.png>)
 		- The human brain is constrained by how much information that it can hold and determines how people interpret software
 			- So putting lots of information is bad
-				- ![[Pasted image 20260224083818.png]]
+				- ![](<../Photos/Pasted image 20260224083818.png>)
 			- How do you fix these?
 				- Grouping similar functionalities so content is disclosed on demand
 				- And with the form maybe splitting the form in similar chunks and removing those fields that are not compulsory
@@ -61,7 +61,7 @@
 			- These are anonymous users they dont need to login
 				- In Security.java paths like events or search should be permitted to everyone
 	- Breaking down gitlab issues
-		- ![[Pasted image 20260224114557.png]]
+		- ![](<../Photos/Pasted image 20260224114557.png>)
 	- There is a common point of confusion in the difference between who a user is (Requirements) and what the system lets them do (Security/Authorization)
 	- Role from requirements perspective
 		- This is about user experience. What does this person need to see to be happy
@@ -87,10 +87,10 @@
 				- We would add ROLE_ATTENDEE in security.java but since registration does not exist yet we do not need it
 	- Handling dates/times
 		- Bootstrap has some features to edit the the type to make it easier
-			- ![[Pasted image 20260224115901.png]]
+			- ![](<../Photos/Pasted image 20260224115901.png>)
 			- Standardised format to prevent bad input
 		- Spring help
 			- Spring helps convert the text from the form into java date/time objects using
 				- @DateTimeFormat
 			- What happens if the form sends a string of a particular form parse it using a particular pattern
-				- ![[Pasted image 20260224120045.png]]
+				- ![](<../Photos/Pasted image 20260224120045.png>)

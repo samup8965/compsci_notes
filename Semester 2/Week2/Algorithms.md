@@ -10,7 +10,7 @@
 
 - ### Shortest Path Problem and Breadth first approach
 	- We recall what a directed graph is from last week and we consider the train problem but only one direction
-	- ![[Pasted image 20260210205429.png]]
+	- ![](<../Photos/Pasted image 20260210205429.png>)
 	- Each journey involves a different train
 	- We want to travel from edinburgh to manchester in the shortest route possible
 	- What does shortest route mean?
@@ -23,61 +23,61 @@
 		- Lists some more
 		- The optimal route is via preston but how do I find it in a systematic matter?
 	- Recap on breadth first search
-		- ![[Pasted image 20260210205844.png]]
+		- ![](<../Photos/Pasted image 20260210205844.png>)
 		- Start with 1 then its children
 		- Then 2,3 and its children
 		- Then 4,5,6,7
 		- Finally 9,8
 		- Groupings may change like it could be 8 before 9 but always explore say 5 before 8
 	- #### Recaps last weeks breadth first search algorithm
-		- ![[Pasted image 20260210210042.png]]
+		- ![](<../Photos/Pasted image 20260210210042.png>)
 		- Covered last week
 	- #### Predecessor maps
-		- ![[Pasted image 20260210210143.png]]
+		- ![](<../Photos/Pasted image 20260210210143.png>)
 		- A predecessor map basically has as a key a node and a value will be its predecessor and so we can follow it backwards until we reach the starting node s
 	- #### Shortest path adaptation
-		- ![[Pasted image 20260210210316.png]]
+		- ![](<../Photos/Pasted image 20260210210316.png>)
 		- This adds to the predecessor map so as we add to D we add it to predecessor which will be the node we just popped u
-		- ![[Pasted image 20260210210438.png]]
+		- ![](<../Photos/Pasted image 20260210210438.png>)
 			- Just iterate until we get to the start which will be when the predecessor is the node itself
 		- #### A trace through of the algorithm
-			- ![[Pasted image 20260210211010.png]]
+			- ![](<../Photos/Pasted image 20260210211010.png>)
 			- We start with edinburgh in the Queue D and we add it to our map and its predecessor is itself
-			- ![[Pasted image 20260210211101.png]]
+			- ![](<../Photos/Pasted image 20260210211101.png>)
 			- We can now pop ediburgh he has already in the picture and we add the successors of it so York and glasgow, Preston
 			- We also add these into our map and note the predecessor
-			- ![[Pasted image 20260210211215.png]]
+			- ![](<../Photos/Pasted image 20260210211215.png>)
 			- He then popped glasgow and put it into F and add its predecessors but preston is already there so we dont do more
 			- Then we pull preston and add to the queue
-			- ![[Pasted image 20260210211346.png]]
+			- ![](<../Photos/Pasted image 20260210211346.png>)
 			- He continues with this so he will pop York place it into F and then add its children
 			- Adds those children to the map and makes note they came from York so on
-			- ![[Pasted image 20260210211646.png]]
+			- ![](<../Photos/Pasted image 20260210211646.png>)
 			- End state is this 
 			- Now to calculate the shortest path say from Manchester we can then trace using the map 
-			- ![[Pasted image 20260210211802.png]]
+			- ![](<../Photos/Pasted image 20260210211802.png>)
 		- Complexity?
 			- Well outer loop will run once for each node
 			- Within that loop we do something for each edge
 			- Worst case is 
-				- ![[Pasted image 20260210212007.png]]
-			- ![[Pasted image 20260210211935.png]]
+				- ![](<../Photos/Pasted image 20260210212007.png>)
+			- ![](<../Photos/Pasted image 20260210211935.png>)
 			- The to get the path is just O(V)
 
 
 
 - ### Bellman Ford and Weighted Graphs
 	- #### Weighted Graphs
-		- ![[Pasted image 20260210175040.png]]
+		- ![](<../Photos/Pasted image 20260210175040.png>)
 		- There is a value associated to the edge
-		- ![[Pasted image 20260210175109.png]]
+		- ![](<../Photos/Pasted image 20260210175109.png>)
 		- We show an example with trains and each weight describes the time associated
 		- The shortest path p from u to v is a path from u to v such that sum of weights is minimal
 		- The shortest path may not be unique
 		- We can use a weight matrix similar to adjacency matrix to represent this
-			- ![[Pasted image 20260210175350.png]]
+			- ![](<../Photos/Pasted image 20260210175350.png>)
 	- #### What bellman ford algorithm does
-		- ![[Pasted image 20260210175606.png]]
+		- ![](<../Photos/Pasted image 20260210175606.png>)
 		- You are trying to find the shortest distance from a starting node S to all other nodes
 		- d(u) -> the actual distance to a node u (unknown what we want)
 		- D(u) -> our current estimate of the shortest distance to node u
@@ -86,36 +86,36 @@
 			- - **D(S) = 0** (distance from start to itself is zero)
 			- **D(u) = ∞** for all other nodes (we assume infinite distance until we find a path)
 		- #### Relax
-			- ![[Pasted image 20260210180001.png]]
+			- ![](<../Photos/Pasted image 20260210180001.png>)
 			- relax(u,v) asks if I go from node u to v is it better than the shortest path to v that I currently have
 			- **If:** The distance to u, PLUS the edge from u to v, is LESS THAN our current estimate for v...
 				**Then:** Update our estimate for v to this better value
 		- #### Example
-			- ![[Pasted image 20260210180156.png]]
-			- ![[Pasted image 20260210180215.png]]
+			- ![](<../Photos/Pasted image 20260210180156.png>)
+			- ![](<../Photos/Pasted image 20260210180215.png>)
 			- #### When its useless
 				- SO above we have an edge from node u to node v with weight w(u,v)
 				- Current distance estimates to u and v are infinity
 				- If both are then we have not discovered paths from S to u or v
 				- In this case the edge uv does not help
-				- ![[Pasted image 20260210180433.png]]
+				- ![](<../Photos/Pasted image 20260210180433.png>)
 			- #### Another Scenario
-				- ![[Pasted image 20260210180505.png]]
-				- ![[Pasted image 20260210180635.png]]
+				- ![](<../Photos/Pasted image 20260210180505.png>)
+				- ![](<../Photos/Pasted image 20260210180635.png>)
 				- Its like saying here I know how to get paris and its 500 miles
 				- Theres a road from mystery city to paris but I dont know how far mystery city is 
 				- So obviously this road cannot be shorter from what we know
 			- #### Another Scenario
-				- ![[Pasted image 20260210181050.png]]
+				- ![](<../Photos/Pasted image 20260210181050.png>)
 				- There is no current path to v but there is from s to u
 				- In this case D(u) + w(u,v) will be trivally shorter than D(v) because there is no existing path
 			- #### Another Scenario
-				- ![[Pasted image 20260210181251.png]]
+				- ![](<../Photos/Pasted image 20260210181251.png>)
 				- Two scenarios here
 					- If D(u) + w(u,v) is shorter we have found a new route so we replace D(v) with that route
 					- If its not we make no change and keep it the same
 		- #### All pieces of the algorithm
-			- ![[Pasted image 20260210181506.png]]
+			- ![](<../Photos/Pasted image 20260210181506.png>)
 			- The first function sets the starting node distance to 0 since we are already there
 			- Sets all other nodes to infinity since we dont know how to reach
 			- We return these distances
@@ -128,7 +128,7 @@
 			- Why? |V|-1 iterations?
 				- Worst case the shortest path from any start node to any node is visiting every node once without cycles
 			- #### His trace of the algorithm
-				- ![[Pasted image 20260210182009.png]]
+				- ![](<../Photos/Pasted image 20260210182009.png>)
 				- He shows the graph and the weights of the edges
 				- On the blue we have the final values for distances and he initialises with 0 and then the little - is infinity
 				- #### First round
@@ -139,13 +139,13 @@
 					- Glasgow
 						- Is the distance from edinbrough to glasgow < glasgow
 						- This is the trivial case so it is
-						- ![[Pasted image 20260210182408.png]]
+						- ![](<../Photos/Pasted image 20260210182408.png>)
 					- Until we get to edinbrough to york all the others are cases that do not help us
 					- York -> edinbrough to york
 						- We get the trivial case so york gets 120
 					- Edibrough to preston
 						- Another trivial case so it gets 180
-					- ![[Pasted image 20260210182606.png]]
+					- ![](<../Photos/Pasted image 20260210182606.png>)
 					- First round done
 				- #### Second round
 					- We ask is liverpool and huddersfield since both sit at infinty its no change
@@ -157,16 +157,16 @@
 						- york -> leeds < leeds
 							- 120 + 30 < infinity 
 							- Leeds becomes 150
-							- ![[Pasted image 20260210182952.png]]
+							- ![](<../Photos/Pasted image 20260210182952.png>)
 					- He carries on with this style iterating through the cases
 					- Its a good idea to layout the iterations like he has
 					- On the fourth iteration he makes no changes to anything and so the further rounds there is no point in doing them and we get
-						- ![[Pasted image 20260210183400.png]]
+						- ![](<../Photos/Pasted image 20260210183400.png>)
 				- Tracking the actual path
 					- So far we have only been doing D(V) which is the shortest distance to each node
 					- So like the shortest distance to C is 15
 					- But we dont know what path gave us that so what we could do it
-						- ![[Pasted image 20260210183715.png]]
+						- ![](<../Photos/Pasted image 20260210183715.png>)
 			- #### Why are V - 1 iterations enough
 				- With positive weights cycles are useless
 				-  A path with a cycle: S → A → B → A → C (goes A→B→A unnecessarily)
@@ -187,17 +187,17 @@
 	- In earlier examples we restricted ourselves to positive values but what if they were negative
 	- Why would we do that with distances?
 		- It makes more sense perhaps with cost
-	- ![[Pasted image 20260210212341.png]]
+	- ![](<../Photos/Pasted image 20260210212341.png>)
 	- Here are the costs from flying to each station
 	- However if we fly from JFK to ORD we could maybe get a job that would pay us to fly
 	- Costs are still adding up the paths and so here where we get payed we get a better cost than the other direct flights
 	- Bellman ford works well with negative weights but there is an issue
-		- ![[Pasted image 20260210212611.png]]
+		- ![](<../Photos/Pasted image 20260210212611.png>)
 		- He identifies a cycle where we could travel from MAN -> ORD -> JFK ->ORD -> JFK -> ORD and so on and it would decrement the cost until its less than 0
 		- We have a negative cycle in the graph
 		- The bellman ford can cope with this
 	- ### Updated Bellman Ford algorithm
-		- ![[Pasted image 20260210212925.png]]
+		- ![](<../Photos/Pasted image 20260210212925.png>)
 		- With positive weights, cycles are always bad since they add distance but with negative they reduce the total distance so the algorithm will consider it
 		- Once we have done V - 1 iterations we have found all legitimate shortest paths because the max path length is V-1 edges
 		- If round V changes something that means there is a path V edges thats better than what we had
@@ -205,11 +205,11 @@
 			- Piegeon hole principle cant visit V+1 nodes without repeating
 		- The final check will go through all the edges again and try to relax them
 	- #### Example of this in action
-		- ![[Pasted image 20260210213500.png]]
+		- ![](<../Photos/Pasted image 20260210213500.png>)
 		- We initalise with machester so its 0
 		- Rest is inifinity
 		- Based on the last videos the first iteration is going to change the nodes that are 1 edge away based on the trivial case -> look at the video before
-		- ![[Pasted image 20260210213753.png]]
+		- ![](<../Photos/Pasted image 20260210213753.png>)
 		- #### Run through of first iteration
 			- Man + JFK < JFK
 				- Trival case yes as JFK is infinity 
@@ -234,34 +234,34 @@
 		- By the third round he still got a change but we have 4 nodes and we do 4 - 1 iterations
 			- We would expect shortest round
 		- We do a fourth round as part of the check and as you can expect we get a change
-			- ![[Pasted image 20260210214431.png]]
+			- ![](<../Photos/Pasted image 20260210214431.png>)
 			- Eventually the cost becomes negative and we never settle
 			- We detect it and stop and return the error for negative Cycle
 
 - ### Bellman Ford and Directed Acyclic Graphs
 	- We look at the Bellman ford with weighted directed acyclic graphs
 	- Can we optimise our current version of the bellman ford algorithm?
-		- ![[Pasted image 20260210214747.png]]
+		- ![](<../Photos/Pasted image 20260210214747.png>)
 	- We could apply a topological sort to this algorithm
-	- ![[Pasted image 20260210214828.png]]
+	- ![](<../Photos/Pasted image 20260210214828.png>)
 	- He recaps topological sort and then applies it to our network example
 	- If we apply topological sort to our example with the trains we get
-		- ![[Pasted image 20260210214927.png]]
+		- ![](<../Photos/Pasted image 20260210214927.png>)
 		- This sorting then helps us decide the order in which we should consider the edges
-		- ![[Pasted image 20260210215029.png]]
+		- ![](<../Photos/Pasted image 20260210215029.png>)
 		- He says that if we sort using a topological sort we only need one pass instead of V-1 passes
 		- Why does this work well topological sort guarantees that u came before v
 			- When you process a node u then you have already finalised the shortest path to u
 			- So when you relax edge u->v you are using the correct final distance for u
 			- Only works for Directed Acyclic Graphs
 		- #### Example of this in action
-			- ![[Pasted image 20260210215326.png]]
+			- ![](<../Photos/Pasted image 20260210215326.png>)
 			- He has the orderings as if we did a topological sort although not showing it in the yellow 
 			- We have the pink which is the accociated edges with that ordering
 			- Hes going to go through that exact same algorithm but we only do it once
-			- ![[Pasted image 20260210215709.png]]
+			- ![](<../Photos/Pasted image 20260210215709.png>)
 - #### Shortest Path Complexity
-	- ![[Pasted image 20260210220205.png]]
+	- ![](<../Photos/Pasted image 20260210220205.png>)
 	- I think we discussed this already in the other video
 		- O(V + E)
 	- #### Bellman ford algorithm
@@ -270,7 +270,7 @@
 			- Consider all the edges for each iteration
 		- O(V X E)
 	- #### Bellman Ford DAG
-		- ![[Pasted image 20260210220433.png]]
+		- ![](<../Photos/Pasted image 20260210220433.png>)
 		- The sort here would O(V + E ) time
 		- Initalising is O(V)
 		- relaxing takes O(E) for each node once
@@ -280,7 +280,7 @@
 - ### Reading
 	- #### 22.1, 22.2
 	- For 22.1 it goes through the algorithm which is done in the videos one thing that differs is the complexity
-	- ![[Pasted image 20260211122449.png]]
+	- ![](<../Photos/Pasted image 20260211122449.png>)
 	- In the notes it says that the complexity of the algorithm
 		- The Runtime: **O(V² + VE)** when implemented with adjacency lists
 		- Initialisation takes O(V)
@@ -292,10 +292,10 @@
 			- Sometimes you can stop early is no changes happen in a round but worst case you need all V-1 edges which is why we say **O(V² + VE)** rather than **Θ(V² + VE)** (O for upper bound, Θ for tight bound).
 		- #### Special case Sparse graphs
 			- Sparse graphs are when there are more edges than node
-			- ![[Pasted image 20260211123200.png]]
+			- ![](<../Photos/Pasted image 20260211123200.png>)
 			- This means that O(V^2 +VE) the VE grows at least as fasr as V^2 so we simplify to O(VE)
 		- When E is very small however 
-			- ![[Pasted image 20260211123337.png]]
+			- ![](<../Photos/Pasted image 20260211123337.png>)
 	-  Goes through the proof which the videos go into and I added the necessary detail so this is fine
 - #### Single source shortest paths in directed acyclic graphs
 	- This goes through the topological sort thing and how the algorithm is proved to have one pass so O(V+E) but it only works for directed acyclic graphs

@@ -2,28 +2,28 @@
 
 - #### More on Graphical Representations
 	- We revisit graphical representations to set the foundation for the simplex algorithm
-		- ![[Pasted image 20260309114942.png]]
+		- ![](<../Photos/Pasted image 20260309114942.png>)
 		- We work on this linear programming problem so first thing we do is set it out as a graph like last week
 		- So we draw the lines by making each ones to an equals sign then we solve for each variable independently
 			- $x_2 = 11$
 			- $x_1 = -11$
-			- ![[Pasted image 20260309115249.png]]
+			- ![](<../Photos/Pasted image 20260309115249.png>)
 			- We connect the dots and then extend the line
 			- Remember we only consider when variables are positive she shades it to make it clearer
-				- ![[Pasted image 20260309115354.png]]
+				- ![](<../Photos/Pasted image 20260309115354.png>)
 			- She then repeats this process for the 3 other equations nothing new here same as last week
 			- The final graph will look like this
-				- ![[Pasted image 20260309115511.png]]
+				- ![](<../Photos/Pasted image 20260309115511.png>)
 			- Then in the past she draws the objective function by setting it to some value so for example you could set it to 12 as a starting point since its divisble by 4 and 6. We draw the line on there
-				- ![[Pasted image 20260309115723.png]]
+				- ![](<../Photos/Pasted image 20260309115723.png>)
 				- She extends the line and then we can move it around
-					- ![[Pasted image 20260309115753.png]]
+					- ![](<../Photos/Pasted image 20260309115753.png>)
 					- From the reading last week notice how we form this polygon shape which has several corners 
 						- Dont need to know the proof about why it works that way but just know it needs for this particular shape to take place
 					- She points out that the origin is in the feasible region and this week we look at how we apply the simplex problem to problems where the origin is in the feasible region.
 						- Next week we look at where the origin is not in the feasible region
 					- The origin acts as a starting point and it explores all the different vertices that go round the feasible region
-				- ![[Pasted image 20260309120156.png]]
+				- ![](<../Photos/Pasted image 20260309120156.png>)
 				- We look at the easy case of the simplex algorithm and this is why we needed that standard form so that we dont need any maths to find the starting point we just know its zero
 					- For that to be the case we need those rules from last week like
 						- less than or equal to" ($\le$) and the constants on the right side ($b$) must be positive
@@ -31,41 +31,41 @@
 	- We look here at another way of representing a linear programming problem which is called slack form
 	- Then we talk a bit more about the intuition behind the simplex algorithm
 	- We revisit the example from before
-		- ![[Pasted image 20260309120901.png]]
+		- ![](<../Photos/Pasted image 20260309120901.png>)
 		- #### What is a Slack Variable
 			- Think of a constraint like a budget $-x_1 + x_2 \le 11$. You do not need to spend exactly 11 you can spend anything up to it
 				- A slack variable represents the leftover or unused portion of that budget
 				- By adding this left over to the left side, the inequality becomes a perfect balance
-			- ![[Pasted image 20260309121235.png]]
+			- ![](<../Photos/Pasted image 20260309121235.png>)
 			- We do not introduce slack variables for the non negativity constraints and we do not introduce slack variables for the objective function
-			- ![[Pasted image 20260309121332.png]]
+			- ![](<../Photos/Pasted image 20260309121332.png>)
 			- She identifies that s1, s2, s3 only appear in their respective equation and they have a coefficent of 1
 		- #### Implications of Slack Form
-			- ![[Pasted image 20260309121456.png]]
+			- ![](<../Photos/Pasted image 20260309121456.png>)
 			- Since x1 and x2 appear in all the equations something we can do is zero them out to simplify how many unknowns there are and if we do this the system simplifies to those three solutions
 				- This starting solution is not optimal but it gives the simplex method a valid place to start
 			- #### Some terminology
-				- ![[Pasted image 20260309121819.png]]
+				- ![](<../Photos/Pasted image 20260309121819.png>)
 				- Variables that appear once like the slack variables are called basic variables
 				- The other variables are non basic variables so $x_1$ and $x_2$
 				- The solution where all the non basic variables are zero is a basic solution so the solution in the picture
 				- So what is the conclusion from all of this?
-			- ![[Pasted image 20260309122043.png]]
+			- ![](<../Photos/Pasted image 20260309122043.png>)
 			- We have our graph with its feasible region she makes an interesting point
-				- ![[Pasted image 20260309122200.png]]
+				- ![](<../Photos/Pasted image 20260309122200.png>)
 				- She points that all of our lines under consideration represent each variable when its equal to 0 and she annotates each one 
 					- The ones labelled with s = 0 make sense because to draw these lines the slack variables need to be 0 otherwise the line would not take that shape
 				- When we arrived at our basic solution by setting x1 and x2 to zero we arrived at one of the vertices which is the origin
-					- ![[Pasted image 20260309122441.png]]
+					- ![](<../Photos/Pasted image 20260309122441.png>)
 					- Every time you set a group of variables to zero and read off a solution you land on a corner point (vertex) of the feasible region which is what we want
 						- The core idea is what if we could swap x2 for s1 and check another corner point here
-							- ![[Pasted image 20260309122834.png]]
+							- ![](<../Photos/Pasted image 20260309122834.png>)
 						- We keep swapping and keep moving to better vertices until you reach the optimal one
-					- ![[Pasted image 20260309123032.png]]
+					- ![](<../Photos/Pasted image 20260309123032.png>)
 					- Throughout the problem the number of non basic and basic variables stay the same we can swap variables around but we must maintain this amount
 						- Each vertex corresponds to a combination of non basic and basic variables
 					- Its not as simple as we are currently laying it out as its possible for the process to be misled or cycle 
-						- ![[Pasted image 20260309123602.png]]
+						- ![](<../Photos/Pasted image 20260309123602.png>)
 						- You can pick combinations that lead you to points that are in the feasible region
 						- Simplex finds a clever way to swap these variables such that
 							- We are in the feasible region 
@@ -75,29 +75,29 @@
 						- Essentially just goes over what the video says nothing required for the 1 page reading
 - #### Pivoting
 	- She revisits the same example
-	- ![[Pasted image 20260309125424.png]]
+	- ![](<../Photos/Pasted image 20260309125424.png>)
 	- Then we take each equation and add all the other slack variables to it but with a coefficient of 0 so it does not affect the equation
-	- ![[Pasted image 20260309125528.png]]
+	- ![](<../Photos/Pasted image 20260309125528.png>)
 	- We do nothing to the positivity constrains but we do however add it to our objective function and we give it a variable z which is what we are trying to maximise
-	- ![[Pasted image 20260309125657.png]]
+	- ![](<../Photos/Pasted image 20260309125657.png>)
 	- We rearrange the objective function so that instead of equalling z its now equals 0
 	- Now we are ready to perform gaussian elimination to perform the pivots
 	- She mentions that the textbooks represent the problems in a number of ways in these videos she does it in a third way and in the exam this is how it will be represented
 	- #### Represents as a Tableaux
-		- ![[Pasted image 20260309125948.png]]
+		- ![](<../Photos/Pasted image 20260309125948.png>)
 		- Writes the coefficients together for each line -> nothing too crazy here
 		- Does the same with objective function we should technically do the same for the z but since we dont manipulate it at all we omit it
 		- When writing it out she writes them with variable labels like this
-			- ![[Pasted image 20260309130144.png]]
+			- ![](<../Photos/Pasted image 20260309130144.png>)
 			- This makes it easier to track variables and also has a column tracking which is the basic variable for each equation
 			- As we swap variables we will start seeing other variables show up in that column
 		- #### Process
-			- ![[Pasted image 20260309130800.png]]
+			- ![](<../Photos/Pasted image 20260309130800.png>)
 			- We need to identify the non basic variable that we want to swap (we call the non basic the entering variable)
 			- You can pick any non basic variable that has a negative coefficient in the objective function row so here we can pick either one
 				- However a heuristic rule we have is to pick the one with the largest negative coefficient and in that case its x2
 				- We do this because we assume that it leads to the fewest number of pivots -> this does not always work 
-			- ![[Pasted image 20260309131151.png]]
+			- ![](<../Photos/Pasted image 20260309131151.png>)
 			- Mark the column of x2 that we will be changing
 			- Look at the pattern that all other basic variables have by looking at their columns
 				- They have 3 0s and one 1
@@ -114,58 +114,58 @@
 				- The leaving variable is whichever has the smallest positive ratio
 				- Why the smallest?
 					-  So if we go back to the graph
-						- ![[Pasted image 20260309132154.png]]
+						- ![](<../Photos/Pasted image 20260309132154.png>)
 						- We are starting at the bottom where both x1 and x2 are zero
 						- When we do this pivot since we have selected x2 we have three possible vertices
-							- ![[Pasted image 20260309132301.png]]
+							- ![](<../Photos/Pasted image 20260309132301.png>)
 							- It has to be in the one that is in the feasible region and thats the one at 11 
 							- What slack actually represents
 								- - X1 + X2 + S1 = 11
 								- X1 + X2 + S2 = 27
 								- 2X1 + 5X2 + S3 = 90
 							- If this slack variable became zero what would x2 have to be
-								- ![[Pasted image 20260309132854.png]]
+								- ![](<../Photos/Pasted image 20260309132854.png>)
 								- The calculation she does is a shortcut to ask what value is X2 forced to take 
 				- So s1 leaves because 11 is the smallest and X2 enters in its place
 				- So now we need to manipulate other equations in such a way that we get a result of
-					- ![[Pasted image 20260309141042.png]]
+					- ![](<../Photos/Pasted image 20260309141042.png>)
 					- We need a 1 for the leaving variable 
 					- Zeros for the others
 				- #### Step 1
 					- The pivot row is s1s row because s1 is leaving. We divide everything in this row by the coefficient of X" is this row dividing by 1 changes nothing so we get
-						- ![[Pasted image 20260309141619.png]]
+						- ![](<../Photos/Pasted image 20260309141619.png>)
 				- #### Step 2
 					- S2s row currently has a 1 in the X2 Column. We need to make that a 0. 
 					- To do that we subtract x2s row which is -1,1,10,0
 					-  from the second row
 					- We repeat this for the coefficient that x2 has in this current row which is 1
 					- 1-(-1), 1-1, 0-1, 1-0, 27 -11 which gives us
-					- ![[Pasted image 20260309142527.png]]
+					- ![](<../Photos/Pasted image 20260309142527.png>)
 					- Then we do the exact same thing for the third row 
 				- #### Step 3
 					- Since the coefficent is 5 we multiply the top row which is the row we always use to delete and we multiply it by 5 and then we take it away from s3
 					- After the multiplication we get
-						- ![[Pasted image 20260309142755.png]]
+						- ![](<../Photos/Pasted image 20260309142755.png>)
 						- Then we can subtract from the s3 row
-						- ![[Pasted image 20260309142837.png]]
+						- ![](<../Photos/Pasted image 20260309142837.png>)
 					- We do the same thing for the objective function row
 				- #### Step 4
 					- We multiply the top row by 6 and we get
-						- ![[Pasted image 20260309142930.png]]
+						- ![](<../Photos/Pasted image 20260309142930.png>)
 						- We need to add this time not subtract in order to get the coefficient to 0
-						- ![[Pasted image 20260309143419.png]]
+						- ![](<../Photos/Pasted image 20260309143419.png>)
 						- Given our new basic solutions the value of our objective function is now 66
 						- Our new basic solutions are
 							- $x_2 = 11$
 							- $s_2 = 16$
 							- $s_3 = 35$
 	- #### Completing the Example application of the Simplex Algorithm
-		- ![[Pasted image 20260309143956.png]]
+		- ![](<../Photos/Pasted image 20260309143956.png>)
 		- You stop pivoting when there are no negative numbers in the objective row
 		- Here we still have a -10 under X1 which means bringing X1 into the solution would still improve the objective function
 		- Why do negative numbers mean you can still improve?
 			- if you rearrange for Z it becomes clear
-			- ![[Pasted image 20260309144407.png]]
+			- ![](<../Photos/Pasted image 20260309144407.png>)
 			- Now X1 is currently 0 from our base starting point but if we increase Z goes up because it has +10 attached to it
 			- While with s1 it goes down so changing that makes no sense
 		- ### Repeat process
@@ -173,37 +173,37 @@
 			- To calculate our leaving variable again we divide 11/-1 but we are not interested in negative slack so we ignore it
 				- 16/2 = 8
 				- 35/7 = 5
-			- ![[Pasted image 20260309144713.png]]
+			- ![](<../Photos/Pasted image 20260309144713.png>)
 			- s3 becomes our leaving variable
 			- We then go to our pivot row which is the s3 row and divide by the coefficient of x1
-				- ![[Pasted image 20260309145107.png]]
+				- ![](<../Photos/Pasted image 20260309145107.png>)
 				- Then the next row up we look at the coefficent of x1 its 2 so we multiply our pivot row by 2 and then subtract it giving 
-				- ![[Pasted image 20260309145356.png]]
+				- ![](<../Photos/Pasted image 20260309145356.png>)
 				- Then here for the last one we multiply every thing by -1 then subtract she just adds for simplicty
-				- ![[Pasted image 20260309145634.png]]
+				- ![](<../Photos/Pasted image 20260309145634.png>)
 				- Lastly we look at the objective function
 				- We multiply our pivot row by -10 and subtract
-				- ![[Pasted image 20260309150216.png]]
+				- ![](<../Photos/Pasted image 20260309150216.png>)
 				- Notice how our objective function went up but now we have another negative we now have as a basic solution
 					- x2 = 16, s2 = 6, x3 = 5
-			- ![[Pasted image 20260309150608.png]]
+			- ![](<../Photos/Pasted image 20260309150608.png>)
 			- So now now s1 is our entering 
 			- To find our leaving we do the division process again
-			- ![[Pasted image 20260309150711.png]]
+			- ![](<../Photos/Pasted image 20260309150711.png>)
 			- So now we have our lowest which means our pivot row is the second one
 			- We divide everything by 3/7
-				- ![[Pasted image 20260309150818.png]]
+				- ![](<../Photos/Pasted image 20260309150818.png>)
 				- We repeat the process now so multiply our pivot row by 2/7 and then subtract can get messy but the process is simple
 					- We repeat this theres no real need to go over each step in detail here
-					- ![[Pasted image 20260309151222.png]]
+					- ![](<../Photos/Pasted image 20260309151222.png>)
 					- So our final basic solution is x2 = 12, s1 = 14, x1 = 15
 					- Our objective function is 132
 					- Graphically this results in
-						- ![[Pasted image 20260309151404.png]]
+						- ![](<../Photos/Pasted image 20260309151404.png>)
 						- Since s3 is 0 we look at that line and the point on that line
 - #### Why we stop pivoting
 	- She goes through similar logic I did above she rewrites the objective function
-	- ![[Pasted image 20260309151558.png]]
+	- ![](<../Photos/Pasted image 20260309151558.png>)
 	- **The objective row represents this equation:**
 		−10X1 + 0X2 + 6S1 + 0S2 + 0S3 = 66
 		
@@ -212,7 +212,7 @@
 		**−10X1 + 6S1 = 66**
 	- Remember that non basic variables are just set to 0 we did this in our first base example and in this current iteration our non basics are x1 and s1 which means z = 66
 	- Now imagine we pivot S1 we will get something like this
-		- ![[Pasted image 20260309152325.png]]
+		- ![](<../Photos/Pasted image 20260309152325.png>)
 		- Since s1 must be positive z becomes less than 66 which is worse
 		- But if we do it for X1 it becomes greater
 	- #### Simple rule is 
@@ -228,7 +228,7 @@
 			- **Free Variables ($F$):** These are your original variables ($x_1, x_2$).
 			- **Basic Variables ($B$):** These are the new slack variables we created.
 			- The basic solution: To find a starting point we set all free variables to zero in the example if
-				- ![[Pasted image 20260309153340.png]]
+				- ![](<../Photos/Pasted image 20260309153340.png>)
 				- We look at the right and we apply this rule
 					-  $x_3 = 3$
 					- $x_4 = 2$

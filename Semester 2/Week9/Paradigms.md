@@ -1,5 +1,5 @@
 #### Memory management - Standard approach
-- ![[Pasted image 20260422180309.png]]
+- ![](<../Photos/Pasted image 20260422180309.png>)
 - In languages like C, developers must manually allocate and deallocate memory using functions like malloc and free. While this offers high efficency it leads to two primary bugs
 	- **Use after free:** Attempting to access memory after it has been released. This causes **undefined behavior**, which can result in a segmentation fault (segfault) or the silent use of "junk data."
 	- Memory leaks -> Forgetting to free memory that is no longer needed
@@ -11,7 +11,7 @@
 	- #### Fundamental tradeoff
 		- - **Manual Management:** Efficient, but prone to developer-induced bugs.
 		- **Garbage Collection:** Safe, but incurs a performance penalty.
-- ![[Pasted image 20260422180823.png]]
+- ![](<../Photos/Pasted image 20260422180823.png>)
 - While the garbage collector in java prevents a "use after free" and leaks it does not solve all memory management problems and one of them is null pointer exceptions
 	- When a program attempts to use a reference that does not point to anything
 - #### Aliasing
@@ -24,9 +24,9 @@
 			- Even without multiple threads, different parts of a single threaded program communicate through this shared data via different variable names
 			- Just as in concurrent systems these communicating parts can have conflicting assumptions about the sate of the memory leading to bugs that are hard to trace
 			- We look at an example
-- ![[Pasted image 20260422183138.png]]
+- ![](<../Photos/Pasted image 20260422183138.png>)
 - 
-- ![[Pasted image 20260422183321.png]]
+- ![](<../Photos/Pasted image 20260422183321.png>)
 - In the move function we want to copy the pointer from s to d then free d in the function
 	- We assume they are two separate independent memory locations
 - In the second picture is that in reality the allocate two strings function uses malloc only 
@@ -36,14 +36,14 @@
 - The underlying issue is that the move function assumed a and b were different and so did main but allocate_two_strings made them the same
 
 
-- ![[Pasted image 20260422184015.png]]
+- ![](<../Photos/Pasted image 20260422184015.png>)
 - Rusts compiler ensures that memory errors cannot happen before the program even runs
 	- But determining if a general program like C has a memory fault is uncomputable
 - The solution to this is restricted coding so the programmer must follows some rules that simplify the logic of memory access
 - Annotations -> The programmer provides extra information to help the compiler verify that rules are being followed
 - The trade off is we get both safety and efficieny but we pay by giving up absolute freedom to structure memory however we like
 - Ownership system is the rules that allow the rust compiler to verify memory safety 
-- ![[Pasted image 20260422184545.png]]
+- ![](<../Photos/Pasted image 20260422184545.png>)
 - The definition of ownership is that in rust every value (specifically of a reference type) must be tied to a variable called its owner -> strict relationship between data in memory and the variable name in your code
 - Three core rules
 	- Single ownership -> Every value has exactly one owner at any given time 
@@ -55,23 +55,23 @@
 	- Usually function bodies or if statement but they dont have to be can create them manually by just creating braces
 
 - #### Example
-	- ![[Pasted image 20260422185248.png]]
+	- ![](<../Photos/Pasted image 20260422185248.png>)
 	- We see an example that we start with s and it owns the memory hello
 	- We transfer that memory from s to x
 	- s becomes unintialised or invalid so it has no authority over the data
 	- Then we try to print we get an error
 	- So it fails to compile while in C it would have compiled and then crasged
-	- ![[Pasted image 20260422185313.png]]
+	- ![](<../Photos/Pasted image 20260422185313.png>)
 	- But this is valid so we see the difference because s still owns it 
 - println
 	- Its a macro indicated by ! not a standard function
 
 
-- ![[Pasted image 20260422185746.png]]
+- ![](<../Photos/Pasted image 20260422185746.png>)
 - Here we show an example where we pass the ownership to the parameter in the function myprint which is then gone out of scope after the curly braces
 - If then try to print after it fails 
 - If we wanted to get the data back out again after we use it we can
-- ![[Pasted image 20260422185951.png]]
+- ![](<../Photos/Pasted image 20260422185951.png>)
 - Here we show we can use that value we have to explictly define another s with the return value of the function
 - So he makes a point that is annoying to keep passing ownership back and forth
 
@@ -80,16 +80,16 @@
 	- There is way to refer to a value without taking the ownership of it and this is a concept called borrowing
 	- Rust shows a value being borrowed by prefixing it with &
 	- We can have several variables borrowing the same value once ( for now there is some caveat)
-	- ![[Pasted image 20260422190411.png]]
+	- ![](<../Photos/Pasted image 20260422190411.png>)
 	- We show how we can use all 3 of those values
-	- ![[Pasted image 20260422190504.png]]
+	- ![](<../Photos/Pasted image 20260422190504.png>)
 	- We tell the function that we want to borrow in the signature and then when we call it we say we want to borrow it too and now it works so we dont need to deallocate and return 
 	- We can also use it again
 	- println is actually borrowing its arguments but for some reason because its this special macro we do not need to write the &
 
 
 - #### Basic Types and Mutability
-	- ![[Pasted image 20260422190856.png]]
+	- ![](<../Photos/Pasted image 20260422190856.png>)
 	- Reference types like strings follow these move semantics we discussed
 		- Assignment transfers ownership because the data can be large or dynamic
 	- Basic types though like u32 follow copy semantics
@@ -101,23 +101,23 @@
 		- Once you assign a value to a variable like x = 5 you cannot change that value later in the code
 		- This reduces bugs by ensuring that a variables value remains constant unless you explictly declare them as mutable 
 - #### Example
-	- ![[Pasted image 20260422191536.png]]
+	- ![](<../Photos/Pasted image 20260422191536.png>)
 	- Points out that unlike strings we need wrapper code because they are stored on the heap, integers are created simply with a literal
-	- ![[Pasted image 20260422191606.png]]
+	- ![](<../Photos/Pasted image 20260422191606.png>)
 	- Here we see that when we write j=i we perform a simple copy and we can use both afterward because they are independent copies and we get no move errors this is pointed out as we use them in the print statements
 	- But then he shows that if we want to change the value of i we will get an error so in the picture below
-	- ![[Pasted image 20260422191625.png]]
+	- ![](<../Photos/Pasted image 20260422191625.png>)
 	- We show that we must make the variable mutable so we can change it over time
-	- ![[Pasted image 20260422191650.png]]
+	- ![](<../Photos/Pasted image 20260422191650.png>)
 	- This is a slightly different approach as we use let again so we define i again 
 	- We are not using the old i we are essentially throwing away the old definition and creating a brand new variable with the same name while mut updates the same variable, shadowing redefines the name 
 	- Also emphasize that j remains regardless of what we do to i because we copied the data over
 - #### Mutability with functions
-	- ![[Pasted image 20260422192557.png]]
+	- ![](<../Photos/Pasted image 20260422192557.png>)
 	- Here we make a function and we try to perform t=t+1 but we get a compiler error because function arguments are immutable by default just like local variables
 	- Even if you pass the mutable variable i into the function, the parameter t is a new binding that is immutable unless specified otherwise
 	- SO he fixes this by specifying that t is mut
-	- ![[Pasted image 20260422192948.png]]
+	- ![](<../Photos/Pasted image 20260422192948.png>)
 	- Why does the original variable not change?
 		- When incr(i) is called the value of i is copied into new memory for the location t
 		- Marking the argument as mut only gives the function permission to change its own local copy
@@ -126,7 +126,7 @@
 			- You would need to reference to the integer
 
 - #### Mutability and Borrowing
-	- ![[Pasted image 20260422193559.png]]
+	- ![](<../Photos/Pasted image 20260422193559.png>)
 	- Borrowing could potentially reintroduce the aliasing problem
 		- If multiple variables borrow the same mutable values and they all change it
 		- This would break the assumptions made by other parts of the code using those same references
@@ -137,26 +137,26 @@
 		- A borrow is considered active from the line it is created to the very last time that specific reference is used
 		- So they do not last until the end of a scope once you are done using it the lock is released
 	- ##### Example
-		- ![[Pasted image 20260422194220.png]]
+		- ![](<../Photos/Pasted image 20260422194220.png>)
 		- Start off with s and we push on " world" this works fine
-		- ![[Pasted image 20260422194327.png]]
+		- ![](<../Photos/Pasted image 20260422194327.png>)
 		- This works fine we transfer ownership and then we print t
 		- If we try to print s we would get an error
-			- ![[Pasted image 20260422194444.png]]
+			- ![](<../Photos/Pasted image 20260422194444.png>)
 			- But if we moved it to before the transfer of ownership it would work
-		- ![[Pasted image 20260422194613.png]]
+		- ![](<../Photos/Pasted image 20260422194613.png>)
 		- Here we ask for a normal reference of s but now it complains about the push because that mutates t and eventhough t is mutable we have not ask for mutation access from data that is in s so what if we added mut 
-			- ![[Pasted image 20260422194736.png]]
+			- ![](<../Photos/Pasted image 20260422194736.png>)
 			- However this still does not work
-			- ![[Pasted image 20260422195049.png]]
+			- ![](<../Photos/Pasted image 20260422195049.png>)
 			- The mutable borrow t is used on line 6 but is used for the last time on line 11 therefore its live from live 6 to 11
 			- On line 10 we need to look at s which in rust terms its an immutable borrow 
 			- Rust will strictly forbid having an immutable borrow on line 10 inside the active span of a mutable borrow t
-	- ![[Pasted image 20260422195256.png]]
+	- ![](<../Photos/Pasted image 20260422195256.png>)
 	- This works althrough we dont want to actually change the reference itself so like make t points to a different string later hence we can remove it
-- ![[Pasted image 20260422195636.png]]
+- ![](<../Photos/Pasted image 20260422195636.png>)
 - So now we introduce an immutable borrow given by x which borrows s and then we print it so good so far
-- ![[Pasted image 20260422195742.png]]
+- ![](<../Photos/Pasted image 20260422195742.png>)
 - We try to perform a mutable borrow while an immutable borrow is active
 - This does not work because we can have many reader OR exactly one writer and even if we moved the printing of x to the end the borrow just stays live longer so it just makes it live for longer and no mutable borrows can be made
 - #### Conclusion
@@ -170,14 +170,14 @@
 		- Rust then inherently uses the same system then to solve concurrency and it prevents threads from having conflicting assumptions
 
 - #### Last worked example
-	- ![[Pasted image 20260422201354.png]]
+	- ![](<../Photos/Pasted image 20260422201354.png>)
 	- Here we try to replicate the C code from the start using the move function 
 	- It takes a mutable reference to d and the actual data of s 
 	- Then we copy the data from s into the memory pointed to by d
 	- Because s is moved by value so not a borrow ownership of s moves into the mov function. When the function ends s goes out of scope and is deallocated
 		- In C the crash happened because a and b pointed to the same memory 
 		- But in rust s and d are two separate things and so when mov is called s is moved into the function -> It is impossible for s and d to be the same memory 
-	- ![[Pasted image 20260422202144.png]]
+	- ![](<../Photos/Pasted image 20260422202144.png>)
 	- We tell the compiler that we need exclusive access to the memory at d to modify it
 	- But then we also tell the compiler to transfer ownership and eventually deallocate the memory at d
 	- You cannot simultaneously promise "exclusive access to modify this" and "transfer the right to destroy this."

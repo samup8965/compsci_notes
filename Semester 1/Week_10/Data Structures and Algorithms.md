@@ -20,24 +20,24 @@
 			- We use FIND to see their teams
 			- Use Union to merge the two teams
 - #### Example with graphs
-	- ![[Pasted image 20251203160258.png]]
+	- ![](<../Photos/Pasted image 20251203160258.png>)
 	- A connected component in a graph is a group of nodes where 
 		- You can reach every node from every other node by edges
 		- Its not part of a bigger connected graph
 		- If we wanted to add an edge connecting them we get
-			- ![[Pasted image 20251203160433.png]]
+			- ![](<../Photos/Pasted image 20251203160433.png>)
 - Other quick examples with social networks , friend or a friend 
 
 - #### Abstract data type - disjoint set
-	- ![[Pasted image 20251203160532.png]]
+	- ![](<../Photos/Pasted image 20251203160532.png>)
 	- add(x) -> creates a set with just x
 	- find(x) -> finds the set that x belongs to
 	- union(x,y)  -> will merge the two sets that x and y are in
 	- Known as union find due to them being the two key operations
 - #### Examples of using them and behaviour
-	- ![[Pasted image 20251203160751.png]]
+	- ![](<../Photos/Pasted image 20251203160751.png>)
 	- We use the add to create 7 singleton sets
-	- ![[Pasted image 20251203160827.png]]
+	- ![](<../Photos/Pasted image 20251203160827.png>)
 		- you find the sets they are in and then merge them together and he does a similar thing with 7,9
 	- Finding 2 will give you the set that 2 lies in etc
 	- These operations sort of repeat but thats the logic
@@ -45,24 +45,24 @@
 
 - #### Considering possible implementation strategies
 	- Assuming the elements could be ordered we could use a balanced binary search tree
-		- ![[Pasted image 20251203161126.png]]
+		- ![](<../Photos/Pasted image 20251203161126.png>)
 		- Here each node has the item and then some identifier that tells you the set it belongs to
 		- If we use this tree the complexities are
-			- ![[Pasted image 20251203161253.png]]
+			- ![](<../Photos/Pasted image 20251203161253.png>)
 			- Since adding is searching and performing the add is constant we get logn since its balanced
 			- find is just searching so logn
 			- Union is doing two finds so still logn but we must go through each item in one of the sets and place it in the other which O(n)
 		- Using an array
-			- ![[Pasted image 20251203161413.png]]
+			- ![](<../Photos/Pasted image 20251203161413.png>)
 			- If we make some assumptions we could use an array
 			- Assume the items are 1 to n
 				- Then in the array we store the identifier of the set the item is in
 				- Bear in mind when we say item here we using the arrays indices
-			- ![[Pasted image 20251203161726.png]]
+			- ![](<../Photos/Pasted image 20251203161726.png>)
 			- The adding is just adding to the end so O(1) and finding is just a lookup so O(1)
 			- Union is still O(n) as we need to work through all the elements that might be changed
 		- Linked list
-			- ![[Pasted image 20251203162109.png]]
+			- ![](<../Photos/Pasted image 20251203162109.png>)
 			- Every element here is a node
 			- The first element is the set and this will identify the set
 			- Every node has a pointer back to the head so we can quickly find which set it belons to
@@ -70,7 +70,7 @@
 				- Follow the nodes pointer back to the head
 				- Thats one pointer access which is O(1)
 			- #### How does union work
-				- ![[Pasted image 20251203162308.png]]
+				- ![](<../Photos/Pasted image 20251203162308.png>)
 				- We choose one head to remain the head of the combined set
 				- We must update the head pointer of every element in the smaller set so they now point to the chosen head
 				- Then we connect the linked lists so 3 points to 2
@@ -79,7 +79,7 @@
 					- A union may require updating up to n/2 points which O(n)
 					- So if we have two sets with n/2 each
 		- #### Amortised analysis over a number of operations
-			- ![[Pasted image 20251203162637.png]]
+			- ![](<../Photos/Pasted image 20251203162637.png>)
 			- Each union at least doubles the size of the smaller set
 				- When we union two sets
 					- We always attach the smaller set to the larger set
@@ -100,9 +100,9 @@
 			- So now we have the total cost and the number of unions 
 				- We do total/number of unions
 					- We get O(logn) as the amortised analysis
-					- ![[Pasted image 20251203163457.png]]
+					- ![](<../Photos/Pasted image 20251203163457.png>)
 - #### Rooted trees
-	- ![[Pasted image 20251203163538.png]]
+	- ![](<../Photos/Pasted image 20251203163538.png>)
 	- This a tree where
 		- A child node points to their parent
 		- Theres no limit on the number of children a parent can have
@@ -113,9 +113,9 @@
 			- Root is representative
 		- How union works
 			- Find the representative of each set and redirect the parent pointer of one root to point to the other
-			- ![[Pasted image 20251203164011.png]]
+			- ![](<../Photos/Pasted image 20251203164011.png>)
 			- We could add a node and then union
-				- ![[Pasted image 20251203164032.png]]
+				- ![](<../Photos/Pasted image 20251203164032.png>)
 		- Complexities
 			- Add is O(1) since we are just adding nodes
 			- find is O(n) since we must follow the pointers
@@ -126,33 +126,33 @@
 	- Describe the use of path compression in rooted trees
 	- Recall the complexity of operations when path compression is used
 		- Not expected to give a justification of the complexities
-	- ![[Pasted image 20251203202444.png]]
+	- ![](<../Photos/Pasted image 20251203202444.png>)
 	- The issue with this is as our trees grow the find operation becomes more expensive and we get
-		- ![[Pasted image 20251203202557.png]]
+		- ![](<../Photos/Pasted image 20251203202557.png>)
 	- So can we do better?
-		- ![[Pasted image 20251203202622.png]]
+		- ![](<../Photos/Pasted image 20251203202622.png>)
 		- When we perform a find operation we construct a path up the tree and we use this information to restructure the tree
 		- So for example find(8)
 			- 7->2->->1
 				- So we know 8s root is 1 as is 7s as is 2s
 				- So he says when applying path compression
 				- Whenever we visit a path up to the root we redirect the pointer of that node up to the root
-			- ![[Pasted image 20251203202914.png]]
+			- ![](<../Photos/Pasted image 20251203202914.png>)
 			- Here we have pointer 8 and 7 directly to 1
 			- Now the height has decreased and there are more direct children improving the performance of find
 			- We exploit the fact the parent has many children
 	- #### Path splitting
-		- ![[Pasted image 20251203203027.png]]
+		- ![](<../Photos/Pasted image 20251203203027.png>)
 		- Path compression redirects pointers to the root 
 		- With path splitting as we move up every nodes pointer is moved to point to its grandparent instead of its parent
-		- ![[Pasted image 20251203203203.png]]
+		- ![](<../Photos/Pasted image 20251203203203.png>)
 	- #### Path halving
 		- Similar approach but we only apply this rule to every second node
-			- ![[Pasted image 20251203203257.png]]
+			- ![](<../Photos/Pasted image 20251203203257.png>)
 	- #### Performance
 		- The details of the analysis of the performance are beyond the scope
 		- For a sequence of m find/union operations following n add operations if we use path compression and union by size we get
-		- ![[Pasted image 20251203203445.png]]
+		- ![](<../Photos/Pasted image 20251203203445.png>)
 		- Ackerman function grows very quick and so its inverse grows very slowly
 		- Although alpha n does grow as n reaches infinity for practical purposes alpha n will be less than 4
 - #### Union by Size
@@ -160,7 +160,7 @@
 	- Each root node keeps track of how many elements are in the set
 		- When performing union(A,B) compare the sizes of the two roots and attach the smaller tree
 - #### Some pseudocode
-	- ![[Pasted image 20251203205616.png]]
+	- ![](<../Photos/Pasted image 20251203205616.png>)
 	- Some notes union(x,y) requires both x,y to be roots so you first must do x = find(x) and y = find(y)
 	- The time complexity without path compression is O(n +mlogn)
 		- We start with n individual elements (each in itsown set)

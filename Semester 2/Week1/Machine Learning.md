@@ -1,14 +1,14 @@
-- ![[Pasted image 20260205130711.png]]
+- ![](<../Photos/Pasted image 20260205130711.png>)
 - Lab sessions are not summative but help for the practical aspect which will be assessed so important to go
 - Coursework will be released in week 9 
 - Content
-	- ![[Pasted image 20260205131200.png]]
+	- ![](<../Photos/Pasted image 20260205131200.png>)
 - Prioritise lecture notes and recording
 - Provisional teaching material will be released early each week
 - Emphasise weekly revision by revisiting lecture notes and recordings enhanced by exercises
 - Build practical skills by working on lab exercises
 
-![[Pasted image 20260205131828.png]]
+![](<../Photos/Pasted image 20260205131828.png>)
 Tom M.Mitchell defines it as 
 - How can we build computer systems that automatically improve with experience
 - A more precise definition
@@ -27,19 +27,19 @@ Tom M.Mitchell defines it as
 				- In order to get that AI agent we gave it the knowledge of humans so its a slight distinction
 	- Machine learning writes code to make the computer learn from the data how to do the above tasks
 - Many roles it plays
-	- ![[Pasted image 20260205133310.png]]
+	- ![](<../Photos/Pasted image 20260205133310.png>)
 - Machine learning in Data science
-	- ![[Pasted image 20260205133352.png]]
+	- ![](<../Photos/Pasted image 20260205133352.png>)
 	- Makes a point that there is vasts amount of data on real world phenonmenons -> the world is driven by data 
 	- What may we want to do with that data?
 		- What could we predict about this event (phenomenon)
 		- How can we describe and understand this event in a new way
 	- Humans cannot manually handle data in such a scale. A machine learning system can learn from data and offer insights
 - #### Machine learning history
-	- ![[Pasted image 20260205133836.png]]
+	- ![](<../Photos/Pasted image 20260205133836.png>)
 	- Goes on about the history for the next few slides
 - #### Machine learning strategy
-	- ![[Pasted image 20260205134131.png]]
+	- ![](<../Photos/Pasted image 20260205134131.png>)
 	- Data: X - Collection of Experience E
 		- Examples of data you can collect
 			- Numbers
@@ -91,7 +91,7 @@ Tom M.Mitchell defines it as
 			- How do we do this -> We use optimization algorithms this is the smart part to automatically learn the best parameters from data
 			- Why machines? -> Humans cant mentally process high dimensional data or solve complex optimization problems 
 - #### What is Optimization?
-	- ![[Pasted image 20260206190115.png]]
+	- ![](<../Photos/Pasted image 20260206190115.png>)
 	- Optimization = The process of making something the best
 	- Its a branch of applied mathematics used to find the input that gives
 		- Minimum output (minimise error)
@@ -102,7 +102,7 @@ Tom M.Mitchell defines it as
 		- **Compute output** - Calculate the function's result for each input
 		- **Find the best** - Identify which input gives the minimum or maximum output
 	- #### Example
-		- ![[Pasted image 20260206192850.png]]
+		- ![](<../Photos/Pasted image 20260206192850.png>)
 		- **Without visualization:** Very hard to imagine this 3D shape mentally!
 		- **With software (MATLAB/Python/Mathematica):** You can plot it and visually see the peak.
 		- Constraints: Setting boundaries
@@ -111,16 +111,16 @@ Tom M.Mitchell defines it as
 					- **0 ≤ y ≤ 3** (y between 0 and 3)
 			- Constraints matter so you dont search everywhere
 		- #### General Optimization Problem formulation
-			- ![[Pasted image 20260206193622.png]]
+			- ![](<../Photos/Pasted image 20260206193622.png>)
 			- Then to apply to our scenario
-				- ![[Pasted image 20260206193647.png]]
+				- ![](<../Photos/Pasted image 20260206193647.png>)
 		- Our objective function is the function we want to optimise so either maximise or minimise
 		- Constraints f1 -> functions that restrist which input values are allowed
 		- **Unconstrained optimization:** When all variables can be any real number (no restrictions)
 		- **Constrained optimization:** When variables must satisfy certain conditions (like our box)
 		- This is just showing us how to write the problem mathematically not the solution method
 - #### Machine Learning Pipeline
-	- ![[Pasted image 20260206193828.png]]
+	- ![](<../Photos/Pasted image 20260206193828.png>)
 	- Model construction - Prepare Experience/Data
 		- Collect and format your data properly
 		- Example: Historical housing prices, income levels, population data
@@ -152,7 +152,7 @@ Tom M.Mitchell defines it as
 			- How accurate is it?
 	- Section where he gives an example but its on a whiteboard and I could not follow
 - #### Classification
-	- ![[Pasted image 20260206195230.png]]
+	- ![](<../Photos/Pasted image 20260206195230.png>)
 	- Classification is using a model to categorize things into different groups/classes
 	- This is different from regression which predicts a single numerical value
 	- Checmists know these quantifers differ between wines listed above
@@ -183,7 +183,7 @@ Tom M.Mitchell defines it as
 		**How:** Train a model that learns the **decision boundaries** between different wine types based on known examples (labeled training data)
 
 - #### More on wine classification
-	- ![[Pasted image 20260206195838.png]]
+	- ![](<../Photos/Pasted image 20260206195838.png>)
 	- We turn wine into vectors this is called feature extraction
 		- To a computer, a bottle of wine is just a collection of numbers. The lecturer is showing how we take 13 chemical properties (Alcohol, Magnesium, etc.) and turn them into a **feature vector**.
 		- The input here is the feature vector
@@ -195,7 +195,7 @@ Tom M.Mitchell defines it as
 		- The computer looks for a "line" (or in 13D, a "hyperplane") that separates the Type 1 dots from the Type 2 dots based on those 13 features.
 		- The algorithm adjusts its internal weights to minimize errors on those 30 bottles.
 		- When a 31st bottle arrives, you plug its 13 numbers into the formula, and it tells you which side of the boundary it falls on.
-	- ![[Pasted image 20260207122350.png]]
+	- ![](<../Photos/Pasted image 20260207122350.png>)
 	- So how do we turn this wine data into a functioning mathemataical decision maker
 	- #### The mathematical model
 		- We have the chemical features
@@ -214,7 +214,7 @@ Tom M.Mitchell defines it as
 			- - In this specific classification case, the performance is simple: if the computer's prediction ($\hat{y}$) matches the real grape type ($y$), it's a "check" (correct); if not, it's an "X" (wrong).
 		- Optimizations
 			- The computer tries different combinations of weights until it finds the set that results in the fewest "X" marks (the minimum loss).
-- ![[Pasted image 20260207123310.png]]
+- ![](<../Photos/Pasted image 20260207123310.png>)
 - Here we can plug in the numbers and the optimal weights we have and then sum then and use our simple decision rule
 - Linearity - The model uses a "linear combination," meaning it just adds up features multiplied by weights ($w_i x_i$) without complex math like squares ($x^2$) or trigonometry ($\sin x$).
 - Also this is simple because there are only two types of wine so its yes or no based on greater than or less than 0
@@ -229,21 +229,21 @@ Tom M.Mitchell defines it as
 		    
 		- **Multi-threshold Rules**: You could set multiple ranges for a single function (e.g., if the value is between 1 and 2, it's Class 1; if between 2 and 3, it's Class 3).
 - #### Machine Learning Ingredients
-	- ![[Pasted image 20260207124849.png]]
+	- ![](<../Photos/Pasted image 20260207124849.png>)
 	- Loss function -> the function that judges how well the parameters are set important that it has synonyms so onbective function, error function, 
 	- Training algorithm -> the algorithm that optimises the model parameters using the loss function to judge how well a model is performing
 		- This is the actual heavy lifting right this is what changes the parameters
 
 - #### A few applications
-	- ![[Pasted image 20260207125240.png]]
+	- ![](<../Photos/Pasted image 20260207125240.png>)
 - #### Supervised learning
-	- ![[Pasted image 20260207125313.png]]
+	- ![](<../Photos/Pasted image 20260207125313.png>)
 	- In supervised learning there is a supervisor providing the correct answers
 	- The mapping -> The goal is to learn a mathematical function that maps an input to an output based on these provided pairs
 	- Each pair of input data (the features) and its corresponding target output (the label) is called a **training example**.
 	- Classification and regression fall under this
 - #### Unsupervised Learning
-	- ![[Pasted image 20260207125733.png]]
+	- ![](<../Photos/Pasted image 20260207125733.png>)
 	- Unsupervised learning involves algorithms that learn patterns from untagged data
 		- No teacher so no explicit target output system must learn from the data alone
 		- The goal is for the system to form a natural understanding of the inherent structure within the unlabled data
@@ -264,12 +264,12 @@ Tom M.Mitchell defines it as
 		- Representation learning
 			- Covered more in another lecture
 - #### Reinforcement Learning
-	- ![[Pasted image 20260207130615.png]]
+	- ![](<../Photos/Pasted image 20260207130615.png>)
 	- Just knowing what it is is enough not covered or assessed
 - #### Some examples
-	- ![[Pasted image 20260207130743.png]]
+	- ![](<../Photos/Pasted image 20260207130743.png>)
 - #### Types of classification
-	- ![[Pasted image 20260207131113.png]]
+	- ![](<../Photos/Pasted image 20260207131113.png>)
 	- We dont cover all of these in this lecture
 - Then there is some successful applications and some more examples of supervised, unsupervised, reinforcement
 
@@ -280,24 +280,24 @@ Tom M.Mitchell defines it as
 - #### Optimisation reading
 	- Optimization is about finding input values that give you the smallest or largest output of a function.
 	- General form is given as
-		- ![[Pasted image 20260207132645.png]]
+		- ![](<../Photos/Pasted image 20260207132645.png>)
 		- We are trying to find the best value of O subject to some constraints that the solution must satisfy
 		- Unconstrained Optimisation would be where we have no constraints, the problem simplifies to just minO(x)
 	- A few notations
 		- so we write like a special x to represent the feature vector with all the features and we sub that in so it looks simpler
-			- ![[Pasted image 20260207132953.png]]
+			- ![](<../Photos/Pasted image 20260207132953.png>)
 			- We could further simplify to
-				- ![[Pasted image 20260207133027.png]]
+				- ![](<../Photos/Pasted image 20260207133027.png>)
 	- #### Example of formulating an optimisation problem
-		- ![[Pasted image 20260207133123.png]]
+		- ![](<../Photos/Pasted image 20260207133123.png>)
 		- The thing we want to optimize is the objective function and we write it as
-			- ![[Pasted image 20260207133214.png]]
+			- ![](<../Photos/Pasted image 20260207133214.png>)
 		- The constraints so the subject to can be written as
-			- ![[Pasted image 20260207133237.png]]
+			- ![](<../Photos/Pasted image 20260207133237.png>)
 		- Then theres a few general ways we can put this together
-			- ![[Pasted image 20260207133310.png]]
+			- ![](<../Photos/Pasted image 20260207133310.png>)
 - #### Stuff from menti
-	- ![[Pasted image 20260207133817.png]]
+	- ![](<../Photos/Pasted image 20260207133817.png>)
 	- With this quesiton you would just trial answers with b and see if they are right or not so if we do b=10
 		- Then perform the calculations with b = 1 giving 50% error and b = 10 giving 0% error choose b = 10
 	- All other questions seem easy enough 

@@ -1,12 +1,12 @@
 #### Adversarial Search
 - #### Our Scenario
-	- ![[Pasted image 20251006161622.png]]
+	- ![](<../Photos/Pasted image 20251006161622.png>)
 - #### Our winning strategy
 	- A policy for choosing moves such that whatever the opponent does, a winning is reached
 	- Question
 		- For a given position in some 2 player game of perfect information, can we find a winning strategy for the player whose move it is
 - #### How chess can be seen
-	- ![[Pasted image 20251006161852.png]]
+	- ![](<../Photos/Pasted image 20251006161852.png>)
 	- However black moves white can move in a way that puts in a winning position
 
 ## Reading 6.1 - 6.4
@@ -40,11 +40,11 @@
 	- Positon as state
 	- Max is one player and Min is the other 
 - #### How we define a game?
-	- ![[Pasted image 20251008215311.png]]
+	- ![](<../Photos/Pasted image 20251008215311.png>)
 	- Utility function gives a score to player p when the game reaches a terminal state this score tells us how desirable that outcome is for the player
 	- In chess its 1 if p wins 0 f p loses and 0.5 if its a draw
 - #### Example of game tree with tic tac toe
-	- ![[Pasted image 20251008215610.png]]
+	- ![](<../Photos/Pasted image 20251008215610.png>)
 	- Here we can see all the definitions in action in this examples the search tree is relatively small being only 9! but for chess there are over 10^40 nodes and so this game tree is a theoretical construct we cannot realise it in the real world
 
 - #### 6.2 Optimal Decision in Games
@@ -62,7 +62,7 @@
 			- You need minimax search instead
 			- You cant just aim for win or lose you want the best possible score assuming your opponent also plays optimally
 		- We are not just planning moves we are planning responses to every possible move your opponent might make
-- ![[Pasted image 20251008220415.png]]
+- ![](<../Photos/Pasted image 20251008220415.png>)
 - #### The setup and an introduction to the idea
 	- Max is the triangle pointing up and MIN is the triangle pointing down
 	- After one move by each player the game ends with a score and the numbers are at the bottom
@@ -74,7 +74,7 @@
 	- Max compares these outcomes and because of this he chooses a1 because it has the highest MIN its the best MAX can guarantee
 	- MAX does not pick a3 hoping for 14 because MIN is not stupid
 - #### High level minimax algorithm
-	- ![[Pasted image 20251008221431.png]]
+	- ![](<../Photos/Pasted image 20251008221431.png>)
 	- We have a recursive algorithm that calculates the value of any state in the game tree
 	- At a terminal state the game is over so we just return the score
 	- At a MAX node so its MAX's turn try all possible moves and pick the one with the highest minimax value
@@ -89,7 +89,7 @@
 - The key insight is that minimax gives you the best guaranteed outcome assuming your opponent is also playing their best and its a conservative strategy.
 
 - #### The actual algorithm
-	- ![[Pasted image 20251008222317.png]]
+	- ![](<../Photos/Pasted image 20251008222317.png>)
 	- This is composed of three functions that work recursively to find the best move for MAX
 	- The first function
 		- This is what you call to identify what the best move is 
@@ -118,7 +118,7 @@
 - Here we extend minimax from 2 player games to games with 3 or more players
 - In 2 player games we had a single valy because whats good for max is bad for min
 - in multiplayer games each player has their own goals for we need a vector of values one for each player
-- ![[Pasted image 20251008225147.png]]
+- ![](<../Photos/Pasted image 20251008225147.png>)
 - Here we have a 3 player game with players a,b,c each node shows a vector which shows starting from a then b then c utuility
 - Each player chooses the move that gives them the highest value in theiir positon
 - Each node chooses the option that benefits them they only compare their own utility and they choose nodes which maximises them
@@ -151,7 +151,7 @@
 			- This may seem wasteful but each shallow search tells you which moves are good so you search those in the next iteration the better ordering saves you time
 		- #### Example with chess
 			- Say your at depth 4 in chess
-			- ![[Pasted image 20251009130914.png]]
+			- ![](<../Photos/Pasted image 20251009130914.png>)
 			- With iterative deepening we go to search 1 and create a ranking of all the moves say the ranking was C A D B then in depth 2 we use that order and so on
 			- By the time we get to depth 4 we have a good order and so that wasted work saves us lost of time
 - #### Transposition tables
@@ -179,7 +179,7 @@
 - We move on to problems when we cant search all the way to end of the game like chess
 - So we need to cut off search early at some depth 
 - The estimate who is winning at those non terminal states
-- ![[Pasted image 20251009131738.png]]
+- ![](<../Photos/Pasted image 20251009131738.png>)
 - So we replace is Termnal with is cutoff
 	- This returns true if we should stop searching either terminal or reached depth limit. d tracks how deep we searched
 	- Instead of utility which gives an exact final score only at terminals we have EVAL which gives an estimate of who is winning at any state
@@ -200,27 +200,27 @@
 	- Then group similar positions together like two pawns vs one pawn endgames
 		- Within this one category the eval function will estimate the proportion of each outcome so maybe 82 percent win 16 percent loss 2 percent draw and then expected value
 	- #### What actually happens in chess
-		- ![[Pasted image 20251009132600.png]]
-		- ![[Pasted image 20251009132624.png]]
+		- ![](<../Photos/Pasted image 20251009132600.png>)
+		- ![](<../Photos/Pasted image 20251009132624.png>)
 		- Simply adding these though assumes each feature contribution is independent which isnt true in chess
 			- two bishops are worth more together and a bishops value increases in the endgame#
 
 - #### Cutting off search
 	- We discuss when and how to cut off the search 
-	- ![[Pasted image 20251009133329.png]]
+	- ![](<../Photos/Pasted image 20251009133329.png>)
 	- #### What is the problem with simple cutoffs
 		- These can lead to errors due to approximate nature of eval functions
 		- Suppose we are in a material based evaluation where the eval does
 			- (my_material - opponnent materlai)
 		- #### Chess scenario
-			- ![[Pasted image 20251009133525.png]]
+			- ![](<../Photos/Pasted image 20251009133525.png>)
 	- #### What is the Horizion effect and how does the picture help?
 		- We have that the black bishop is doomed
 		- Searching 8 ply deep black sees the bishop will captured and eval at depth 8 shows a big material loss
 		- Blacks solution but its bad
 			- Check the white king with a pawn for the king to move check again with another paw
 			- This pushes the capture of the pawn over the horizon so beyond the search depth
-			- ![[Pasted image 20251009133839.png]]
+			- ![](<../Photos/Pasted image 20251009133839.png>)
 - #### How we solve wit singular extensions
 	- Dont always cut off a fixed depth we can allow singual extenions where we search deeper in critical situations
 		- These are search moves that are just clearly better than all other moves in a position deeper even when you would normally cut off
@@ -296,7 +296,7 @@
 			- It strategically allocates simulations
 - The method uses upper confidence bounds applied to Trees to balance exploration and exploitation
 
-- ![[Pasted image 20251009142038.png]]
+- ![](<../Photos/Pasted image 20251009142038.png>)
 - Selection
 	- We start at the root each node has its win percetnage and we move down following a selection policy so we keep expanding on the one with the highest probability so these happen in sequence once selection happens then expansion and simulation
 - Expansion and Simulation
@@ -308,7 +308,7 @@
 - This process repeats hundreds of thousands of times
 
 - #### Upper Confidence bounds - selection policy
-	- ![[Pasted image 20251009143456.png]]
+	- ![](<../Photos/Pasted image 20251009143456.png>)
 	
 	- This formula has two parts Part 1 is the first bit exploitation
 		
@@ -336,7 +336,7 @@
 		- Or do we pick the one with the most playouts which is what MCTS does
 			- 60/79 because we have 79 playouts
 	- #### Why
-		- ![[Pasted image 20251009144426.png]]
+		- ![](<../Photos/Pasted image 20251009144426.png>)
 - #### The efficiency Argument
 	- Example game: branching factor = 32, game length = 100 moves, budget = 1 billion states
 	- **Minimax**: Can search **6 ply** deep (32^6 ≈ 1 billion)
@@ -352,7 +352,7 @@
 	- - Some games have "do-or-die" moves (one move wins/loses immediately)
 	- MCTS might **randomly miss** that critical move in playouts
 	- Alpha-beta **systematically** checks every move - won't miss it
-- ![[Pasted image 20251009145109.png]]
+- ![](<../Photos/Pasted image 20251009145109.png>)
 
 
 ### Chapter 5 - Constraint Satisfaction Problems
@@ -383,7 +383,7 @@
 			    - All different in each column
 			    - All different in each 3×3 box
 - #### Example problem
-	- ![[Pasted image 20251009152956.png]]
+	- ![](<../Photos/Pasted image 20251009152956.png>)
 	- We have states modelled as nodes and we need to colour each state in a way that no two neighoring regions have the same colour 
 	- The constrains on this would be
 		- - SA ≠ WA, SA ≠ NT, SA ≠ Q, SA ≠ NSW, SA ≠ V
@@ -466,7 +466,7 @@ That's the main takeaway - CSPs are a practical tool for real-world scheduling p
 	- - **C₁:** X + Y = Z (ternary - involves 3 variables)
 	- **C₂:** X + 1 = Y (binary - involves 2 variables)
 	- #### Step 1 We find all valid tupes for each constraint
-		- ![[Pasted image 20251009155926.png]]
+		- ![](<../Photos/Pasted image 20251009155926.png>)
 	- Now we need a constraint that says the tuples chosen the c1 and c2 must agree on their shared variables
 		- So **R₁ = {((1,2,3), (1,2)), ((2,3,5), (2,3)), ((3,4,5), (3,4)), ((4,1,5), (4,5))}** ← only the compatible pairs
 		- Assign say c1 2,3,5 and c2 2,3 and we have the solution x=2 y=3 and z= 5
@@ -480,7 +480,7 @@ That's the main takeaway - CSPs are a practical tool for real-world scheduling p
 - #### Preference Constraints
 	- All the constrains have been hard as in they must be satisfied
 	- but problems have preferences
-	- ![[Pasted image 20251009160632.png]]
+	- ![](<../Photos/Pasted image 20251009160632.png>)
 - #### How do we handle these
 	- We can encode costs and find a solution that satisfies all hard constraints and minimises total cost
 	- Bottom line these turn CSPs into optimizations 
@@ -509,7 +509,7 @@ That's the main takeaway - CSPs are a practical tool for real-world scheduling p
 	- So to make X arc consistent Xs domain shrinks to {0,1,2,3}
 	- To make y arc consistent we have {0,1,4,9}
 - When does it not work
-	- ![[Pasted image 20251009162943.png]]
+	- ![](<../Photos/Pasted image 20251009162943.png>)
 	- While with example 1 take the number 5 well 5 squared is 25 which is outside the range so we can remove it
 
 - #### AC-3
@@ -521,15 +521,15 @@ That's the main takeaway - CSPs are a practical tool for real-world scheduling p
 			- It does this by going through each value in Xi
 				- Is there at least one value in Xjs domain that satisfies the constraint
 				- If no remove if yes keep
-	- ![[Pasted image 20251009164423.png]]
+	- ![](<../Photos/Pasted image 20251009164423.png>)
 	- Due to time I have not traced it
 
 #### Path Consistency
 - Problem with Arc consistency if we have states in australis like WA NT SA which must all be different colours we can do pairwise checks and they would all pass look
-	- ![[Pasted image 20251009164711.png]]
+	- ![](<../Photos/Pasted image 20251009164711.png>)
 	- Every single one passes because it only looks at two variables at a time not with three simultaneously 
 - So path consistency looks at triples of variables and checks paths through them
-	- ![[Pasted image 20251009165034.png]]
+	- ![](<../Photos/Pasted image 20251009165034.png>)
 	- A good way of thinking of it is can two variables be satisfied together with a third variable in between
 
 #### K - consistency 
@@ -544,7 +544,7 @@ That's the main takeaway - CSPs are a practical tool for real-world scheduling p
 	- All variables must have different values like sudoku or scheduling
 - Key insight
 	- If you mane m variables and n possible values m > n its impossible
-	- ![[Pasted image 20251009170050.png]]
+	- ![](<../Photos/Pasted image 20251009170050.png>)
 - Example with Airline scheduling - bounds propagation
 - **Variables:**
 	- F₁: passengers on flight 1 (plane capacity 165)
@@ -558,10 +558,10 @@ That's the main takeaway - CSPs are a practical tool for real-world scheduling p
 - SO we tighten the bounds between them 
 
 Example with  Atmost constriant
-- ![[Pasted image 20251009170801.png]]
+- ![](<../Photos/Pasted image 20251009170801.png>)
 
 #### Sudoku under the principle
-- ![[Pasted image 20251009195032.png]]
+- ![](<../Photos/Pasted image 20251009195032.png>)
 - ### Setup
 	- - 81 squares total
 	- Some squares are empty (have domains {1,2,3,4,5,6,7,8,9})
@@ -587,7 +587,7 @@ Example with  Atmost constriant
 	- At level 2 you have 6 
 	- at level 3 you have 3 
 	- The naive approach explores the same assignement multiple times like
-		- ![[Pasted image 20251009200444.png]]
+		- ![](<../Photos/Pasted image 20251009200444.png>)
 		- There 3! ways of doing this and thats just 3 elements
 		- The complexity is n! d^n when there are d^n assignements
 		- We need to remove redundant work
@@ -596,7 +596,7 @@ Example with  Atmost constriant
 	- If we assign the same colours to each state but in a different order they are the same thing
 	- So we impose an ordering i draw the tree in oneNote
 - #### Simple bactracking algo
-	- ![[Pasted image 20251009201853.png]]
+	- ![](<../Photos/Pasted image 20251009201853.png>)
 	- Standard backtrack algo have traced in One Note 
 	- Notice how we have one representation of state and we alter that representation instead of creating new ones for memory efficency
 		- We dont need to copy entire assignments just add and remove from variable assignments
@@ -606,7 +606,7 @@ Example with  Atmost constriant
 	- Examples
 		- Minimum remaining value - picking variables with fewest legal values remaining
 		- #### Factored representation meaning
-			- ![[Pasted image 20251009205221.png]]
+			- ![](<../Photos/Pasted image 20251009205221.png>)
 - #### Four ways to improve backtracking?
 	- Which variable should be assigned next - MRV
 	- In what order should its value be tried LCV
@@ -614,9 +614,9 @@ Example with  Atmost constriant
 	- notion of intelligent backtracking
 		- Can we backtrack more than one step when appropriate
 		- Sometimes the problem is way back up the tree not just one level up save
-		- ![[Pasted image 20251009205511.png]]
+		- ![](<../Photos/Pasted image 20251009205511.png>)
 - Saving partial results
-	- ![[Pasted image 20251009205616.png]]
+	- ![](<../Photos/Pasted image 20251009205616.png>)
 - So lets go into each of these improvements
 - #### 5.3.1 Variable and value ordering
 	- So which variable do we assign next and which value do we try first
@@ -624,7 +624,7 @@ Example with  Atmost constriant
 	- #### What are some better ways?
 		- Pick the variables with the fewest legal values first
 		- We do this because if a variable will fail anyway discover it early and backtrack sooner
-		- ![[Pasted image 20251009210019.png]]
+		- ![](<../Photos/Pasted image 20251009210019.png>)
 		- Degree heuristic
 			- Pick the variable involved in the most constraints with other unassigned variables this is useful when all variables have equal options
 	- #### Value ordering
@@ -633,8 +633,8 @@ Example with  Atmost constriant
 			- **Example**: When choosing a color for Queensland, prefer red over blue if blue would eliminate SA's last legal option
 			- If you wanted to try all solutions though this does not matter
 #### 5.3.2 - Forward Checking
-- ![[Pasted image 20251009210636.png]]
-- ![[Pasted image 20251009210659.png]]
+- ![](<../Photos/Pasted image 20251009210636.png>)
+- ![](<../Photos/Pasted image 20251009210659.png>)
 - We catch dead ends faster
 
 #### Intelligent backtracking
@@ -647,15 +647,15 @@ Example with  Atmost constriant
 		- This is made redundant by forward checking 
 	- Conflict directed backjumping
 		- The problem with the simple one is it only notices failure when a variable domain becomes empty but sometimes a branch is doomed earlier
-		- ![[Pasted image 20251009211710.png]]
+		- ![](<../Photos/Pasted image 20251009211710.png>)
 		- Dont really understand this just know its better and if we need to deep this more its here for reference
 	- #### Pictures of algorithms not in notes
-		- ![[Pasted image 20251016114314.png]]
-		- ![[Pasted image 20251016114331.png]]
+		- ![](<../Photos/Pasted image 20251016114314.png>)
+		- ![](<../Photos/Pasted image 20251016114331.png>)
 
 #### 5.5 The structure of problems
 - The main idea here is that we can break big problems into smaller ones and below we go through an example
-- ![[Pasted image 20251009212707.png]]
+- ![](<../Photos/Pasted image 20251009212707.png>)
 - Tasmania is not connected to the mainland so colouring tasmania and the mainland are independent subproblams hence we can solve them separately then combine
 - #### Why this matters
 	- If you have n variables with d possible values then  then the complexity is (d^n) which is exponential
@@ -670,19 +670,19 @@ Example with  Atmost constriant
 		- Remember the definition for arc consistency 
 		- With directional arc consistency we only check for consistency in one direction parent to chil
 		- #### Example
-			- ![[Pasted image 20251011091103.png]]
+			- ![](<../Photos/Pasted image 20251011091103.png>)
 			- Step 1 is a topological sort which is what?
 				- We order variables so each parent comes before its children
-				- ![[Pasted image 20251011091153.png]]
+				- ![](<../Photos/Pasted image 20251011091153.png>)
 			- Suppose we use the first one
 			- Step 2 we apply DAC so we work backwards through the ordering and make each variable arc consistent with its parent
-				- ![[Pasted image 20251011091347.png]]
+				- ![](<../Photos/Pasted image 20251011091347.png>)
 			- The magic
 				- We can now assign values and now backtracking is needed because we have DAC guaranteed compatibility at each step
-				- ![[Pasted image 20251011091459.png]]
+				- ![](<../Photos/Pasted image 20251011091459.png>)
 		- 
 	- #### Note
-		- ![[Pasted image 20251011091705.png]]
+		- ![](<../Photos/Pasted image 20251011091705.png>)
 		- This is the actual algorithm now for time sakes this week I have not traced this algorithm if needed for revision or labs here it is. It should not take too long
 - ### Cutset conditioning
 	- #### The problem
@@ -693,15 +693,15 @@ Example with  Atmost constriant
 			- Try all possible values for those cutset varaibles
 			- Solve the remaining tree efficently
 		- #### Example
-			- ![[Pasted image 20251011092350.png]]
+			- ![](<../Photos/Pasted image 20251011092350.png>)
 			- Here SA is connecting to many states creating cycles so lets cut it
-			- ![[Pasted image 20251011092419.png]]
+			- ![](<../Photos/Pasted image 20251011092419.png>)
 			- ### The algorithm
 				- Step 1 Choose a cutset
 					- We have picked SA
 				- Step 2
 					- Try all values for SA For each colour SA could be so red green blue
-					- ![[Pasted image 20251011092542.png]]
+					- ![](<../Photos/Pasted image 20251011092542.png>)
 					- If any of these attempts lead to a valid solution you are done
 		- #### Key conditions
 			- Cutset variables must make the remaining graph acyclic so no loops
@@ -720,10 +720,10 @@ Example with  Atmost constriant
 			- Combinations = 3^2 so 9
 			- Tree size is now 10 - 2
 			- So we have 9 x (8x9)
-		- ![[Pasted image 20251011093729.png]]
+		- ![](<../Photos/Pasted image 20251011093729.png>)
 - #### Tree Decomposition
 	- This is a different approach to cutset Conditining. Instead of removing variables we group variables into clusters that form a tree structure
-	- ![[Pasted image 20251011093951.png]]
+	- ![](<../Photos/Pasted image 20251011093951.png>)
 	- #### Three requirements
 		- A valid tree decomposition must satisfy
 		- 1. Every variables appears in at least one tree node
@@ -733,7 +733,7 @@ Example with  Atmost constriant
 	- #### How do we solve Using Tree Decomposition
 		- Step 1 - We apply the Tree CSP- SOolver. SInce the decomposition is a tree we use the efficient tree algorithm
 		- Time complexity is
-			- ![[Pasted image 20251011094407.png]]
+			- ![](<../Photos/Pasted image 20251011094407.png>)
 		- For each cluster we solve all variables in that cluster together
 			- An example would be {SA, NT, Q} needs all three colour combinations
 			- So if d is 3 thats 27 combinations we can apply DAC between the clusters

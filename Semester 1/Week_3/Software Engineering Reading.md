@@ -57,7 +57,7 @@
 	- **Validation** consistently relates to: appropriateness, meeting stakeholder needs/intended use, building the "right" thing
 
 - ### Key diagrams and what they mean 
-	- ![[Pasted image 20251018181801.png]]
+	- ![](<../Photos/Pasted image 20251018181801.png>)
 	- We see overall validation and verification as a continuous cycle
 	- Customer expectations drive everything
 	- - **Requirements process** → creates **Specification**
@@ -90,7 +90,7 @@
 		- Requirement Validation
 			- the process used to evaluate that all requirements accurately reflect the intent of the stakeholder, thereby ensuring requirements meet stakeholder expectations.”
 - #### Actual definitions based on Context
-	- ![[Pasted image 20251018183348.png]]
+	- ![](<../Photos/Pasted image 20251018183348.png>)
 	- **The Verification arrows 
 		- Check each artifact against its **organizational guidelines**
 		- "Are the requirements well-formed?"
@@ -210,7 +210,7 @@
 	- Systems validation = We can prove in that that what we built actually solves your problem (stakeholder needs)
 
 ### The V model
-- ![[Pasted image 20251018190327.png]]
+- ![](<../Photos/Pasted image 20251018190327.png>)
 - ### **LEFT SIDE (Top-Down Decomposition):**
 
 	Going DOWN and to the right - breaking things into smaller pieces:
@@ -265,7 +265,7 @@ This paper essentially creates a **framework for disambiguation**. Instead of ar
 - At **what stage**? (development/integration/acceptance)
 
 #### Coursework stuff
-- ![[Pasted image 20251018193947.png]]
+- ![](<../Photos/Pasted image 20251018193947.png>)
 - YES it would all these branches this is a perfect case where we have 100 percent line coverage and branch coverage
 	- So every line of code is executed
 	- Every decision path is taken
@@ -273,10 +273,10 @@ This paper essentially creates a **framework for disambiguation**. Instead of ar
 	- Multiple tests to cover different paths
 	- Tests with different inputs
 - As the versions progress we introduce different things
-	- ![[Pasted image 20251018194405.png]]
+	- ![](<../Photos/Pasted image 20251018194405.png>)
 	- This introduces dead code which is unreachable
 	- It shows that even looking at coverage you may find useless code so in real system you need to identify unreachable code
-- ![[Pasted image 20251018194512.png]]
+- ![](<../Photos/Pasted image 20251018194512.png>)
 - Now we must have multiple tests for different user input
 
 #### Reverse engineering

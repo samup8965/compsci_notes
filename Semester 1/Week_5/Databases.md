@@ -15,15 +15,15 @@
 - Triggers can be used to run scheduled tasks
 - Triggers are often used for auditing data changes in tables
 #### Showing and dropping them
-- ![[Pasted image 20251028084651.png]]
+- ![](<../Pasted image 20251028084651.png>)
 #### Template for triggers
-- ![[Pasted image 20251028084725.png]]
+- ![](<../Pasted image 20251028084725.png>)
 - Has to be those 3 commands.
 - We can include multiple statements within the begin and end
 
 #### New and Old modifiers
 - To distinguish between old data and the new data we have NEW and OLD modifiers
-- ![[Pasted image 20251028084914.png]]
+- ![](<../Pasted image 20251028084914.png>)
 - When we say old I mean the records values before the change
 - When I say NEW I mean the records value after the change
 - #### Quick way to remember
@@ -32,16 +32,16 @@
 	- Update uses both as data is being modified
 
 - #### Create trigger (An auditing example)
-	- ![[Pasted image 20251028085239.png]]
+	- ![](<../Pasted image 20251028085239.png>)
 	- We create a trigger before any UPDATE on the customers table
 	- Runs once for each row being updates
 	- Inserts a record into the customers audit table
 	- Records what the data look like before the change 
 	- Set action labels what operation happened so this record was created because someone updated a customer
 	- changedat captures the timestamp of when it happened
-	- ![[Pasted image 20251028085751.png]]
+	- ![](<../Pasted image 20251028085751.png>)
 	- An update like this is what causes the trigger to run so the trigger finishes and then the actual UPDATE happens
-	- ![[Pasted image 20251028091519.png]]
+	- ![](<../Pasted image 20251028091519.png>)
 	- We count how many rows are in WorkCenterStatus
 	- Then if row count is greater than 0 theres already a totalcapacity
 	- so update it by adding to the total
@@ -49,7 +49,7 @@
 	- What this is doing is maintaining a running total in a separate summary table that tracks the combined cacpacity of all workers
 		- This is bettern than doing SUMS all the time its an optimization
 - #### After Insert
-	- ![[Pasted image 20251028092048.png]]
+	- ![](<../Pasted image 20251028092048.png>)
 	- This creates reminders for members who did not provide their birth date
 	- When someone inserts a new member into the members table after the insert completes the trigger checks if the new birthdate is null and if it is then it will automatically insert a reminder
 - #### Before Vs After
@@ -69,24 +69,24 @@
 		- PRECEDES allows the new trigger to activate before an existing trigger
 		- Hence you can daisy chain triggers
 - #### Example
-	- ![[Pasted image 20251028093056.png]]
+	- ![](<../Pasted image 20251028093056.png>)
 	- So the before_products_update trigger will run first then before_products_update_log_user will run
 - #### Procedures
 	- Having one trigger call another and so on can get confusing 
 	- Its more useful to get the trigger to call a procedure so all the complex logic is in one named testable procedure
 	- Example
-		- ![[Pasted image 20251028093532.png]]
+		- ![](<../Pasted image 20251028093532.png>)
 - ### Big example 
 	- So he uses the php software and goes on a customer table and we are interested in the credit limit 
 	- We want to record the previous credit before anyone updates the credit limit and we also want to record the date when this occured
 	- In order to do that he creates another table to record the changes that occurred
-		- ![[Pasted image 20251028094036.png]]
+		- ![](<../Photos/Pasted image 20251028094036.png>)
 		- So he creates his table to store this
 	- Next he creates a trigger
-	- ![[Pasted image 20251028094637.png]]
+	- ![](<../Photos/Pasted image 20251028094637.png>)
 	- For some reason he changes the delimeter and the <> is just another way of sayign !=
 	- SO he then goes to the table and attempts to make a change to see if it worked
-		- ![[Pasted image 20251028094900.png]]
+		- ![](<../Photos/Pasted image 20251028094900.png>)
 		- Just an error in his updatedDate field it should be updateDate
 
 ### Video 2: Stored Procedures Part 1
@@ -95,24 +95,24 @@
 - Use IN and OUT to pass arguments and return from procedures
 - Updating procedures in MYSQL is not possible so you would have to drop and recreate it but php myadmin does let us
 - #### Sample data for this video
-	- ![[Pasted image 20251028095626.png]]
+	- ![](<../Photos/Pasted image 20251028095626.png>)
 	- So what he does first is imports this sample database into the php admin system
 	- He gets the mysql console open and then runs
-		- ![[Pasted image 20251028095841.png]]
+		- ![](<../Photos/Pasted image 20251028095841.png>)
 	- Then its imported into the php system so you can view it
 	- #### What I should know
-		- ![[Pasted image 20251028100011.png]]
+		- ![](<../Photos/Pasted image 20251028100011.png>)
 		- Its also important to spot why this is wrong if you take a look at the brown field we have three browns but the last names are not ordered
 		- When you order BY with multiple fields like we are doing because we have a semi colon after the first instruction so contactLastname ASC; the SQL is terminated
 		- We also did not need ASC here as if we put ORDER BY with nothing it will order by ascending by default
-		- ![[Pasted image 20251028100612.png]]
+		- ![](<../Photos/Pasted image 20251028100612.png>)
 		- This is the correct way
 	- ### Something to notice
-		- ![[Pasted image 20251028100724.png]]
+		- ![](<../Photos/Pasted image 20251028100724.png>)
 		- We simply do a select from and we can see for example customer 103 has 3 amounts
-		- ![[Pasted image 20251028100824.png]]
+		- ![](<../Photos/Pasted image 20251028100824.png>)
 		- This is something similar that I have done in the past so we apply the sum amounts to each customerNumber
-		- ![[Pasted image 20251028100952.png]]
+		- ![](<../Photos/Pasted image 20251028100952.png>)
 		- In this image we just added a order BY he makes a point that this had become quite complicated compared to the first
 		- SQL statements can become very complex by the use of subqueries and so on
 		- HENCE it is useful to create procedures for multiple commonly required SQL statements
@@ -142,7 +142,7 @@
 
 
 #### Creating a Stored Procedure
-- ![[Pasted image 20251028102229.png]]
+- ![](<../Photos/Pasted image 20251028102229.png>)
 - We need to change the delimiter so that we can pass the whole stored procedure to the server as a single statement
 - We use // here and should avoid using backslash as this is escape in SQL
 - Notice when we are done with all of our statements after END we have //
@@ -150,16 +150,16 @@
 - #### Big example
 	- He goes to the routine section 
 	- This is what he makes originally 
-		- ![[Pasted image 20251028102939.png]]
+		- ![](<../Photos/Pasted image 20251028102939.png>)
 		- Then this appears in Routines and click execute on it
 		- However he gets this particular error
-			- ![[Pasted image 20251028103041.png]]
+			- ![](<../Photos/Pasted image 20251028103041.png>)
 			- So he changes the configuration of his server to allow more room for procedures these are instructions to do this if my configurations are similar to his
-				- ![[Pasted image 20251028103218.png]]
+				- ![](<../Photos/Pasted image 20251028103218.png>)
 				- the config file is named my.cnf
 				- He also made an error with naming one of the columns payment it was actually amount
 - ### How do you delete a Stored Procedure
-	- ![[Pasted image 20251028103502.png]]
+	- ![](<../Photos/Pasted image 20251028103502.png>)
 	- The answer is C because since when we delete the procedure we are not passing anything to it - this always applies even if it has a parameter in it
 
 - #### Stored Procedure Parameters
@@ -181,15 +181,15 @@
 			- You pass in the original price, the procedure applies the discount and modifies that same price variable, and the discounted price comes back out through the same parameter.
 		- By default IN is assumed
 - #### More examples
-	- ![[Pasted image 20251028104649.png]]
+	- ![](<../Photos/Pasted image 20251028104649.png>)
 	- Relatively simple we pass the date in and thats it we dont return or pass any values back
 	- #### With PHP
-		- ![[Pasted image 20251028104927.png]]
+		- ![](<../Photos/Pasted image 20251028104927.png>)
 		- We put tot amount in the name field there and then when we run it we pass a value into tot_amount
 		- In SQL this would be
-			- ![[Pasted image 20251028105043.png]]
+			- ![](<../Photos/Pasted image 20251028105043.png>)
 	- ### OUT Example
-		- ![[Pasted image 20251028105114.png]]
+		- ![](<../Photos/Pasted image 20251028105114.png>)
 		- So here we want to count how many times a surname appears
 		- We get a count of lastname 
 		- Put it into total
@@ -197,13 +197,13 @@
 - #### Video 4
 	- In this video he explains how we can create a procedure that uses two select statements. The procedures uses two variables one to get something IN and one to get something OUT
 	- End with flow control and cursors
-	- ![[Pasted image 20251028110132.png]]
-	- ![[Pasted image 20251028110324.png]]
+	- ![](<../Photos/Pasted image 20251028110132.png>)
+	- ![](<../Photos/Pasted image 20251028110324.png>)
 	- So what does this do well first it sums all the amount of each customer that are greater than the inputted total amount 
 	- Then the second bit grabs the total of all of them and outputs it
 
 #### IN OUT example
-- ![[Pasted image 20251028110534.png]]
+- ![](<../Photos/Pasted image 20251028110534.png>)
 - We have set counter which comes in with a value gets modified and goes back out
 - then inc which is just an input value for how much to increment by
 - We create a session variable call setcounter with it and how much to increment by
@@ -222,14 +222,14 @@
 - To assign a value to a variable use the SET keyword
 - You can also assigned the result of a query to a variable using SLECT INTO
 - Some examples
-	- ![[Pasted image 20251028111439.png]]
-	- ![[Pasted image 20251028111457.png]]
+	- ![](<../Photos/Pasted image 20251028111439.png>)
+	- ![](<../Photos/Pasted image 20251028111457.png>)
 	- #### Select INTO example
-		- ![[Pasted image 20251028111726.png]]
+		- ![](<../Photos/Pasted image 20251028111726.png>)
 		- Here we make a variable first we do the query and oddly we put INTO before the FROM
 		- Then we select for it to show
 	- #### SQL Syntax for showing the Stored procedures
-		- ![[Pasted image 20251028111954.png]]
+		- ![](<../Photos/Pasted image 20251028111954.png>)
 		- information_schema is a standard schema that contains metadata about your database
 		- It stores info about your database
 		- routines stores info about stored procedures and functions
@@ -244,10 +244,10 @@
 	- routines for all databases are stored centrally in the same database and the association is created by using routine schema fields
 
 - ### Flow control
-	- ![[Pasted image 20251028112644.png]]
+	- ![](<../Photos/Pasted image 20251028112644.png>)
 - #### Simple example
-	- ![[Pasted image 20251028112741.png]]
-	- ![[Pasted image 20251028112859.png]]
+	- ![](<../Photos/Pasted image 20251028112741.png>)
+	- ![](<../Photos/Pasted image 20251028112859.png>)
 
 
 ### MySQL Cursor
@@ -257,7 +257,7 @@
 - Asensitive pointing to the actual data so by reference and not making a copy first
 
 #### Example
-- ![[Pasted image 20251028113304.png]]
+- ![](<../Photos/Pasted image 20251028113304.png>)
 - We have emailList which we will use to build a list of emails of up to 4000 charachters
 - We have a flag finished to track when we have processed all rows (0 = not finished)
 - emailAddress is a temp variable to hold each email as we loop
@@ -265,7 +265,7 @@
 - This will iterate through all emails in the employees table
 
 #### Need to declare the NOT FOUND HANDLER
-![[Pasted image 20251028113837.png]]
+![](<../Photos/Pasted image 20251028113837.png>)
 - A Handler is special code that runs when a specific condition occurs
 - NOT FOUND is trigeered when the cursor has no more rows to fetch
 - CONTINUE HANDLER = after handling the condition continue execution so dont stop
@@ -278,15 +278,15 @@
 - We leave using the label we made
 - Then we basically append to emailList we concat the current emailaddress with ; to email list
 - Then we close
-- ![[Pasted image 20251028114456.png]]
+- ![](<../Photos/Pasted image 20251028114456.png>)
 
-![[Pasted image 20251028120541.png]]
+![](<../Photos/Pasted image 20251028120541.png>)
 We are making a proecdure not trigger so we dont use OLD
 
-![[Pasted image 20251028120631.png]]
+![](<../Photos/Pasted image 20251028120631.png>)
 My asnwer would try to update the entire table not just the newly inserted row
 Since we are modifying the row being inserted we use BEFORE INSERT + SET NEW
-![[Pasted image 20251028121127.png]]
+![](<../Photos/Pasted image 20251028121127.png>)
 In this example We check if birthdate is NULL and then we insert into a different table called reminders when someone inserts into a memebers table so we use AFTER INSERT + INSERT INTO
 
 

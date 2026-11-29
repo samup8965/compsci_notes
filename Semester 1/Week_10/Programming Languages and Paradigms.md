@@ -3,18 +3,18 @@
 
 
 - #### Introduction
-	- ![[Pasted image 20251203124556.png]]
+	- ![](<../Photos/Pasted image 20251203124556.png>)
 	- The parse tree created from syntax analysis can be used a basis of the compilers intermediate representation
 	- The internal representation is the main vehicle that the compiler will use to generate code
 		- Generating code is always going to be more difficult than analysing code
 		- For this reason it is important that the intermediate representation (IR) for short is a convenient representation for the compiler
 		- However before this point we ask ourselves have we finished with the analysis and detection of all possible errors
-			- ![[Pasted image 20251203125309.png]]
+			- ![](<../Photos/Pasted image 20251203125309.png>)
 			- Even though the front end is finished there may still be errors present but these errors are not syntax errors so context free grammar cannot find them
 			- So the syntax is fine but there may be some semantic errors
 - #### Beyond Syntax
 	- Some questions we may still need to ask in the front end
-		- ![[Pasted image 20251203125409.png]]
+		- ![](<../Photos/Pasted image 20251203125409.png>)
 		- Non of these are to do with syntax
 		- Focusing on the type checking this saying if x and y are integers then the result is an integer
 		- But the compiler must check this
@@ -22,7 +22,7 @@
 		- The second to last one is interesting when we set f to 15 depending on the type of f determines the 15 literal so it could be an integer or a float
 		- Last one if we have a function if its called with two identities we need to ensure that its called everywhere with that signature
 - #### Type Systems
-	- ![[Pasted image 20251203130819.png]]
+	- ![](<../Photos/Pasted image 20251203130819.png>)
 	- When we say a type is a set of properties associated with it I mean
 		- int: whole numbers and supports +, -, *, /
 		- string: text, supports concatenation, length
@@ -49,7 +49,7 @@
 				- Then type inference because the compiler must deduct from context
 				- So the real challenge is with languages like python and javaScript
 - #### Dealing with context-sensitive questions
-	- ![[Pasted image 20251203132320.png]]
+	- ![](<../Photos/Pasted image 20251203132320.png>)
 	- The questions we referred to in slide 4 are part of context-sensitive analysis (semantic analysis)
 		- These answers depend on values, not syntax
 		- questions and answers have non-local information
@@ -63,7 +63,7 @@
 	- We could use ad hoc techniques ( improvised used as needed or made for this specific situation instead of systematic general approach)
 		- We use symbol tables (*engineering techniques no formalism*)
 - #### Symbol tables and their key ideas
-	- ![[Pasted image 20251203133716.png]]
+	- ![](<../Photos/Pasted image 20251203133716.png>)
 	- Its a central data structure that keeps all information about identifiers like variables functions arrays classes
 		- It stores things like their name, type, where it was declared, scope
 		- Could be one or many
@@ -72,14 +72,14 @@
 		- Every time we need to check something about variable a we just go to the symbol table
 	- Bullet 3
 		- When the parser is building the parse tree using grammar rules (productions) you attach code snippets that run whenever the rule is used so here is a picture of the first example
-			- ![[Pasted image 20251203134434.png]]
+			- ![](<../Photos/Pasted image 20251203134434.png>)
 		- A visual summary
-			- ![[Pasted image 20251203134528.png]]
+			- ![](<../Photos/Pasted image 20251203134528.png>)
 		- So each grammar rule has associated code that executes to verify semantic correctness
 	- Bullet 4
 		- We can put any code we want in these semantic actions not just simple checks
 - #### How the symbol table is populated
-	- ![[Pasted image 20251203134850.png]]
+	- ![](<../Photos/Pasted image 20251203134850.png>)
 	- So its populated as early as lexical analysis
 		- The compiler at this stage breaks things down into tokens like identifiers numbers keywords strings
 		- When the compiler detects and identifier it may immediately add it to the symbol table
@@ -106,14 +106,14 @@
 	- One thing we do need though is since its accessed frequently, efficiency of access is critical
 
 - #### Organising the symbol table
-	- ![[Pasted image 20251203135707.png]]
+	- ![](<../Photos/Pasted image 20251203135707.png>)
 	- In practice hash tables are used 
 		- hash functions maps all names to integers and this integer is an index to the table 
 			- This could be O(1) depending on the hash function with good mapping
 			- We do need some policy to handle collision clashes 
 
 - #### Hash Tables -> an Example 
-	- ![[Pasted image 20251203141346.png]]
+	- ![](<../Photos/Pasted image 20251203141346.png>)
 	- Again the implementation here is quite simple add the ascii values and then mod by 12
 	- If we get a collision each value in the hash table is a pointer to the start of a linked list which here he called bucket hashing its the same as chaining really
 	- The other way is called linear rehashing which is linear probing
@@ -124,13 +124,13 @@
 
 
 - #### Other issues
-	- ![[Pasted image 20251203142532.png]]
+	- ![](<../Photos/Pasted image 20251203142532.png>)
 	- One of the hash functions he says is to split the name into 4 byte chunks
 		- XOR the chunks together and take the modulo of 2048 and this is the size for the symbol table
 	- For example
-		- ![[Pasted image 20251203143013.png]]
+		- ![](<../Photos/Pasted image 20251203143013.png>)
 	- The issue is that names that differ by only one character will have similar will have very similar hash values and XOR padded bytes creates patterns
-	- ![[Pasted image 20251203143133.png]]
+	- ![](<../Photos/Pasted image 20251203143133.png>)
 	- XOR is commutative so different orderings produce the same result
 - #### Lexical scoping
 	- Lexical scoping means different parts of a program can have independent name spaces where the same name means different things
@@ -152,7 +152,7 @@
 
 
 #### Video 2
-- ![[Pasted image 20251203155037.png]]
+- ![](<../Photos/Pasted image 20251203155037.png>)
 - So at this point we have gone through lexical analysis syntax analysis and semantic analysis
 - Now we know that there are no errors the compiler needs to convert it to a convenient intermediate representation
 - Some requirements
@@ -169,7 +169,7 @@
 
 
 - #### Taxonomy of Intermediate representations
-	- ![[Pasted image 20251205130228.png]]
+	- ![](<../Photos/Pasted image 20251205130228.png>)
 	- Taxonomy means a system for classifying or categorising things
 	- Categories of IRs to represent code by structure
 		- Graphical (structural): such as trees
@@ -185,7 +185,7 @@
 	- There is no well defined theory for this that applies for all compilers
 
 - #### Moving from parse trees -> abstract syntax trees
-	- ![[Pasted image 20251205130604.png]]
+	- ![](<../Photos/Pasted image 20251205130604.png>)
 	- So moving from parse trees to an intermediate representation
 	- We do not want parse trees because they have lots of unnecessary information
 	- How do we convert it to an abstract syntax tree?
@@ -195,7 +195,7 @@
 
 
 - #### Abstract Syntax trees
-	- ![[Pasted image 20251205130932.png]]
+	- ![](<../Photos/Pasted image 20251205130932.png>)
 	- It can easily be generated from syntax analysis
 	- It is well documented over the years
 	- Easy to generate the source code so to generate the code from the AST we do an inorder traversal
@@ -204,7 +204,7 @@
 
 - #### Linear representations and Three-address code
 	- Three address code is a term used to describe many different representations: each statement is a single operator and at most three operands
-	- ![[Pasted image 20251205132004.png]]
+	- ![](<../Photos/Pasted image 20251205132004.png>)
 	- This is a compact from, makes intermediate values explicit, resembles many machines
 	- There are some storage considerations 
 	- Maybe the order in which we do things
@@ -215,12 +215,12 @@
 		- Single operator and at most two operands
 	- One address code
 		- called stack machine code useful where space is premium
-	- ![[Pasted image 20251205132703.png]]
+	- ![](<../Photos/Pasted image 20251205132703.png>)
 	- Used in byte code interpreters in java
 
 - #### Auxiliary Graph representations
 	- These can be useful for analysis and optimisations
-		- ![[Pasted image 20251205132816.png]]
+		- ![](<../Photos/Pasted image 20251205132816.png>)
 		- These do not represent the full code but the properties
 		- Control flow graph -> models the way the code would look like as a result of conditional or loop statements
 			- A node -> A basic block which is a straight line of code. This executes all instructions no matter what as there is no if or loops so like a sequence
@@ -234,7 +234,7 @@
 			- shows dependences between procedures
 			- Useful for interprocedural analysis
 
-- ![[Pasted image 20251205133328.png]]
+- ![](<../Photos/Pasted image 20251205133328.png>)
 - Live sessions check the lecture
 
 
@@ -254,22 +254,22 @@
 - #### Optimising Transformations
 	- 
 
-![[Pasted image 20251205134841.png]]
+![](<../Photos/Pasted image 20251205134841.png>)
 - IR level is more common than source level as source level is idealistic and difficult
 - What is more common is more machine independent transformations
 
 
 #### Classifying Transformations
-- ![[Pasted image 20251205141317.png]]
+- ![](<../Photos/Pasted image 20251205141317.png>)
 
 #### Some transformations
-- ![[Pasted image 20251205141801.png]]
+- ![](<../Photos/Pasted image 20251205141801.png>)
 
 - #### Examples
-	- ![[Pasted image 20251205141925.png]]
+	- ![](<../Photos/Pasted image 20251205141925.png>)
 
 - #### Loop transformations
-	- ![[Pasted image 20251205142000.png]]
+	- ![](<../Photos/Pasted image 20251205142000.png>)
 
 - #### Summary
-	- ![[Pasted image 20251205142029.png]]
+	- ![](<../Photos/Pasted image 20251205142029.png>)

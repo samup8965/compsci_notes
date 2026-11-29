@@ -99,7 +99,7 @@
 		- Why is that the case?
 			- Could be that i substitute stuff for functions but since I do not understand how those functions work they are actually very computationally expensive
 - #### Tuning can be Performance Debugging
-	- ![[Pasted image 20251121121658.png]]
+	- ![](<../Photos/Pasted image 20251121121658.png>)
 	- ### 1. **Start with an indication of a performance defect**
 
 		You need evidence that there's actually a problem:

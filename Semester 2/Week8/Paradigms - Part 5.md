@@ -7,7 +7,7 @@
 - Discuss high-level solutions to concurrency
 
 
-- ![[Pasted image 20260324190741.png]]
+- ![](<../Photos/Pasted image 20260324190741.png>)
 - At the most abstract level concurrency is defined as having parts of a computation happening at the same time
 - The scale of concurrency
 	- The concepts of parts and computation vary depending on the level of granularity, ranging from low level operations to massive global systems
@@ -19,7 +19,7 @@
 		- **Process Level:** Distinct processes running in parallel to solve a specific problem.
 		    
 		- **Distributed Systems:** Running a single algorithm across a distributed system with millions of processors spread globally
-- ![[Pasted image 20260324191249.png]]
+- ![](<../Photos/Pasted image 20260324191249.png>)
 - We need it because its everywhere but its a concept that creates many problems we go through a few areas where its used
 - #### Resource Utilisation
 	- Concurrency ensures that expensive hardware does not stay idle
@@ -29,18 +29,18 @@
 	- Concurrency is the main way to increase speed and solve large scale problems
 		- Many core systems: Since individual processor cores are no longer getting significantly faster the only way to make a program faster is to run it concurrently across multiple cores
 		- Massive Parallel systems: For really big problems such as physics chemistry or large language models, problems must be split into millions or billions of concurrent parts. This is the only way to solve such problems
-- ![[Pasted image 20260324192052.png]]
+- ![](<../Photos/Pasted image 20260324192052.png>)
 - We cant just run a few threads without worrying about concurrency because humans dont think about programs that way
 - Take this code from face value we can tell what it does well from the hardware point of view it is actually does the following 
-	- ![[Pasted image 20260324192344.png]]
+	- ![](<../Photos/Pasted image 20260324192344.png>)
 	- We need to load a then increment it then save old a and save the new value of a
 	- So the hardware treats it as four operations
 	- But when we execute these instructions they will not run one by one, they will run concurrently
-		- ![[Pasted image 20260324192915.png]]
+		- ![](<../Photos/Pasted image 20260324192915.png>)
 		- These programs do not run one by one so the processor does not wait to completely load a before starting the increment instruction
 		- The processor may execute these instructions in a different order than they appear in the source code like storing the new value of a before storing the old a shown here
-			- ![[Pasted image 20260324193309.png]]
-- ![[Pasted image 20260324193335.png]]
+			- ![](<../Photos/Pasted image 20260324193309.png>)
+- ![](<../Photos/Pasted image 20260324193335.png>)
 - The problem is that we think about programs through the lenses of atomicity and ordering which are false assumptions
 	- Atomicity
 		- Expectation: We expect computations to happen in a single moment in time (immediately). We assume instructions cannot be observed mid way through
@@ -49,12 +49,12 @@
 		- Expectation: We expect computations to happen in a specific, consistent order every single time
 		- Concurrent reality (Interleaving): Instructions are executed in any consistent order -> meaning any order that does not violate the programs semantics
 	- A mindset to have is never assume that because an ordering or event is "improbable", it will not occur because it can
-- ![[Pasted image 20260324194126.png]]
+- ![](<../Photos/Pasted image 20260324194126.png>)
 - The only reason we typically dont have to engage with hardware concurrency is that hardware routinely lies to us
 	- Atomic visibility in Order: Regardless of when an instruction is actually executed (even if out of order), the hardware ensures its effects become visible atomically and in program order
 		- This lie is maintained through the first instruction commit then second then third so on
 		- We invest a lot into hardware so that programmers can pretend operations are atomic and ordered
-- ![[Pasted image 20260324194214.png]]
+- ![](<../Photos/Pasted image 20260324194214.png>)
 - Hardware operations are not atomic but for the purposes of this lecture which is the software view we can assume that hardware operations can be assumed to be atomic and programs do not have to worry about hardware concurrency
 - #### Quick one on software concurrency
 	- Issues arise any time there are two streams of computations that are 
@@ -62,7 +62,7 @@
 		- They are connected somehow
 	- We cant ignore it because doing one thing at a time is not really feasible
 - ## Concurrency Chaos
-	- ![[Pasted image 20260324195411.png]]
+	- ![](<../Photos/Pasted image 20260324195411.png>)
 	- We have the same code from before on the left and on the right we add 2 instead of 5 these are connected because they operate on the same variables (a and old_a) whats the final value of a and old a lets find out
 	- #### Code provided 
 		- He provides some code where he has these two streams of computations
@@ -73,10 +73,10 @@
 				- Then we print
 				- We cannot predict the final values of a and old a because of the interleaving
 				- (I downloaded the code so take a look if you need)
-				- ![[Pasted image 20260324200451.png]]
+				- ![](<../Photos/Pasted image 20260324200451.png>)
 				- We see the different outcomes some are more rare than others
 		- #### Lets look at the results and why
-			- ![[Pasted image 20260324200747.png]]
+			- ![](<../Photos/Pasted image 20260324200747.png>)
 			- #### Case 1: Stream 1 executes completely before Stream 2
 				- In this scenario Stream 1 (increment by 5) finishes all its instructions before stream 2 (increment 2 begins)
 				- Hence we get
@@ -100,7 +100,7 @@
 					- **`old_a` is set to 7.*
 					- **$a$ is set to 12.
 			- In both cases a is 12 because both increments were applied successfully and the difference in old_a depends entirely on which stream finished first and provided the value for the second stream to capture
-		- ![[Pasted image 20260324201521.png]]
+		- ![](<../Photos/Pasted image 20260324201521.png>)
 		- #### Case 3 -> Stream 1 Overwrites Stream 2
 			- In this scenario the work done by stream 2 is completely lost because stream 1s final write happens last
 			- So both stream 1 and stream 2 read a = 5 into their respective registers temp1 at the same time
@@ -112,7 +112,7 @@
 			- Same thing but with stream 1s work being lost so we get
 			- **Final Result:** $(a=7, old\_a=5)$ as if stream 1 never ran
 		- This reinforces the idea that if an ordering of operations is possible, then it will eventually happen 
-- ![[Pasted image 20260324202134.png]]
+- ![](<../Photos/Pasted image 20260324202134.png>)
 - He makes a point that we cant argue that any one of them is correct/incorrect. There is no formal definition of a correct outcome because traditional programming languages lack the semantics to describe acceptable interleavings. They are built on the assumption that instructions are executed one by one, atomically and ain order
 - #### Data race problem
 	- The examples we just saw are examples of a data race
@@ -124,7 +124,7 @@
 		- This restricts the execution so that only a subset of all possible interleavings is allowed by the program
 	- #### High level Coordination
 		- Safety/liveliness -> covered later
-- ![[Pasted image 20260324202906.png]]
+- ![](<../Photos/Pasted image 20260324202906.png>)
 - We discuss three primary types of software concurrency each with its own tradeoffs regarding how independent streams of computation interact and are coordinated
 - #### Threads
 	- Threads are independent streams of operations that share common state, typically the same memeory (with exception of their own stacks)
@@ -147,7 +147,7 @@
 
 
 - ## Thread-Based Concurrency
-	- ![[Pasted image 20260324210042.png]]
+	- ![](<../Photos/Pasted image 20260324210042.png>)
 	- The defining characteristic of threads it that they are streams of computations communicating through shared state
 	- #### Granularity of Atomicity
 		- Remember that atomcity is the expectation that a single computations happens in a single instance you cannot see it half done
@@ -163,7 +163,7 @@
 		- Even small programs have an astronomically large number of possible execution orders (interleavings)
 		- As programs grow, the number of combinations becomes so large that it is impossible to predict the output of concurrent code with intervention
 		- Hence the need for coordinating the threads somehow - we go now to mutual exclusion
-- ![[Pasted image 20260324211100.png]]
+- ![](<../Photos/Pasted image 20260324211100.png>)
 - Mutual exclusion is the basic coordination principle used to manage how threads access shared information. It solves the granulatiry of atomicity problem by creating restricted zones for code
 - #### Critical section
 	- The programmer defines special areas called critical sections to limit all communication and access to shared state
@@ -181,7 +181,7 @@
 	- No longer have to worry about millions of unpredictable interleavings between individual machine instructions.
 
 - ## Creating Critical sections
-	- ![[Pasted image 20260324212224.png]]
+	- ![](<../Photos/Pasted image 20260324212224.png>)
 	- #### Pre-protocol
 		- This is executed immediately before the thread enters the critical section
 			- Function: It confirms whether it is safe for the thread to proceed
@@ -200,7 +200,7 @@
 		- **Post-protocol:** The "release" (Announce).
 		    
 		- **Non-critical section:** Back to independent, uncoordinated code.
-- ![[Pasted image 20260324213414.png]]
+- ![](<../Photos/Pasted image 20260324213414.png>)
 - Here are some best practices for managing waiting time within critical sections to avoid performance issues and bugs
 - #### Core requirements of Critical sections
 	- Finite Completion (The Hard requirement)
@@ -214,7 +214,7 @@
 		- The main point is that if an update does not need to be atomic as one giant bloc, you should split it into multiple smaller critical sections
 - #### Enforcers of mutual exclusion
 	- The pre and post protocols are the actual enforcers of mutual exclusion and if the implementation of these protocols is incorrect, you do noy have mutual exclusion
-- ![[Pasted image 20260324214551.png]]
+- ![](<../Photos/Pasted image 20260324214551.png>)
 - Dekker's and Petersons Algorithm were developed to solve mutual exclusion using only normal machine instructions - not important though
 - A pre protocol must perform two steps
 	- 1. Check: Is anyone else in the critical section (Read)
@@ -224,10 +224,10 @@
 	- These algorithms are not needed because all modern processors provide specialized Atomic Instructions. These instructions perform a Read-Modify-Write sequence as a single, unbreakable step.
 	- #### Types of Atomic Instructions
 		- They fall into these categories
-			- ![[Pasted image 20260324215637.png]]
+			- ![](<../Photos/Pasted image 20260324215637.png>)
 	- #### Why do they work
 		- Because the check and indicate stuff we mentioned happens in a single hardware level operations you can be sure there are no data races during execution
-- ![[Pasted image 20260324215811.png]]
+- ![](<../Photos/Pasted image 20260324215811.png>)
 - First lets start with the logic of CAS
 	- It will read and compare: It reads the current value of a memory location (com) and compares it to an expected old value 
 	- If the value match, it updates to to the new value.
@@ -239,14 +239,14 @@
 			- If it returns unoccupied we can go in otherwise not
 	- Once the thread finishes it writes unoccupied to the control variable ctr
 	- #### What the table means
-		- ![[Pasted image 20260324220810.png]]
-- ![[Pasted image 20260324220902.png]]
+		- ![](<../Photos/Pasted image 20260324220810.png>)
+- ![](<../Photos/Pasted image 20260324220902.png>)
 - Its good to know but we will almost definitely never write this kind of code
 - We would typically use libraries for this thing why?
 	- Portability -> Different hardware platforms (Intel, ARM, AMD) have different hardware-level atomic instructions. Libraries encapsulate these differences so your code runs everywhere.
 	- Safety -> High-level utilities are less likely to contain "subtle concurrency errors" that are common when trying to implement your own mutual exclusion logic.
 	- OS Cooperation -> Library utilities are designed to work with the Operating System's scheduler. For example, if a thread needs to wait, the OS can put it to "sleep" to save CPU power, rather than having it run a `while` loop (spinning) indefinitely.
-- ![[Pasted image 20260324221230.png]]
+- ![](<../Photos/Pasted image 20260324221230.png>)
 - Locks are the standard system utility for managing mutual exclusion
 - Locks (also referred to as Mutexes) act as the standard implementation of pre and post protocols. They work like low level CAS logic but with a crucial difference in how they handle waiting
 	- #### Lock Lifecycle
@@ -264,9 +264,9 @@
 		- Avoiding Starvation
 			- In low level busy waiting, waiting can actually block the thread inside the critical section from getting the CPU time it needs to finish and exit creating a cycle where nobody can progress
 				- With locks waiting threads are put to sleep, ensuring they cannot block other threads from progressing
-- ![[Pasted image 20260324222142.png]]
+- ![](<../Photos/Pasted image 20260324222142.png>)
 - Semaphores are a higher level cooridination mechanism used to control concurrent access to a limited resource. Unlike a basic lock (which is usually binary: locked or unlocked), a semaphore uses an internal counting variable to represent resource availability
-	- ![[Pasted image 20260324222522.png]]
+	- ![](<../Photos/Pasted image 20260324222522.png>)
 	- another big difference its typical limit is N threads not just a single thread like with the Mutex its one at a time
 	- They are used to restrict the number of threads that can work on a shared resource simultaneously like to a file or a database
 	- Also Thread Coordination like Producer - Consumer
@@ -274,19 +274,19 @@
 			- - **Counting items:** One semaphore tracks the number of items available to read.
 			- **Counting slots:** Another semaphore tracks the number of empty slots available to write.
 			- - Threads will automatically sleep when the buffer is full (no space to write) or empty (no items to read) and wake up once the state changes.
-- ![[Pasted image 20260324222851.png]]
+- ![](<../Photos/Pasted image 20260324222851.png>)
 - Monitors are high level abstractions designed to control access to specific objects. They are particularly well suited for object oriented langauges like java, which uses them extensively to protect individual objects
 	- A monitor combines two complementary mechanisms
 		- - **Monitor Lock:** Provides mutual exclusion for the object.
 		- **Condition Variable:** A signaling mechanism for coordinating threads.
-		- ![[Pasted image 20260324224125.png]]
-		- ![[Pasted image 20260324224207.png]]
+		- ![](<../Photos/Pasted image 20260324224125.png>)
+		- ![](<../Photos/Pasted image 20260324224207.png>)
 		- #### Difference between semaphores and private objects
 			- - **Semaphores are "Public Counters":** Any thread can call `wait()` or `signal()` on a semaphore at any time. You do not need to "own" anything else to change the semaphore’s value. It acts like a shared ticket machine.
 			    
 			- **Monitors are "Private Objects":** A monitor is like a room with a locked door. You **must** have the key (the **Monitor Lock**) and be inside the room before you are allowed to use the signaling system (`wait` or `notify`).
 - ## Process-based Concurrency
-	- ![[Pasted image 20260325105511.png]]
+	- ![](<../Photos/Pasted image 20260325105511.png>)
 	- While threads have low overhead for creation and communication since they just use memory loads and stores, processes are necessary or preferred in specific scenarios
 	- #### When is it used?
 		- When threading is not possible
@@ -298,7 +298,7 @@
 		- Since processes do not share state and cannot talk through shared memory, the require a different mechanism for interaction.
 			- The basic mechanism: Messages.
 				- All coordination and data sharing between processes must happen through explicit sending and recieving of messages
-- ![[Pasted image 20260325110604.png]]
+- ![](<../Photos/Pasted image 20260325110604.png>)
 - In process based concurrency, processes communicate exclusively through messages. This model uses a channel to connect independent processes, providing a high level of abstraction over the physical hardware
 - #### Effective Atomicity of Messaging
 	- One of the most significant advantages of this approach is that everything between two messages is effectively atomic.
@@ -313,7 +313,7 @@
 			- A unix Socket
 			- A network socket (passing TCP packets between computers)
 		- Regardless the logic remains the same: one process writes a message into the channel and another process reads it from their end
-- ![[Pasted image 20260325111935.png]]
+- ![](<../Photos/Pasted image 20260325111935.png>)
 - These a three distinct ways processes can use a channel to communicate. These models differ primarily in how the sender behaves after a message is sent
 - #### Remote Procedure calls
 	- Covered in distributed systems
@@ -329,8 +329,8 @@
 	- This models offers the highest level of concurrency for the sender 
 	- Behaviour: The sender sends the message and immediately continues execution. It does not wait for the receiver to get the message or to reply
 	- Implementation: Usually requires a buffer or queue to hold the message until the receiver is ready for it 
-		- ![[Pasted image 20260325113334.png]]
-- ![[Pasted image 20260325113411.png]]
+		- ![](<../Photos/Pasted image 20260325113334.png>)
+- ![](<../Photos/Pasted image 20260325113411.png>)
 - Eventhough RPC is the most restrictive it is also the most predictable form of inter-process communication
 - #### Main RPC flow
 	- - **Call Remote Function:** Process 1 (the sender) initiates a request.
@@ -349,8 +349,8 @@
 	- The benefit?
 		- Semantics (the good) Because process 1 is frozen while waiting, the entire communication (request and response) is effectively atomic from its perspective
 			- Nothing within process 1 can change while the remote function is executing. This makes it easier for a programmer to reason about the programs state 
-			- ![[Pasted image 20260325114113.png]]
-- ![[Pasted image 20260325114138.png]]
+			- ![](<../Photos/Pasted image 20260325114113.png>)
+- ![](<../Photos/Pasted image 20260325114138.png>)
 - With synchronous messaging we aim to reduce the idle time of the sender compared to RPC
 - #### Communication Flow
 	- **Handshake Phase:** * Process 1 starts the message send.
@@ -371,10 +371,10 @@
 		- If code is written assuming that "Send + receive Reply" happens as one unbreakable step you may encounter bugs because the state of the world could change in the gap between the two events
 	- Guarantee
 		- The safety: The main advantage of synchronous commuication is the guarantee of receipt. Process 1 knows for a fact that process 2 has the data before it moves on
-	- ![[Pasted image 20260325114956.png]]
+	- ![](<../Photos/Pasted image 20260325114956.png>)
 
 
-- ![[Pasted image 20260325115019.png]]
+- ![](<../Photos/Pasted image 20260325115019.png>)
 - This model prioritizes performance by minimizing the time a process spends waiting for communication tasks to complete
 - #### Communication flow
 	- - **Message Sent:** Process 1 hands the message to the OS and **moves forward immediately**.
@@ -397,7 +397,7 @@
 	- **The Web:** Prefers **Synchronous/RPC**. Because network links are unstable, the guarantee that a message was actually received is more important than raw speed.
 
 - ## High level Concurrency
-	- ![[Pasted image 20260325120402.png]]
+	- ![](<../Photos/Pasted image 20260325120402.png>)
 	- Even after everything that we have covered concurrency is not "solved". These tools fix low level data races but introduce complex, high level bugs that are notoriously difficult to manage
 	- #### Cost of current solutions
 		- Mutual Exclusion (Threads): Its correct but tedious. Programmers must manually identify every critical section and ensure they user the correct locks for the right variables. Mistakes are common
@@ -447,11 +447,11 @@
 			- Functions
 			- Deployment -> creating an instance of it
 		- In the code provided we have a chopstick contract
-			- ![[Pasted image 20260325131852.png]]
+			- ![](<../Photos/Pasted image 20260325131852.png>)
 			- It uses require(up == false) to ensure only one philosopher can hold it at a time
 			- Owner tracking: It records which philosopher (msg.sender) currently holds it
 		- Then we have a philosopher contract
-			- ![[Pasted image 20260325132107.png]]
+			- ![](<../Photos/Pasted image 20260325132107.png>)
 			- This contract manages a state machine for each philosoper
 			- As you can see the states go as follows
 				- - **`getLeft()`:** Transitions from `hungry` to `gotLeft`. Calls the `pickUp()` function on the left chopstick.
@@ -485,7 +485,7 @@
 				- Nobody can think
 				- Since philosophers only release chopsticks after eating, and they can only eat after getting two chopsticks, the system is permanently stuck
 	- ### Beyond Low level primitives
-		- ![[Pasted image 20260325132718.png]]
+		- ![](<../Photos/Pasted image 20260325132718.png>)
 		- High level concurrency requires moving beyond just locks and messages to reasoning about a programs overall correctness and to do this we use two fundamental types of properties
 			- Safety properties -> These should always be true so for example two philosophers never have the same chopstick
 			- Liveness -> Should eventually become true so for example every philosopher will eventually eat noodles
@@ -493,7 +493,7 @@
 			- If these properties are defined using a formal specification, we can use software tools to find bugs that are impossible for humans to spot
 				- Formal verification -> Tools explore every possible way instructions can interleave. If there is even one unlikely sequence that leads to a deadlock (breaking a liveness property), the tool will find it.
 				- Behavioural types: Just as a standard type system (like int or string) prevents you from adding a number to a word, behavioural types describe the correct sequence of interactions between processes. So the compiler can check if your communication logic is valid before the program runs
-	- ![[Pasted image 20260325140018.png]]
+	- ![](<../Photos/Pasted image 20260325140018.png>)
 	- Transactional memory is a high level concurrency control mechanism that borrows the concepts of atomicity from database systems to simplify multi-threaded programming
 	- Instead of the programmer manually managing locks (pessimistic concurrency), the system manages the data access automatically 
 	- #### How it works
@@ -504,12 +504,12 @@
 		- **Exclusivity:** Data **written** inside the atomic region must not be accessed by any other thread until the region completes.
 		    
 		- **The Rollback Mechanism:** If the system detects that another thread has interfered with the data (violating atomicity), it performs a **Rollback**. It undoes all changes made within the block and restarts the execution from the beginning of the `atomic` region.
-		- ![[Pasted image 20260325140532.png]]
+		- ![](<../Photos/Pasted image 20260325140532.png>)
 	- Transactional memory is a powerful tool for making concurrent code easier to write bit it comes at a cost which is that it shifts the burden of correctness from the programmer to the hardware or the compiler
 
 - #### Automatic Concurrency
-	- ![[Pasted image 20260325140807.png]]
-	- ![[Pasted image 20260325140820.png]]
+	- ![](<../Photos/Pasted image 20260325140807.png>)
+	- ![](<../Photos/Pasted image 20260325140820.png>)
 	- #### Problem with imperative languages
 		- In languages like C, Java or python (imperative/OOP) the code is written as a specific sequence of commands
 			- The language assumes that if function a is written before before function it must execute first
@@ -517,7 +517,7 @@
 				- The language will assume that the order you wrote them in is the only way to get the result and the computer eventhough it may have two processors it does not know if its safe to do concurrency
 				- For the compiler to run them at the same time it has to be 100 percent sure that step 1 does not depend on step 2
 				- #### Hidden state problem
-					- ![[Pasted image 20260325142034.png]]
+					- ![](<../Photos/Pasted image 20260325142034.png>)
 	- #### The second slide
 		- One workaround is to guess that code is parallelizable:
 			- Assume no implicit communication between tasks

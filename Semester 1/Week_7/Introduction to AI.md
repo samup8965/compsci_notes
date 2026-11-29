@@ -40,12 +40,12 @@
 - Light is emitted by a source and reflected from an objects surface -> in different directions but some of it goes to the image plane
 - A portion of the reflected light is directed towards the sensor, passing through the lens (optics)
 - Point on the object is seen on the image plane
-- ![[Pasted image 20251112113609.png]]
+- ![](<../Photos/Pasted image 20251112113609.png>)
 
 #### Images
 Pixel: Unit used by image sensors to store data
 Pixel coordinates: expressed in terms (x,y) starting from the upper left corner
-- ![[Pasted image 20251112113953.png]]
+- ![](<../Photos/Pasted image 20251112113953.png>)
 - Pixel value: describes intensity or what colour it should be 
 - For binary images we have only two colours
 	- Black = 0 (no intensity)
@@ -62,17 +62,17 @@ Pixel coordinates: expressed in terms (x,y) starting from the upper left corner
 - Provides the depth of an image -> information along the z axis
 - Pixel value: represents the distance of the object from a sensor
 - RGB-D images: combination of colour (RGB) and depth image
-- ![[Pasted image 20251112115722.png]]
+- ![](<../Photos/Pasted image 20251112115722.png>)
 
 #### Feature Detection and Matching
 - Techniques we use for example here
-	- ![[Pasted image 20251112115905.png]]
+	- ![](<../Photos/Pasted image 20251112115905.png>)
 	- Panoramic image stitching when you have multiple photos taken from a slightly different positions or angles
 	- you need to detect features math features allign the images and stitch seamlessly
-	- ![[Pasted image 20251112120138.png]]
+	- ![](<../Photos/Pasted image 20251112120138.png>)
 		- We find distinctive features
 	- We can also use it in this use case
-		- ![[Pasted image 20251112120229.png]]
+		- ![](<../Photos/Pasted image 20251112120229.png>)
 - #### Types of features
 	- Keypoint
 		- This is distinctive and unique point in the image that distingushes between images
@@ -82,13 +82,13 @@ Pixel coordinates: expressed in terms (x,y) starting from the upper left corner
 			- Straight line segments
 		- These are boundaries where brightness/colour changes sharply
 		- So lines or curves showing where the transitions occur
-		- ![[Pasted image 20251112120652.png]]
+		- ![](<../Photos/Pasted image 20251112120652.png>)
 - #### Point features
 	- So once you find all the keypoints the next thing you do is either matching or tracking
 		- Matching -> independently finding features in all images , then matching them
 		- Tracking -> finding features in one image, then tracking them in the others
 - #### Stages of Keypoint detection and matching
-	- ![[Pasted image 20251112121158.png]]
+	- ![](<../Photos/Pasted image 20251112121158.png>)
 	- Feature detection (Extraction)
 		- Algorithm scans images looking for interesting points
 		- like the red boxes on the mountain peak
@@ -106,7 +106,7 @@ Pixel coordinates: expressed in terms (x,y) starting from the upper left corner
 	- Its a point of intersection of two or more edges
 	- A blob (patch): pattern that differs from its immediate neighbourhood in terms of intensity and colour
 - #### Fast Feature Detection -> Corners
-	- ![[Pasted image 20251112121957.png]]
+	- ![](<../Photos/Pasted image 20251112121957.png>)
 
 - #### Corner detectors and Blob detectors
 	- For corners there is FAST and Harris which is not overed
@@ -128,7 +128,7 @@ Pixel coordinates: expressed in terms (x,y) starting from the upper left corner
 			- not invariant to scale and orientation
 - #### Example Sift descriptor
 	- This creates a mathemtical description of what the area around a keypoint looks like 
-	- ![[Pasted image 20251112123144.png]]
+	- ![](<../Photos/Pasted image 20251112123144.png>)
 	- 1. This is like your window to analyse
 	- 2. Calculate orientation and magnitude of gradient
 		- gradient is how brightness changes at each pixel
@@ -148,23 +148,23 @@ Pixel coordinates: expressed in terms (x,y) starting from the upper left corner
 #### Feature matching
 - Searching for likely matches (matching descriptors) in a number of images/frames
 - Some strategies are Euclidean distance (setting a threshold)
-	- ![[Pasted image 20251112124627.png]]
+	- ![](<../Photos/Pasted image 20251112124627.png>)
 	- Take a keypoint from image 1 with descriptor p
 	- Compare it to all keypoints in image 2 using euclidean distance
 	- Find the closest match and the lower the value the more similar the descriptors are
-	- ![[Pasted image 20251112124943.png]]
+	- ![](<../Photos/Pasted image 20251112124943.png>)
 - Nearest neighbour
 - Nearest neighbour distance ratio NNDR matching
 
 
-![[Pasted image 20251112125309.png]]
+![](<../Photos/Pasted image 20251112125309.png>)
 These are the four outcomes for determining if a detected/matched feature actually corresponds to the object you are looking for
 This shows a confusion matric which is a table that evaluates classification performance by comparing predicitions against ground truth
-![[Pasted image 20251112125847.png]]
+![](<../Photos/Pasted image 20251112125847.png>)
 
-![[Pasted image 20251112125419.png]]
+![](<../Photos/Pasted image 20251112125419.png>)
 
-![[Pasted image 20251112130504.png]]
+![](<../Photos/Pasted image 20251112130504.png>)
 - Instead of just finding the nearest match all the time using euclidean distance which many lead to false positives
 - We find the two nearest matches and compare them
 - **NNDR = d₁/d₂**
@@ -184,7 +184,7 @@ Where:
 - d₁ and d₂ are similar
 - The best match is only slightly better than second-best
 - **= Ambiguity!** ✗ Not confident - could be wron
-![[Pasted image 20251112130533.png]]
+![](<../Photos/Pasted image 20251112130533.png>)
 
 
 #### Reading - Chapter 7
@@ -198,11 +198,11 @@ Where:
 - Main appraoches
 	- Feature tracking -> covered in lecture
 	- Independent Detection + matching
-- ![[Pasted image 20251112135125.png]]
+- ![](<../Photos/Pasted image 20251112135125.png>)
 
 Thresholds and errors
 - In feature matching where we are comparing the descriptors in pracitce not all matches are correct hence thresholds and matching strategies
-- ![[Pasted image 20251112135517.png]]
+- ![](<../Photos/Pasted image 20251112135517.png>)
 - If we raise the threshold we get more true positives but also more false positives 
 - If you **lower the threshold**, you get fewer false matches _but may miss some real ones_.
 - Precision vs recall trade off
@@ -213,7 +213,7 @@ Thresholds and errors
 	- **Object recognition** (from a database):  
 	    You _don’t know_ if the images are related at all, so you need to be stricter to avoid false matches.
 
-![[Pasted image 20251112140015.png]]
+![](<../Photos/Pasted image 20251112140015.png>)
 - We have descriptors DA can be comapred to other descriptors in another image say DB or DC
 - DA​ (blue, left) is a descriptor from image 1.
 - DB​,DC​,DD​,DE​ are descriptors from image 2.
@@ -249,7 +249,7 @@ Thresholds and errors
 
 
 #### Lecture 2
-- ![[Pasted image 20251115150440.png]]
+- ![](<../Photos/Pasted image 20251115150440.png>)
 - Can the SIFT algorithm take gradients in each colour channel RGB?
 - Classic SIFT converts the image to grayscale so it looks at the intensity of the image not the colour
 - Does this because of descriptor size since it stores gradient information in a fixed sized 128 values array if you add extra dimensons for colour gradients it would be much larger
@@ -265,7 +265,7 @@ Thresholds and errors
 	- Key components and pipeline
 	- Drift concept and performance impact
 - Visual odometry: an AI agent uses visual inputs (camera images) to estimate its position and orientation in space
-- ![[Pasted image 20251115152736.png]]
+- ![](<../Photos/Pasted image 20251115152736.png>)
 - Autonomous navigation means the robot can
 	- Understand where it is in the environment
 	- Estimate its pose (position + orientation)
@@ -312,7 +312,7 @@ Thresholds and errors
 	- Those small errors accumalate over time
 	- This accumalation creates drift
 		- drift = the difference between where the robot thinks it is and where it actually is over time
-- ![[Pasted image 20251115154921.png]]
+- ![](<../Photos/Pasted image 20251115154921.png>)
 - What the robot physically has on it
 	- Visual odometry is powerful because it works with a regular RGB camera  and this is called a monocular vision system
 		- If the robot has one camera it can still estimate
@@ -327,7 +327,7 @@ Thresholds and errors
 			- The difference gives the depth directly
 	- Robot has a small onboard computer too 
 		- To detect features match them movement stuff
-- ![[Pasted image 20251115155509.png]]
+- ![](<../Photos/Pasted image 20251115155509.png>)
 - Here we describe how we represent the images a robot collects while it moves so that we can later compute the robots trajectory (its motion path)
 - As the robot moves it takes pictures at
 	- k = 0
@@ -345,7 +345,7 @@ Thresholds and errors
 	- Detect feature movement
 	- Infer how the robot moved between those times
 	- Stitch these motions together to computer the robots trajectory
-- ![[Pasted image 20251115161546.png]]
+- ![](<../Photos/Pasted image 20251115161546.png>)
 - As the robot moves its camera moves too
 - We want to know where the camera is and which direction its facing at every time step
 - This includes position (x,y,z) in space and orientation so which way it is pointing
@@ -359,19 +359,19 @@ Thresholds and errors
 		- Translation -> how much the camera moved linearly in 3d space
 	- These two together describe the full motion from frame k-1 to frame k
 - #### Mathematical representation
-	- ![[Pasted image 20251115162211.png]]
+	- ![](<../Photos/Pasted image 20251115162211.png>)
 	- The Rk describes the cameras orientation
 	- the tk describes how far the camera moved in space
 	- We use Tk has a shorthand for the transformation from previous frame to current frame
 
-- ![[Pasted image 20251115162425.png]]
+- ![](<../Photos/Pasted image 20251115162425.png>)
 - At each step k we have a rigid body transformation Tk that tells us how the camera moved from the previous frame k-1 to the current frame l
-- ![[Pasted image 20251115162631.png]]
+- ![](<../Photos/Pasted image 20251115162631.png>)
 - If you want to know the robots current position relative to where it started k = 0 you need to accumulate all the transformations 
 - Camera pose -> motion from start frame to current frame 
 	- to get the camera pose relative to the start you multiple all previous transformations together which gives us the absolute position and orientation of the camera at time k relative to the start
 
-- ![[Pasted image 20251115163007.png]]
+- ![](<../Photos/Pasted image 20251115163007.png>)
 - Cn -> represents the camera pose at time n relative to the initial frame (time 0)
 - It tells us where the camera is in space and which way it is pointing compared to the starting position
 - The initial pose C0 is called the identity transformation (no movement yet)
@@ -381,17 +381,17 @@ Thresholds and errors
 - #### How data is structured
 	- Tn -> motion from frame n - 1 -> n (relative)
 	- Cn -> camera pose at frame n relative to initial pose (absolute)
-	- ![[Pasted image 20251115163654.png]]
+	- ![](<../Photos/Pasted image 20251115163654.png>)
 
-- ![[Pasted image 20251115163758.png]]
+- ![](<../Photos/Pasted image 20251115163758.png>)
 - Again the main task at each time steo k
 - Visual odometry uses consecutive images Ik and Ik-1 to determine how the camera has moved
 	- It captures a transformation matrix Tk
 
-- ![[Pasted image 20251115164342.png]]
+- ![](<../Photos/Pasted image 20251115164342.png>)
 	- Nothing new here really done incrementally notes above cover this
 
-- ![[Pasted image 20251115164414.png]]
+- ![](<../Photos/Pasted image 20251115164414.png>)
 - #### Concept of drift
 	- Each transformation Tk depends on how accurately features were detected in the current pair of images
 		- The catch is 
@@ -406,7 +406,7 @@ Thresholds and errors
 		- Uncertainty from current transformation Tk
 	- The total uncertainty at Ck is the combination of both
 
-- ![[Pasted image 20251115165120.png]]
+- ![](<../Photos/Pasted image 20251115165120.png>)
 - Everything happens on the robots embedded syste
 - Image sequence
 	- - The robot takes a **sequence of images** as it moves
@@ -419,7 +419,7 @@ Thresholds and errors
 	- **Matching** = “I’ll detect all points in each image and find the correspondences globally”
 	- **Tracking** = “I’ll pick points in one image and follow them locally in the next frame”
 
-- ![[Pasted image 20251115165659.png]]
+- ![](<../Photos/Pasted image 20251115165659.png>)
 - Motion estimation depends on what kind of sensors your robot has 
 	- 2D cameras only get image coordinates
 	- Depth camera / stero camera -> get 3D coordinates
@@ -430,16 +430,16 @@ Thresholds and errors
 	- 3D -> 2D when depth is know for previous frame but feature detection is easier in 2D
 
 
-- ![[Pasted image 20251115170034.png]]
+- ![](<../Photos/Pasted image 20251115170034.png>)
 - This is where you take a sliding window of frames not just the current and previous frame
 - Adjust the estimated camera poses and 3D points simultaneously to better fit all observations in that window
 - This **refines feature positions** and **reduces accumulated error**, helping to minimize drift
 
 #### Quick view of the whole thing
-- ![[Pasted image 20251115171206.png]]
+- ![](<../Photos/Pasted image 20251115171206.png>)
 
 
-- ![[Pasted image 20251115171255.png]]
+- ![](<../Photos/Pasted image 20251115171255.png>)
 - SLAM is covered next week
 
 

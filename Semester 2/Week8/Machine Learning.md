@@ -1,8 +1,8 @@
-- ![[Pasted image 20260327101524.png]]
+- ![](<../Photos/Pasted image 20260327101524.png>)
 - #### Introduction
 	- CNNs are an alternative to multilayer perceptrons and widely used in image understanding here we will be mainly going through the architecture of CNNs
 	- We also go into deep learning before that and understand what that actually is
-- ![[Pasted image 20260327103257.png]]
+- ![](<../Photos/Pasted image 20260327103257.png>)
 - ##### Some core definitions
 	- Neural Network based: Deep learning refers to techniques for learning that specifically use neural networks
 	- Representation (Feature learning) -> This is a type of representation learning where the model uses a learning method to perform "feature enginerring" and calculate features directly rather than relying on hand designed features created by humans
@@ -22,7 +22,7 @@
 	- Machine learning contains representation learning
 	- Representation learning contains deep learning
 
-- ![[Pasted image 20260327105023.png]]
+- ![](<../Photos/Pasted image 20260327105023.png>)
 - We reinforce a bit the traditional machine learning pipeline
 - ##### Traditional Pipeline
 	- ##### Feature Extraction (Manual Feature engineering)
@@ -46,8 +46,8 @@
 		- Only after these manual engineering and refinement steps is the final feture passed into a predicton model and so on from there
 	- The defining trait of this strategy is the high requirement for human intervention and domain specific smarts to decide what the features should be before the model ever sees them
 
-- ![[Pasted image 20260327110206.png]]
-- ![[Pasted image 20260327110300.png]]
+- ![](<../Photos/Pasted image 20260327110206.png>)
+- ![](<../Photos/Pasted image 20260327110300.png>)
 - In this approach, the manual feature design and post processing stages of traditional machine learning are removed and replaced by a Neural Network
 - #### Key characteristics
 	- Representation Generator: The neural network acts as the feature extractor, learning to generate high-quality features automatically from raw objects
@@ -65,7 +65,7 @@
 			- You dig into the architecture and use parts of the pre trained network
 			- You add extra layers or weights of your own design
 			- During training, you do not touch/ change the pre trained part but you train the weights of your added layers
-- ![[Pasted image 20260327112336.png]]
+- ![](<../Photos/Pasted image 20260327112336.png>)
 - Here we see how end to end systems that process raw inputs directly into high level outputs without visible intermediate feature engineering
 - #### Key Examples of End-to-end systems
 	- Image similarity
@@ -84,10 +84,10 @@
 - #### Industrial and Practical AI
 	- These systems are the standard for practical and industrial AI. The primary shift is that all calculations and feature extractions are done automatically by a large network rather than by a human designer.
 
-- ![[Pasted image 20260327113552.png]]
+- ![](<../Photos/Pasted image 20260327113552.png>)
 - Not much said here just that we cover RNNs next year and we are going to cover CNNS now
 
-- ![[Pasted image 20260327113717.png]]
+- ![](<../Photos/Pasted image 20260327113717.png>)
 - #### Concept of Attention
 	- A standard neural network might decide two images are similar but cannot explain why. The attention mechanism is a mathematical operation designed to help the model identify important  information
 		- Mechanism -> It uses weight functions to calculate different weights for different parts of the input
@@ -96,7 +96,7 @@
 	- She then covers different networks like CNNS and RNNS (covered next year) and the most popular which are transformers
 	- The important thing to note here is that the attention mechanism provides a mathematical way to locate important information, forming the foundation of modern transformers
 
-- ![[Pasted image 20260327114759.png]]
+- ![](<../Photos/Pasted image 20260327114759.png>)
 - Here we go into some techniques used to make the training of large deep neural networks more effective as standard gradient descent alone is not enough
 - #### Pre-training
 	- Instead of starting a network's training from a "random guess," you begin with a model already trained by someone else on a different task or dataset.
@@ -121,7 +121,7 @@
 	- **The Solution:** You take the original input $x$ and **add it back** to the output of the weight layers. This is represented as $f(x) + x$.
 	    
 	- **Effect:** Empirically, it is observed to improve performance and "ease the training burden." The lecturer notes that while it is an empirical observation used in design, it effectively manages to obtain high-quality results.
-- ![[Pasted image 20260327115902.png]]
+- ![](<../Photos/Pasted image 20260327115902.png>)
 - We go into this again so we know regularization is used to prevent overfitting by deliberately "distracting" the model so it does not over-focus on the training data
 - #### Regularization Techniques
 	- ##### Parameter Norm Penalties ## ($L_2$ Regularization)
@@ -143,7 +143,7 @@
 		- Training multiple models separately and combining their outputs (e.g., through **voting**) to make the final decision. This overcomes overfitting by accounting for the perspectives of many different models.
 	- The philosophy with all of this is to deliberately introduce changes to either the model or the data to prevent over focusing on training examples and give the model a chance to generalise
 
-- ![[Pasted image 20260327130224.png]]
+- ![](<../Photos/Pasted image 20260327130224.png>)
 - #### Dimensional Neuron Arrangement
 	- While traditional MLPs use a 1D arrangement (a flat vector of neurons), CNNs arrange neurons in multi-dimensional grids to preserve the spatial structure of data (like images)
 		- 2D Neurons: Arranged by width and height
@@ -159,7 +159,7 @@
 		- Learning: Relies on Backpropagation to update the weights of the filters and connections
 	- Hard to visualise but the depth in a 3D arrangement is the number of feature maps not the number of layers
 
-- ![[Pasted image 20260327132655.png]]
+- ![](<../Photos/Pasted image 20260327132655.png>)
 - Here we go through the distinction between 1D, 2D and 3D neural arrangements and how data is structured and passes from one layer to the next
 - #### 1-D Neuron Arrangement (MLP)
 	- In a standard multilayer perceptron, neurons are arranged in a single line
@@ -178,7 +178,7 @@
 	- The 2D and 3D arrangements are what make CNNs superior for image processing. Unlike an MLP, which flattens an image into a 1D vector and loses the neighbour relationship between pixels, the 3D arrangement preserves the spatial structure (26 x 26 pixels) while accounting for the colour depth.
 
 - #### Convolutional Layer
-	- ![[Pasted image 20260327135404.png]]
+	- ![](<../Photos/Pasted image 20260327135404.png>)
 	- #### Local connectivity
 		- At this point I was feeling a bit lost but remember this
 			- If you were looking at a large picture of a face, a single neuron doesn't need to look at the **entire** image at once to find an eye; it only needs to look at a **small patch**.
@@ -192,8 +192,8 @@
 			- Why do this -> If a vertical line represents the edge of a nose, it should not matter if that nose is in the top left corner or the bottom right -> the same vertical line detector should work everywhere
 			- Since we use the same weights for the whole image, computer has less to rememeber
 	- #### Putting it all together
-		- ![[Pasted image 20260327140546.png]]
-- ![[Pasted image 20260327140620.png]]
+		- ![](<../Photos/Pasted image 20260327140546.png>)
+- ![](<../Photos/Pasted image 20260327140620.png>)
 - #### The setup
 	- The input -> We have a 7x7 grid. Each cell is labelled $h_{ij}$ (like $h_{11}$ for the top-left corner).
 	- The filter (w): A smaller 3x3 grid of weights ($w_1$ to $w_9$). These are the knobs the AI turns during training to learn features like edges or curves
@@ -213,8 +213,8 @@
 	- How it works -> If the number is negative, turn it into 0. If its positive, leave it alone
 	- Why? -> It helps the network decide if a feature (Like a vertical line) is actually present in that spot or not
 - #### Here we see how the sliding function progresses
-	- ![[Pasted image 20260327141438.png]]
-	- ![[Pasted image 20260327141808.png]]
+	- ![](<../Photos/Pasted image 20260327141438.png>)
+	- ![](<../Photos/Pasted image 20260327141808.png>)
 	- The strides are just shifting one pixel the pattern is like this
 		- - **Left to Right:** You start at the top-left corner. You calculate, slide right by 1, calculate again, and repeat until you hit the right edge.
     
@@ -227,11 +227,11 @@
 		- #### Why is it called an actiavation map
 			- If your 3x3 filter is designed to find "horizontal lines," the numbers in the 5x5 output will be **high** where a horizontal line exists in the original image and **low (or zero)** where there isn't one. It is literally a "map" of where that specific feature is "active."
 - #### What if we change the stride size to 2
-	- ![[Pasted image 20260327142514.png]]
+	- ![](<../Photos/Pasted image 20260327142514.png>)
 	- Using similar logic to the previous one now we get 
-		- ![[Pasted image 20260327142541.png]]
+		- ![](<../Photos/Pasted image 20260327142541.png>)
 - #### Equation to calculate the activation map
-	- ![[Pasted image 20260327142626.png]]
+	- ![](<../Photos/Pasted image 20260327142626.png>)
 	- Equation given in the picture
 	- #### Some real world Tips
 		- - **Overlap matters:** If your stride is **small** (like 1), the local regions overlap a lot. This captures more detail but takes more work. If the stride is **large**, you might skip over small details but the process is much faster.
@@ -239,7 +239,7 @@
 		- **The "Padding" Hack:** Sometimes the math doesn't work out to a whole number (e.g., $7.5$). In engineering, we don't just give up; we do **Padding**. We literally draw a border of "0"s around the image to make it bigger until the math works perfectly.
 		    
 		- **Hyperparameters:** Things like Filter Size and Stride are choices **you** make. There isn't one "correct" number; you adjust them based on how much detail you need to capture from the image.
-- ![[Pasted image 20260328134437.png]]
+- ![](<../Photos/Pasted image 20260328134437.png>)
 - In this example the 3x3 filter has a specific pattern
 	- - **Top row:** all $0$s (Ignore).
 	- **Middle row:** all $1$s (Highlight).
@@ -250,7 +250,7 @@
 	- Before deep learning experts would need to make these filters 
 	- Now we dont tell the AI what numbers to put in the filter we start with random numbers and say here is a picture of 3 and here is a lable of 3 figure out the filter numbers
 
-- ![[Pasted image 20260328135354.png]]
+- ![](<../Photos/Pasted image 20260328135354.png>)
 - Now our filter cannot just be a flat square it has to be a cube that reaches through all the colour layers (Red, Green, and blue) at once
 - #### 3D Filter (The "Brick")
 	- If your input depth (Like 3 colour channels) you filter must match that depth
@@ -264,10 +264,10 @@
 		- Since you only slide in two directions (width and height), the map of results is a flat 2D grid
 - #### Calculating by size
 	- To calculate the size of the activation map we go through an example
-		- ![[Pasted image 20260328140359.png]]
+		- ![](<../Photos/Pasted image 20260328140359.png>)
 	- #### Key takeaway
 		- We see how one filter always creates one 2D activation map. If we want a 3D output we need multiple features
-- ![[Pasted image 20260328140517.png]]
+- ![](<../Photos/Pasted image 20260328140517.png>)
 - Here we explore how if one filter is a magnifying glass for horizontal lines then having multiple filters is like having a team of experts looking for different things like edges circles and colours all at the same time
 - ##### Multiple Filters = Multiple Activation Maps
 	- In real CNN, we do not just use one filter. We use a set of T filters where T > 1
@@ -291,7 +291,7 @@
 	- Filter 3 might find green patches
 - By the time you get to the end of the layer, you have not just processed the image you have converted it into a feature map that tells the next layer exactly where every important shape and colour is located
 
-- ![[Pasted image 20260328141517.png]]
+- ![](<../Photos/Pasted image 20260328141517.png>)
 - Here we see a complete pipeline of how we take a raw image and pass it through a "pipeline" of several convolutional layers to extract increasingly complex information
 - #### The input layer (The only fixed part)
 	- The first block in the diagram is your raw data. Its dimensions are not up to you as a designer they are dictated by the task
@@ -307,7 +307,7 @@
 	- Early layers: These have a larger height/width. They look for simple things like edges or colours.
 	- Later layers -> Usually have smaller height/width but greater depth (more filters). They combine the simple edges from previous layers to "see" complex shapes like eyes, noses etc
 
-- ![[Pasted image 20260328144109.png]]
+- ![](<../Photos/Pasted image 20260328144109.png>)
 - #### The goal: Down-sampling
 	- The main purpose of a pooling layer is to reduce the size (height and width) of the activation maps.
 		- Why? It saves computational power (fewer parameters to deal with) and helps the model become less sensitive to the exact location of a feature
@@ -321,7 +321,7 @@
 		- The result -> This means the windows do not overlap; they sit side by side
 		- The Shrinkage -> We cut the height and width of the image 
 
-- ![[Pasted image 20260328150035.png]]
+- ![](<../Photos/Pasted image 20260328150035.png>)
 - Now we discuss how the 3D world of CNNs meets the 1D world of MLPs
 	- #### The flattening process
 		- By the time the data reaches the end of the convolutional and pooling layers its still a 3D volume ( a stack of activation maps). To use an MLP we have turn that  3D block  into a single long list of numbers
@@ -342,7 +342,7 @@
     
 		- **Fully Connected:** Feature **Classification** (What do those features mean?).
 - ### Putting it all together
-	- ![[Pasted image 20260328151155.png]]
+	- ![](<../Photos/Pasted image 20260328151155.png>)
 	- ##### Two main phases
 		- - **Feature Learning:** This is the "eye" of the network. It uses a sequence of **Convolution + ReLU** and **Pooling** layers to find patterns. As the transcript mentions, you usually apply a pooling layer after each convolution to keep the data size manageable.
     

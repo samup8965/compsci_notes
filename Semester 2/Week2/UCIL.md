@@ -85,7 +85,7 @@
     
 		- A **digitally altered section** added using algorithms.
 		- These patches are designed to confuse AI systems (e.g., causing an object detection model like YOLOv2 to fail to recognise a person).
-	- ![[Pasted image 20260219143650.png]]
+	- ![](<../Photos/Pasted image 20260219143650.png>)
 	- Because the person on the right has that object the facial recognition detector cannot detect it
 
 - #### 2.5 Discussing dilemmas of AI

@@ -1,12 +1,12 @@
 
 
-![[Pasted image 20260211131010.png]]
+![](<../Photos/Pasted image 20260211131010.png>)
 Distributed Systems face synchronization challenges because
 - Components are autonomous (no single global clock)
 - Components need to coordinate through message exchange
 - Components must share resources properly
 
-![[Pasted image 20260211133753.png]]
+![](<../Photos/Pasted image 20260211133753.png>)
 - Synchronization is a dual concept depending on what is being aligned
 	- Data Synchronization
 		- The goal is coherance: It invnolves ensuring multiple copies of the same dataset stored in different devices remain identical
@@ -23,7 +23,7 @@ Distributed Systems face synchronization challenges because
 		2. Manage access to shared resources.
 
 #### Synchronization is needed specially when
-- ![[Pasted image 20260211134345.png]]
+- ![](<../Photos/Pasted image 20260211134345.png>)
 - #### Ordering of Events
 	- The problem is that in a distributed system the order in which messages are sent is not guaranteed to be the order in which they arrive.
 	- The risk: If the outcome of a task (like data analysis) depends on processing packets in a specific sequence, out of order arrival will lead to incorrect results or errors
@@ -42,7 +42,7 @@ Distributed Systems face synchronization challenges because
 	- **The Result:** Neither will "let go" of what they have until they get what they need. Because both are waiting for the other to move first, they both wait forever
 
 
-- ![[Pasted image 20260211135000.png]]
+- ![](<../Photos/Pasted image 20260211135000.png>)
 - Why do traditional methods of keeping time fail in a distributed environment. 
 - #### Core conflict
 	- The goal
@@ -73,7 +73,7 @@ Distributed Systems face synchronization challenges because
 	- A message will only arrive at its destination after its sent
 
 
-- ![[Pasted image 20260211135557.png]]
+- ![](<../Photos/Pasted image 20260211135557.png>)
 - Here is an example of obtaining the ordering of events
 - The scenario is that we have two independent processes each with its own internal steps
 	- Process P which you see
@@ -88,7 +88,7 @@ Distributed Systems face synchronization challenges because
 - Partial ordering
 	- In a distributed world, "time" isn't a clock on the wall; it is a web of causes and effects. If Event A didn't cause Event B, and they didn't exchange messages, we simply cannot say which one happened "first."
 
-- ![[Pasted image 20260211140230.png]]
+- ![](<../Photos/Pasted image 20260211140230.png>)
 - Just some intuitive ordering rules
 	- If two events happen within the same process, the order is straightforward. If Event A is an instruction executed before Event B on the same node, then **A happens before B**.
 	- - **The Send Event (A)** always happens before the **Receive Event (B)**.
@@ -110,7 +110,7 @@ Distributed Systems face synchronization challenges because
 
 
 - #### Logical Clocks
-	- ![[Pasted image 20260211140916.png]]
+	- ![](<../Photos/Pasted image 20260211140916.png>)
 	- We discuss here the solution to problems previously discussed. The Lapmort logical clock. This sytem replaces "wall clock time" with a numerical counter that ensures everyone in a distributed system agrees on the order of events
 	- #### What is a logical clock
 		- - **Not "Real" Time:** It does not use seconds or minutes. It is a "pseudo-time" based on an incremental counter.
@@ -131,7 +131,7 @@ $$LC_i = LC_i + 1$$
 			**The Logic:** As the speaker notes, if $LC_y < (LC_x + 1)$, then $LC_y$ is updated to $LC_x + 1$. This ensures the "Receive" event always has a higher number than the "Send" event.
 
 - #### Notes on Lamports Logical Clock
-	- ![[Pasted image 20260211141516.png]]
+	- ![](<../Photos/Pasted image 20260211141516.png>)
 	- #### Note 1
 		- The act of receiving a message acts as a synchronization anchor. If a receiver’s clock is "slow," the message forces it to snap forward. This ensures that the **"Happened-Before" relationship** is physically represented by the numbers; the receiver can never claim a message arrived before it was sent
 	- #### Note 2
@@ -144,7 +144,7 @@ $$LC_i = LC_i + 1$$
 
 
 - ## Video 2
-	- ![[Pasted image 20260211141905.png]]
+	- ![](<../Photos/Pasted image 20260211141905.png>)
 	- Now we look more at shared resources
 		- The speaker defines the goal as stopping events from happening simultaneously when they share a resource. In a distributed system, this is vital for **data integrity**.
 	- #### Example given
@@ -159,7 +159,7 @@ $$LC_i = LC_i + 1$$
 		- **Centralized Lock Server (Mutex):** A system where a single "coordinator" manages "locks." A process must "hold the lock" before it is allowed to touch a shared resource, preventing others from interfering.
 		- **Two-Phase Commit Protocol (2PC):** A specialized "handshake" process used to ensure that either _all_ parts of a distributed transaction happen (money leaves A **and** arrives at B) or _none_ of them do, preventing the "system crash" issue mentioned above. - Bit like the A in ACID
 
-- ![[Pasted image 20260211142509.png]]
+- ![](<../Photos/Pasted image 20260211142509.png>)
 - How the centralised Mutex works
 	- **The Request:** A client asks a central server for permission to use a specific resource (like the ticket database).
 	- **The Decision:** * If the resource is free, the server marks it as "busy" and sends a "Grant" message back.
@@ -176,7 +176,7 @@ $$LC_i = LC_i + 1$$
 				- **The Verdict:** The Mutex handles **Mutual Exclusion** (preventing overlap), but it doesn't handle **Atomic Recovery** (ensuring a "nothing or everything" outcome)
 			- #### Takeaway
 				- The Centralized Mutex is a "fair" way to manage access, but it is fragile and doesn't fully solve the problem of keeping the system consistent if a crash happens mid-transaction.
-- ![[Pasted image 20260211142956.png]]
+- ![](<../Photos/Pasted image 20260211142956.png>)
 - Bit like transaction processing so
 - In the two phase commit algorithm
 	- - **Succeeds entirely.**
@@ -200,7 +200,7 @@ $$LC_i = LC_i + 1$$
 		- Si**ngle Point of Failure:** The Coordinator is the "brain." If it crashes mid-process, the participants might be left hanging, not knowing whether to commit or abort.
 		- **The Bottleneck:** The speed of the entire transaction is limited by the slowest node or the Coordinator’s processing power.
 		- **The Election Problem:** The speaker ends with a "cliffhanger" question: **Who gets to be the Coordinator?** In a system of equal, autonomous nodes, choosing a leader is a challenge in itself.
-- ![[Pasted image 20260211143733.png]]
+- ![](<../Photos/Pasted image 20260211143733.png>)
 - The algorithm is based on a simple hierarchy: every node in the system is assigned a unique ID number. The rule is simple: **The active node with the highest ID number becomes the coordinator.**
 - #### How does election work?
 	- A node (let's call it **P**) notices the coordinator has stopped responding. It starts an election by sending an "Election" message to every node with a **higher ID** than itself.
@@ -216,7 +216,7 @@ $$LC_i = LC_i + 1$$
 	- **The Assumption of Order:** The algorithm requires every node to have a pre-assigned, unique, and agreed-upon ID number.
 	- If the highest-numbered node is unstable (constantly crashing and restarting), it will keep "bullying" the current leader and starting new elections, which causes massive overhead.
 
-- ![[Pasted image 20260211144253.png]]
+- ![](<../Photos/Pasted image 20260211144253.png>)
 - #### Can we achieve Clock Synchronization
 	- No, not perfectly but we can get close enough for most practical purposes
 	- The speaker confirms that "true" synchronization is impossible due to the laws of physics and networking:
@@ -227,7 +227,7 @@ $$LC_i = LC_i + 1$$
 		- Cristians algo
 		- The berkeley algo
 - #### Cristians algorithm
-	- ![[Pasted image 20260211144804.png]]
+	- ![](<../Photos/Pasted image 20260211144804.png>)
 	- This is an approach where a process P asks a time server S for the truth (UTC)
 	- Since the message takes time to travel, setting the clock to exactly T (the time the server sent) would be incorrect by the time it arrives.
 	- **The Formula:** $P_{time} = T + \frac{RTT}{2}$
@@ -236,7 +236,7 @@ $$LC_i = LC_i + 1$$
 		- - **Asymmetry:** It assumes the path _to_ the server is just as fast as the path _back_. In reality, one way might be congested while the other is clear.
     
 		- **Clock Drift:** If the RTT estimate is inaccurate, the clocks will continue to drift apart over time.
-- ![[Pasted image 20260211145953.png]]
+- ![](<../Photos/Pasted image 20260211145953.png>)
 - #### How the Berkeley Algorithm works
 	- **Election:** The process starts by choosing a **Master** node, typically using an election mechanism like the **Bully Algorithm** mentioned earlier.
 	- **Polling:** The Master doesn't wait for requests; it actively asks all "slave" nodes for their current time.
@@ -250,7 +250,7 @@ $$LC_i = LC_i + 1$$
 
 
 - ## Video 3
-	- ![[Pasted image 20260211150358.png]]
+	- ![](<../Photos/Pasted image 20260211150358.png>)
 	- Operating system notes cover this too
 	- #### Four conditions
 		- Mutual exclusion
@@ -268,7 +268,7 @@ $$LC_i = LC_i + 1$$
 			- Process C is waiting for Process A.
 		- To break or prevent a deadlock a system designer must find  way to break at least one of these four conditions 
 - #### Example
-	- ![[Pasted image 20260211150929.png]]
+	- ![](<../Photos/Pasted image 20260211150929.png>)
 	- The speaker sets up a classic resource conflict between two processes:
 		- **Process A:** Currently **holds** the Printer but is **requesting** the Scanner.
 		    
@@ -280,7 +280,7 @@ $$LC_i = LC_i + 1$$
 		    
 		- **Indefinite Waiting:** Since there is no mechanism to force a process to give up a resource (**Non-preemption**), they both enter a state where they "can no longer continue to do their work."
 - #### Dealing with a Deadlock
-	- ![[Pasted image 20260211151127.png]]
+	- ![](<../Photos/Pasted image 20260211151127.png>)
 	- #### Prevent
 		- The goal here is to design the system so that it is mathematically impossible for a deadlock to form. Since a deadlock requires all four conditions (Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait) to be true, you only need to **break one** of them.
 
@@ -298,7 +298,7 @@ $$LC_i = LC_i + 1$$
 		- If deadlocks are **frequent**, the cost of crashing and recovering is higher than the cost of "Prevention."
 
 - ## Lecture
-	- ![[Pasted image 20260211154005.png]]
+	- ![](<../Photos/Pasted image 20260211154005.png>)
 	- a,b,c
-	- ![[Pasted image 20260211155712.png]]
+	- ![](<../Photos/Pasted image 20260211155712.png>)
 	- c,d
