@@ -1,0 +1,382 @@
+#### Machine learning Experiments
+- ![[Pasted image 20260220093137.png]]
+- Says here we have many performance measures for each respectively 
+	- He regards the performance measures for classification as very quantative -> its no longer a distance
+	- While with regression its more similar to distance
+		- There are many definitions of the distance or similarity measure
+	- Depending on the model and task we have lots of choices to choose these performance measures
+- In this lecture we give a formal way to introduce those metrics
+
+- #### Measure Classification Performance
+	- ![[Pasted image 20260220093537.png]]
+	- Review of the classification problem -> look at last week
+	- #### Accuracy and Error
+		- ![[Pasted image 20260220093628.png]]
+		-  The slides define this performance metric quite well -> grab the correct ones over total for accuracy and grab the incorrect ones over the total for error rate
+	- #### Why not just accuracy and Error?
+		- ![[Pasted image 20260220094029.png]]
+		- Why not use this metric only?
+			- Just because a model gets 95% does not mean its actually smart for example
+				- The scenario up top if from this sample the model classifies everything into A the result is 95% accuracy but it completely fails to identify anything in Class B if class B represented something critical like a rare disease this would be useless
+			- Context is everything
+				- No goldren rule for a good model whether a model is good or bad depends on
+					- Data properties
+					- The task
+					- Model complexity
+			- Need for systematic measurement
+				- Because one number (accuracy) isn't enough, the speaker introduces the concept of **Benchmarks** and **Metrics**:
+					- - **Standardization:** To fairly compare two models, everyone must use the same training/test data and the same "pre-agreed" rules (metrics).
+					- **Kaggle:** He cites Kaggle as the ultimate example. It’s a platform where data scientists compete. The "committee" defines specific metrics (like F1-score or AUC-ROC) so that winners are chosen based on true performance, not just high accuracy numbers.
+	- #### Disadvantage 2
+		- ![[Pasted image 20260220094933.png]]
+		- Both classifier 1 and classifier 2 have a matching accuracy of 60% but
+			- Classifier 1 is significantly better at identifying Class B correctly labelling 400 vs 200
+			- Classifier 2 is significantly better at identifying Class A 400 vs 200
+		- Relying solely on a single accuracy percentage hides these specific strengths and weaknesses.
+- #### Confusion matrix
+	- ![[Pasted image 20260220095618.png]]
+	- Why we use a confusion matrix
+		- Simple accuracy cannot distinguish between a mdel that is good at identifying class A but terrible at class B
+		- Complex models like GPT require more than one metric to determine fi they are good
+	- How to read the matrix
+		- Rows is the predicted class: What the model thought the animal way
+		- Columns: These represent what the animal actually was in reality
+		- Diagonals
+			- These are the wins so the model predicted rabbit 11 times
+			- Cat 5 times
+			- Every other number is the losses
+- ![[Pasted image 20260220100500.png]]
+	- So usually we break a multi class problem like Cat,Dog,Rabbit into a binary (Yes/No) problem for each specific class. Here we use cat
+	- #### Outcomes
+		- - **True Positive (TP):** You predicted a Cat, and it actually was a Cat. You got it right.
+
+		- **True Negative (TN):** You predicted it wasn't a Cat, and it actually wasn't. You were correct that it was something else.
+		    
+		- **False Positive (FP):** You predicted a Cat, but it was actually a Dog or Rabbit. You "falsely" sounded the alarm.
+		    
+		- **False Negative (FN):** It was actually a Cat, but you predicted "Non-cat". You missed the target.
+	- TP - easy the diagonal where they are both cat so 5
+	- FP -> Look at the predicted cat row and check for dog and rabbit -> 2
+	- FN -> Look at actual cat column but check for dog and rabbit -> 3
+	- TN -> Basically every other square we havent already counted so the inner 4 -> 17
+- #### Precision and Recall
+	- ![[Pasted image 20260220101354.png]]
+	- Once we have all the numbers remember precision is the row and recall is the column
+	- precision 5/7
+	- recall 5/8
+	- They assess the ability of classifying positive samples
+	- Very classic for classification
+- #### F1 Score
+	- ![[Pasted image 20260220102125.png]]
+- #### Specificity
+	- ![[Pasted image 20260220102333.png]]
+	- So like precision and recall but its the ability to assess negative samples
+	- 1 - Specificity is also called false positive rate
+
+- ## Measure Regression
+	- ![[Pasted image 20260220102626.png]]
+	- Recap on regression look at week 2 if you do not remember
+	- #### Regression Error
+		- ![[Pasted image 20260220102705.png]]
+		- In regression, performance is not about right or wrong like a confusion matrix its about distance.
+		- Since the output is a continuous number we measure how far off the prediction is from the truth
+		- The error
+			- The difference between the ground truth and the predicted value
+		- In the visual we see us measuring this distance
+		- There are several ways to define this distance
+- #### Regression Performance Metric
+	- ![[Pasted image 20260220103058.png]]
+	- RMSE
+		- #### Example
+			- ![[Pasted image 20260220103534.png]]
+			- If we were to calculate MAE
+				- We would have 10,10,50
+				- Then sum then to get 70
+				- Divide by n giving 23.33
+			- If we were to calculate RMSE
+				- This squares the errors which makes large mistakes much more expensive
+				- We get now all of them squared
+					- 100,100,2500
+					- Mean is 900
+					- root is 30.30
+		- Why are they different
+			- - **MAE (23.33)** gives you a simple average of how far off you were.
+    
+			- **RMSE (30.00)** is higher because of that **-50** error. Because RMSE squares the differences, that one big mistake dragged the whole score up significantly.
+		- Which one is better
+			- As the speaker mentioned, it depends on the task. If missing a prediction by a lot is a disaster (like a self-driving car miscalculating distance), you use **RMSE** to punish those big gaps. If you just want a general idea of average performance, **MAE** is more intuitive.
+- #### What if its not a single output example
+	- ![[Pasted image 20260220104106.png]]
+	- We are predicting two things so like price and time
+	- #### MAE
+		- Takes all the differences do absolute so 2,2,5,0
+		- Sum them 9 and divide by n*m so 4 = 2.25
+	- RMSE
+		- ![[Pasted image 20260220104251.png]]
+- #### Some more metrics
+	- ![[Pasted image 20260220104319.png]]
+	- #### MAPE
+		- ![[Pasted image 20260220104648.png]]
+	- #### Coefficient of determination
+		- How much of the variance were you
+		- **Top ($\sum(y_i - \hat{y}_i)^2$):** This is the error your model made.
+		- **Bottom ($\sum(y_i - \bar{y})^2$):** This is the "baseline" error—how much error you'd have if you just guessed the average value for every single prediction.
+		- - **$R^2 = 1$:** Perfect model. Your error is zero.
+		- **$R^2 = 0$:** Your model is no better than just guessing the average.
+
+# Machine Learning Experiments 2
+- ![[Pasted image 20260220105103.png]]
+- Now we transition from what we use to measure performance to how we actually perform the evaluation using data so now we are learning how to do the experiment itself not just metrics
+- #### Sample Error and True Error
+	- ![[Pasted image 20260220105443.png]]
+	- Sample Error: The Practical Reality
+		- This is the error you calculate using your specific limited set of data samples n points
+			- For a regression case you can do
+				- $Sample\ Error = \frac{1}{n} \sum_{i=1}^{n} (y_i - f(x_i))^2$.
+				- This can be calculated as I have the data infront of me
+	- True Error: Theoretical
+		- This is the model's performance if it were tested against **every possible piece of data** in existence (the entire universe of data for that task).
+		- Instead of a simple average, it uses an **expectation** ($E$), which requires knowing the true underlying distribution of the data.
+			- Classification ->It is the literal probability that a single random sample from the world is misclassified.
+			- Regression -> It is the mathematical expectation of the error.
+	- Impossible problem
+		- **We cannot know the True Error**: Since we don't have infinite data or a perfect map of the "universe's distribution," the True Error is impossible to calculate directly.
+		- But we want to know if our model is good in the real world (true error) but we only have a small slice of data to judge it by
+		- What is the solution?
+	- ![[Pasted image 20260220110220.png]]
+- ![[Pasted image 20260220110438.png]]
+- Since we never have infinite data we must deal with the gap and this gap manifests as two core problems: Bias and Variance
+- #### The bias Issue
+	- Bias occurs when the accuracy measured on training samples is a poor predictor of how the model will perform on unseen data
+		- Training accuracy is optimistically biased because the model has already seen those answers
+		- Rule of thumb is to never use training data as test data and doing so can give fake 100 percent accuracy
+		- Solution is to use a new set of test examples that are independent of the training examples to get a fair estimate of performance
+		- Inductive Bias -> This is a underlying assumption you build into your model so for example
+			- if you are predicting a robot's movement, knowing the laws of physics acts as a helpful "bias" that guides the model's predictions.
+- #### Variance Issue
+	- Variance refers to how much your accuracy measurements fluctuate depending on which specific samples you happen to be looking at.
+	- The accuracy of a new test set can still vary from "true accuracy" depending on the test
+	- Smaller test sets result in higher variance and if you only have a few samples you cannot draw a reliable conclusion because your results might be due to chance
+- #### Summary
+	- ![[Pasted image 20260220111457.png]]
+- ![[Pasted image 20260220111521.png]]
+- This is what we aim to answer next the procedure is as follows
+
+- #### Holdout Method
+	- Not frequently used but good for context
+	- ![[Pasted image 20260220111756.png]]
+	- - **The Split:** You divide your single dataset into two distinct parts: a **Training Set** and a **Test Set**.
+    
+	- **The Training Phase:** You use the training set to teach the model how to make predictions.
+	    
+	- **The Evaluation Phase:** You use the test set to estimate the model’s error.
+    
+	- **The Logic:** By keeping the test data separate, you ensure the model is evaluated on "unseen" data, which provides a more honest measure of its performance.
+- #### Drawbacks
+	- ![[Pasted image 20260220112253.png]]
+	- If a dataset is extremely small (e.g., only 5 points), setting aside a portion for testing leaves too few samples for the model to actually learn anything meaningful.
+	- The error estimate depends entirely on how the data was randomly divided. If the test set happens to be much easier or much harder than the training set, the **Sample Error** will be a misleading representation of the **True Error**.
+- #### Random SubSampling
+	- ![[Pasted image 20260220112502.png]]
+	- Since holdout is often unrelaible for finite datasets we introduce random subsampling.
+	- #### Process
+		- Instead of relying on a single, potentially "unfortunate" split, you perform **$K$ different data splits** on the same dataset:
+		- **Multiple Experiments:** You repeat the training and testing process $K$ times.
+		- **Random Selection:** For each experiment, you randomly select a fixed number of samples to act as the test set, using everything else for training. * **Training from Scratch:** The model is completely reset and trained from scratch for every single split.
+		- **Averaging Results:** You calculate the error rate ($E_i$) for each split and then find the average across all $K$ experiments.
+	- This allows you to make the limited dataset feel richer by repeatedly using the samples in different combinations
+- #### K-Fold Cross Validation
+	- ![[Pasted image 20260220112944.png]]
+	- ![[Pasted image 20260220113040.png]]
+	- Instead of random splits, this method follows a specific sequence
+	- #### How it works
+		- #### Partitioning
+			- Entire dataset is divided into k equal sized partitions
+		- #### Experiment
+			- The process repeated k times (experiments)
+		- #### Training and Testing
+			- In each experiment, k-1 partitions are used for training and single remaining partition is used as the test set to estimate the error rate
+		- #### Final Score
+			- The final error estimate ($E$) is the average of the error rates from all $k$ experiments ($E = \frac{1}{k} \sum_{i=1}^{k} E_i$).
+	- #### Key advantages and Observations
+		- **Full Data Usage**: Unlike the holdout method, **every sample** in the dataset is eventually used for both training and testing.
+		- **The $k-1$ Rule**: Each sample is used as a test sample exactly **once**, but it serves as a training sample **$k-1$ times**.
+		- **Overlap**: While all test sets are independent, there is significant overlapping between the training sets across different folds.
+	- #### Sweet spot for K
+		- **Low $k$ (e.g., 2)**: Results in "insufficient training-testing trials" and is too close to the flawed holdout method.
+		- **High $k$ (e.g., $k$ = total number of samples)**: Results in very small test sets, which leads to **high variance** because the results are too sensitive to individual samples.
+		- **Standard Settings**: The speaker notes that **5-fold CV** and **10-fold CV** are the industry standard settings.
+- #### Leave One Out
+	- ![[Pasted image 20260220113837.png]]
+	- Leave One Out which is a specialized extreme version of K-fold Cross Validation. This is designed to handle situations where you have a very limited amount of data
+	- LOO is essentially an **$N$-fold cross-validation**, where $N$ is the total number of samples in your dataset.
+	- The process is the exact same as K-fold but you do it N times
+	- Why?
+		- Because you only set aside one point for testing, you are using the largest possible amount of data to train the model in each round.
+		- This makes it highly **suitable for small sample sets** where you cannot afford to waste a large chunk of data on a standard test split.
+- ### Bootstrap
+	- ![[Pasted image 20260220114140.png]]
+	- Instead of simply partitioning your data, Bootstrap creates new training sets by treating your original data as a pool
+	- #### Process
+		- **Sampling with Replacement**: To build a training set, you pick a sample from the original set, record it, and then **put it back** into the pool before picking the next one.
+		- **The Training Set**: Because you put samples back, the same data point (e.g., $x_1$) can appear multiple times in a single training session.
+		- **The Test Set**: Any samples from the original dataset that were **not** picked for the training set are used as the test set for that specific experiment.
+		- You repeat this process $K$ times, and the final error estimate ($E$) is the average of the error rates across all $K$ repeats.
+	- #### Differences
+		- Unlike K-fold Cross-Validation where test sets are a fixed size, the number of testing samples in Bootstrap can change with every repeat.
+		- In K-fold, each sample appears in a training set exactly $k-1$ times. In Bootstrap, a sample might appear many times in one training set and not at all in another.
+		- Like **Leave One Out (LOO)**, Bootstrap is incredibly useful for small datasets because it allows you to "mimic" having more data than you actually do.
+- ### Machine Learning Experiments
+	- ![[Pasted image 20260220114629.png]]
+	- Bringing everything together we have three components of an experiment
+	- Model Training
+		- This involves data processing, choosing a model class, and the actual learning process.
+	- Model Evaluation
+		- Using the performance metrics you just learned (like RMSE, confusion matrices, or precision/recall) to compute the error of a model.
+	- Model Selection
+		- **(Hyperparameter Tuning):** Selecting the best version of a model among different options.
+	- He emphasizes that you must be careful not to assess and select hyperparameters using the same exact sample set without a proper strategy. He suggests an approach using embedded data splitting
+		- 1.  **Split the Data:** Use a strategy like **Holdout** or **Random Subsampling** to create your initial sets.
+		- 2. For one specific hyperparameter setting, you might train multiple candidate models (e.g., $T$ models) across different data splits to get $T$ error estimates.
+		- 3.Once you’ve selected the best hyperparameter setting based on those estimates, you **retrain** your final model using **all** of the training data with that specific setting.
+- #### Hyperparameter Selection
+	- ![[Pasted image 20260220203202.png]]
+	- #### Hyperparameter tuning as an art
+		- - **Intuition over Automation:** Selecting the right hyperparameters isn't just about following a formula; it’s a skill developed through experience.
+    
+		- **Context Matters:** The "correct" choice is highly dependent on the specific problem and the unique characteristics of the dataset you are using.
+		- He makes a note that while the slide shows a formal, step by step procedure for model selection the actual execution often comes down to a human developer
+			- You need to watch the learning curve to diagnose the models health
+- ![[Pasted image 20260220204136.png]]
+- - **Source:** The U.S. Postal Service (USPS) Handwriting Digit dataset.
+- **Structure:** Includes digits **0 through 9**, with **500 examples** per digit class.
+- **Dimensions:** Each image is **$16 \times 16$ pixels** (totaling 256 variables/features).
+- The challenge
+	- Handwriting varies significantly between people. For instance a 6 can easily be mistaken for a 0
+	- Even though we know a label is a 6 the visual data might look like something else making this difficult
+- The goal
+	- The goal is to build a model that can easily take a raw input image and correctly predict which of the 10 digit classes it belongs to despite the high degree of human variation
+- ![[Pasted image 20260220205132.png]]
+- In this setup we use K-nn as the machine learning model to recognize three specific digits 3,6,8
+- From a total of 500 examples, 400 are designated for training
+- There are 20 options for k (neighbour number), ranging rom 1 to 20, essentially representing 20 different model versions to compare
+- To estimate performance the speaker uses random sub sampling 
+	- Trials 300 samples randomly selected from the 400 to train the classifier and the remaining 100 are used to calculate the error rate
+- This process is repeated for 50 trials to ensure a robust estimate
+- #### The results
+	- We show 20 error bars, where each bar represents the mean error rate for a specific k over 50 trials and the bars represent the sd
+	- Selection criteria
+		- Although there are advanced criteria like AIC or BIC we default to simplest method which is choosing the k with the lowest mean error rate
+		- k = 3 is the lowest
+- #### Mean vs variance
+	- The speaker raises an important question for later: Should you always pick the lowest error rate if the variance (error bar) is very large?
+
+
+- #### Bias-Variance Decomposition
+	- ![[Pasted image 20260220210348.png]]
+	- #### The problem we are trying to solve
+		- In the k-NN example the lecturer ran 50 different trials for each value of k
+		- We got the dot which is the average error and the vertical bar which shows how much the error jumped around across the 50 trials
+		- **"Should I just pick the lowest dot if the bar is huge?"**
+		- To explain why a model fails, the lecturer uses bias-variance decomposition and says every mistake a model makes comes from two sources
+			- ![[Pasted image 20260220211018.png]]
+		- The lecturer is showing us that we cant just look at the average error (bias) we also need to look at how much the model fluctuates (variance)
+	- #### What the maths is doing
+		- If we want to find the error for a new sample x we can get this doing
+			- $$E[(y - f(x))^2]$$
+			- The math trick seperates into bias and variance 
+			- **What is $\hat{y}$?** It is the average prediction our model would make if we trained it many times on different data: $\hat{y} = E[f(x)]$.
+			- **The Trick:** We add and subtract $\hat{y}$ inside the equation. This doesn't change the value (it’s like adding $1 - 1$), but it allows us to group the terms:
+			- This leaves us with
+				- $$E[(y - f(x))^2] = \underbrace{E[(f(x) - \hat{y})^2]}_{\text{Variance Error}} + \underbrace{(y - \hat{y})^2}_{\text{Bias Error}}$$
+				- #### Variance error
+					- - This measures how much the individual predictions $f(x)$ vary around their own average $\hat{y}$.
+    
+					- **In the k-NN example:** This is why the error bars "jump around" across those 50 trials. High variance means the model is too sensitive to which specific training samples were picked.
+				- #### Bias Error
+					- This measures how far the average prediction $\hat{y}$ is from the true value $y$.
+				- #### Example
+					- If you chose $k=100$, the model might be very stable (low variance), but it might be too "simple" to recognize a 3, 6, or 8, resulting in a high average error (high bias).
+	- ![[Pasted image 20260220211648.png]]
+	- Goes into what I said above
+	- Definitions of overfitting and under fitting
+
+
+
+
+
+- ## Hypothesis
+	- ![[Pasted image 20260220212435.png]]
+	- In machine learning a hypothesis is not just an educated guess it is a specific concrete instance of a model
+		- Definition
+			- A hypothesis refers to a prediction made by a machine learning model after is has been trained
+			- It is basically **Machine Learning Model** + a **Specific Sample Set**. then he gives examples
+	- ![[Pasted image 20260220212828.png]]
+	- The "true error" is the performance of a specific hypothesis (a model already trained on a set $T$) when it is tested on a completely new, independent test set $E$.
+	- Model evaluation is an approximation of the expected true error
+		- Because a single training set might be lucky or unlucky, you must run **multiple trials** of training and testing.
+		- By averaging the test error rates across many different randomly drawn training sets, you approximate the mathematical expectation of how that model type will perform.
+	- #### Example
+		- This is why we ran 50 trials for the digit recognition task
+			- One trial gives you the error for a single hypothesis
+			- The average of 50 trials gives you the model evaluation
+	- #### Summary
+		- - **Hypothesis Evaluation:** Checking the error of one specific trained model.
+		- **Model Evaluation:** Averaging the errors of many hypotheses to find the "expected" performance of the algorithm itself.
+- ## Model Comparison
+	- ![[Pasted image 20260220213359.png]]
+		- - You take the error of Hypothesis A and subtract the error of Hypothesis B.
+    
+		- If the result of the subtraction is significant, you have evidence that one model is truly better than the other, rather than just being "lucky" on a specific data sample.
+		- ![[Pasted image 20260220213627.png]]
+- ### Hypothesis Evaluation
+	- ![[Pasted image 20260220213707.png]]
+	- **The Process**: Given a model that has already been trained, you use a **new set of samples** (testing data) to estimate how well it performs.
+	- **The Goal**: The intent is to determine the "true error" of the model how it will perform on all possible future data, not just the data we have on hand.
+	- #### Question?
+		- How good an estimate of the true error is provided by the sample error? We introduce confidence intervals to quantfify our certainty
+	- #### Confidence interval for classification
+		- ![[Pasted image 20260220214003.png]]
+		- You start with a sample classification error ($error_S$) computed from a specific set of $n$ samples.
+		- You want to find an interval $[error_S - a, error_S + a]$ that likely contains the "true error" ($error_D$).
+		- **The Probability ($p$):** This interval is not a guarantee; it is a statement of probability. For example, a 95% confidence interval means there is a 95% probability that the true error falls within that range.
+		- #### Precision and Confidence
+			- - **Precision ($a$):** We want $a$ to be as **small** as possible because a narrower range gives us a more precise estimate of where the true error lies.
+    
+		- **Confidence ($p$):** We want $p$ to be as **large** as possible (e.g., 99% instead of 90%) so we can be highly certain our result isn't just a fluke.
+- ![[Pasted image 20260220214243.png]]
+- The value of $a$, which defines the width of your error bars, is calculated using the following formula:
+
+$$a = z_p \sqrt{\frac{error_S(1 - error_S)}{n}}$$
+- - **$error_S$**: The sample classification error you measured.
+- **$n$**: The total number of samples used in your test set.
+- **$z_p$**: A statistical constant that changes based on your chosen confidence level ($p$).
+- We use the table to map **$z_p$ to a confidence level
+- #### Final interpretation
+	- **Trade-off**: As you increase your confidence ($p$), the value of $z_p$ gets larger, which makes $a$ larger. This means if you want to be _more_ certain (higher $p$), your error range must be _wider_ (less precise).
+- ![[Pasted image 20260220214638.png]]
+
+- #### Comparing two hypothesis
+	- ![[Pasted image 20260220214806.png]]
+	- - **Classifier A**: Has a sample error rate $error_{s1}(A)$ based on $n_1$ samples.
+    
+	- **Classifier B**: Has a sample error rate $error_{s2}(B)$ based on $n_2$ samples.
+	    
+	- **The Fact**: The difference between these observed errors is $d$ (where $d = error_{s1}(A) - error_{s2}(B)$).
+	- #### Core question
+		- The slide asks a critical question for model selection: If we see that **Classifier A** has a higher error in our test than **Classifier B** ($d > 0$), how certain are we that this will remain true in the real world?
+
+			Specifically, what is the **probability $C$** that Classifier A has a higher **true error** than Classifier B ($error_D(A) - error_D(B) > 0$)?
+	- #### Solution
+		- ![[Pasted image 20260220215150.png]]
+		- To find the probability $C$ that B is truly better (has a lower **true error**), you calculate a quantity called $z_p$. This requires finding the **standard deviation of the difference** ($\sigma$):
+
+			$$\sigma = \sqrt{\frac{error_{s1}(A)[1 - error_{s1}(A)]}{n_1} + \frac{error_{s2}(B)[1 - error_{s2}(B)]}{n_2}}$$
+		- $$z_p = \frac{d}{\sigma}$$
+		- Once you have $z_p$, you look back at the **Confidence Interval Table** from the previous slide:
+
+		- If your calculated $z_p$ is **1.64**, you are **90%** sure the difference is real.
+		- ![[Pasted image 20260220215243.png]]
+		- It only compares two hypotheses at a time. 
+		- • Hypotheses can be tested on different sets of samples. 
+		- • The approximation works well for test sets containing over 30 samples

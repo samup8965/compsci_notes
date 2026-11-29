@@ -1,0 +1,668 @@
+
+#### Introduction to Security and Cryptography
+- ![[Pasted image 20260427145710.png]]
+- Here we establish that security is not an isolated concept but it is linked to dependability
+	- Dependability pillars on: Availability, reliability, safety and maintainability
+	- True dependability though requires two additional security-specific principles
+		- Confidentiality: Ensuring data is only accessible to authorized parties
+		- Integrity: Ensuring data is accurate and has not been tampered with
+- He then categorizes threats based on how they impact the flow of information between parties 
+	- Interception
+		- Definition: Unauthorized access to data or services
+		- Examples: Eavesdropping on a communication channel or illegally copying files
+		- Impact: Primarily affects confidentiality
+	- Interruption
+		- Definition: Actions that disrupt or destroy system availability
+		- Examples: Data corruption, data loss or Denial of Service attacks
+		- Impact: Primarily affects Availability
+	- Modification
+		- Definition: Unauthorized changes made to existing data or services
+		- Examples: Tampering with messages in transit, altering database records, or inserting malware into a system.
+		- Impact: Primarily affects Integrity
+	- Fabrication
+		- Definition: The generation of entirely false data or activity.
+		- **Examples:** Adding fraudulent entries to a database or "replaying" previously intercepted messages to trick a system.
+		- **Impact:** Primarily affects **Integrity** and **Authenticity**
+	- He says that interruption modification and fabrication all share a common trait which is they involve some data falsification
+
+- ![[Pasted image 20260427151958.png]]
+- There are three primary strategies for implementing security controls within a system. Each one places a gatekeeper at a different point in the process
+- #### Data-Centric Protection (a)
+	- This approach prioritizes the integirty of the data itself, regardless of who is trying to change it or what method they are using
+		- Mechanism -> The system enforces internal rules or integrity constraints that the data must follow
+		- Goal -> Protect against wrong or invalid operations that corrupt the data's state
+		- Common use -> Standard in database systems where the database automatically rejects any entry that violates predefined rules.
+- ##### Operation-Based Protection
+	- This focus is on how data or resources are accessed. It determines who has the right to invoke specific functions or method
+		- Mechanism: Access control is applied to specific "entry points" such as methods, interfaces or entire objects
+		- Goal -> Protects data against unauthorized invocations
+		- **Context:** It defines different levels of permissions for specific actions (e.g., one person can "Read" while another can "Execute").
+- #### User-Centric Protection (c)
+	- This approach focuses on the identity or role of the person making the request, rather than the specific data or method being used 
+		- Mechanism -> Forms the basis of Role-Based Access Control (RBAC). Access is granted or denied based on the predefined role of the invoker
+		- Goal -> Protects data by **checking the role of the invoker** regardless of the specific action they want to take.
+		- Example -> At a university, "Faculty" and "Staff" roles might be allowed to access certain internal portals that a "Student" role cannot, regardless of what they intend to do once they are there.
+- ![[Pasted image 20260427152922.png]]
+- Now we discuss the layering of security mechanisms and the difference between security and trust
+	- Security vs Trust
+		- Security: An objective measure of how well a system is protected (The strength of an encryption algorithm)
+		- Trust -> A subjective belief in how reliable those security measures actually are.
+	- The hierarchy of Security of layers
+		- Low level protocols (OS kernel and Hardware)
+			- Physcial/Data Network layers -> Security can be implemented here like encryption at network switches to protect communication between sites
+			- The trust factor -> Using layer requires you to trust the system admins managing the hardware and devices
+		- Middleware & OS Services (High-Level)
+			- If a user like Alice does not trust the network admins she can use TLS (Transport layer security). This shifts the focus of trust to the transport tools
+			- Middleware -> This is where security is **commonly enforced** in distributed systems. An example provided is a **Secure Remote Procedure Call (RPC)** service.
+		- Application layer -> This is the highest level where specific application-logic security is handled.
+	- #### The dependency of trust
+		- A major takeaway is that security layers are interdependent. Trust in a higher layer is only as good as the layers beneath it
+			- f Alice uses a Secure RPC (Middleware), that service likely relies on TLS (Transport).
+			- If TLS is compromised the RPC service no matter how secure its own code cannot be considered secure so. You cannot have comprehensive protection if the underlying services are untrustworthy
+	- Summary
+		- **Placement Choice:** Deciding where to put security depends on technical requirements and **who you trust**.
+		- You can have a secure algorithm which is objective but if you dont trust the person running it (subjective) the system isnt dependable for you
+- ![[Pasted image 20260427154734.png]]
+- The trusted Computing Base is the collection of all hardware, software and firmware components that are critical to a systems security
+	- Role -> It is responsible for enforcing the systems security policy
+	- The trust requirement -> For a system to be considered secure every component within the TCB must be reliable. If one of them is compromised the entire system security fails
+- The Small is better
+	- He says that a smaller TCB has a smaller attack surface. So reducing lines of code, components reduce the number of vulnerabilities
+- TCB in distributed systems
+	- In a distributed env defining the TCB becomes complex because it often includes the local operating system
+		- Example -> A distributed file server relies on the local OS to physically protoect files and prevent unauthorized access
+		- The risk -> If you dont trust the underlying OS you cant trust the distributed system built on top
+		- The solution -> If the the OS is untrustworthy, the distributed system must implement its own independent security measures to supplement or replace the OS functionality
+- Enhancing Trust through Separation
+	- One effective strategy for securing distributed systems is to physically isolate the TCB 
+		- So separate secure services from non secure services by placing them on different machines
+	- Practical Application
+		- The server: Place the file on a trusted machine running highly secure OS
+		- The client - Place client on less trusted machines
+	- The result is it concentrates the TCB into fewer components and machines. Protects the most critical parts of the system from external threats by limiting the scope of what actually needs to be highly secure
+
+- ![[Pasted image 20260427163036.png]]
+- Simplicity is a fundamental principle in security design
+- #### Role of simplicity in Trust
+	- The argument is that security design is naturally complex, making simplicity a vital design goal
+		- Ease of implementation -> Simple mechanism are easier to implement correctly
+		- Detecting flaws -> If a mechanism is simple and transparent it is much easier for designers to spot logic errors and security holes
+		- User trust -> Users are more likely to trust a system when the security measures are understandable and not black boxes
+- #### Limitation of simple mechanisms
+	- Single simple mechanism rarely covers all security needs
+		- Interception vs Authentication
+			- Link-Level Encryption: This is a "simple" way to prevent message interception (eavesdropping)
+			- The gap -> Encryption alone does not prove who sent the message or who is receiving it
+				- - **Encryption** provides **Confidentiality** (No one else can read it).
+				- **Authentication** provides **Authenticity** (I know exactly who you are).
+			- So in addition you need user level authentication so like other things
+				- Crptographic keys
+				- Digital certificates
+- #### Managing Complexity in Large systems
+	- In high skates environments like Digital payment systems complexity is unavoidable because multip;e parties must communicate across different networks
+		- **Design Strategy:** Even if the overall protocol is complex, the **individual security components** should be kept as simple as possible.
+		- Benefity -> By keeping the building blocks simple designers can better manage the moving parts of the larger system and ensure that the integration of these parts dosent create new unforeseen vulnerabilites
+- ![[Pasted image 20260427164849.png]]
+- Cryptographic techniques and how they act as a primary defence against the security threats discussed 
+	- The core cryptographic Process
+		- Cryptography is the practice of transforming a message to make it unreadable to anyone except the intended reciepient
+			- **Plaintext ($P$):** The original, legible message.
+			- Ciphertext ($C$): The encrypted, unreadable version of the message.
+			- **Keys ($k$):** The parameters or "passwords" that control the encryption and decryption algorithms.
+	- Math notation
+		- We use some notation to describe these operations 
+		- Encryption
+			- $$C = E_k(P)$$
+				- Ciphertext is generated by encrypting plaintext using key k
+		- Decryption
+			- $$P = D_k(C)$$
+			- Plaintext is retrieved by decrypting ciphertext using key k
+- Defence against Transmission attacks 
+	- Now we highlight how encryption mitigates three types of attacks
+	- Eavesdropping (interception)
+		- Even if an intruder intercepts the message C, it remains unintelligible without the specific decryption ley
+		- Ensures confidentiality
+	- Message modification 
+		- **The Defense:** While plaintext is easy to change, ciphertext is extremely difficult to alter meaningfully.
+		- The barrier -> To modify a message without being caught, an attacker would need to decrypt it change it and re-encrypt all enquiring a key
+		- Ensuring integrity
+	- Message Insertion (Fabrication)
+		- **The Defense:** An attacker might try to insert fake messages into the system.
+		- **The Barrier:** If the receiver ($R$) only trusts messages that are properly encrypted with the expected key, the fraudulent message will be rejected as "untrusted."
+		- Goal: Ensures Authenticity.
+- ![[Pasted image 20260427165546.png]]
+- #### Symmetric CryptoSystems (Shared secret)
+	- In this system, both the sender and the receiver use the same identical key to both lock (encrypt) and unlock the information
+		- **Notation:** $K_{A,B}$ (The shared secret key between Alice and Bob).
+		- Process **Process:** $P = D_K(E_K(P))$
+		- Key requirements: The key must be shared beforehand and must remain a secret between the two parties. If a third party gets this key the security is entirely compromised
+- #### Asymmetric CryptoSystems
+	- This system uses a mathematically related pair of keys. What one keey locks only the other can unlock 
+		- - **Public Key ($K^+$):** Made available to everyone.
+		- **Private Key ($K^-$):** Kept strictly secret by the owner.
+		- **Notation:** $K_A^+$ is Alice's public key; $K_A^-$ is Alice's private key.
+- #### Use cases for Asymmetric Cryptography
+	- Confidentiality
+		- - **Goal:** Alice wants to ensure **only Bob** can read her message.
+    
+		- **The Method:** Alice encrypts the message with **Bob's Public Key ($K_B^+$)**.
+		    
+		- **The Logic:** Since Bob is the only one with his matching Private Key ($K_B^-$), only he can decrypt it. Even Alice can't decrypt it once it's locked with his public key.
+	- Authentication
+		- - **Goal:** Bob wants to prove the message **definitely came from Alice**.
+    
+		- **The Method:** Alice encrypts the message with **her own Private Key ($K_A^-$)**.
+		    
+		- **The Logic:** Bob decrypts it using **Alice's Public Key ($K_A^+$)**. If the message becomes legible, Bob knows it _must_ have been Alice who sent it, because only her private key could have created that specific ciphertext. This acts like a "Digital Signature."
+- ![[Pasted image 20260427170559.png]]
+- #### Concept of Hashing
+	- A hash function $H$ acts as a "digital fingerprint" for data.The Process: It takes an input message $m$ of arbitrary length (any size) and compresses it into a fixed-length output $h$.
+	- Primary Use: Similar to CRC (Cyclic Redundancy Checks), it is used to detect data corruption and ensure Data Integrity. If even one bit of the original message $m$ changes, the resulting hash $h$ will be completely different.
+- Properties of Cryptographic Hash functions
+	- To be useful for security a hash function must meet three strict criteria:
+		- **One-Way Function:** It must be easy to calculate $h$ from $m$, but "computationally infeasible" to do the reverse. You cannot reconstruct the original message just by looking at the hash.
+		- **Weak Collision Resistance:** Given a specific message and its hash, you shouldn't be able to find a _different_ message that happens to result in that same hash.
+		- - **Strong Collision Resistance:** It should be impossible to find _any_ two different messages that produce the same hash.
+- Shared encryption function properties
+	- **Key Secrecy:** An attacker who has both the original plaintext ($P$) and the resulting ciphertext ($C$) should still find it "computationally infeasible" to figure out what the encryption key ($K$) was.
+	- **Key Uniqueness:** Given a plaintext and a specific key, there shouldn't be any other "alternative key" that would result in the exact same ciphertext. This ensures the relationship between the key and the data is unique and mathematically sound.
+- Hashing is a one way street you cant go back and encryptiuon is a two way street so you can decrypt and go back
+
+#### Security Channels
+- ![[Pasted image 20260428163238.png]]
+- While the client-server model is common it is rarely a simple one to one relationship in distribute systems
+	- Distributed Servers: A service might be spread across multiple machines to handle load or ensure reliability
+	- Chained roles: A server is not always just a provider sometimes it can act as a client to another server (Like a web server to a database server)
+- Primary Security Concerns
+	- Securing Communication
+		- Involves protecting the data as it travels between the client and server and we have seen how cryptographic techniques to ensure confidentiality (No one can eavesdrop) and integrity (Message is not modified in transit)
+	- Authorization -> Once the communication is secure and the system knows who the client is (Authentication) then its about deciding what the client is allowed to do so checking clients permissions and it ties back
+
+- ![[Pasted image 20260428163935.png]]
+- The core pillars of Secure communication
+	- Authentication -> Verifying the identity of both parties involved in the communication
+	- Message Integrity -> Guaranteeing that messages have not been tampered with or altered during 
+	- Message Confidentiality -> Keeping the of the messages private and unreadable to unauthorized parties
+- Role of Secure channels
+	- A secure channel is implemented between clients and servers and sometimes groups of servers to mitigate threats like
+		- Interception - (Prevented through confidentiality)
+		- Modification and Fabrication: Prevented by ensuring message integrity and mutual authentication
+- A critical limitation
+	- Secure channels do not prevent message interruptions so it does not guarantee availability meaning an attacker may still block or drop the communication even if they cannot read or change the messages
+
+- ![[Pasted image 20260428164725.png]]
+- Authorization is the process that occurs after a request is received. While authentication confirms who you are authorization is about hwat you are allowed to do
+	- Access Control: This is the core mechanism used to ensure that only authorized clients can access specific resources or services
+	- He mentions ACLS which are specific tools used to enforce redtructions it identifies which users or system processes are granted access to objects
+- The relationship with other security measures
+	- **Authentication Protocols:** These must first verify the identities of both the sender and the receiver.
+	- **Integrity Checks:** These must ensure that the request message itself was not altered during transmission.
+	- Enforcement: Once identity and message integrity are confirmed the system checks the ACL to grant or deny a specific action
+- ![[Pasted image 20260428165257.png]]
+- Authentication and message integrity are logically linked one is less effective without the other
+- Scenario: Authentication without Integrity
+	- The situation: Bob is 100% certain that alice is the sender of a message
+	- The problem: The system lacks a way to check if the message changed during transit
+	- **The Result:** Even if Bob knows Alice sent _a_ message, he cannot be sure that the _content_ he received is what she actually wrote. The authentication becomes "practically useless" because the data itself is untrustworthy.
+- Scenario: Integrity Without authentication
+	- - **The Situation:** Bob receives a message (e.g., "You won the lottery") and the system confirms it has not been altered since it was sent.
+    
+	- **The Problem:** The system does not verify _who_ sent the message.
+	    
+	- **The Result:** Bob has a perfectly intact message, but he has no idea if it came from a legitimate source or a fraudulent one (Fabrication). He cannot trust the authenticity of the claim if the sender's identity is unverified.
+- The two images show how an active intrduer could intercept between two parties
+
+
+- ![[Pasted image 20260428165712.png]]
+- We describe a protocol to achieve both message integrity and authentication
+
+- There is a two phase approach to establish a secure communication link
+- 1. Establishing the Secure channel
+	- **Initiation:** Alice initiates communication by sending a message either directly to Bob or to a **trusted third party** that assists in the setup.
+	- **Mutual Authentication:** The outcome of this phase is that Alice is certain she is communicating with Bob, and Bob is certain he is talking to Alice.
+- 2. Post-Authentication Security
+	- Once identifies are verified, the focus shifts to protecting the actual data exchange
+		- **Mechanism:** **Secret key cryptography** is employed to maintain the security of the ongoing conversation.
+		- Tool -> This is typically done visa Session keys
+- More on session keys
+	- Definition -> A shared secret key used for the duration of a single communication session
+	- Purpose -> It is used to encrypt messages to ensure both integrity (no tampering) and confidentiality (privacy)
+	- Lifecycle -> The key is temporary, it is valid only for the specific session and is discarded once the session ends
+- ![[Pasted image 20260428170609.png]]
+- ![[Pasted image 20260428170626.png]]
+- ![[Pasted image 20260428170643.png]]
+- ![[Pasted image 20260428170704.png]]
+- ![[Pasted image 20260428170726.png]]
+- ![[Pasted image 20260428170741.png]]
+- ![[Pasted image 20260428170759.png]]
+- We breakdown the mutal authentication using a shared secret key and the challenge response method
+- Overview
+	- The goal of this protocol is for two parties (Alice and Bob) to prove their identities to one another without actually sending the secret key over the network. It relies on a "Challenge-Response" logic: if you can correctly encrypt a random number using our secret key, you must be who you say you are.
+- Phase 1 -  Alice prover her Identity to Bob
+	- Identity claim: Alice sends her identity to Bob to initiate the communication channel.
+	- The challenge: Bob generates a **random number** (the challenge) and sends it to Alice. This serves as a test.
+	- The response: Alice encrypts that random number using the shared secret key ($K_{ab}$) and sends the ciphertext back to Bob.
+	- Verification: Bob decrypts the message with $K_{ab}$. If the result matches his original random number, Alice is authenticated. Only she (and Bob) possesses the key required to perform that encryption.
+- Phase 2 
+	- YT**he Counter-Challenge:** Alice sends her own unique challenge (a different random number) to Bob.
+	- **The Response:** Bob encrypts Alice's challenge using the same shared secret key ($K_{ab}$) and sends it back.
+	- V**erification:** Alice decrypts the response. If it matches her original number, she knows the other party is definitely Bob.
+- We verify both parties and we rely on the fact that the shared key is known to alice and bob
+	- - **Challenge-Response Logic:**
+	    - **Challenge:** A random number (nonce) to prevent replay attacks.
+	        
+	    - **Response:** Proof of key possession via encryption.
+	- So we confirm identities before any sensitive data is exchanged
+- ![[Pasted image 20260428171636.png]]
+- Authentication using a Key distributor
+- The problem: Scalibility of shared keys
+	- **The "N" Problem:** If every host needs a unique shared key with every other host, each host must manage $n-1$ keys.
+	- For a system of n hosts the total number of keys required is 
+		- $$\frac{n(n-1)}{2}$$
+	- The result is that as the number of hosts increases key managent because mathematically impractical
+- The solution -> Key distribution Center (KDC)
+	- A centralized approach simplifies the system
+		- **Mechanism:** Every host shares **one** unique secret key with the KDC. No host needs a shared key with any other host directly.
+		- **Efficiency:** This reduces the total number of keys in the system to just $n$.
+- KDC Authentication Protocol
+	- How the KDC is a middle man to alice and bob
+		- **The Request:** Alice sends a message to the KDC stating she wants to communicate with Bob ($A, B$).
+		- Alices key delivery -> The KDC generates a session key and sends it to ALice 
+			- **Encryption:** This is encrypted using Alice’s secret key shared with the KDC ($K_{A,KDC}$
+			- **Notation:** $K_{A,KDC}(K_{A,B})$
+		- Bobs key delivery -> The KDC sends the same session key ($K_{A,B}$) to Bob.
+			- **Encryption:** This is encrypted using Bob’s secret key shared with the KDC ($K_{B,KDC}$).
+- Challenges
+	- - **Synchronization Issues:** Alice might try to initiate the channel with Bob before Bob has actually received the encrypted key from the KDC.
+	- The KDC must be actievly  involved in sending messages to both parties which can introduce latency in setting up the connection
+		- ![[Pasted image 20260428175850.png]]
+		- Once they have the same session key they can talk
+- ![[Pasted image 20260428180007.png]]
+- We introduce an improved version of the KDC protocol using tickets. This solves the sync issue where Bob might not be ready or has not received his key from the KDC yet
+- The ticket concept
+	- In the previous version, the KDC had to send two separate messages one to alice then to bob while in the ticket approach the KDC sends everything to Alice and alice carries bobs portion to him
+- ##### Step by step process
+	- **Request:** Alice tells the KDC she wants to talk to Bob ($A, B$).
+	- The response -> The KDC sends a single response back to alice containing two parts
+		- Part 1 (For alice): The session $K_{A,B}$, encrypted with Alice's key ($K_{A,KDC}$).
+		- Part 2 (The ticket for bob) -> The same session key $K_{A,B}$, but encrypted with **Bob's key** ($K_{B,KDC}$).
+	- Alice decrypts part 1 to get the session key. She cannot decrypt Part 2 (the ticket) but she simply forwards that encrypted ticket to Bob
+	- Bob's retrieveal: Bob receives the ticket from Alice decrypts it using his secret key and retrieves the session key
+- #### Why is this better 
+	- **Key Management:** Reduces keys from $\frac{n(n-1)}{2}$ to just $n$.
+	- Reduced KDC Load: The KDC only has to send one message (to Alice) instead of managing multiple outbound connections
+	- Alice handles the handoff: By making Alice responsible for passing the ticket, the system avoids the delay of the KDC having to find Bob
+- ##### Some properties
+	- - **The Ticket:** Defined as an encrypted message containing the shared key.
+    
+	- **Confidentiality:** Only Bob can decrypt the ticket. Even though Alice "carries" it, she cannot see what is inside it because it is locked with $K_{B,KDC}$.
+	    
+	- **Trust:** The KDC remains the "Trusted Authority" that everyone relies on to generate these keys.
+- ![[Pasted image 20260428181227.png]]
+- ![[Pasted image 20260428181442.png]]
+- ![[Pasted image 20260428181511.png]]
+- ![[Pasted image 20260428181527.png]]
+- Now we talk about how public key cryptography using asymmetric encryption allows for mutual authentication without needed the KDC
+- 1. Alice challenges Bob
+	- **The Message:** Alice sends a random challenge ($R_A$) to Bob.
+	- **The Protection:** She encrypts it using **Bob's Public Key ($K_B^+$)**.
+	- The result is that only bob can unlock this message because only be posses the matching private key
+- 2. Bob responds and Counter challenges
+	- Bob proves his identity by showing that he successsfully decrypted alices message and sends back a message containing
+		- **Alice's decrypted challenge ($R_A$):** This acts as proof of his identity.
+		- Bobs own challenge to test alices identity
+		- **A Session Key ($K_{A,B}$):** Generated by Bob for the upcoming secure conversation.
+		- The protection: Bob encrypts this entire package using Alices public key
+- 3. Alice confirms
+	- **The Action:** Alice decrypts Bob's package. She confirms her identity by returning the response to Bob's challenge ($R_B$).
+	- She encrypts this final response using the session key that bob provided
+	- By using the session key alice proves that she was able to decrypt bobs message which required her private key
+- Secruity considerations
+	- Alice must be absolutely certain that the public key she has for Bob actually belongs to him. If an attacker gives Alice _their_ public key while pretending to be Bob, they can impersonate him and intercept all communications.
+	- Ensuring that public keys have not been tampered with is a topic discussed later
+
+- ![[Pasted image 20260428182904.png]]
+- We have covered authentication he says that confidentiality can be covered with encryption but now we go over the techniques needed to satisfy message integrity
+
+
+- ![[Pasted image 20260428183038.png]]
+- We introduce digital signatures which use asymmetric cryptography to provide two essential security features: Message Integrity and Non_Repudiation
+
+
+- ##### Digital signature process
+	- Logic here is the reverse of the confidentiality model we saw before. Instead of encrypting with the receivers public key to hide data, Alice encrypts with her own private key to sign it
+		- 1. Alice Signs the message
+			- Alice writes her message ("I want to buy for £500").
+			- She encrypts the message using **her Private Key ($K_A^-$)**. This encrypted version is the **Digital Signature**.
+			- She sends both the original message and the digital signature to Bob.
+		- 2. Bob Verifies the Signature
+			- Bob will then receive the package. He takes alices public key and uses it to decrypt the signature
+			- The match check: Bob compares the decrypted signature to the original message
+				- If even was thing was change the decryption would not match and bob would know the message was tampered with
+- ##### Security Guarantee
+	- **How it works:** If a third party or Bob himself tries to alter the message, the signature will no longer match the content when decrypted.
+		- Hence modification is detectable
+	- Non-Repudiation
+		- Because only Alice possesses here private key, she is the only person capable of creating that specific signature
+		- So alice cannot later deny sending the message
+- In real worlds only a hash of the message is signed to make the process faster hence we learn how hash functions being used as digital fingerprints
+	- So instead of encrypting the whole thing we first run the message through a hash function and then encrypt that hash with her private key
+
+
+- ![[Pasted image 20260428184139.png]]
+- Private key security
+	- The entire security of the system rests on one assumption: The private key is a secret.
+		- The threat -> If alices private key is stolen or leaked, the Non repudiation guarantee is destroyed. An attacker can create fraudulent messages that are mathematically indistinguishable from alices legitiamate ones
+		- **Impact:** Forgery becomes possible, and Bob can no longer trust that a signature actually represents Alice's intent.
+	- Key rotation
+		- It is standard security practice to change (rotate) keys periodically to limit the damage of a potential leak. However, this creates a logic loop:
+		- Problem
+			- If Alice signs a contract today and changes her key next month, her old signature may appear invalid because it no longer matches her current public key.
+			- Consequence
+				- A signed message or document could become "worthless" simply because time has passed and security standards were followed.
+		- Proposed solution: Central Authority
+			- To manage these issues, the transcript suggests a **Central Authority** could:
+				- Keep a historical log of key changes
+				- Use timestamps to prove a signature was created while a specific key was still active and valid 
+	- Summary of the digital Signature process
+		- **Creation:** Encrypt the message (or its hash) with **Alice's private key** to generate the unique digital signature.
+		- **Transmission:** Send the signed message (the original text + the signature) to Bob.
+		- **Decryption:** Bob uses **Alice's public key** to decrypt the signature portion.
+		-  **Verification:** Bob compares the results to verify both **Integrity** (it hasn't changed) and **Authenticity** (it really came from Alice).
+
+- ![[Pasted image 20260428185048.png]]
+- We talk about the importance of using session keys rather than relying solely on long-term master keys
+- ##### Definition
+	- Session keys are temporary, unique keys that are generated for the duration of a single communication session. Once the session is over the key is discarded
+- #### Safety benefits
+	- Prevention of key exposure
+		- The more you encrypt with a single key, the easier it is for attackers to find mathematical patterns or vulnerabilities. Session keys limit the amount of data processed by any one key preventing this wear and tear
+	- Mitigation of session key compromise
+		- If an attacker successfully steals a session key, the damage is strictly contained.
+			- **Limited Impact:** Only that specific session is compromised.
+			- **Separation of Confidentiality:** Previous and future sessions remain secure because they use different keys. If a long-term key were used instead, a single compromise would expose _all_ historical and future messages.
+	- Protection against replay attacks
+		- Attackers sometimes intercept old messages and "replay" them later to trick a system.
+			- Unique sessions: Since each session has a unique key, an entire intercepted session cannot be replayed
+			- Note: Session keys help but individual message replays need additional measures like timestamps or sequence numbers
+	- Efficiency benefits
+		- Replacing long term keys can be time consuming and expensive so we use an expensive long term key once to safely exchange a cheap temporary session key 
+		- This allows for fast, efficient security without performing a full-scale key exchange for every single conversation.
+	- Trust Confidentiality levels
+		- The lecture notes that session keys allow Alice to communicate with Bob even if she doesn't fully trust him.
+			- **Long-Lasting Keys:** Reserved for highly sensitive data and highly trusted parties.
+			- **Session Keys:** Used for less sensitive, everyday exchanges. This creates a balance between high-level security and operational speed.
+- ![[Pasted image 20260428190153.png]]
+- We now explore how to extend secure communication to environments where multiple participants (such as replicated servers) must communicate simultaneously
+- ##### Approaches to Group security
+	- We have three ways for managing keys within a group each with specific trade offs regarding security and complexity
+		-  **1. Shared Secret Key for All Members**
+			- **Concept:** Every single member of the group uses the **exact same symmetric key** for all encryption and decryption.
+			    
+			- **Pros:** Very simple to implement for small, static groups.
+			    
+			- **Cons (High Risk):** It is highly vulnerable. If **any** single member leaks the key or is compromised, the security of the entire group is instantly destroyed.
+		- 2. Separate Shared Secret keys for each pair
+			- - **Concept:** Every member has a unique private "pipe" to every other member using a dedicated symmetric key.
+    
+			- **Complexity:** Requires $\frac{n(n-1)}{2}$ total keys for a group of $n$ members.
+			    
+			- **Pros:** If one member is compromised, you only lose the keys associated with that specific person. The rest of the group can isolate them and continue securely.
+			    
+			- **Cons:** Key management becomes "cumbersome" and complex as the group grows.
+		- Public-key CryptoSystem
+			- **Concept:** Each member maintains their own private key and a list of public keys for all other members.
+			- Pros
+				- - **Scalability:** Much more manageable than paired symmetric keys.
+				    
+				- **Revocation:** Easier to remove a "bad actor." You simply stop using their public key; the rest of the group's security remains intact.
+				    
+				- **Reduced Risk:** Eliminates the need for a single, group-wide secret key.
+		- Challenges and considerations
+			- Three hurdles in group communication
+				- **Scalability:** As groups get larger, even public-key systems require careful management to ensure everyone has the correct, updated keys.
+				- **Trust:** All schemes rely on a baseline of trust among members, particularly during the initial key exchange.
+				- **Revocation:** This is the most crucial operational challenge. The system must have a way to quickly "fire" or remove a member whose keys have been stolen or who is no longer trustworthy.
+	- ![[Pasted image 20260428190944.png]]
+	- We talk about the challenges inherent in secure replicated servers specifically when dealing with Byzantine failures 
+	- #### Safeguarding against Corrupted Responses
+		- When servers are replicated to improve fault tolerance, a client must be able to trust the final answer it receives, even if some servers in the group are compromised. The lecture identifies a three-step process for the client to handle this:
+
+		1. **Collect Responses:** The client broadcasts its request to every server in the replicated group.
+		    
+		2. **Authenticate Each Response:** Each individual server's reply is verified (authenticated) to ensure it has not been tampered with.
+		    
+		3. **Majority Rule:** The client compares the authenticated results. If a majority of the servers return the same answer, the client accepts that as the "truth."
+		    
+		    - **Assumption:** This relies on the core assumption that more than half of the servers are non-corrupt and reliable.
+	- #### Replication Transparency Violation
+		- While the majority rule effectively handles corrupted data it creates a significant architectural problem regarding transparency
+			- What is replication transparency?
+				- Ideally a distributed system should hide its complexity. A client should feel like its talking to a single unified service unaware of how many servers exist or how they are distributed behind the scenes
+			- The violation
+				- By forcing the client to collect authenticate and compare multiple responses the system breaks transparency
+					- Client Awareness: The client is "forced to know" that the service is replicated
+					- **Complexity:** Instead of receiving one clean answer, the client must manage the logic for voting and authentication.
+					- **Scalability & Ease of Use:** Shifting the burden of replication management to the client makes the system more difficult to design and harder to scale.
+- ![[Pasted image 20260428191725.png]]
+- So how do we achieve security in replicated systems without burdening the client or breaking replication Transparency
+- ##### Strategies for Maintaining Transparency
+	- The goal is to ensure the client receives a trustworthy result while still appearing to interact with only a single service
+		- Cryptographic Techniques
+			- Instead of the client manually comparing every response, the system uses signatures or hash chains 
+				- **Mechanism:** Each server signs its individual response.
+				- **Benefit:** The client can verify that the data is authentic and has not been tampered with by simply checking the signature. This allows the client to trust the response without explicitly needing to know how many servers generated it or comparing them against each other.
+					- Instead of having to do a majority rule and check all of them
+		- Quorum-Based Systems
+			- A quorum is a subset of the total server group
+				- **Mechanism:** The system is configured so that agreement from only a specific number of servers (a quorum) is required to validate a response.
+				- **Benefit:** The client does not need to interact with every single server in the network. As long as the quorum reaches an agreement, the result is considered correct, which helps preserve the "single-server" illusion for the client.
+		- Consensues Protocols (Paxos or raft)
+			- These are more advanced algorithmic approaches to ensuring a group of servers acts as one.
+				- **Mechanism:** These protocols allow a collection of servers to reach a consensus on the correct response, even if some servers in the group fail or act maliciously.
+				- The servers do the heavy lifting of agreeing on the truth internally. The client is then presented with a single agreed upon result that it can trust implictly
+
+- ### Video - Trust in Distributed Systems
+- ![[Pasted image 20260429200944.png]]
+- Here we go into the nature of trust
+	- Proving your identity is one thing but deciding if that identiys behaviour is trustworthy in a specific context is another
+	- Some examples are blockchains -> Attempting to establish trust without any central authority 
+		- Automated decision-Making: Trusting systems like machine learning used for loans etc where the logic cannot be easily interpreted
+	- Some learning objectives
+		- - **Contextual Trust:** Understanding that proving identity is not enough; we must evaluate behavior within a given context.
+    
+		- **Byzantine Trust Models:** Learning how to shift trust away from **individual processes** (which may act arbitrarily) and toward **group behavior**.
+		    
+		- **Attacks and Defenses:** * **Attacks:** Examining **Sybil** and **Eclipse** attacks.
+		    
+		    - **Defenses:** Studying both blockchain-based and accounting-based countermeasures.
+		        
+		- **System-Level Analysis:** Analyzing whether a system (like Blockchain) can truly be "trustless" or if trust simply shifts to other dimensions.
+- Some guiding questions
+	- - How do we establish trust without a central authority?
+	    
+	- Can technical solutions actually eliminate the need for trust entirely?
+	    
+	- What are the fundamental limits of "trustless" systems?
+
+- ![[Pasted image 20260429201735.png]]
+- Trust vs Identity
+	- The concept: Knowing someone's name does not mean you know their intentions
+	- System translation: Authentication tells you who a process is, but it provides zero information about how that process will behave
+- The dependency: Trust is required whenever Process P depends on Process Q but there is a risk that Q will not act as expected
+- Shifting Trust to the Group
+	- In systems prone to Byzantine failures (where processes act arbitrarily or maliciously), we stop trying to determine if an individual process is "good" or "bad" 
+		- We abandon trust at the indivdual level
+		- We rely on the collective behaviour of the group as a whole
+- The mathematical constaint
+	- To mathematically guarantee trust in a group's output when some members are malicious, the lecture provides a specific formula for the total number of processes ($n$) required to tolerate $k$ malicious processes:
+		- $$n \geq 3k + 1$$
+	- **Scenario A (Trust):** If you have 4 processes ($n=4$) and only 1 is malicious ($k=1$), the condition $4 \geq 3(1) + 1$ is met. The group is **trustworthy**.
+	- **Scenario B (No Trust):** If you have 4 processes and 2 are malicious, the condition fails ($4 \geq 7$ is false). The group is **untrustworthy**, and no correctness guarantees can be made.
+- ![[Pasted image 20260429202512.png]]
+-  We now go over the Sybil attack which is a critical threat in decentralized and peer-to-peer systems where identity management is not strictly controlled by a central authority 
+	- Core assumptions of Identity
+		- Systems typically rely on three fundamental assumptions about identity that the Sybil attack deliberately breaks
+			- **Unique Mapping:** One identifier $\rightarrow$ One entity.
+			- **Exclusivity:** One entity $\rightarrow$ One identifier.
+			- **Persistence:** Identifiers are never reused or shared over time.
+	- In a Sybil attack a single malicious actor creates a large number of fake identities to gain disproportionate influence over the network
+		- **Mechanism:** The attacker continuously joins the system with new identities and connects to honest nodes.
+		- These fake nodes act as a cloud that surrounds honest nodes, allowing the attacker to control the flow of information
+	- Once an attacker controls enough nodes relative to honest ones they can launch attacks like DOS, Data deletion
+- ![[Pasted image 20260429202543.png]]
+- Here Chuck wants to verify if Bobs public key is valid. He requires multiple endorsements from other users before trusting it
+	- Alice having stolen Bob's private key, creates many fake identities. All these fake identities "vouch" for the stolen key
+	- The result -> Chuck sees a high number of endorsements and trusts the compromised key, believing the collective group has validated it 
+
+
+- ![[Pasted image 20260429203449.png]]
+- What is an Eclipse Attack
+	- While a Sybil attack is about creating many identities to outvote the group, an Eclipse attack is about isolation. The goal is to separate a specific victim from the honest part of the network
+		- The mechanism in Gossip-Based Systems
+			- In networks where nodes find each other by exchanging "neighbour links" (Gossip protocols)
+				- Malicious nodes will purposely contaminate routing tables
+				- When asked for a random neighbour link the attacker never returns an honest link they only return links to other colluders
+				- The result is that after a few rounds of gossip, the victims neighbour list is entirely dominated by malicious nodes and the victim is eclipsed from the real network
+		- The impact
+			- Once a node is eclipsed, the attackers act as a gateway for all information entering or leaving that node. They can
+				- Feed the victim false data (e.g., giving a fake address for Alice, as shown in the slide).
+				- Silence the victim by dropping their outgoing messages
+	- The solution is Centralized Certification Authority (CA)
+		- The most direct way to stop these identity-based attacks is to re-introduce a central point of trust.
+			- Every node must possess a certificate signed by a trusted CA. When alice talks to Bob she presents this certificate to prove she is a legitimate, unique entity 
+			- If a specific Ca is not known a chain of trust is used where a smaller CA is vouched for by a larger more famous CA
+	- The "Relocation" of Trust
+		- The lecture concludes with a a profound observation about the nature of security design
+			- "Trust cannot be eliminated it is only relocated"
+		- By using a CA to fix the Eclipse attack, you haven't removed the need for trust; you have simply moved it from the **individual nodes** to the **Central Authority**. If the CA is compromised, the entire system falls.
+- ![[Pasted image 20260429204950.png]]
+- For years the consensus was that Sybil attacks were unavoidable in decentralized systems. You either:
+	- **Accepted a Central Authority:** Which breaks the goal of decentralization.
+	- **Remained Vulnerable:** Allowing anyone to create infinite fake identities.
+- The "fix" introduced by permissionless blockchains is to shift the requirement from identity to Resources
+- #### Proof of Work
+	- The mechanism: Validators (miners) must solve a difficult computational puzzle
+	- Sybil Resistance: Creating 1,000 fake identities does not help an attack. The network does not care how many names you have; it only cares how much computational power you possess
+	- Identity inflation is ineffective because say the attacker made 1000 virtual accounts they still only have one physcial computer and the "voting" power stays the same - the attacker is limited by their hardware and electricity bill
+- #### Proof-of-Stake (PoS)
+	- The mechanism: Selection is based on the "stake" or number of tokens a user holds
+		- **Sybil Resistance:** If you have 100 tokens, splitting them across 100 different accounts still only gives you the voting power of 100 tokens.
+		- Result: Influence is tied directly to capital. To gain more influence, an attacker must buy more tokens which becomes more expensive
+- It does not stop someone from making multiple accounts but they make doing so useless
+
+
+- ![[Pasted image 20260429205918.png]]
+- We introduce Netflow which is an alternative to PoW and PoS that uses Sybil resistant accounting to establish trust
+- #### Core concept: Work as Reputation
+	- While PoW uses hardware and PoS uses money. NetFlow ties a node's influence to actual services within the network
+	- The trust gap
+		- knowing Bob's identity (Authentication) doesn't tell Alice if he is trustworthy. In a decentralized system without a "boss," Alice needs a way to verify Bob's history.
+	- ### **2. The Sybil Problem in Reputation**
+
+		- In a basic reputation system, Bob could create 100 fake "friends" (Sybil nodes) to give him 5-star ratings for free. This is shown in the slide's diagram where the Sybil Attackers say, "Yes, because we all voted for you."
+	- The NetFlow Solution
+		- NetFlow makes these fake votes useless by changing the rules of how reputation is earned
+			- Real work only: A node cannot simply "vote" another node into high reputation. A node only gains influence by doing real work for other participants 
+			- Local Tracking: Crucially, this influence is tracked locally. Alice does not need to check a global blockchain; she looks at the accounting of work Bob has done for her or her trusted peers
+- ![[Pasted image 20260429210644.png]]
+- In NetFlow, trust is not a feeling; it is a balance sheet. If bob wants Alice to give him a task, he must prove he has "credit" in the system
+	- Standing: Bob's reputation in Alices eyes is based on his historical contributions to the network
+	- The decision rule: When multiple nodes want to work for Alice, she chooses the one that has contributed the most
+- Local Views and Balances
+	- Another aspect is that its decentralized and local so alice does not check a master server shes maintains her own ledger
+		- What alice knows
+			- What she has done for others (Her "Debt" to the system).
+			- What others have done for her (Their "Credit" with her).
+		- Every node maintains their own local table of balances 
+- Defining "Capacity"
+	- Capacity is the specific value Alice uses to decide if she trusts Bob and it is calculated by looking at this
+		- $$\text{Capacity} = (\text{Work Bob contributed to Alice}) - (\text{Work Alice contributed to Bob})$$
+		- The result is if bob has a positive capacity with alice it means bob is owed by the system or alice here making him trustowrthy
+
+- ![[Pasted image 20260429212608.png]]
+- Alice determines bobs trustworthiness by looking at the total "net flow" of work between them which includes both direct interactions and indirect ones through intermediaries (charlie and david)
+	- Work Flow: Bob $\rightarrow$ Alice (Bob's Credits)
+		- Alice sees that Bob has provided a total of **11 units** of value to her:
+		- **Direct Work:** Bob did **5 units** of work specifically for Alice.
+		- **Indirect Work:** Bob did **6 units** of work for Charlie, who then did work that eventually benefited Alice. (The slide notes the total indirect flow is 6 units).
+	- Work Flow: Alice $\rightarrow$ Bob (Bob's Debts)
+		- Alice sees that she has only "paid back" **3 units** of value to Bob:
+		- **Direct Work:** 0 units.
+		- **Indirect Work:** Alice did work for David, who then provided **3 units** of value to Bob.
+	- Calculating "Capacity"
+		- To find Bob's standing, Alice subtracts her contributions from his
+			- $$11 \text{ (Bob's total work)} - 3 \text{ (Alice's total work)} = 8 \text{ units}$$
+			- Bobs capacity at Alice = 8 units
+		- Since bob has done 8 more units for alice
+		- Alice owes bob and so he gets priority when alice is selecting nodes to do work for her
+- Why this prevents Sybil attacks
+	- **The "Debt" Reality:** If Bob creates a fake node "Eve" to vote for him, Alice doesn't care. She only looks at her own ledger to see if **work units** actually reached her.
+	- **Resource Binding:** To get that 8-unit capacity, Bob had to actually spend time/resources doing work for Charlie and Alice. He cannot "fake" those units because they represent services already rendered.
+	- **Priority selection:** Because Bob has a high positive capacity, Alice "owes" him. He moves to the front of the line when Alice is choosing a partner for a new task.
+
+
+- ![[Pasted image 20260429213551.png]]
+- The Sybil Attack Scenario
+	- In the diagram, we see an attacker **$Q$** creating a group of fake identities ($Q1, Q2, \dots, Qn$).
+		- **The Goal:** $Q$ wants to trick **$P$** (the honest node) into thinking $Q$ is highly trustworthy so $P$ will give them work/resources.
+		- **The "Cheat" Attempt:** $Q1$ does work for $Q2$, and $Q2$ gives $Q1$ a "5-star rating" (reputation).
+- Why does this fail?
+	- There is a strict requirement for reputation to count in Netflow
+		- Work only increases reputation if it can be traced through real relationships back to $P$.
+- Meaningless Internal Work
+	- If $Q1$ works for $Q2$, that "reputation" stays inside the attacker's little bubble. Because **$P$** has no record of doing work for $Q1$ or $Q2$, and hasn't received any work from them, $P$ ignores those values entirely.
+- For P to trust Q a flow of work must actually reach P
+	- The attacker can create 1 million fake nodes, but unless one of those nodes does **actual work** for $P$ (or for someone $P$ already trusts), the capacity remains **0**.
+	- SO creating fake nodes does not guarantee work units out of thin air
+
+- ![[Pasted image 20260429214126.png]]
+- We explain the conservation of credit in Netflow demonstrating why Sybil identities are mathematically unable to cheat the system
+	- Total capacity rule
+		- Instead of looking at $Q$, $Q1$, and $Q2$ as individuals, NetFlow encourages $P$ to look at the **Sybil Attack Group** as a single entity with a **Total Capacity**.
+		- Spending credit
+			- When P interacts with any member of the Sybil group that interaction consumes credit
+				- If the group has **5 units** of credit and $P$ gives $Q$ a task, the total capacity drops to **4**.
+				- Eventually, the capacity **reaches zero**. At this point, $P$ stops interacting with the group entirely.
+		- The Zero sum internal shuffle
+			- If $Q2$ does work for $Qn$, $Qn$ gains $+1$ credit, but $Q2$ loses $-1$ credit.
+			- **The Math:** $+1 + (-1) = 0$.
+			- The total capacity of the group stays exactly the same. They can "reshuffle" the credit all they want, but they **cannot generate new credit** out of thin air.
+	- The attacker might try to work for a different honest node R to boost their reputation
+		- **Case A (P doesn't know R):** $P$ has no ledger entry for $R$, so $P$ sees 0 units of growth. From $P$'s point of view, nothing changed.
+		- Case B P knows R. P might see the credit but R follows the same rules s P, Once the attacker uses up their credit with R, R also hits a wall and stops interacting
+- ![[Pasted image 20260429215006.png]]
+- Here we see how we dont trust the individuals but trust the system as a whole specifically using the blockchain data structure as a model for data integrity
+- ##### Trusting the Architecture over the Actor
+	- The core claim of blockchain is that you don't need to trust a "boss" or a central bank. Instead, trust is placed in the mathematical properties of the system. The lecture separates this into two parts:
+		- **The Consensus Protocol:** The "rules" for how the chain grows (covered earlier with PoW/PoS).
+		- The data structure is a shared read only ledge designed to make tampering visible
+	- The chain of Integrity (How it works)
+		- A blockchain is a series of blocks linked by cryptographic hashes
+			- The linking mechanism
+				- **Genesis Block:** The very first block (points to "0000").
+				- **The "Block Hash":** Every block contains data (transactions), a timestamp, and a unique hash of all that information.
+				- **The Link:** This hash is then stored inside the **next** block as the "Previous Block Hash."
+	- Why is tampering Infeasible
+		- Why can the attacker not simply edit the past
+			- **The Domino Effect:** If an attacker changes a single transaction in an old block, that block's hash changes completely.
+			- **Broken Links:** Because the _next_ block contains the old hash, the link is now broken. The next block's own hash will also change because its "Previous Block Hash" field is now different.
+			- **The Cost of Forgery:** To successfully fake a transaction, an attacker would have to re-calculate the hashes for the altered block **and every single block that comes after it** across the entire network.
+- ![[Pasted image 20260429215705.png]]
+- E-voting on BlockChain
+	- In this model a vote is treated like a financial transaction
+		- A voter is issued a digital token. Casting a vote means transferring that token to a candidates address
+		- The Blockchain Role: The ledger ensures the token isnt used twice (double-voting) and provides a tamper proof history of all votes
+	- Where trust make leak out
+		- Despite the ledger being "secure," the system still relies on centralized trust in several places:
+
+		- **Voter Registration:** A central authority must still decide who is a valid voter and issue the tokens.
+		    
+		- **User Interfaces:** Voters use apps, websites, or kiosks to vote. You must trust that the **Frontend/Backend code** accurately records your intent before it ever reaches the blockchain.
+	- The implementation and Specification Gap
+		- - **Correct Implementation:** Even if a blockchain is perfect, the specific e-voting software might have bugs, backdoors, or security vulnerabilities.
+    
+		- **The Specification Problem:** Does the code actually do what humans intended? The instructor compares this to **Smart Contracts**—programs that execute automatically. Just like in law, translating "human intentions" into "rigid rules" (code) is difficult and error-prone.
+	- Even in permissionless systems most people do not interact with the raw blockchain code they use intermediaries (wallets exchanges voting portals)
+		- **The Reality:** You aren't just trusting the blockchain; you are trusting the **intermediaries** that help you participate in the ecosystem.
+	- ![[Pasted image 20260429220506.png]]

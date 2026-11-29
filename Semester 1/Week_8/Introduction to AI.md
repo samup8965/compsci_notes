@@ -1,0 +1,812 @@
+### NEED TO GO TO DROP INS FOR AI LAB
+
+#### Robotics
+- Overview to Robotics
+- Robotics Hardware: Sensors, internal configurations
+- Robotics Perception: Bayesian updating SLAM
+- ![[Pasted image 20251121133748.png]]
+	- An AI agent can just be software so a chatbot or a game playing AI
+	- A robot is a physical AI agent -> it exists in the real world not just in a computer
+	- Robots have 
+		- Sensors to sense the world
+		- Effectors -> To move or manipulate things
+		- A control program -> to decide what actions to take
+	- ![[Pasted image 20251121134028.png]]
+	- These are components such as legs, wheels, joints and grippers that assert physical forces on the environment
+	- These help the robot to do the tasks for us
+	- Give a robot a high level task like pour me the tea
+	- ![[Pasted image 20251121134143.png]]
+	- Sensors capture the raw data of the environment 
+	- This raw data flows into the robots internal AI system
+	- Perception is the process where the robot interprets this raw data and turning it into meaningful information
+	- Once the robot understands what the sensor data means it can make meaningful decisions and actions
+	- Sensors start the loop
+- #### Types of Robots: Manipulators
+	- ![[Pasted image 20251121134625.png]]
+	- We have a robotic arm with a gripper used in warehouses
+	- Made up of two parts
+		- Robotic manipulator (the arm)
+		- Robotic gripper (the hand at the end)
+	- The arm is made of
+		- A base (fixed place that does not move)
+		- An upper arm
+		- A lower arm
+		- Several joints that let the arm move and rotate
+	- These joints determine 
+		- How far the arm can reach
+		- How it can position the gripper
+		- What tasks it can perform
+	- Used in building cars or lifting heavy objects
+- Control of the robot
+	- You give the robot a target position for the end effector (gripper)
+	- To reach that point the robot calculates how each joint must move
+	- This calculation is called inverse kinematics so it figures out how to move each joint so the gripper ends up exactly where you want it
+- #### Applications
+	- ![[Pasted image 20251121135206.png]]
+	- In agriculture
+	- In medicine surgery
+	- Used in fields where you need to do repetitive tasks for many hours
+	- Used in medicine for precision
+- ### Types of Robots: Mobile Robots
+	- ![[Pasted image 20251121135345.png]]
+	- Unlike stationary robot arms, mobile robots can move through their environment and navigate space
+		- Uses Exploration
+		- Dangerous environments humans cant enter
+		- Scientific experiments and data collections
+	- Hardware components
+		- On-board computer
+		- Sensors
+		- Locomotion system (wheels tracksm propellers)
+	- Examples in the picture
+		- Mars rover
+			- - Navigate rough terrain
+			- Perform scientific experiments
+			- Equipped with cameras, computers, and wheels
+		- Autonomous Underwater Vehicles
+			- - Explore oceans and seabeds
+			- Often **don’t use cameras** due to poor visibility
+			- Use other sensors (sonar, pressure sensors, etc.)
+		- Drones
+			- - Fly and navigate environments
+			- Used in surveillance, search & rescue, mapping, and research
+			- Common in commercial use as well
+- #### Applications
+	- ![[Pasted image 20251121135934.png]]
+	- #### Vacuum cleaners
+		- - Common household robots.
+		- Move on **small wheels** (their locomotion system).
+		- Use **bumper sensors** or other proximity sensors to detect obstacles.
+		- Build a rough **map of the environment** (may use a simple form of SLAM).
+		- Use brushes and suction as part of their cleaning end-effectors.
+	- #### Food Delivery Robots
+		- - Navigate sidewalks and pedestrian areas.
+		- Avoid humans and obstacles using sensors.
+		- Contain a secure **compartment** for carrying food.
+		- Follow mapped routes or use navigation algorithms.
+	- #### Sanitisation Robots
+		- - Became popular during the pandemic.
+		- Move autonomously to disinfect rooms.
+		- Have specialized **end-effectors** such as:
+		    - Spray systems  
+		    - UV light emitters    
+		- Designed for a specific task (sanitizing spaces).
+- #### Types of Robots: Mobile manipulators
+	- ![[Pasted image 20251121140306.png]]
+	- Combines a mobile robot base with a robotic arm
+	- Can both move through the environment and manipulate objects
+	- Very versatile
+		- Can pick up items
+		- Carry objects
+		- Deliver or fetch things
+	- Trade offs
+		- Not anchored like stationary industrial arms -> less stability
+		- Cannot lift or carry heavy loads due to the moving base
+- #### Mobile manipulators: Applications
+	- ![[Pasted image 20251121140643.png]]
+	- Used for mobility aids
+
+- #### Robot hardware: Sensors
+	- ![[Pasted image 20251121140747.png]]
+	- Robots use different sensors depending on what they need to sense
+	- 1. Sensors for the Environment
+		- Used to detect surroundings, walls m obstacles and objects
+			- Cameras
+			- Lidar
+			- Other distance proximity Sensors
+			- Help the robot understand what is around it
+	- 2. Sensors for the Robots Own Position (Localization)
+		- Used to determine the robots pose and movement
+			- IMU (Inertial Measurement Unit) -> measures acceleration and rotation
+			- GPS global position
+			- Other motion tracking sensors
+			- Helps the robot know where it is and how it is oriented
+	- 3. Sensors for Internal Configurations
+		- Used mainly in manipulators to undnerstand joint status
+			- Torque sensors -> measure force/effort at each joint
+		- Help the robot know how much force to apply and how its joints are moving
+- #### Sensing the Environment
+	- ![[Pasted image 20251121141405.png]]
+- Robots use range finders to detect how far objects are
+- #### How they work?
+	- - Robot sends out a signal (sound, light, etc.).
+	- Measures the **time it takes** for the signal to bounce back.
+	- Calculates the distance to the nearest object.
+	- Repeats this continuously as it moves.
+- #### Types of Range finders
+	- Sonar Sensors
+		- - Emit **sound waves**.
+		- Common in **underwater robots** or low-visibility environments.
+		- Lower computational cost but less precise compared to cameras.
+	- Stereo Vision
+		- - Uses **two cameras**, like human eyes.
+		- Compares differences between left and right images.
+		- Computes **distance** and builds a 3D understanding of surroundings.
+		- More precise but **computationally heavier**
+- #### Overall tradeoffs
+	- Sonar -> low computation, lower precision
+	- Stereo Vision -> High precision high computation
+	- Older sensors had limited accuracy or required intensive processing
+
+- #### Sensing the Environment
+	- ![[Pasted image 20251121142031.png]]
+	- #### Modern Range Sensors
+		- Optical Range Sensors
+			- Emit light/ laser signals
+			- Send out many laser beams at once to scan the environment
+			- Produce high resolution 3D representations of the surroundings
+			- Used in autonomous vehicles
+		- Radar Sensors
+			- Using in fog, dust, smoke or low visibility conditions
+			- Less affected by weather comparted to camera or LiDAR
+			- Good for long distance detection
+			- Used in drones cars and outdoor robotics
+		- Tactile Sensors
+			- Require physical contact with the object
+			- Measure force, pressure or touch
+			- Used in robot hands and grippers to 
+				- Detect slip
+				- Adjust grip strength
+				- Understand surface texture
+- #### Sensing the Robots Location
+	- ![[Pasted image 20251121144352.png]]
+	- This measures the robots global position so (longitiude, latitude, altitude)
+	- How it works
+		- Receives signals from multiple satellies orbiting Earth
+		- Calculates distance to each satellite to determine the precise location
+	- Limitations
+		- Requires outdoor environment
+		- Accuracy drops in cluttered or crowded spaces
+		- Not usable indoors
+- #### Sensing the Robots Internal Configuration
+	- ![[Pasted image 20251121144715.png]]
+	- 1. **Torque Sensors**
+		- Measure **rotation and effort** at robot joints.
+		- Help the robot understand **how much force it is applying**.
+		- Common in **robotic manipulators**
+	1. **Force / Touch Sensors**
+		- Measure **force applied to objects** or contact with surfaces.
+		- Important for:
+		    - Handling **fragile objects** 
+		    - Safe human-robot interaction
+		- Often integrated into robot hands or grippers.
+	- Not very common for mobile robots
+
+- #### Robot Hardware Effectors - More on this
+	- ![[Pasted image 20251121150839.png]]
+	- ![[Pasted image 20251121150920.png]]
+	- As we know effectors are the parts of a robot that cause motion or interaction
+		- Like wheels legs arms grippers
+	- They allow the robot to move its body or manipulate objects
+- #### Degrees of Freedom
+	- This means each independent way a robot can move or rotate
+	- Measured in translation (movement) and rotation (orientation)
+	- Translation (movement along axes)
+		- X axis: Left <--> right
+		- Y avis Forward <--> Backward
+		- Z axis: up <--> down
+	- Rotation (orientation)
+		- Yaw: rotation around z axix (turning left and right)
+		- Pitch: Tilting forward/backward
+		- Roll: tilting side to side
+		- Each independent direction counts a 1 Dof
+- #### **Example**
+	- A robot that can move in all **3 translation directions** and rotate in **3 orientation directions** → **6 DoF**.
+	- If it only moves in a straight line (e.g., forward) → **1 DoF**.
+- #### Common applications
+	- Mobile robots often just 2 Dof X and Y 
+	- Manipulators require more Dof to reach and orient objects precisely
+- #### Another example
+	- ![[Pasted image 20251121151757.png]]
+	- There are six degrees of freedom
+	- ![[Pasted image 20251121151848.png]]
+	- Manipulators tend to have six degrees of freedom
+
+#### Robotic Perception
+- ![[Pasted image 20251121152119.png]]
+- Again perception is a process where a robot converts raw sensor data into meaningful knowledge
+- Makes robot actions more intelligent by understanding the environment
+- #### Challenges in Perception
+	- Imprecise sensor data - raw measurements are noisy or inaccurate
+	- Partial Observability -> robot can only see part of the environment
+		- Unlike humans robots cannot guess hidden parts
+		- Example seeing only half an apple mught confuse the robot
+	- Dynamic and unpredictable environment -> objects move unpredictably causing errors in perception
+- Goals for robot perception
+	- Internal representation: A structured reliable model of the environment
+		- Should have enough precision to trust
+		- Structured: New information can update existing knowledge easily
+		- Natural: Internal coordinates match the physical world
+
+- #### Bayesian Updating with SLAM
+- #### What Bayesian updating does
+	- Robots need to understand the world from imperfect sensors
+	- They do this over time as they move and act
+	- Bayesian updating is a probabilistic method that allows the robot to update its belief about the word as new information comes in
+	- ![[Pasted image 20251121153800.png]]
+	- The robots knowledge of the world at time t+1 depends on 
+		- Its previous belief at time T (the prior)
+		- The action is took (at)
+		- The new observation from sensors (z t + 1)
+	- Dynamic Bayes network for time t
+		- The robots state at time t:xt -> includes robot pose and environment state
+		- Observation at time t: zt -> what sensors see
+		- Action at time t: at -> what robot does (e.g move forward)
+	- ### How to interpret it
+		- ![[Pasted image 20251121154708.png]]
+
+		- ![[Pasted image 20251121154331.png]]
+- #### Recursive Probability update
+	- ![[Pasted image 20251121154924.png]]
+	- - xt+1​ → the **future state** we want to estimate (robot + environment).
+    
+	- z1:t+1→ **all observations from time 1 up to t+1.
+	    
+	- a1:t → **all actions from time 1 up to t
+	- The new belief state is the probability of being in a certain state given all past observations and actions and we use bayes theorem
+	- Prior -> Belief from the previous step which is the equation
+	- Likelihood = probability of the current observation given the state  P(zt+1​∣xt+1​)
+	- Multiply likelihood × prior → **posterior**, normalize → updated belief
+- #### Temporal inference
+	- This updating happens at every step recursively
+	- Each posterior becomes the new prior for the next step
+	- Over time the robot builds a belief map of the environment
+
+
+#### Localisation and Mapping
+- ![[Pasted image 20251121155722.png]]
+- Pose describes the robots position and orientation in the environment
+- It is represented like in the picture
+	- - x = position along the X-axis
+	- y = position along the Y-axis
+	- θ = orientation (angle the robot is facing, often in radians or degrees)
+- Localization = figuring out where the robot is in the environment
+- Essentially the robot wants to know its pose
+	- Uses sensor data and motion model to estimate
+		- - Position x,y
+		- Orientation θ
+- Mapping = building a representation of the environment around the robot
+	- Could be 
+		- Obstacle nao
+		- Smeantic map
+- #### Connection to SLAM
+	- Simultaneous Localization and Mapping
+	- The robot needs to localize itself (find pose) while building a map at the same time
+	- Pose is critical because
+		- Map points must be placed relative to the robots pose
+	- Pose is the bridge between “where the robot thinks it is” and “where the features of the environment should be placed in the map.”
+
+
+- #### Localisation and Mapping
+	- ![[Pasted image 20251121160252.png]]
+	- Once a robot knows its pose it can decide and execute actions
+	- Actions are usually expressed as velocities
+	- Types of velocities
+		- Transitional velocity (v)
+			- Rate of change of position is space
+			- Determines how fast the robot moves forward and backward along its current orientation
+		- Rotational velocity (ω)
+			- Rate of change of orientation
+			- Determines how fast the robot turns left or right
+	- #### Local vs Global Localization
+		- - **Global localization**: figuring out robot’s absolute position in the world (like GPS).
+		- **Local localization**: figuring out position **relative to nearby landmarks**.
+		    - Works even when the global position is unknown.
+		    - Robot updates its pose based on **relative observations**.
+	- #### Landmarks in Mapping
+		- - **Landmarks** = stable, recognizable features in the environment.
+	    - Examples: walls, corners, doors, or specific objects.
+		- Robot uses landmarks to **localize itself and map the environment simultaneously (SLAM)**
+		- ![[Pasted image 20251121161401.png]]
+		- There are brackets in the arctan thing so dont include theta in the tan
+	- #### Using landmarks for Localization
+		- By measuring range and bearing to multiple landmarks
+			- 1. Robot estimates its current pose relative to larndmars
+			- 2. Robot builds a map of landmark positions
+			- This is the core idea of SLAM
+				- - Observe landmarks
+				- Update robot pose
+				- Update map of environment
+
+- #### Challenge of localization and Mapping
+	- ## **The “Chicken and Egg” Problem**
+
+		- **Problem:** The robot needs a map to know where it is, but it also needs to know where it is to build the map.
+	    - If it doesn’t know its **pose**, how can it place landmarks correctly?
+	    - If it doesn’t have a **map**, how can it figure out its own location?
+		- This is why **localization and mapping are interdependent**
+		- The solution is SLAM so you solve both problems at once 
+
+
+### SLAM
+- ![[Pasted image 20251121162016.png]]
+- - **Current pose (estimated)** = what the robot thinks its position and orientation are at a given moment (yellow dot in the diagram).
+- **True pose** = the robot’s actual position in the environment.
+- The difference exists because **sensor measurements and motion models are imperfect**
+-  In other words, the robot is always **estimating where it is**, not knowing the exact true pose
+
+
+- - The robot also estimates the **position of landmarks** relative to its current pose.
+    - These estimates are used to **build the map**.
+    - The landmarks are shown as coloured points in the diagram.  
+- Because both the robot’s pose and sensor measurements have **uncertainty**, the landmark positions are also **not perfectly accurate**
+
+
+- **Uncertainty grows over distance**
+	- Small errors in pose accumulate as the robot moves.
+	- Landmark positions may also drift
+
+- #### More on this
+	- ![[Pasted image 20251121162722.png]]
+	- #### Chatgpt notes
+		- ![[Pasted image 20251121162935.png]]
+		- ![[Pasted image 20251121163016.png]]
+		- ![[Pasted image 20251121163036.png]]
+		- ![[Pasted image 20251121163053.png]]
+		- ![[Pasted image 20251121163115.png]]
+- #### Probabilistic approach
+	- ![[Pasted image 20251121163148.png]]
+
+#### Lecture 2 - Natural Language Processing
+- Language Models and and Use
+- #### Capacity to process natural language
+	- ![[Pasted image 20251121195315.png]]
+	- Why AI agents need to understand language?
+	- Importance of language
+		- Language is a uniquely human ability
+		- It allows
+			- Communication
+			- Reasoning and logic
+			- Sharing knowledge
+		- Because language carries meaning, structure and intention an intelligent agent must understand language to effectively interact with humans
+	- Language and the Turing test
+		- The Turing test evaluates a machines intelligence based on language ability
+		- The setup is that
+			- - A human talks (via text) to **another human** and **a machine** in separate rooms.
+			- If the human evaluator cannot distinguish machine from human, the machine is considered intelligent.
+	- #### The motivation for NLP
+		- Most of the worlds knowledge is stored as text: books, scientific papers
+		- NLP allows machines to process and extract this information automatically systems like Chat GPT
+			- can understand questions
+			- Provide explanations
+			- Give instructions
+- #### Knowledge acquisition
+	- ![[Pasted image 20251121200036.png]]
+	- We do not just want machines to summarise or answer simple questions
+	- We want them to extract real knowledge from text meaning
+		- Facts
+		- relationships
+		- concepts
+		- events
+	- Essentially understand text the way humans do not just rephrase it
+	- The challenge is that humans use different words to describe the same thing
+	- Use the same word to mean different things
+	- Express ideas in many possible ways
+	- This ambiguity makes it hard for a machine to reliably extract knowledge from text
+- #### Tools NLP Uses to Extract Knowledge
+	- These are some tools used to reduce this
+	- Text classification
+		- Given a text decide what it is about
+	- Information Retrieval
+		- Like a search engine
+		- Given a query, find relevant documents or passages
+		- So like when was the iphone released -> the system retrieves sentences that mention iphone release years
+	- Information extraction
+		- Goes deeper that retrieval
+		- Pulls exact facts from text
+		- Extracting names dates relationships making structured knowledge from messy natural language
+- #### Underneath all these tools: Language Models
+	- The core of NLP is the language model which learns how likely is a certain language expression
+	- This means it 
+		- Predicts the next word
+		- It understand patterns in text
+		- It learns context
+		- It learns semantics
+	- Because language models learn how humans write and speak then can 
+		- reduce ambiguity
+		- understand concepts
+		- extract facts answer questions
+
+- #### More on Language Models
+	- ![[Pasted image 20251121201117.png]]
+	- ![[Pasted image 20251121201250.png]]
+	- #### What problems do Language Models solve
+		- Natural language has infinite possible sentences
+		- Humans can always invent new sentences like
+			- My phone sneezed when the app crashed.”
+		- Nobody has seen these sentences before yet we understand them
+	- Why is this a problem
+		- Computers like fixed lists and enumeration (assigning IDs or numbers)
+		- But you cannot enumerate
+			- Every possible sentence 
+			- every possible phrase
+			- every possible meaning
+			- There are infinite possible sentences
+		- So a computer cannot just store sentence 1 sentence 2 etc
+	- #### Grammar rules exist but natural languages does not strictly follow them
+		- In theory languages have finite grammar rules
+		- But in practice 
+			- Many sentences can be technically wrong but still meaningful
+			- what is correct grammar varies between people
+			- Making it impossible to rely on rules
+	- #### Natural language is Ambiguous
+		- The example she uses is "He saw a man with a telescope"
+			- He saw a man who had a telescope
+			- He saw a man by using a telescope
+			- Humans use context and experience to choose the most likely meaning why computers need help deciding which interpretation is more probable
+	- #### How probabilistic models help
+		- Language models do not try to decide 
+			- Is this correct or is this incorrect
+		- Instead the assign probability scores 
+			- How likely is this a sentence?
+			- How likely is this meaning
+			- How likely is this interpretation
+	- #### Natural language is Always changing
+		- New words appear
+		- Grammar evolves and meanings shift
+		- So any language model is just an approximation of real language it can never be perfect because language keeps growing and changing
+
+- #### N-gram character models
+	- ![[Pasted image 20251121202203.png]]
+	- This is the simplest type of language model
+	- Instead of reasoning about full sentences or full words it only looks at characters
+	- It tries to answer
+		- How likely is this sequence of characters in a language?
+	- The notation for probability of characters is in the picture
+	- We see an example of how it assigns probabilities to character sequences
+	- #### What does n-gram mean
+		- Unigram -> single characters
+		- Bigram -> pairs of characters
+		- Trigram -> Triplets of charchters and so on..
+		- You choose n depending on how much context you want the model tpo consider
+	- #### How Trigram character models work
+	- So say n=3 the model looks at text 3 characters at a time using a sliding window
+	- Example like "HELLO"
+	- Trigram splits
+		- HELL
+		- ELL
+		- LLO
+	- Each is shifted by 1 character
+	- You scan the whole training text like this count all trigrams and convert the counts into probabilities
+	- #### How does the model learn
+		- It will learn which character sequences are common and which are impossible and how likely one character is to follow another
+		- For example
+			- - P(next = 'H' | previous characters = 'T') → high
+			- P(next = 'Q' | previous characters = 'T') → extremely low
+		- This helps the model
+			- Generate text and classify text and rank with sequences sound like English
+- #### More on N-gram character models
+	- ![[Pasted image 20251121203128.png]]
+- #### What is the Markov Assumption in n-gram Models?
+- The Markov assumption says
+	- The future depends only on a limited number of steps in the past
+- For language models
+	- - A **unigram** model: current character depends on _nothing_
+	- A **bigram** model: current character depends on the _previous 1 character
+	- A **trigram** model: current character depends on the _previous 2 characters_
+- So for a trigram character model
+	- The probability of the current character ci dpeneds only on ci-2 and ci-1 and nothing before them
+	- This is exactly a Markov chain of order 2 
+- ![[Pasted image 20251121203617.png]]
+- #### How do we estimate these probabilities?
+	- We need data and that data is called a corpus
+		- This is just a big collection of text documents
+	- We scan the corpus and count character sequences
+		- ![[Pasted image 20251121203757.png]]
+- #### N-gram word models
+	- ![[Pasted image 20251121203905.png]]
+	- ![[Pasted image 20251121203933.png]]
+	- #### N-gram Word Models
+		- Just like we can build n-gram models for characters we can do the same for words
+		- What is n-gram for words?
+			- unigram: 1 word
+			- bigram: 2 words
+			- So on
+	- #### Why do we use n-gram models?
+		- Because they can predict the next word given the previous words
+		- Example in the picture
+			- You type "Walden Ponds water is so transparent that"
+			- Then your phone suggests the
+		- How does it know?
+			- It looks at probabilities learned from a large corpus
+	- #### The probability formula
+		- ![[Pasted image 20251121204810.png]]
+	- #### How do we compute these probabilities?
+		- What is the probability of the the after the long history
+		- P(the∣Walden Pond’s water is so transparent that)
+		- In practice that long exact sequence may not appear many times and maybe it appears 0 times
+		- So we approximate using a trigram or bigram
+			- ![[Pasted image 20251121205054.png]]
+	- #### Why do we not use large n like 5 grams
+		- Because long sequences of words almost never repeat in a corpus
+		- If a sequence never appears its probability becomes 0 so we keep it small
+	- #### Problem: Looping / Limited context
+		- With small n especially bigrams the model might
+			- Get stuck in loops so repeating common pairs
+			- miss the bigger meaning of the sentence
+		- If you train on large corpora
+		- Using n=2 or n=3
+		- It can make predictions surprisingly effective especially in mobile keywords, autocomplete, predictive typing
+
+- ![[Pasted image 20251121205736.png]]
+- ![[Pasted image 20251121205949.png]]
+- N gram word models work similarly to character models but they face new challenges because words are far more complex that characters
+- #### Vocabulary Size Problem
+	- Character models
+		- Characters are limited there are 100 symbols max
+			- Letters
+			- digits
+			- punctuations
+			- maybe accents
+		- Finite, small set. Easy to handle
+	- Word models are not finite
+		- Tens of thousand maybe hundreds of thousand
+		- It depends on 
+			- dialect
+			- contect
+			- newly invented words
+			- contractions
+		- So in n gram word models it quickly becomes too many combinations to reliably count
+- #### What is Out of Vocabulary Words (OOV)
+	- A word that never appears during training
+		- Like new slang
+		- A new name
+		- A rare technical term
+		- misspelling
+	- If the model has never seen the word the probability becomes 0 and 0 breaks the model
+- #### Solution: Fallback Mechanism with UNK
+	- We introduce a new special token called UNK
+	- How UNK works (training stage)
+		- When the model sees a word for the first time
+			- Replace it with UNK
+		- If that word appears again later
+			- replace with UNK
+		- Count n-grams including UNK
+			- So the model learns a probability distribution for unknown words
+	- #### Testing stage
+		- When we evaluate or deploy the model
+		- Any new word not seen during training 
+			- Automatically mapped to UNK
+		- Thus the model can still assign a non-zero probability
+			- P(new word)=P(UNK)
+		- We say this is the probability of encountering any unknown word
+
+- #### N-gram models: Applications
+	- ![[Pasted image 20251121211747.png]]
+	- Lets look at what they can be used for in natural language processing 
+	- N-gram models learn patterns of characters and words they help in any task where these patterns matter
+	- Language identification
+		- Given a sequence of characters the model can guess the language
+		- Why it works?
+			- Different languages favour different character sequences
+			- .g., French has "é", "oi", "tion" patterns; English has "th", "ing".
+			- A character n-gram model will assign higher probability to the language whose patterns best match the input.
+	- Spelling Correction
+		- If a word is misspelled, the n-gram character model can guess the most likely intended spelling.
+		- Example:
+			- Input: "definately"
+			    
+			- Likely correction based on common character sequences: "definitely"
+	- Genre Classification
+		- Different genres use different vocabulary or wording patterns.
+		Examples:
+		- Scientific papers → “results show”, “methodology”, “significant”.
+		- News articles → “breaking”, “report”, “spokesperson”.
+		- Tweets → short n-grams, slang, hashtags.
+		
+		An n-gram model can classify text by matching these patterns.
+	- Named Entity Recognition
+		- Predicting which words are names of people, places, chemicals, etc.
+			Why n-grams help:
+			
+			- Names often appear in predictable pairs or contexts.
+			    - “Barack” → usually followed by “Obama”.
+			    - “Los” → usually followed by “Angeles”.
+			    - Chemical names often co-occur in consistent sequences.
+			So the model learns that certain word combinations strongly indicate **entities**.
+- ![[Pasted image 20251121212643.png]]
+- N-grams cannot understand deep meaning or structure they can only tell you what is a likely next word
+- What character sequences are common
+- They do not tell you
+	- Who did what to whom
+	- What a sentence means
+	- Why some interpretations are more correct than others
+	- The deeper relations between words
+	- N-gram models alone are not enough to extract real knowledge from text or to communicate with humans
+
+- #### Deep understanding of conversations
+	- ![[Pasted image 20251121212445.png]]
+	- #### The solution: Grammar
+		- To understand meaning models need to understand sentence structure.
+		- This is where grammar models come in
+		- Grammar gives structure to a sentence, telling us
+			- Which words function as what
+			- how words relate to each other
+			- what the intended meaning likely is
+	- #### Components of Grammar (What She listed)
+		- Lexical categories (Parts of Speech)
+			- These tell us the type of each word
+				- Noun
+				- Verb
+				- determiners
+			- These categories tell us what role each word plays in the sentence
+		- Syntactic Categories
+			- These tell us how words combine to form larger units
+				- Noun phrase -> red car, a tall man
+				- Verb phrase -> is walking, saw the bird
+				- Prepositional phrase -> with a telescope, in the room
+			- These categories tell us
+				- How words group together to form meaningful chunks
+		- Parse Tree
+			- Once you know lexical and syntactic categories you build a hierarchical tree that shows the structure of the whole sentence for example
+			-  **He saw a man with a telescope**
+				- can have two parse trees:
+				1. He used a telescope to see the man
+				2. The man _had_ a telescope
+					- The grammar defines which tree is more likely.
+					- This structure is crucial for **understanding the meaning**.
+- #### Probabilistic Context Free Grammars (PCFG)
+	- ![[Pasted image 20251121213757.png]]
+	- We use context-free grammars as a standard method in NLP for analysing sentence structure
+	- #### Non terminal symbols
+		- - Represent **abstract categories**, like:
+		    - Lexical categories: noun, verb, adjective
+		    - Syntactic categories: noun phrase (NP), verb phrase (VP)
+		- Denoted as **capital letters** (e.g., `A` in the slide).
+	- #### Terminal symbols
+		- - Represent **actual words** in a sentence (like “the”, “man”, “saw”)
+		- Denoted as **lowercase words or symbols** (`alpha` in the slide).
+	- ![[Pasted image 20251121214254.png]]
+	- Why context free?
+		- Each rule can be applied anywhere in the sentence without considering surrounding words
+		- Focus is on structure not the actual meaning
+	- Probabilistic CFGS
+		- Tells the model how likely each structure is in a language
+		- Useful for resolving ambiguous sentences like the one before
+
+- ![[Pasted image 20251121215701.png]]
+- In a regular CFG we just have rules like
+	- VP→VNP
+- In a probabilistic CFG we also assign probabilities to each production rule like in the picture
+	- ![[Pasted image 20251121220029.png]]
+- Helps disambiguate structures in natural language
+	- E.g "He saw a man with a telescope"
+		- VP could expand differently depending on probabilities.
+	- Assigns likelihood to different parse trees so NLP systems can pick the most probable interpretation
+
+- #### A toy language
+	- ![[Pasted image 20251121220407.png]]
+	- They all extend to different probabilities and all the lexical categories expand
+	- ![[Pasted image 20251121220445.png]]
+	- ![[Pasted image 20251121220519.png]]
+
+- #### Syntactic Parsing
+	- ![[Pasted image 20251121220643.png]]
+	- #### What is syntactic parsing?
+		- Determine the phrase structure of a string of words according to a grammar
+		- Example would be: "The wumpus is dead"
+		- Parsing answers: Which words form a noun phrase (NP), verb phrase VP etc
+	- #### Top down parsing
+		- Start with the start symbol of the grammar (usually S for sentence)
+		- Try to expand it into non terminals like (NP, VP) until you match the words in the sentence
+	- #### Bottom Up Parsing
+		- Start with the actual words in the sentence
+		- Try to combine them into higher level phrases according to grammar rules
+	- Parsing allows us to disambiguate sentences like with He saw a man with a telescope
+		- We can decide whether with a telescopes attaches to "saw" or "a man"
+- #### How about uncovering intended meaning?
+	- ![[Pasted image 20251121221619.png]]
+	- ### 1️⃣ The problem: Ambiguity in language
+		- Human language often has **multiple interpretations**.
+		- Examples she gives
+		1. **“Squad helps dog by the victim”**
+		    - Does it mean:  
+		        a) The squad helped the dog **to bite the victim**  
+		        b) The squad helped the victim (the dog is unrelated)
+		    - Humans can infer meaning from context. Machines cannot without structure.
+		2. **“Include your children when baking cookies”**
+		    - Does it mean:  
+		        a) Include children in the **recipe process** (they help bake)  
+		        b) Include children in some **other context** (like just being present)   
+		3. **“Milk drinkers are turning into powder”**
+		    - Does it mean:  
+		        a) People who drink milk are turning into powder  
+		        b) Milk itself is turning into powder   
+		- These sentences are **structurally ambiguous**, and the meaning changes depending on how you parse them.
+### 2️⃣ How parsing/PCFG helps
+
+- **PCFG assigns probabilities to different parse trees**.
+- By analysing the **phrase structure** (noun phrases, verb phrases, modifiers), the model can:
+    - Identify **which words belong together**
+    - Understand **who is doing what to whom**
+- This **disambiguates meaning** for the machine, similar to how humans intuitively resolve ambiguity.
+
+
+- #### Types of Ambiguity
+	- ![[Pasted image 20251121222000.png]]
+	- Lexical ambiguity
+		- Occurs when a single word has multiple meanings
+			- **“back”**: could mean “come back,” “your back (body),” “bunk” (like a bed or a river bank).
+		- NLP needs context to determine which sense is intended
+	- Syntactic Ambiguity
+		- - Happens when a **sentence can be parsed in multiple ways** due to its structure.
+		- Example:
+		    - “I smelled a wumpus in 2.2”
+		        - Did **I smell in room 2.2**?
+		        - Or did **I smell a wumpus that is in 2.2**?
+		- The meaning depends on **which phrase modifies which part of the sentence**.
+	- Semantic Ambiguity
+		- The meaning itself is uncertain, even if the words and grammar are clear
+	- Metonymy / Figure of Speech
+		- The word ferfers to something related not literal
+		- Example
+			- “Chrysler announced a new model”
+			- Chrysler here means the company not a physical car
+		- NLP must understand **common world knowledge** or context to resolve this.
+
+- #### Disambiguation
+	- ![[Pasted image 20251121222457.png]]
+	- - Language is ambiguous at multiple levels (lexical, syntactic, semantic).
+	- NLP uses **probabilities of sequences of words or characters** (language models) to **disambiguate**.
+    - Example: In “The sky is on fire,” a language model can assign low probability to a literal interpretation and higher probability to a figurative meaning based on context.
+    - - NLP aims to **model what the speaker intends**, not just the literal words.
+	- Example: “I’m not a crook” → the goal or intention is to **deny wrongdoing**, which is part of understanding context
+	- - In speech recognition, **different pronunciations** of words (especially by non-native speakers) must be linked to the correct words.
+	- Helps in disambiguating words that **sound similar but are different**
+	- #### Overall goal
+		- - **Language models** → predict likelihood of word sequences.
+		- **Grammar / parsing models** → understand sentence structure.
+		- **Semantic / context modelling** → understand meaning and intention.
+		- **Acoustic models (if speech)** → map sounds to words.
+
+- #### Reading Notes
+	- Some extra bits
+	- Proprioceptive Sensors (Robots Internal State)
+		- Shaft Decoders
+			- Measure angular motion of a motor shaft
+			- Robot arms: track joint positions
+			- Mobile robots: measure wheel rotations for odometry(distance travelled)
+		- Inertial Sensors
+			- Gyroscopes and similar sensors reduce uncertainty
+	- #### Producing Motion
+		- An actuator initiates motion in a robots effector
+		- Examples -> transmissions, gears, cables linkages
+		- Types
+			- Electric actuators
+				- Use electricity to spin motors
+				- Ideal for robot arm joints
+			- Hydraulic actuators
+				- Use pressurized fluid
+				- Provide high force
+			- Pneumatic actuators
+				- Use compressed air
+				- Fast, lightweight, less precise
+		- Joints -> Actuators move joints which connect rigid robot segments
+	- #### Grippers (Robot End )
+		- Parallel jaw gripper
+			- Two fingers
+			- One actuator closes them together
+			- Simple reliable, but limited flexibility
+		- Three-finger grippers
+	- Complex grippers
+		- Humanoid/anthropomorphic hands
+			- Shadow Dexertrous hand with 20 actuators

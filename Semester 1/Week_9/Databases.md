@@ -1,0 +1,315 @@
+#### NoSQL
+- Looking at the alternatives to SQL
+- Not assessed by coursework but by EXAM
+
+##### Introduction to NoSQL
+- What is it?
+	- Stands for not only SQL so still has some SQL but also other things going on
+	- Big companies like Google amazon twitter use it with massive amounts of data
+- #### Emergence of NoSQL Systems
+	- The need by organisations to store vast amount of data for example emails tweets posts updates pictures
+	- SQL service overload, such as powerful query language, concurrency control which most of the applications do not need
+	- Hence some of these organisations developed their own systems referred to as NOSQL systems to effectively manage these vast amount of data
+		- Can be customised to what the company wants
+- #### Some examples
+	- ![[Pasted image 20251126094912.png]]
+	- Very open fluid type of thing 
+	- Focussing on MongoDB -> document based
+- #### Some characteristics - What is the point?
+	- NoSQL Characteristics Related to distributed database and distributed systems
+		- Scalability (horizontal scalability) 
+			- Add more servers instead of making one server bigger
+			- Cheaper and more efficient than vertical scaling
+			- It reduces hardware costs because we are buying multiple cheap servers instead of one massive one 
+		- Availability, Replication and Eventual Consistency
+			- Data copied across multiple server so if one dies others keep working
+		- Replication Model (master-slave replication and master master replication)
+			- Master slave -> one server handles writes other just read 
+			- Master-master -> Multiple servers can write they sync with each other
+		- Sharding of files
+			- Split data across different servers
+		- High performance Data Access
+			- Since its distributed and optimized for speed over strict rules
+	- NoSQL Characteristics Related to Data Models and Query Language
+		- Not requiring a Schema
+			- Do not need to define structure upfront
+		- Less powerful Query language
+		- Versioning
+
+- #### Category of NoSQL Systems
+	- ![[Pasted image 20251126095731.png]]
+		- Key-Value based 
+			- Like a dictionary and the value can be anything a record or some complex data structure
+			- Shopping cart contents
+		- Document based
+			- Stores data as documents so JSON, XML
+			- Each document can have different fields
+			- Used for CMS, blogging Ecommerce
+		- Column Based
+			- Organises data by columns instead of rows and and each column family is stored separately so in its own file
+			- Suited for large data storage such as data warehouse
+		- Graph based
+			- Stores data as nodes and edges -> used in social networks
+- #### The Cap theorem
+	- ![[Pasted image 20251126100206.png]]
+	- Consistency is saying all nodes should contain the same copies of replicated data item visible for various transactions
+		- Clients can see the same data at the same time
+	- Availability implies that the system should be consistently available for read and write operations
+		- Read and write as freely as possible
+	- Partition tolerance -> implies that the system should be continually available in situations where the system is partition by network fault
+		- Should be available even if there was a network fault
+	- It is important to notes that it is not possible to guarantee all the desirable properties and so you see how different technologies fall in each
+
+- #### More on MongoDB
+	- It is general purpose document based, distributed database
+	- Most possible NoSQL document based database
+- #### Terminology and Concepts: SQL and MongoDB
+	- ![[Pasted image 20251126100805.png]]
+- #### How does this all look
+	- ![[Pasted image 20251126100926.png]]
+	- A database holds collection of documents which are in JSON style format
+	- SO as you can see each field in the JSON is a column
+	- And then for every row this is equivalent to one instance of a JSON object
+	- Now we call each JSON object a collection
+- #### Some syntax
+	- ![[Pasted image 20251126101233.png]]
+	- We see an example of creating a database from scratch
+	- Creating a collection
+	- Then doing both things in One line
+	- #### Thing to note
+		- The JSON objects do not need to have the same fields in the example he shows us above they do but this does not have to be the case
+- #### BSON and JSON
+	- ![[Pasted image 20251126101635.png]]
+	- First two bullets are standard the last one says that internally JSON documents are represented in binary-encoded format called Binary JSON (BSON)
+
+- ### MongoDB CRUD - VIDEO 2
+	- ![[Pasted image 20251126101927.png]]
+	- Easy for both humans to read and for computers to parse and generate
+	- Objects can be nested so we see the contents of a field could in fact be another object or it could be a list of objects
+	- Name/value pairs like a dictionary
+- #### How does it work internally?
+	- ![[Pasted image 20251126102545.png]]
+	- Serialisation is the process of taking your JSON object and converting it into a binary format so here we are putting it into a more lightweight traversable and efficient format
+	- As you can see we have
+		- length of document
+		- Type of key
+			- The key with null terminator
+		- The value
+		- Then the type of value
+		- This repeats
+	- ![[Pasted image 20251126102913.png]]
+	- Going over field value pairs
+	- Separate the fields by commas
+	- Separate the field and value with colon
+	- The document itself is everything inside the curly braces
+- Explains how each document can have different fields
+- #### Examples of NESTING
+	- ![[Pasted image 20251126103216.png]]
+	- Good to point out when we nest we call it an embedded document
+	- Another examples of an array of strings
+	- Or an array of embedded documents
+	- Do not want to over nest
+- #### Clear example of a Document structure
+	- ![[Pasted image 20251126103426.png]]
+	- Here is an example of inserting one document into a database
+	- pyears does not seem to be defined
+	- Good practice maybe to view the type of each 
+	- #### Side by side example
+		- ![[Pasted image 20251126103753.png]]
+		- Notice the addition of the object Id which here the object is the specific collection
+		- #### More on the ID field
+			- ![[Pasted image 20251126103853.png]]
+			- The id is like the primary key to the collection
+			- If an inserted document does not include the id fields then it will be filled in automatically
+			- Its always the first field
+			- The last bullet says this field can hold almost any type of data so the type of the id
+				- It could be string
+				- and objectID by default
+				- Maybe an embedded document
+				- What it cant be is an array of any type
+- #### MongoDB CRUD Operations
+	- ![[Pasted image 20251126104314.png]]
+	- #### Create
+		- ![[Pasted image 20251126104435.png]]
+		- When talking about Create operations we are adding a new document to a collection
+		- If it does not exist the insert operation creates it
+		- In the example we see the methods for inserting one, inserting many or inserting both types of documents into a database
+	- #### Read
+		- ![[Pasted image 20251126104759.png]]
+		- We are querying here one collection right so not all at the same time hence the collection name being specified first
+		- Then we give a condition so this is like the where in SQL so give me the documents whose field pyears is greater than 3
+			- Out of those documents only return the fields staff and supervisor and we use the 1 to just meant include
+	- #### Update
+		- ![[Pasted image 20251126105438.png]]
+		- So first we specify which documents we want to update?
+			- In this example we want to update documents whose pyears are greater than 5
+			- Once we have these documents we can then perform the update and here we are just updating the status of some fields -> like booleans
+	- #### Deletes
+		- ![[Pasted image 20251126105802.png]]
+		- Noticing a pattern in reality Update and delete need to search for the things you want to delete hence we always have a filter to specify which once you want to delete
+		- Then you specify out of these documents what exactly do you want to delete so here 
+		- We have no options so we just delete all documents who have those properties
+- #### Some comparisons with SQL
+	- ![[Pasted image 20251126110049.png]]
+	- So we see the FROM is actually like the db.projectCollection 
+	- The where follows from this to give us the list of documents
+	- Then the select comes last 
+	- In the second example interesting  how if we dont put any fields with 1s and 0s it just treats it as a select ALL
+- #### Example of output from the query
+	- ![[Pasted image 20251126110456.png]]
+
+
+#### NoSQL Design
+- We looked at different designs within SQL database so ER diagrams to relational schema and translating them across
+- With NoSQL yes we can normalise and denormalise 
+- #### Data Modelling Overview
+	- What the application needs -> purpose of application -> function of end product
+	- Database performance
+	- Data Retrieval Patterns -> common trends you see 
+		- Is there bits of data you are commonly trying to retrieve and access
+	- ![[Pasted image 20251126110915.png]]
+	- Maybe in a small database you dont need to worry about database performance so you are going to worry about the other two
+	- We also need to consider what use of the data itself so are we?
+		- Going to be querying from it mainly
+			- What kind of queries will it be the same ones over and over
+		- Are we going to be updating lots ?
+			- Form of constant updates
+		- Are we going to be some form of data processing
+	- #### NoSQL relaxes some strict Constructs
+		- ![[Pasted image 20251126111240.png]]
+		- Have some wiggle room with these constraints
+- ### Data modelling Overview
+	- ![[Pasted image 20251126111326.png]]
+	- We do not need a default schema
+		- In SQL we need to create tables before we can insert anything into them
+		- While in NoSQL we are sort of doing it on the fly so creating documents and inserting
+	- Within our collections each document may contain different information or maybe store it differently
+	- Updating is easier we can just change the structure of that single document we do not need to change the whole database structure like in SQL to suit one insert
+	- This does not mean we cant enforce a schema we can we just dont have to
+- #### Document Structure
+	- We have normalisation in SQL
+	- Within NoSQL we have denormalised Schemas as well and both of these things can happen -> so we go from 3 or 4 tables back up to that singular table
+	- ![[Pasted image 20251126112057.png]]
+	- We refer to denormalised as embedding
+		- So nesting objects inside objects
+	- We refer to normalised as referencing
+		- Storing the data separately and link them with IDs
+	- ![[Pasted image 20251126112323.png]]
+
+#### Example of a Data Model Design (Embedded)
+- ![[Pasted image 20251126112408.png]]
+- One product here which is a list of objects embodies an a one to many relationship as we have the same three fields for each object with different values
+- If there is no list its just one-to one
+- #### When should we embed?
+- 
+	- We should embed when related items are frequently used or fetched together so for example
+		- In customers table we always want to know what products they have used so it makes sense to put them together
+		- If there is a one to one relationship we would embed them
+		- The document, that will be embedded, is not a key document so maybe it will only really be queried when querying the parent document
+		- If we have a sort of fixed database where we are not adding lots of documents we can embed them
+		- ![[Pasted image 20251126113424.png]]
+		- If related data gets updated at similar frequencies it makes sense to embed them tgoether
+			- For example maybe a blog post and its views both the post and its metadata change at similar rates 
+			- But maybe blogpost and comment the post is written once but comments are constantly added so maybe you should not embed there
+- #### Data Model Design (Referencing)
+	- ![[Pasted image 20251126113922.png]]
+	- In this example we decide not to include the contanct information with the product
+	- So we make a new document 
+	- The user document has a customer id and then we include that in both the product document and contact document
+- #### When should we reference?
+	- ![[Pasted image 20251126114627.png]]
+	- When embedding would result in a lot of data duplication
+	- When embedded documents grow -> so if we are constantly adding to it maybe adding more and more products makes more sense to reference it 
+	- If we have many to many relationships far easier to represent this by referencing
+	- A contradiction
+		- If its a key document maybe it should not be embedded
+	- If we have lots of writes and we want them quickly 
+- #### Quic comaprison
+	- Using embedded makes it so its faster to read as opposed to references
+- #### Data model examples
+	- ![[Pasted image 20251126114740.png]]
+	- Here we have two documents and we have a one to one relationship based on the id of the student
+	- Points out the what a student studies come with there id so it makes sense to embed this data
+	- We do this 
+		- ![[Pasted image 20251126115202.png]]
+		- We changed it because the two documents will constantly be called together so it makes sense to embed here
+		- So when we reference the id we can pull all the information out in one go
+	- #### Another example
+		- ![[Pasted image 20251126115337.png]]
+		- Now they are on a joint degree between business and computer science
+		- Same process as before
+			- Only now since we multiple courses we need an array
+			- ![[Pasted image 20251126115509.png]]
+			- Comma is missing and then remove the student ids
+			- Now we have this one to many relationship
+	- #### Example 3 - The reverse
+		- ![[Pasted image 20251126115624.png]]
+		- Here we have duplicate data about the publisher sometimes we want information about the publisher and to do that we need to go through each book
+		- ![[Pasted image 20251126115841.png]]
+		- This is step 1 so we have separated them out but now we need to reference them and there are two ways
+		- One way
+			- ![[Pasted image 20251126120008.png]]
+		- Second way
+			- ![[Pasted image 20251126120056.png]]
+
+#### Database Reading
+- NoSQL allows multiple ways to model 1 to 1, 1 to many, many to many relationships only constraint is application requirements
+- Different ways of handling 1 to 1 for example
+	- ![[Pasted image 20251126122559.png]]
+	- Primitive values and this is 1 to 1 
+		- Replication could happen if a field value is shared by other documents
+	- ![[Pasted image 20251126122723.png]]
+	- This is the embedded/Sub document way
+	- You can query specific things like all clients in brooklyn while in the other you cant
+	- #### Difference
+		- Use the primitive string when you do not need to search by parts as with a primitive string you cannot do that
+		- Use embedded where maybe you need to query specific fields like city, country so it gives you flexibility
+	- ![[Pasted image 20251126123100.png]]
+	- This is doing it by reference - notes that you could reference the other way too
+	- Problem is that for full fetching two documents needed instead of one
+	- The advantage is that we are managing size well with one embedded document things can get large
+
+- #### Moving on to 1 to Many
+	- ![[Pasted image 20251126123309.png]]
+	- List of strings -> good if the address is truly unique to the client
+	- You rarely query or filter by address components 
+	- ![[Pasted image 20251126123734.png]]
+	- Need to query by specific things
+	- ![[Pasted image 20251126123850.png]]
+
+#### Many to many -> Not covered in videos
+- ![[Pasted image 20251126124104.png]]
+- The relationship here is that multiple clients share the same address as John and George both live at Broadway
+- And clients can have multiple addresses
+- So Client -> address (one client has multiple addresses like john)
+- Address -> Client (An address belongs to multiple clients)
+- Problem here is that if this address needs updating you would need to find all documents which contain the string and update it prone to error
+
+#### Array of embedded documents
+- ![[Pasted image 20251126124405.png]]
+- Duplication problem still exists but it improves querying
+
+#### Array of references
+- ![[Pasted image 20251126124555.png]]
+- Theres no duplication problem
+- Problem here is the scalability if the people have max 5 addresses then this could be okay but once we get thousands its risky
+
+- ##### Connective/ Associative Collection In between
+	- ![[Pasted image 20251126124859.png]]
+	- If we need to store information about the relationship itseld so is it a primary address or secondary address
+	- When did they start using the address
+	- Any special notes about using this address
+	- So not information about the client or the address but the relationship
+	- In this example it duplicated both techniques for some reason the actual way would be
+		- ![[Pasted image 20251126125838.png]]
+		- So no address
+		- Then the address documents
+- #### Why is the junction way suitable for specific scenarious
+	- My understanding is the client address example its okay to use references as an client will not have thousands of addresses
+	- However suppose you had a post that could be liked by millions of users we would use the junction table
+	- So how is it more efficient because we still have millions of things 
+		- The junction table is not one document with millions of items
+		- Its millions of separate documents
+		- As you can see we make separate ones for each 
+		- Each document is tiny as oppossed to one document with array that is massive
+		- MongoDB can handle billions of these small documents 

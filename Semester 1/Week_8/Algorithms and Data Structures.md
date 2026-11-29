@@ -1,0 +1,342 @@
+- #### Trees
+	- Understand the concept of a Tree
+	- Understand the Tree Abstract datatype
+	- Recall examples of Tree usage
+- #### Some examples
+	- ![[Pasted image 20251120162010.png]]
+	- Its horizontal here
+- Another example is with arithmetic expressions
+	- ![[Pasted image 20251120162047.png]]
+- #### Tree concepts
+	- Based on parent child relationships so one node can be the parent of the other
+	- ![[Pasted image 20251120162218.png]]
+	- Can also use descendant and ancestor terminology to describe the relationship
+	- Top node is the root node -> has no parents
+	- Leaf/external nodes -> has no child nodes
+	- Internal node is a node that has children
+- #### Height prop
+	- The height is the longest distance from the root to the leaf
+	- Or the number of edges on the longest path from the root to any leaf
+- #### Depth property
+	- ![[Pasted image 20251120162813.png]]
+	- This is a measure of how far a node is from the root so it starts from 0 and then you count down
+- #### Types of trees
+	- Binary Tree
+		- All nodes have at most 2 children
+	- General tree
+		- At least 1 node has more than 2 children
+	- Proper binary Tree
+		- Nodes have either 0 or 2 children
+	- Complete Binary Tree
+		- All levels are levels are full except the last where all nodes are to the left so they are left alligned and have no gaps 
+		- ![[Pasted image 20251120163230.png]]
+	- Perfect Binary Tree
+		- Tree is proper and all external nodes have the same depth
+		- ![[Pasted image 20251120163411.png]]
+- #### Abstract data type definition
+	- ![[Pasted image 20251120163626.png]]
+	- Points out here that a parent function returns the parent of a node
+	- Children would return the set of children nodes
+	- We can modify this for a binary tree
+		- ![[Pasted image 20251120163713.png]]
+		- He says we will only be working with binary trees unless stated otherwise
+
+- #### Representing Trees
+	- Understand can be represented using arrays or linked lists
+	- #### Array representation
+		- ![[Pasted image 20251120163911.png]]
+		- Its added in a breadth first search fashion so by levels
+		- Says to work out the number of elements you do 2^d to work out the nodes for that level
+	- Using indexes we can come up with a general rule to how to get the position of a children node from the parent node
+		- ![[Pasted image 20251120164159.png]]
+	- #### Why is the array representation (bad)
+		- ![[Pasted image 20251120164245.png]]
+		- We see we have lots of levels and the height is not great
+		- We have to leave lots of empty cells because we may want to insert something -> so it is wasted space
+		- Unless you have a complete binary tree then we do not want an array representation instead we want a linked representation
+- #### Linked list representation
+	- ![[Pasted image 20251120164515.png]]
+	- Instead here remember each node is made up of data and pointers
+	- SO we have the data element 1 at the top
+		- Then we have its left and right pointers
+		- We also have a parent pointer too which for the root it would point to null
+	- For externals left and right would point to nulls
+	- Now say we had the really long tree like before we would not have this wasted space
+	- The space would be linear with the amount of nodes while with arrays its 2^n
+- #### Application with general trees
+	- ![[Pasted image 20251120164825.png]]
+	- Here the children container is a maybe a list of pointers to all the children instead of having 2 separate pointers
+
+#### Traversing a Tree
+- Understand how trees can be traversed and searched
+- Three techniques for tree traversal
+	- Pre order
+	- In order
+	- Post order
+	- These refer to when we do we visit the current node in relation to the sub trees ?
+- ![[Pasted image 20251120173417.png]]
+- We visit the current node before we explore the children subtrees
+- He then runs through it but essentially the order is 1,2,4,5,3,6,7
+- ![[Pasted image 20251120173818.png]]
+- We visit the entirety of the left then we visit then right so picture the dot on the bottom
+- 4,2,5,1,6,3,7
+- ![[Pasted image 20251120174143.png]]
+- You explore the left subtree and the right subtree and then you visit the node
+- 4,5,2,6,7,3,1
+
+These are types of depth first search traversals
+
+#### He goes on to explain the iterative algorithm for DFS
+- ![[Pasted image 20251120174821.png]]
+	- #### The trace of this
+		- So start at root
+			- ![[Pasted image 20251120175002.png]]
+			- We push 1 to the stack while its not empty we pop it and if its not discovered we make it discovered
+			- ![[Pasted image 20251120175033.png]]
+			- ![[Pasted image 20251120175100.png]]
+			- Then we push the right child and the left child
+			- ![[Pasted image 20251120175132.png]]
+			- Then we go to the start of that while loop and we are going to pop the top so 2 and we mark that as discovered and push it children
+			- ![[Pasted image 20251120175336.png]]
+			- This carries on so we pop 4 it has no children so we dont add so then we pop 5
+			- Then we pop 3 add its children 6,7 and then pop those 
+			- We may use this in files because a file is always a leaf node so we need to push down
+	- #### Breadth First search
+		- ![[Pasted image 20251120175723.png]]
+		- We push and label the root as discovered -> Easy to trace dont need to do it here
+
+### Video 3 -> Binary Search Trees
+- Concept of binary Search tree
+- Complexities related to BST
+- Be able to insert search and remove from BST
+- #### What is one?
+	- It is a binary tree with the left is less rule
+	- ![[Pasted image 20251120180613.png]]
+	- The left is less rule could be expressed as an invariant
+		- ![[Pasted image 20251120180739.png]]
+	- An important thing is that an inorder traversal will give you the elements in increasing order
+- #### Searching in BST
+	- ![[Pasted image 20251120180947.png]]
+	- The complexity to reach the node 26 in this instance was O(h) and this is the worst case
+- #### Inserting in the BST
+	- ![[Pasted image 20251120181216.png]]
+- #### Removing in BST -> Case 1
+	- This is where we have 0 children
+		- ![[Pasted image 20251120181633.png]]
+		- We can simply remove it
+	- #### Case 2
+		- When we have one child
+		- ![[Pasted image 20251120181807.png]]
+		- So we search for 15 and it has a single child
+		- We return this child so 14 to the parent of 15 so 10 essentially elevating it
+		- ![[Pasted image 20251120181914.png]]
+- #### Case 3
+	- ![[Pasted image 20251120181948.png]]
+	- It has both left and right children so how do we do that?
+	- Suppose we take 10 out
+		- ![[Pasted image 20251120182020.png]]
+		- Well we cannot make 2,15 children of 25 because then it would not be a binary tree anymore
+		- You cannot make one of its children the new root because that would violate the BST property
+		- #### The solution 
+			- We use the inorder successor. We recall that an inorder traversal of a BST lists all nodes in ascending order right
+			- The inorder sucessor is that the node that comes immediately after the node you want to remove in this ascending order
+			- In this example we take 10s in order sucessor which means (the next node in ascending order) in this case its 14
+			- We need to elevate 14 to 10s original position
+			- ![[Pasted image 20251120182717.png]]
+- #### Case 4
+	- ![[Pasted image 20251120182759.png]]
+	- In this case the inorder successor is within another subtree while in the other example the in order successor was a leaf
+	- We take 30s in-order successor 
+		- ![[Pasted image 20251120182940.png]]
+		- Then we elevate 31s child
+		- ![[Pasted image 20251120183026.png]]
+		- Then we would replace 30 with its in order successor
+			- ![[Pasted image 20251120183101.png]]
+	- #### Average complexities
+		- ![[Pasted image 20251120183119.png]]
+		- With these complexities we are assuming a uniform distribution of elements so the tree is balanced in some way
+		- He explains that insert and delete are also bound by what find is because for both of them you have to find a leaf or an element to then insert or delete
+		- ![[Pasted image 20251120183451.png]]
+		- Its bound by the height and what this means for the worstcase is that we need to traverse the entire height of the tree so go all the way down to leaf in a chain like fashion to do any of these actions
+			- ![[Pasted image 20251120183627.png]]
+			- He arrives that the height of a BST is indeed O(n)
+- #### AVL Trees
+	- Self-Balancing BST
+		- This is a special type of binary search tree
+- #### All in the balance
+	- ![[Pasted image 20251120191826.png]]
+	- If we were to go down the right we would need to do 7 operations while the left is 3 so this is skewed towards the right
+	- ![[Pasted image 20251120192019.png]]
+	- This is a balanced tree
+	- #### Height balance property
+		- To calculate the balance at a particular node we do the height of the left child - the height of the right child if its positive its left heavy and if its negative it is right heavy and if its 0 it is just right but this is rare
+		- ![[Pasted image 20251120192201.png]]
+	- #### Example
+		- ![[Pasted image 20251120192309.png]]
+		- He shows an example where we get -1 and we consider this as just right
+- #### More on AVL trees
+	- This is a type of binary search tree
+	- it has another invariant which is balance at all nodes is between -1 and 1 
+	- Plus the existing binary search tree
+	- The height balance property which is its name ensures that subtrees are of roughly equal height
+	- Rotation operations occur after insert/delete to maintain the height balance property
+		- These occur every time we insert and delete
+- #### What is a rotation?
+	- A rotation is a tree manipulation operation
+	- It moves nodes around whilst keeping the invariants that must be kept
+	- In AVL trees rotation changes the root of the subtree
+- #### Right rotation
+	- ![[Pasted image 20251120192849.png]]
+	- This will shift nodes to the right of the root and the root will not stay the same
+	- At the minute we have a left heavy subtree meaning we have more operations on the left
+	- So the first step is this 
+		- ![[Pasted image 20251120193046.png]]
+		- Y becomes As left child
+		- A becomes Bs right child
+		- B becomes the root
+		- ![[Pasted image 20251120193252.png]]
+- #### Left rotation
+	- This will take a right heavy tree and make it more left heavy by shifting nodes to the left of the root
+	- Y is the new left child of A
+	- We elevate B as the new root
+	- ![[Pasted image 20251120193634.png]]
+	- ![[Pasted image 20251120193648.png]]
+- #### Double rotations 
+	- Sometimes single rotations are not enough
+	- ![[Pasted image 20251120193826.png]]
+	- Here we are right heavy so we need a left rotation
+	- ![[Pasted image 20251120193904.png]]
+	- Now 3 is unbalanced
+	- #### Why did this happen
+		- ![[Pasted image 20251120194003.png]]
+		- This happened because the right subtree is left heavy
+- #### Left right Rotations
+	- ![[Pasted image 20251120194137.png]]
+	- We have a right subtree that is left heavy
+	- #### Steps
+		- We do a right rotation on the left subtree
+			- ![[Pasted image 20251120195335.png]]
+			- Now this has prepared the for a left rotation
+			- ![[Pasted image 20251120195452.png]]
+- #### Right left rotation
+	- ![[Pasted image 20251120195652.png]]
+	- It should say right on 3
+
+#### Worked example
+- ![[Pasted image 20251120195932.png]]
+- Leading to
+	- ![[Pasted image 20251120195952.png]]
+	- ![[Pasted image 20251120200018.png]]
+	- We start checking the balance at the leaves starting from 0 and we get
+		- ![[Pasted image 20251120200241.png]]
+		- ![[Pasted image 20251120200359.png]]
+		- ![[Pasted image 20251120200515.png]]
+		- Here if we check the balance at node 15 again check from the leaves we get 1 on the left and 2 on the right giving us -1 however if we check at 20
+		- ![[Pasted image 20251120200642.png]]
+		- So we have a right heavy left subtree so we need to a double rotation
+		- We need to do a left rotation on the left subtree
+		- ![[Pasted image 20251120200854.png]]
+		- Then we can do a right rotation on 20
+		- ![[Pasted image 20251120201014.png]]
+- #### Complexities of AVL tree
+	- Not expected to reproduce this but expected to recall it
+	- Height of the AVL tree with n nodes is O(log n)
+	- Has implications ?? 
+
+
+- #### Proof
+	- ![[Pasted image 20251120201225.png]]
+	- Here we have a couple of base cases
+
+
+#### Readings
+- #### Trees 68-83
+	- #### Few additional things
+		- A clear distinction between height and depth
+			- Depth is the distance from the root down to the note
+				- ![[Pasted image 20251120205500.png]]
+				- ![[Pasted image 20251120205617.png]]
+			- Height = distance from the down down to the deepest leaf below
+				- ![[Pasted image 20251120205542.png]]
+				- Hence the height of the tree is the height of the root
+				- ![[Pasted image 20251120205902.png]]
+	- #### Some properties for binary trees
+		- At level d there is at most 2 to the power of d nodes
+		- In a proper binary tree every internal node has exactly 2 children
+			- Let n = number of nodes
+			- let h = height of the tree
+			- We can give bounds to the minimum and maximum possible values
+			- #### Number of external leaf nodes
+				- At least h + 1
+				- At most 2^H
+			- #### Number of internal nodes
+				- At least h
+				- At most 2^h - 1
+			- #### Total number of nodes
+				- 2h + 1
+				- 2^h+1 - 1
+		- ![[Pasted image 20251120210549.png]]
+		- ![[Pasted image 20251120210604.png]]
+- #### Ordered Trees
+	- An ordered tree is where the order of children matters in an unordered tree the order does not matter
+		- ![[Pasted image 20251120211032.png]]
+		- All the trees we have been looking at are ordered
+- #### Binary search tree algo
+	- ![[Pasted image 20251120211418.png]]
+- Theres not much extra here thats not already covered in the videos
+
+- #### Bit more on AVL trees
+	- #### Motivation
+		- Real time systems have strict time limits like web apps
+		- If a computation takes too long the systems fails as in the user notices delay
+	- #### Example
+		- Suppose you want a **real-time web app** for finding **A-list celebrities closest to a user’s age**:
+		- Maintain a **set of celebrities**, sorted by birthdate
+		- Support **adding** new celebrities (insert)
+		- Support **removing** celebrities (delete)
+		- Support **nearest-neighbour queries**:
+		    - Find the 10 closest celebrities to a given birthdate
+		- Response must be **fast** (< a few hundred milliseconds)
+		- A lookup table works when you want exact birthdays but for nearest neighbour queries you need to efficently find the closest birthdates
+		- #### BSTS
+			- - BSTs **maintain sorted order** by keys (birthdates)
+			- Can perform **insert**, **delete**, and **search** efficiently
+			- Can do **nearest-neighbor queries**:
+			    - Search for key k → find smallest key ≥ k or largest key ≤ k
+			    - Then do a forward/backward **inorder traversal** to get neighboring keys
+		- However if you insert or delete keys in sorted or semi sorted order the trees become unbalaned and the height becomes large and searches/updates take O(n)
+		- #### Solution
+			- Restructure the BST as you use it to guarantee a small height
+			- The result is a logarithmic time operation for insert search delete
+	- #### Iterative Tree search for BSTS
+		- ![[Pasted image 20251120212613.png]]
+		- The problem with this is that the time for search depends on the tree height h and the worst case is it becomes linear like a linked list
+		- We want to keep the tree balanced so height h = O(logn)
+	- #### Further examples of rotations and double rotations
+		- ![[Pasted image 20251120212843.png]]
+- #### AVL trees
+	- ![[Pasted image 20251120212956.png]]
+	- Subtrees are AVL trees and height remains small and we guarantee O(logn) height
+- #### Key algorithms
+	- ![[Pasted image 20251120213124.png]]
+- #### Difference between complete and perfect binary tree
+	- ![[Pasted image 20251120214226.png]]
+	- ![[Pasted image 20251120214246.png]]
+	- If a tree is perfect it is complete 
+	- If is a tree is complete that does not mean it is perfect
+- ![[Pasted image 20251120215946.png]]
+- The term ordered plays into the definition for the binary search tree definition
+- ![[Pasted image 20251120220136.png]]
+	- ### 2. **Depth-First Search**
+	- DFS explores one branch all the way down before backtracking.
+	- Worst-case scenario: the target is the last node visited in DFS, which could be **anywhere**, so DFS ends up visiting **all nodes**.
+	- Complexity: O(n), where n is the number of nodes.
+	### 3. **Breadth-First Search**
+	- BFS explores all nodes at depth 1, then depth 2, and so on.
+	- Worst-case scenario: the target is the last node visited at the deepest level.
+	- BFS also ends up visiting **all nodes**.
+	- Complexity: O(n).
+
+	
+
+

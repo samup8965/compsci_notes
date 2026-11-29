@@ -1,0 +1,253 @@
+#### 13.1 Representing Knowledge in an Uncertain Domain
+- #### What problem are we solving
+	- When dealing with multiple random variables specifying the full joint probability distribution because impractical because
+		- The number of probabilities grows exponentially with more variables
+		- Specifying each probability individually is tedious
+	- The solution is we use independence and conditional independence relationships to simplify the specification
+- We introduce a data structure called a Bayesian Network to represent the dependencies among other varaibles
+	- They can basically represent any full joint probability distribution and can do so concisely
+		- #### What actually is it?
+			- A bayesian network is a directed graph
+				- Each node is a random variable could be discrete or continuous  
+				- Directed links or arrows connect pairs of nodes
+				- If there is an arrow from node X to node Y, X is said to be a parent of Y 
+				- Has no cycles so acyclic
+				- Each node has a probability![[Pasted image 20251030153006.png]]
+					- Probability of the variable given its parents
+			- Topology -> the set of nodes and links specify the conditional independence
+	- #### Example from last week
+		- We have Toothache, Cavity, Catch, and Weather. We argued that weather is independent of the other variables and toothache and Catch are conditionally independent given Cavity
+			- ![[Pasted image 20251030153619.png]]
+		- The conditional independence is given by the absence of the link between toothache and catch
+		- While Cavity is a direct link of Toothache 
+- #### Burglar Alarm Scenario
+	- You have a burglar alarm that can be triggered by two things
+		- Burglary -> someone breaking in
+		- Earthquake
+	- When the alarm goes off, two neighbours might call you
+		- John: Nearly always calls when he hears the alarm, but sometimes confuses the phone ringing with the alarm and calls anyway
+		- Mary: Prefers loud music and often misses the alarm, but does call when she hears it 
+	- #### What Bayesian Network shows
+		- The network structure represents these causal relationships
+			- Direct causes
+				- Burglary -> Alarm
+				- Earthquake -> Alarm
+			- Effects
+				- Alarm -> JohnCalls
+				- Alarm -> MaryCalls
+		- #### Key insight what they do not perceive
+			- The network structure shows important conditional independence
+			- John and mary dont perceive buglaries directly -> theres no arrow from burglary directly to johnCalls or Maycalls as they only respond tot he alarm
+			- No direct arrow from Earthquake to the calls 
+			- No arrow between Johncalls and Mary Calls
+		- #### What this means Probabilistically
+			- Evidence that john called gives you info about the alarm
+			- The alarm state gives you information about the possible burglary
+			- But john does not give you info about the burglary
+		- #### Modelled
+			- ![[Pasted image 20251030154819.png]]
+		- If a node has no parents like burglary or Earthquake, it has just one row showing the prior probabilities 
+		- Alrarm has 2 parents so 2^2 rows
+		- #### The Uncertainty
+			- We have a practical challenge: Where do these probabilities come from?
+			- The network structure shows the link from Alarm to JohnCalls and MaryCalls which summarises factors like
+				- Johns Confusion
+				- Mary Loud music
+				- Laziness or ignorance about when to call
+			- But figuring out the exact probabilities would be extremely difficult in practice 
+		- #### The Solution
+			- We use Approximation
+
+#### 13.2 The Semantics of Bayesian Networks
+- #### Syntax vs Semantics
+	- Syntax: The structure (graph with nodes, plus CPTs)
+	- Semantics: What the structure means - how it corresponds to a joint probability
+	- #### The Key Formula:
+		- ![[Pasted image 20251030161411.png]]
+	- What is this saying
+		- A generic entry in the joint distribution is then 
+			- ![[Pasted image 20251030161738.png]]
+			- But this is also written as 
+			- ![[Pasted image 20251030161838.png]]
+	- #### What this means
+		- Instead of specifying every entry in a massive joint table you
+		- Take each variable one at a time
+		- Multiply its probability given its parents
+		- The product gives you the full joint
+	- #### Alarm Example
+		- Query
+			- John calls (j)
+			- Mary (m)
+			- The alarm sounded (a)
+			- There is no Burglary (¬b)
+			- There is no Earthquake (¬e)
+		- Using the formula
+			- ![[Pasted image 20251030162420.png]]
+		- #### Breaking it down
+			- **P(j|a)**: Probability John calls given alarm = 0.90
+			- **P(m|a)**: Probability Mary calls given alarm = 0.70
+			- **P(a|¬b ∧ ¬e)**: Probability alarm sounds when no burglary AND no earthquake = 0.001 (false alarm)
+				- Along with
+				- - **P(¬b)**: Prior probability of no burglary = 0.999
+				- **P(¬e)**: Prior probability of no earthquake = 0.998
+		- #### Why this Works
+			- ![[Pasted image 20251030162909.png]]
+			- The notation with the comma is just and
+		- ![[Pasted image 20251030163401.png]]
+		- We have this because our Bayesian network has other variables too like john and Mary to get the formula above we need to account for ALL possible values of those other variables hence
+			- ![[Pasted image 20251030163516.png]]
+			- y represents the other varaibles
+			- What does the sum do it just adds up probabilties over ALL possible combinations of values for those other variables 
+			- Say 
+				- ![[Pasted image 20251030163805.png]]
+			- #### Denominator
+				- ![[Pasted image 20251030163911.png]]
+	- Take an example
+		- ![[Pasted image 20251030163947.png]]
+#### Toplological Ordering
+- Nodes must be ordered so that the parents come before the children following the arrows this is known as a topological order
+- This ordering is why the network is acyclic
+- When constructing a network thinking about ordering variables with causes before effects
+
+#### How to build these networks
+- Pick variables and order them -> causes before effects
+- Step 2
+	- Choosing parents?
+		- What is the smallest set of previous variables such that if I know their values X_i becomes independent of all other previous variables
+		- ![[Pasted image 20251030165222.png]]
+		- Take alarm in the previous example what do I need to determine if the alarm goes off? Well burglary and Earthquake we choose the minimal set
+		- Draw these arrows from parents to X_i
+- Step 3
+	- For each variable write the the CPT (conditional probability table)
+	- P(X_i | Parents(X_i))
+
+- #### Take Mary Calls for example
+	- When deciding parents for MaryCalls, we have candidates: Burglary, Earthquake, Alarm, JohnCalls
+	- **Ask yourself**: "Does MaryCalls depend on Burglary directly?"
+	- Answer: No, only indirectly through the Alarm
+	- Burglary causes Alarm, Alarm causes MaryCalls
+	- So now given we know that the only thing that affects MaryCalls is alarm
+		- ![[Pasted image 20251030165740.png]]
+		- Once we know the alarm state all the others give me no additional information
+- #### Why is it powerful?
+	- Its Acyclic -> we only connect to earlier nodes
+	- No inconsistency as we choose minimal parent sets
+
+#### Ordering Matters for Compactness
+- When choosing an ordering
+- If we have a good ordering  (Causes -> Effects)
+	- More compact: Fewer parameters needed
+	- More intuitive 
+	- Each node has a small, bounded number of parents
+- Bad ordering -> (Effects -> Causes)
+	- Less compact
+	- Less intuitive
+- Local structure is usually associated with linear rather than exponential growith which means the network size will grow linearly with the number of varaibles but if you have bad ordering it could be exponential
+
+- #### Example
+	- If we have n boolean variables influenced by k others
+	- Each variable needs a CPT of 2^k entries
+	- So total is n x 2^k which is linear in n since k is constant
+	- While full joint is 2^n parameters and this is exponential in n
+		- ![[Pasted image 20251030171037.png]]
+- #### Visual example of this
+	- ![[Pasted image 20251030171128.png]]
+- Going through the Bad ordering so M,J,E,B,A 
+	- Going through good ordering we have M,J,A,B,
+- The difference is what parents we have available as we go through
+- #### Reasoning
+	- ![[Pasted image 20251030172053.png]]
+	- The reasoning for earthquake is if the alrarm is on it is more likely there has been an earthquale as earthquakes can trigger alarms
+	- If we know the alarm is on and there might have been an earthquake 
+		- The burglary already gives us good reason for why the alarm went off so the probability would only be slightly above normal so it almost explains away the earthquake
+		- We see when one event is confirmed it reduces the chance of the other happening
+- #### Conditional independence relations in Bayesian Networks
+	- The main concept here is that a variable is conditionally independent of its non descendants of its non descendants given its parent
+	- When I say non descendants I mean nodes that are not its children grandchildren so on of that variable
+	- Given that variables parents
+	- #### Example
+		- In the burglary network JohnCalls is independent of burglary is independent of Burglary Earthquake and maryCalls given the value of Alarm
+		- Why? Once we know that the alarm is on or off learning about the others does not give us new information about whether John calls
+		- ![[Pasted image 20251031082457.png]]
+		- X here is conditionally independent of its non-descendents which are the Z nodes given its parents the U nodes
+		- Right diagram shows that a node X is conditionally independent of ALL other nodes given its Markov Blanket which is the purple circle which describes
+			- - X's **parents**
+			- X's **children**
+			- X's children's **other parents** (the co-parents)
+		- #### The d-separation Process
+			- If needed in more detail here it is
+			- ![[Pasted image 20251031083248.png]]
+			- This is to see if X is conditionally independent of another set Y given a third set Z
+- #### Bayesian nets with continuous variables
+	- Continuous variables like height, temperature and money can take infinitely many possible values so we cant explicitly list probabilities for each
+- #### Solutions
+	- ##### Discretization
+		- Divide continuous values into fixed intervals/categories
+		- Example: temperature could be "cold" (<0°C), "cool" (0-10°C), "warm" (10-20°C), "hot" (>20°C
+		- Can be inaccurate and slow to compute
+	- #### Probability Density Functions
+		- Use normal distribution to describe them much more efficent and accurate
+	- #### Hybrid Bayesian Networks
+		- Networks which mix both discrete and continuous variables
+			- Two types of distributions
+				- - **Conditional distribution for continuous variable given discrete or continuous parents**
+				- **Conditional distribution for discrete variable given continuous parents**
+				- ![[Pasted image 20251031084212.png]]
+				- Refer back if needed
+	- #### Some special properties
+		- Linear-Gaussian Netwroks have special properties when a network only contains cintinuous variables with linear gaussian the joint distribution is multivariate Gaussian
+		- When discrete variables are parents of continuous this property still holds
+		- But when discrete variables are children of continuous variables the continuous variables become a mixture Gaussian (more complex)
+	- #### Key point
+		- I have not gone into depth with this because the learning objectives for this week dont state it but this section goes into depth about how these models work etc
+		- What they explain is that
+			- When you have discrete decisions (like "buy or don't buy") that depend on continuous values (like cost), use smooth probability functions (probit or logit) rather than hard cutoffs.
+
+- #### Exact inference in Bayesian Networks
+	- #### The basic task
+		- To compute the posterior probability distribution for a set of query variables. given some observed event
+		- (posterior) -> The updated probability of something being true after we observe some evidence
+	- #### Setup
+		- Query variables -> What we want to know about
+		- Evidence variables -> What we have observed
+		- Hidden variables -> Everything else denoted as Y
+	- #### Example 
+		- Query -> What is the probability of a burglary given that JohnCalls is true and MaryCalls is true
+		- ![[Pasted image 20251031090018.png]]
+	- #### Inference by Enumeration
+		- Course we could look this up from the full joint distribution 
+		- Or we we sum them up appropiately
+		- ![[Pasted image 20251031090803.png]]
+		- Normalisation constant is just 1/ P(e)
+		- We consider all the probabilities of y so hidden unobserved variables and we sum them out so we just consider all outcomes and add them together
+		- ![[Pasted image 20251031090955.png]]
+		- This relates to the example with john and mary we consider all the possible outcomes of the hidden variables which are earthquake and alarm and we add all the conditional probabilities together "summing them out"
+	- Look back of my notes for the semantics of bayes nets but we then apply it here we just do burglary = true and we get
+		- ![[Pasted image 20251031091450.png]]
+		- What are we summing over?
+			- Since earthquake can be true or false
+			- Alarm can be true or false
+			- We have 4 possible combination
+		- In one note I trace through an example of this 
+- #### Variable elimination algorithm
+	- Looking at the objectives this algorithm is just a more effieicent way of doing the calculation that I did in One note now
+	- section 13.3.2 goes into some detail about it but it does the exact same thing as the less efficient for that reason I assume learning this in great detail is not worth it
+	- Quick note on it though
+		- Variable ordering affects efficieny -> choosing a good elimation order to keep factors small
+		- Variable relevance affects simplicity -> remove varaibles that do not influence the query
+
+
+- #### Complexity Depends on Network Structure
+	- Single connected networks or polytrees: Inference can be done in linear time and space relative to network size
+		- These are where there is at most one undirected path between any two nodes in the network like the burglar example
+	- Multiply connected networks
+		- Variable elimination can have exponential time and space complexity even when parent nodes are bounded
+		- Inferences in Bayes nets is NP hard
+- #### Clustering Algorithms - Join tree algorithms
+	- Variable elimation is effcient for answering single queies but if you want posterior probabilities for all variables in a polytree network is big O n squared
+	- It combines nodes into mega nodes and multiplies the probabilties
+		- ![[Pasted image 20251031103206.png]]
+		- Once its in polytree form a special purpose inference algorithm is required as ordinary ones cannot handle meganodes that share variables with each other
+		- This dosent solve NP hardness problem if a network requires exponential time and space with varaible elimnation the the CPT in the clustered network will be too
+
+

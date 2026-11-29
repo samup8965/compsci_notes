@@ -1,0 +1,487 @@
+- ![[Pasted image 20251028125904.png]]
+- This is a runtime error and has nothing to do with segmentation it is just a legacy error message 
+- This means when you are trying to read and write somewhere you are not supposed to
+- More specifically trying to read and write some virtual address that is not mapped to physical memory
+- This happens at run time
+
+#### Memory Unsafety in C programs
+- C and other languages e.g C++ are inherently memory unsafe
+- Because of programming errors at runtime the programmer may access memory in a way that was not intended by the programmer
+	- #### Spatial safety
+		- Accessing memory at the wrong location - am I accessing the right place in memory
+		- These errors relate to **spatial safety**: in C the programmer is free to read or write anywhere he or she wants to in memory
+		- Types of errors are out of bound array accesses and bad pointer dereference - mistakes in pointer arithmetic
+		-
+		- Failure to initialise stack/heap-allocated variable before read access
+			- ![[Pasted image 20251028131325.png]]
+			- When you declare a variable without initialising it the memory location contains whatever garbage was there before
+
+
+	- #### Temporal safety
+		- Accessing memory at the wrong time - am i still accessing memory at the right time?
+		-  Or you try to de reference a pointer after it has been freed (Use after free)
+		- This means the compiler cannot check things like dynamically allocated buffer after it has been freed
+		-  Double free -> this is when you call free on the same memory pointer twice -> heap corruption
+		-  Memory - leaks so not freeing
+- In most cases the compiler will not warn you of these mistakes and you may not even see a problem at runtime 
+- it could go into undefined behaviour which means
+	- at runtime sometimes it crashes, sometimes not ..
+
+#### Security implications
+- Disturb the programs availability
+- Leak sensitive data like passwords, crypto keys
+- Tamper with sensitive data
+- Escalate privileges
+- Take over the entire program
+
+70% of all security bugs are memory safety issues
+
+#### Example 1 Infoleak
+-  A security-sensitive program is distributed in binary-only form
+- It contains sensitive data: a password
+- An attacker has access to the binary only and aims to figure out the password but no source code
+- Original code
+	- ![[Pasted image 20251028132438.png]]
+	- SO this will just print the welcome message and then tell you to print the password
+	- If you print the correct password you get success message otherwise you dont
+	- Suppose someone wanted to update the welcome message to only have 11 characters but then forgot to update the loop
+		- ![[Pasted image 20251028132745.png]]
+		- so the loop still iterates 27 times over an array of 11 characters and the compiler will say nothing
+		- ![[Pasted image 20251028132850.png]]
+		- Because global variables belong to the same segment of memory which is the data segment so not stakc or heap
+		- The loop is going to leak the value of the password
+		- ![[Pasted image 20251028133100.png]]
+		- This is a data leak to stdout
+- #### Example 2: Sensitive Data tampering
+	- ![[Pasted image 20251028133152.png]]
+	- Takes one command line argument which is the password
+	- It then copies it to user_input
+	- It then compares the length of the password with the user input
+	- It prints success or failure based on this
+	- So what if I pass a string that is bigger than the size of user_input so bigger than 32 bytes
+		- ![[Pasted image 20251028133608.png]]
+		- What happens is that string copy will start overwriting the password since they are close to each other in memory
+		- I could potentially overwrite the whole thing
+		- ![[Pasted image 20251028133736.png]]
+		- I could do this in such a way so that when the length is compared we get login success as given here
+		- ![[Pasted image 20251028133809.png]]
+
+#### Example 3 Stack smashing
+- Classic control flow hijacking attack
+- This is where a buffer overflow can be exploited on the stack to take over the control flow of an application
+- #### Functions from the machine code point of view
+	- Stack is a dynamic data structure in memory and it holds things like local variables as well as function parameters and return values
+	- The space on the stack dedicated to a functions data is contiguous in memory and this is called the stack frame
+	- When a function is called the stacks size is increased to create the corresponding frame
+	- In addition to the functions data the frame also contains the return address
+		- This is the address in the programs code that the CPU will jump to one the function returns
+		- #### Idea of stack smashing
+			- The idea is to overwrite the return address of a function f with the address of code the attacker wishes to execute (e.g the successful branch of a password check) when f returns rather to jumping to f's caller it jumps to the target code
+		- ![[Pasted image 20251028134800.png]]
+		- When we get to line g we create a new stack frame for g  and the stack grows in a downward fashion
+		- But before we add this we need to add the return address of g so when g returns where should the CPU go? and this is the address of the instruction right after g
+		- ![[Pasted image 20251028135134.png]]
+		- Then when we return from g we can remove the stack frame and pop the return address then jump back
+		- ![[Pasted image 20251028135310.png]]
+		- ![[Pasted image 20251028140122.png]]
+		- Again we have the global password storage 
+		- Go into the function
+		- We go into main and check if we have one command line argument being the password
+		- We call preprocess with the password
+		- In that function we compare the first N charachters of the two strings
+		- If they match we call security call function otherwise not
+		- #### The issue
+			- We do not check the size of the input of the password so we have a similar overflow vunerability
+			- This is specifically not checked at strcpy
+		- #### Lets look at the stack
+			- ![[Pasted image 20251028141027.png]]
+			- The local buffer which we can overflow which is located somewhere in the stackframe of preprocess
+			- ![[Pasted image 20251028141134.png]]
+			- Firstly although the stack frame grows down the buffer grows up so if we overflow data flows up towards the higher memory addresses and eventually we can overwrite the return address stored above it
+			- ![[Pasted image 20251028141502.png]]
+			- If we can create a payload so that the return address can be overwritten by the address we want it to jump to so that it does not return into main but whatever happens to be there which would the security critical function
+			- So the difficulty really is what to put in the payload and the distance between the local buffer and the return address
+			- he then goes through an example of it 
+				- ![[Pasted image 20251028141945.png]]
+
+#### Use-After-Free
+- ![[Pasted image 20251028142729.png]]
+- We have a struct with two doubles and a function pointer
+- We have some helper functions
+- So in main we allocate some memory for a struct
+- We assign some values to the pointer
+- We set up the function pointer to point to print_hello
+- Then we call the function through the function pointer
+- Then we free the memory taken by the struct ms
+- Butt ms still points to that memory to that memory location 
+- So the pointer becomes a dangling pointer
+- Then we allocate a new buffer and this malloc may reuse the same memory that was just freed
+- We copy the user input into this buffer
+- THE BUG -> we use the pointer after ms has been freed 
+	- This memory may contain the users input from buffer
+- What could an attacker do
+	- Craft an argv[1] to contain the address of security critical function so that when ms->member3 runs it jumps to that address
+- #### Key takeaway
+	- Always set pointers to null after freeing them and never dereference a freed pointer
+- #### Some pictures to visualise
+	- We have originally 
+		- ![[Pasted image 20251028143426.png]]
+		- ![[Pasted image 20251028143506.png]]
+		- Now its free and ready to be reused
+		- ![[Pasted image 20251028143555.png]]
+		- malloc will possibly assign the same location so if we can
+
+
+### Video 1 Case Study: OS Kernel
+- Because of its proximity with the hardware and performance
+- C is heavily used in OS kernels
+- We discuss two key OS operations system call and context switch and how they are implemented
+- ![[Pasted image 20251028172414.png]]
+
+- #### System calls in a nutshell
+	- ![[Pasted image 20251028172514.png]]
+	- When a user space task is executing on the processor the CPU state of this task consists in the values present in the processor registers
+	- There are general purpose registers for computations 
+	- But also special purpose ones such as stack and instruction pointers
+	- The stack references a contiguous memory area called the stack used to store things like local variables
+	- The instruction pointer (program counter) points to the instruction currently executed by the CPU
+	- Running user programs results in the CPU being in user mode so cannot do privileged operations
+	- #### What happens when a system call happens?
+		- So when say syscall is called the CPU switches to supervisor mode or known as kernel mode giving it permission to execute every operation supported by the CPU
+		- CPU jumps to a predefined system call handler in kernel so switches to kernel stack
+			- ![[Pasted image 20251028173124.png]]
+		- First we save application state by pushing all registers on the kernel stack
+		- Then the kernel determines which system call is invoked looking at %rax and starts processing it.
+		- When the system call has been processed the kernel restores the task state by popping all the registers
+		- Then user space execution resumes at the next instruction
+			- ![[Pasted image 20251028173444.png]]
+- #### Context switches in a Nutshell
+	- We have a single core CPU with a task running on the CPU called task A
+	- Task B is sleeping so not schedules
+	- Each task has its code and data so its stack in memory
+	- We also have the kernel stack for each stack A and B
+	- ![[Pasted image 20251028173620.png]]
+	- Context switches are done by the kernel so lets sya at some point theres a trap to the kernel by system call or interrupt
+	- Lets just say after the interrupt we decide to run Task B
+	- #### Process
+		- First we save the state of the task getting scheduled out of the CPU
+		- Do this by pushing all of its registers values on its kernel stack so the kernel execution of task A is stored which is different
+		- ![[Pasted image 20251028174041.png]]
+		- Next the state of task B is restored from its own kernel stack where it was previosuly saved the last time it was scheduled out
+		- ![[Pasted image 20251028174201.png]]
+		- Then the execution of B can resume in kernel mode first
+		- Then the kernel returns to user space and B resumes
+- #### System call and Context switch implementation in a real OS
+	- We are going to study the code path in the kernel when an application calls the sleep function. This will invoke the nanosleep system call to ask the kernel to put the calling program to sleep which will force a context switch on the CPU to schedule in another task to ready to run
+	- #### Scenario
+		- ![[Pasted image 20251028175356.png]]
+		- The kernel defines the system call entry point as the label [`entry_SYSCALL_64`](https://elixir.free-electrons.com/linux/v6.10.3/source/arch/x86/entry/entry_64.S#L87) in an assembly file.
+		- Save the user stack pointer in scratch space
+		- Switch the stack pointer register rsp to a kernal stack
+		- Then through a series of stack push instructions the values of many CPU registers that correspond to the current tasks user state when invoked syscall are pushed on the kernel stack - so that it can be restored later
+		- The macro PUSH_AND_CLEAR_REGS handles the state saving and this expands to pushqs
+		- Then the system call entry point is going to jump to a function in C code
+		- The function takes two parameters - pt_regs
+			- pt_regs contains the state of the CPU that was just pushed to the stack so the registers values at the time the application invoked
+			- second is the identifier for the system call invoked here its nanosleep its 35
+	- We move the first parameter into rdi and the second into rsi
+	- Also in rdi the stack pointer which again is apointer to the task user state pt_regs that was just pushed mentioned above is written in rdi
+	- And the system call identifier is usually set in rax we take the lower 32 bits aliased as eax and these are moved to rsi 
+	- A summary of the two bullets shown in the picture
+		- ![[Pasted image 20251029082529.png]]
+	- Once this is set up the system call entry point can jump to the C code by calling the do_syscall_64 function
+		- ![[Pasted image 20251029082734.png]]
+- #### Mixing C and assembky
+	- When yuo write assembly you can use an assembler to turn it into an object file 
+	- You write C you can use the compiler to turn into an onject file
+	- Linker combines these into object files into one program
+	- Linker uses the shared symbols to call a C function from yuor assembly and also jump to a label defined in assembly from C
+
+- #### Back to the program
+	- as we mentioned before do_syscall_64 takes the register state and system call identifier as parameters
+	- ![[Pasted image 20251029083110.png]]
+	- This function itself calls x64_sys_call which looks like
+		- ![[Pasted image 20251029083140.png]]
+	- What this is basically is the kernels switchboard it looks up the system call number and runs the right kernel function for it
+	- #### Implementation of nanosleep
+		- So the switch table will be directed to sys_nanosleep which calls hrtimer_nanosleep which then calls do_nansleep and this will contain the core logic of the sleep operation
+		- The function schedule is called in as loop as long as the delay is not expired
+		- This function called schedule is implemented by the linux scheduler 
+- #### The scheduler
+	- schedule calls __schedule loop which itself calls the main scheduler function
+	- #### When does it run?
+		- When a user explicitly blocks so like with nanosleep
+		- Upon return from interrupt or system call
+	- This function reecives a struct of type task_struct which is just the current task into a variable called prev
+	- ![[Pasted image 20251029085105.png]]
+	- The cpu here identifies the core executing code and rq is it runqueue so the list of tasks ready to run
+	- ![[Pasted image 20251029085158.png]]
+	- Now the scheduler gets the task struct of next task that should run on this core
+	- #### Note 
+		- Now from now on the current task on the CPU that will scheduled out will be referred to as prev and the task to be scheduled as next
+	- Okay so in the schedule function interrupts are disabled which calls some function to do this native_irq_disable
+		- When a function is inline it can be declared within a header
+	- Back to the main functionality so at this point the scheduler checks if prev and next represent the same task cause if so theres no need for a context switch
+- #### Context switch
+	- #### What is one
+		- context switch consists in switching the content of many CPU registers from the state that corresponds to the execution of the previous task to that of the next task
+	- We switch the general purpose registers
+	- The stack pointer -> as each task has its own kernel stack
+	- Register holding the root of the page table has each task has its own address space
+- #### Switching page tables
+	- context switch will take as parameters 
+		- the runqueue for the current core
+		- pointers to previous and next tasks
+		- some flags
+	- Then it checks what type of task we are switching to
+	- ![[Pasted image 20251029090644.png]]
+	- Tasks can be either user space programs or kernel threads
+	- Now note that switching to a kernel thread this is when `next->mm` is `0` does not require a page table switch as they already use the kernels memory
+	- User programs do have their own memory map  so we do need to switch
+		-  [`switch_mm_irqs_off`] - does some stuff which bascially changes the register holding the root of the page table held in %cr3
+- #### Now switching Stack pointer and General Purpose registers
+	- ![[Pasted image 20251029091240.png]]
+	- ![[Pasted image 20251029091728.png]]
+	
+	
+	First we save the current tasks CPU state so we can come back later
+	- Load the next tasks CPU state
+	- Which is what this code does by pushing and popping we store and then restore
+	- When return from switch to the next task is now the current task
+- B continues exactly where it left off since last time it was paused
+- Now that all those kernel functions are done its time to go back to user mode to let B actually run and so the kernel restores Bs user space registers
+- Switches from kernel stack to user stack
+- sysretq changes the CPU mode from kernel to user
+- B runs like normal and we are done
+- ![[Pasted image 20251029121112.png]]
+- The first one is simply wrong 
+- The third one is what happens during a context switch but its not the mechanism use to save context
+
+### Secure Coding Practices
+- We have seen how software has been written in memory unsafe languages
+- And so we have vunerabilities that can be exploited
+- #### We can do three things
+	- Adhere to good coding practices to minimise the changes of introducing bugs
+	- Techniques to analyse our code during development and detect some bugs
+	- techniques to protect our programs in production making exploitation more difficult
+- #### First point
+	- Array/Buffer/Integer overflows
+	- In C we need to keep track of the size of the array/buffer we use so we know when to stop iterating and for the buffer to know how many bytes to copy in
+	- We can use sizeof() to know the size
+	- Unsigned integers wont overflow but wrap around and overflowing signed leads to undefined behaviour
+	- Compiler has some functions that help
+		- ![[Pasted image 20251029093941.png]]
+		- Places the result of a and b in pointer res and returns true if overflow 
+	- ### Some unsafe libs functions
+		- ![[Pasted image 20251029094245.png]]
+			- Quick note on strlen although on its own it is not unsafe it may return larger sizes than the string if that string is not properly terminated
+- #### Libc: String Manipulation Functions
+	- Use n versions that make you indicate a maximum number of characters to process
+	- Not perfect as strncopy wont add a termination character "/0" at the end of a buffer
+	- ![[Pasted image 20251029094855.png]]
+	- #### What is the issue?
+		- strncopy will only add a terminator if the number of characters copied is less than the limit
+		- Here we copy exactly the limit so the terminator is not added
+		- Bear in mind we are copying the bytes from string1 into string 2
+		- We have null terminator so we still have string 2 will all the x's apart from the one replaced by string1
+- #### Dynamic Memory allocation
+	- We need to always check mallocs return value for reasons we have discussed being it could return null 
+	- Dont use a pointer after free as that memory is no longer yours to use and a good habit is just to set it NULL
+	- ### realloc
+		- this will try to resize an existing block of memory
+		- if it suceeds it returns a pointer to the possibly moved resized blocl
+		- If it fails it returns null but the original memory is still valid
+		- What is the danger
+			- If you overwrite your only pointer directly like
+			- ![[Pasted image 20251029095722.png]]
+			- Then realloc fails you will lose your only reference to the original block. And you cannot free it anymore
+			- ![[Pasted image 20251029120819.png]]
+			- So this wrong for the same reason the fact we have no other pointer pointing to it makes it incorrect we need some sort of temp
+	- #### Another thing about malloc
+		- Lets say you allocate some memory with malloc
+		- ![[Pasted image 20251029095941.png]]
+		- This gives you space for 5 integers but the contents themselves are undefined at this point 
+		- If you were to print them you will see random numbers because malloc does not clear was originally in them 
+		- If you were to then use that data and send it somewhere you mist accidentally leak private information
+	- #### Hence we need calloc
+		- Works like malloc but it also fills the memory with zeros to avoid that issue
+
+### Detecting bugs
+- We are going over the use of automated tools to detect programming mistakes and bugs into existing code bases
+- ### Detecting Coding mistakes
+	- We cover some techniques that are slow to execute or make an application slow so we cant run them in production instead we use them during development and they fall into two categories
+		- #### Static analysis
+			- Scanning programs source code or binary for bugs without executing it
+		- #### Dynamic analysis
+			- checking the presence of bugs by running the program
+- #### Static analysis
+	- Benefit here is that it has good coverage as it goes through the entirety of the programs code lends itself to automation
+	- Issues is that it suffers from false positives so may identify issues that do not actually represent programming mistakes or vunerabilities
+	- Since it does not run suffers from lack of context
+		- Most of memory content not determined until runtime
+	- Techniques are slow and do not scale well to large code bases of certain systems software
+	- #### Where are they implemented?
+		- Implemented at the level of the compiler so as a start enable the degrees of compiler warnings increasing from -Wall -> -Wextra -> -pedantic
+- #### An example Clang Static Analyser
+	- ![[Pasted image 20251029101123.png]]
+	- The errors are pointed out in the code with 2 overflows and and use after free error if we use the clang static analyser we get
+		- ![[Pasted image 20251029101240.png]]
+		- It can detect the use after free but not the others and for that we use dynamic
+- #### Dynamic analysis
+	- Again trying to detect errors while running the program
+	- So it gets access to more information than static analysis which is runtime information also useful when the sources we wish to use are not available
+- #### Popular type
+	- A popular type is called compiler based instrumentation and these are called sanitisers most widespread is ASan this will detect a whole range of memory errors that would not be caught at compile or runtime without it
+	- UBSan which detects things like integer overflows, invalaid casts 
+	- run like
+		- ![[Pasted image 20251029101633.png]]
+- #### Valgrind
+	- There are other types
+	- We touched on this when we used it to report memory leaks well it can also detect memory errors but sanitisers also detect memory leaks Valgrind is quite redundant
+	- #### One benefit however
+		- With sanitisers you need to recompile the whole program to use it while with Valgrind there is no need
+		- Hence its useful when we have the application binary and not it sources
+- ### Fuzz Testing AKA Fuzzing
+	- #### What is fuzzing?
+		- Automatically sending a huge amount of random broken or unexpected data into a program especially at points where untrusted input enters to see if it crashed or behaves incorrectly
+	- In the notes it says
+		- Fuzzing consists in blasting a trust boundary with malformed inputs with the hope to trigger bugs
+		- A trust bound is a place where data comes from outside your program like user input, files network messages or APIs
+	- #### Example
+		- ![[Pasted image 20251029102322.png]]
+		- So like here we open a file and read it to a buffer however it reads 512 bytes into a 32 byte buffer
+		- By fuzzing we inject many different types of files and hope that we trigger a bug
+
+
+### Runtime Defences
+- We discuss defences running at runtime in production
+- #### Non-Executable Memory
+	- In the old days the CPU did not care about what type of data was in memory so it would happily run code from anywhere including areas like the stack or heap
+		- This meant that memory regions like the stack were both writable and executable at the same time 
+			- That is bad because normal programs can write data to the stack like local variables return addresses buffer contents
+			- The CPU could also execute code from the stack so it would treat bytes on the stack as instructions
+			- #### Why is this bad?
+				- An attacker could write malicious machine code onto the stack disguised as data and trick the CPU to jump to that  location
+				- CPU would execute as the stack had execute permissions
+				- This is what code injection is the attacker injects their own code into your programs memory and runs it
+		- ### Modern Protection
+			- Hardware added support for marking memory as non executable and so now
+				- The stack is writable but NOT executable
+				- The heap is writable but NOT executable
+				- This is what the Write XOR Execute principle is memory can be writable or executable but it cannot be both
+- ### Address Space Layout Randomisation (ASLR)
+	- Every time you run a program, code and data are placed at random memory addresses instead of the same predictable locations
+	- Why it matters
+		- If you look at this weeks lecture we notice that the attacker needs to know the exact memory addresses
+			- Where is the buffer I want to overflow
+			- Where is the return address on the stack
+			- Where should I jump in the code
+		- The old way
+			- Runt the program once with the debugger find the exact adddresses you need
+			- Run the program again and exploit it using those addresses
+		- What does ASLR do?
+			- The addresses from run 1 are completely different in run 2so the attackers carefully planned exploit jumps to the wrong place and fails
+- ### ASLR Granularity
+	- The limitation: ASLR randomizes entire segments so like stack heap but not indivdual variables
+	- #### What gets randomized?
+		- The base address of each segment so stack heap data section code section etc
+		- This happens once when the program loads
+	- #### What stays the same?
+		- The relative distance between variables in the same segment
+		- For example global1 and global2 are always 4 bytes apart every time you run the program
+	- #### Why does this matter?
+		- If the attacker can leak just one address from a segment they can calculate all other addresses in that segment by adding/subtracting the known offsets
+		- So say you leak the address of global 1 now you know data segments base
+		- You know global 2 is always 4 bytes apart and you can get it
+- #### Stack Canaries
+	- So if you look at the lecture on where we overwrite return addresses on the stack this is a technique that we use that aims to protect the return address on the stack
+	- The idea is that we place a magic value called the canary before the return address in a callee's stack frame and to compare the value to a ground truth upon return
+	- ![[Pasted image 20251029105659.png]]
+	- So for example at build time the compiler generates code to push the canary on the stack upon certain function calls here its 0x1234
+	- ![[Pasted image 20251029105746.png]]
+	- When the callee returns the canarys value is checked to make sure it is still 0x1234
+	- The key idea is that when we exploit overflows we want to rewrite the return address but in the process we also overwrite the canary
+	- ![[Pasted image 20251029105847.png]]
+	- Hence the check of an overwritten canary value would fail which would detect the attack and stop the program
+	- By default it only protects some functions if we use 
+		- **`-fstack-protector-strong`:** Protects more functions
+		- **`-fstack-protector-all`:** Protects every single function
+	- Trade off?
+		- More canaries = better security
+		- More canries = slower performance + larger code size
+	- The weakness
+		- The same canary value is used across the entire program for all function calls
+		- If an attacker can leak the canrary one through maybe a read overflow then they will know the canary for every function
+
+### Other Common Hardening Techniques
+- #### Stripping Binaries
+	- ![[Pasted image 20251029110533.png]]
+	- What this does is it removes symbols and debug information from your compiled binary
+	- What are symbols?
+		- These are like human readable names that help you understand the program
+	- So before stripping the attacker can see meaningful names when reverse-engineering
+	- So why does this matter?
+		- Many attackers reverse engineer the binary to understand where vulnerable functions are 
+		- What the code does
+	- Without these they have to read just raw assembly
+- #### Read-Only Relocations (RELRO)
+	- This protects the relocation table which is a structure that acts like function pointers for calling shared library functions like printf malloc so on
+	- #### What is the vulnerability?
+		- These relocations are written by default
+		- Attackers can overwrite them to hijack function calls
+		- Like overwriting the entry for printf to point to malicious code instead
+	- #### The protection
+		- Partial RELRO (defualt)
+			- Makes some of the relocation data read only
+		- Full RELRO
+			- Makes the entire relocation table read only 
+			- All libray functions are resolved at program startup
+				- The command is 
+					- -Wl,-z,relro,-z,now
+			- Again security vs performance trade off
+				- Full RELRO is better security but much slower program startuo
+					- Why? It resolves all library functions immediately at load time instead of lazily
+- #### Fortify Source Macro
+	- Adds runtime checks to catch buffer overflows in dangerous functions like
+		- The ones mentioned earlier like string and memory
+	- The compiler will replace these functions with the safer versions that check buffer sizes before copying the data if the overflow is detected it aborts
+	- Level 1
+		- Basic checks that can be done at compile time
+		- Safe to use it wont break your program
+	- Level 2
+		- More aggressive checks that are done at runtime
+		- The risk is it may break some programs and cause false positives
+- #### Checksec
+	- You can have a binary check for the presence or absence of all the hardening techniques we covered using the checksec tool 
+		- ![[Pasted image 20251029111857.png]]
+
+### Control Flow Integrity
+- The problem that CFI solves is that attackers hijack control flow to make the program execute unintended code paths
+- CFI ensures the program only follows the control flow graph the programmer intended
+- #### Two types
+	- #### Forward Edge CFI 
+		- When you call through a function pointer or C++ virtual table, the target is legitimate
+		- ##### Coarse-grained CFI
+			- Just checks -> Is this the start of any function
+			- Weaker protection as the attacker could still jump to wrong functions
+		- #### Fine-grained CFI
+			- Is this one of the specific functions that should be callable here
+			- Like if func_ptr should only point to funcA or func B the calling funC is bloked
+		- #### endbranch64
+			- this indicates valid targets for function pointers of virtual table member invocation
+	- #### Backwards Edge CFI
+		- This is related to protecting the return address on the stack and it is achieved for CFI with what is called a shadow stack it uses a simliar concept to the canary thing
+		- We start of with this 
+			- ![[Pasted image 20251029113736.png]]
+		- When f1 calls f2 it pushes the return address on the stack normally but also a copy
+			- ![[Pasted image 20251029113837.png]]
+			- Repeat again
+
+				- ![[Pasted image 20251029113850.png]]
+				- Then when we check if there was an overflow they would be different f3 returns in f2 and we get another check
+				- ![[Pasted image 20251029113954.png]]
+				- Then f2 returns in f1
+					- ![[Pasted image 20251029114047.png]]
+				- If they match all good but if there was an overflow then there would be an issue
+			- It is clear that the shadow stack need to be placed by the compiler at a location in memory that is very hard for an attacker to read or write
+	- All of these methods need a low performance overhead.

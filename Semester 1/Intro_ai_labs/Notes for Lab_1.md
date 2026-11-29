@@ -1,0 +1,111 @@
+
+- When its your turn you click a square to place your piece
+- Computers turn - Theres a 2 second delay before the AI moves
+	- Or you can click anywhere to make the computer move immediately instead of waiting
+- If you click on an illegal square you make an annoying beep sound
+- No helpful message just beep
+- Skip moves - no legal moves
+	- Sometimes you have no legal moves but your opponent does
+	- What to do 
+		- Click in the green area outside the board to pass your turn
+			- Awkward but needed
+	- Its better not to click and just let the AI funish
+	- For a new game button you must close the window and restart the program
+- #### Debug output
+	- ![[Pasted image 20251012185452.png]]
+	- {} - indicates white to move
+	- [] - black to move
+	- The score is calculated but white pieces - black pieces 
+		- Negative is black winning
+		- Positive is white winning
+		- so -3 means black has 3 more pieces
+- #### Restart feature
+	- May find a specific board position where it breaks
+	- Instead of replaying entire game to get back to that position I can jump straight to it
+	- #### How it works
+		- Play until I find a problematic position then close the window
+		- The console will show an ASCII string which I can copy
+		- I can then restart the game from that exact position by using the ASCII string as a command line argument
+- # Actual task
+	-  Need to create an AI player that uses the minimax search with alpha beta pruning to make intelliegent moves
+	- Data Structures needed are
+		- ArrayList and HashMap thats it
+	- Dont need to understand
+		- OthelloDisplay.java - handles GUI
+		- MoveStats.java - collects debugging statistics
+		- These are black boxes
+	- ### Key classes
+		- BoardState Class
+			- This represents the current game position
+			- Important fields are colour -whose turn it is
+				- 1 = whites turn
+				- -1 blacks turn
+			- getContents(intx, int y) - whats at square(x,y)
+				- Returns 1 = white piece
+				- Returns -1 = black piece
+				- Returns 0 = empty square
+			- void setContents - places a piece
+		- #### Methods
+			- getLegalMoves - returns all legal moves
+			- checkLegalMove - is this move legal?
+			- makeLegalMove - executes the move
+				- Updates the board flips
+				- opponents pieces 
+				- Switches whose turn it is
+			- deepCopy - makes a complete Copy 
+				- Needed for exploring the game tree
+			- save and restore - optimization methods for later
+		- Move class
+			- This just represents a single move 
+			- important method
+				- isSkip - is this a pass move
+					- False just a normal move so use x,y coords
+					- true = skip move no legal 
+		- MoveChoose Class Abstract
+			- All AI players inherit from this. Youre given three working examples
+				- MoveChooserHuman
+					- Waits for user clicks
+					- Relays human choices
+				- MoveCHooserFirst
+					- Always picks the first move from getLegalMoves
+					- Extremly dumb but fast
+				- MoveChooserRandom
+					- Picks random legal move
+	- #### What you need to Implement
+		- I have a skeleton of MoveChooserAlphaBeta.java that compiles but does not work
+			- It needs to set a name for the agent so we can show it in the UI
+			- Store the searchDepth value for later
+		- #### Core method
+			- chooseMove
+			- when its calls its the AI turn to move
+			- boardState is the current game position
+			- it needs to return a legal move chosen by Minimax with alpha beta pruning
+				- Ill need helper methods
+				- Minimax will be recursive
+				- Use searchDepth to control how deep I look ahead
+		- #### Board Evaluation function
+			- ![[Pasted image 20251012192120.png]]
+			- The corners are the best as they cant be flipped once taken 
+			- (5-20) - good as they are hard to flip
+			- (next to corners) = -20, -40 these are dangerous
+- #### Key things to do
+	- Implement boardEval using the weight matrix
+	- Implement basic minimax without pruning
+	- Add alpha beta pruning for efficiency
+	- Alwyas use deepCopy when exploring moves to avoid overwriting game state
+
+#### Some things
+- So in Othello you can choose the confguration playing so you is moveChooserHuman
+- Move chooserFirst just picks the first legal move
+- Move chooser random picks a random legal move
+- Move CHooserAlphabetat is our AI
+
+#### Implementing board Eval
+- This tells us who is winning and by how much
+- Look at every square on the board
+- for some reason x represents column and y row - apparently thats how its done
+
+#### Steps to Complete lab
+- Initialise the board weighting using 2d array
+- Implement board Eval function
+- Implement basic Minimax

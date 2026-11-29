@@ -1,0 +1,156 @@
+This week we look at how Haskell can be used to write interactive programs
+
+#### IO in Haskell
+- ![[Pasted image 20260316144507.png]]
+- In Haskell everything is treated as a value. To handle input and output, the language models IO behaviours as a specific kind of value
+	- Input/output behaviours are not actions in the traditional imperative sense, they are values belonging to a special type
+	- The example print "Hi!" is annotated with the type IO () 
+		- This confirms that the behaviour itself has a formal type within the system
+- #### Role of main
+	- A haskell program is essentially one large compex definition of a constant named main
+		- main must be defined as an element of an IO type
+- ##### Example
+	- ![[Pasted image 20260316144944.png]]
+	- Eventhough a and b are defined as IO behaviours, the terminal output only shows "Hi!" because the value assigned to main is executed by the compiler
+	- #### Key takeaway
+		- A haskell program is not a list of instructions executed line by line from the top of the file
+		- It is a calculation of the single IO value assigned to main
+	- 
+![[Pasted image 20260316145221.png]]
+- The program above does not run because the compiler expects main to be a single IO value not a list of them
+- If you take the head only 
+	- ![[Pasted image 20260316145416.png]]
+	- Then this works
+	- Bear in mind that a list of IO values is not of type IO but of type list
+- ![[Pasted image 20260316145640.png]]
+- In this code the function greet itself does not print anything.
+	- greet is a function that takes a String (like "Joe") and returns a description of an input-output behaviour 
+	- It is the executable produced by the compiler that actually performs the printing
+- Substitute point
+	- Because greet is just a function returning avalue, we can use the standard substitution
+		- Calling `greet "Joe"` is identical to the value `print "Hi Joe"`.
+- #### Other IO actions apart from main
+	- ![[Pasted image 20260316150121.png]]
+	- When getLine is executed, the program waits for the user to type something in before it can finish
+	- The `IO String` Type: Unlike the previous examples of print (which was IO()), getLine has the type of  IO String
+- #### General IO b Type
+	- ![[Pasted image 20260316150415.png]]
+- #### How IO values are used
+	- The result of an IO b action is not just discarded:
+		- The behaviour does some stuff like reading from the keyboard
+		- It then stores that value of type b somewhere
+		- This value becomes available for future IO behaviours to use
+		- Key thing
+			- getLine is an action that produces a string and holds onto it so that other subsequent I/O actions can eventually make use of it
+- ![[Pasted image 20260316150623.png]]
+	- - **Function:** It takes an **ordinary Haskell value** and converts it into an **IO value**.
+	    
+	- **Behavior:** Crucially, `return` **does nothing**. It performs no actual input or output behavior (no printing, no reading from the keyboard).
+	    
+	- **Purpose:** Its sole purpose is to make a specific value "available" to future IO actions that might be carried out later in the program.
+- It does not trigger any side effects. It simply lifts a value into the IO context so that the types match or the value can be passed along
+- #### Quick comparison
+	- ![[Pasted image 20260316150759.png]]
+
+- #### IO depending on a value
+	- ![[Pasted image 20260316150955.png]]
+	- #### The missing link
+		- The lecturer points out that while getLine results in a string, we currently have no way to use it. You might logically expect a function that looks like this
+			- **Expected (but non-existent) function:** `IO b -> b`
+			- **There is no such function**
+		- #### Why the function is Impossible
+			- The result of an IO behaviour depends on things outside the programs control like what a user types or the state of the file system 
+			- Since the value is determined at runtime by external factors, the program cannot know mathematically what that value is in advance
+		- #### To summarise
+			- when you run `getLine`, the program waits for you to supply a line. The string is then "stored" somewhere inside the IO system.
+				- It is available for future IO behaviours to use
+				- It is not available to be pulled out and treated as a normal pure haskell string
+					- ![[Pasted image 20260316151416.png]]
+		- #### What do we do then?
+			- ![[Pasted image 20260316151600.png]]
+			- #### Bind operator
+				- Because we cannot pull a value of the IO box to use in a standard function we must use an operator to push our logic into the IO behaviour
+				- #### What that means
+					- Instead of thinking it as extracting data to manipulate it, think of it has you embedding your manipulation logic directly into the sequence of events
+			- #### Type signature
+				- $$>>= :: IO\ b \rightarrow (b \rightarrow IO\ c) \rightarrow IO\ c$$
+				- - **$IO\ b$**: An input-output behavior that results in a value of type $b$ being "stored."
+    
+				- **$(b \rightarrow IO\ c)$**: A function that takes that stored value ($b$) and returns a _new_ input-output behavior ($IO\ c$).
+				    
+				- **$IO\ c$**: The final result, which is a single, combined input-output behavior.
+			- #### Plug in philosopy
+				- We do not know what b is in advance (it depends on the user or world), so we cant pass it to a normal function
+				- Instead of trying to get the b out, we put the function that needs the b into the behaviour
+				- The value is plugged into the function at the exact moment it becomes known at runtime
+	- ![[Pasted image 20260316152444.png]]
+	- We use the greet function to show how we can now satisfy the Bind operator requirement if we look at greet
+		- **Input (`String`):** It takes an ordinary, mathematical string.
+		- **Logic:** It concatenates `"Hi "` with the string `n`.
+		- **Output (`IO ()`):** It returns an IO behavior that prints the result but stores no useful data (hence the `()`).
+	- #### We have the two things needed for a bind
+		- **Piece 1:** An `IO String` (from `getLine`).
+		- **Piece 2:** A function that takes a `String` and returns an `IO` behavior (our `greet` function).
+	- He also goes over () we have it because a Haskells IO type must aways return some value as its defined IO b. if an action like print as no useful data to return it returns an empty tuple as a placeholder
+	- ![[Pasted image 20260316153036.png]]
+		- **How it works:** `getLine` (which is `IO String`) runs first. The string the user types is "captured" and automatically fed into the `greet` function as its argument.
+	- ![[Pasted image 20260316153136.png]]
+	- Here is a simpler version of the operator and the difference is
+		- The value produced by action1 is discarded so in the example
+			- **The Example:** `main = getLine >> greet "Joe"`
+				- - The program still waits for the user to type something (because of `getLine`).
+    
+				- However, whatever the user types is ignored.
+				    
+				- Even if the user types "Pierre," the output is still `"Hi Joe"` because the `greet` function was given a hardcoded string rather than the one from `getLine`.
+- ![[Pasted image 20260316153421.png]]
+- The usual way to write it is with a lambda expression
+	- **The Syntax:** `main = getLine >>= (\n -> greet n)`
+	- Just makes it easier to see what happens to the value
+	- #### The flow
+		- - `getLine` is executed.
+		- The resulting string is "captured" by the variable `n` in the lambda expression (`\n -> ...`).
+		- That variable `n` is then passed as an argument to the next function (in this case, `greet`).
+
+
+- ### Recursively defined IO
+	- ![[Pasted image 20260316154125.png]]
+	- Here we are building an interactive recursive program.
+	- `putStrLn` vs. `print`
+		- **Behavior:** It prints a string to the terminal.
+		- **Difference:** Unlike `print`, which includes quote marks in the output, `putStrLn` prints the raw text, making the output look "nicer" for a user interface.
+	- #### Infinite IO and Recursion
+		- By calling main inside its own definition, the program behaves as if it were at the start again
+	- #### Walkthrough
+		- We build a loop that refuses to terminate until the user gives the "correct" answer
+		- **The Prompt:** `putStrLn` outputs the question. The `>>` operator is used because we don't need the return value of the print action
+		- **The Input:** `getLine` waits for the user.
+		- **The Binding:** The user's input is bound to the variable `n` using `>>=` and a lambda expression.
+		- **The Conditional (`if/then/else`):**
+			- **If `n == "Joe"`:** The program performs a final `putStrLn` and then finishes (because there are no more actions).
+			    
+			- **Otherwise:** It performs `putStrLn "Be serious!"` and then crucially uses `>> main` to restart the entire sequence from the beginning.
+	- ![[Pasted image 20260316155033.png]]
+	- Return will not print anything to the screen but store the value for later but in this specific example because we use >> we throw that away anyway
+	- return is not a control flow statement so does not break out or anything
+		- THERE ARE NO CONTROL FLOW STATEMENTS ONLY VALUES
+
+- ## "Do" notation
+	- ![[Pasted image 20260316160033.png]]
+	- ![[Pasted image 20260316160121.png]]
+	- #### Nesting multiple IO actions
+	- The first issue we get is
+		- **The Issue:** The compiler throws an error: `Variable not in scope: m`.
+		- The reason ->
+			- ![[Pasted image 20260316160737.png]]
+			- We would need to nest another lambda
+	- The second issue
+		- The bind operator we use specifically >>= expects a function on its right that takes a value and returns an IO action however we do 
+			- putStrLn ("Hi " ++ n ++ " and ") -> this is just a completed IO()
+	- #### Fixed
+		- ![[Pasted image 20260316160827.png]]
+	- #### Introducing do notation
+		- ![[Pasted image 20260316163832.png]]
+		- Syntactic sugar for the same thing
+		- Whenever you have the pattern `action >>= \variable ->`, you replace it with `variable <- action`.
+		- **Removing Operators:** You delete the explicit bind operators (`>>=` or `>>`) and the lambda symbols (`\`, `->`).

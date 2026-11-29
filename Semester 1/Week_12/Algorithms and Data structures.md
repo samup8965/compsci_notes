@@ -1,0 +1,58 @@
+We look at the problem space view where we take a problem and look it as multiple subproblems -> divide and conquer
+- ![[Pasted image 20251216132339.png]]
+- Top down approach is breaking a large problem into smaller ones
+- Bottom up approach would be combining smaller solutions to get a whole one
+	- In this we do not break anything down we start from the bottom
+- #### Example of this
+	- The example she discusses here is integer multiplication
+	- We have been assuming that all arithmetic operations are constant time and we do not worry about them when talking about complexity
+		- This is true if the numbers can be represented in fewer than 64 bits
+		- Most modern computers represent numbers as 64 bits
+	- When you deal with numbers larger than 64 bits however we need to worry about it and the constant time assumption now no longer holds
+- #### Measuring complexity for large numbers
+	- When analysing algorithms that work on numbers, we measure input size by the number of bits needed to represent the number not the numbers actual value
+	- Why?
+		- Algorithms operate on bit representation
+		- The number of bits determine how much work the algorithm does
+		- The number bits needed to represent a number grow much more slowly than the value of that number
+	- #### An interesting point
+		- An algorithm takes linear time for some input 1 to n
+		- But if you measure input size as the number of bits lets call it b then n = 2^b
+		- So the algorithm takes O(2^b)
+		- This is exponential in the input size not polynomial
+- #### Back to the example
+	- The first way
+		- Write out all the bits of the first number
+		- Multiply by each bit of the second number
+		- Shift and carry as approariate like the school method way
+		- Add all the partial products
+		- Every bit of the first gets multiplied by every bit of the second so if both are n bits long then n squared complexity
+			- ![[Pasted image 20251216141054.png]]
+	- #### Better way
+		- ![[Pasted image 20251216141217.png]]
+		- Called Karatsuba multiplication
+		- Let x and y be n bit numbers
+		- Split x into xh the higher n/2 bits and xl the lower ones
+		- Same for y
+		- Then she writes it we need to shift the higher bits hence why we multiply by 2^n/2
+		- SO say for 9 we get
+			- higher => 10
+			- lower => 01
+		- If multiply these out think of it as expanding the brackets we get
+			- ![[Pasted image 20251216141553.png]]
+			- We have turned one multiplication into 4 
+			- She also labels them as
+				- ![[Pasted image 20251216141637.png]]
+			- Calculating the complexity using the master theorem we get 4 problems each of size n/2 plus some overhead to merge all back together
+				- ![[Pasted image 20251216141817.png]]
+				- The master theorem tells us it is
+					- ![[Pasted image 20251216141842.png]]
+					- SO still the same so what did karatsuba do
+		- #### Smarter approach
+			- What happens if we multiple
+			- Think one note is better for this go there
+			- Takeaway
+				- The key insight of Karatsuba’s algorithm is recognising that the two cross terms can be recovered from a single additional multiplication, reducing the total number of recursive multiplications from four to three
+- #### Memoization
+	- Adaptation of divide and conquer to make use of repeated subproblems that appear when you split your problem down in divide and conquer
+	- Since she does the example on a white board I am going to do this one One note.

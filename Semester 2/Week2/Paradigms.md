@@ -1,0 +1,582 @@
+- - Apply Standard Library Algorithms with lambda functions to solve programming problems using functional-like approaches
+- - Describe move semantics and how they can be used to minimise runtime overhead when returning large data structures
+- - Use smart pointers to automate memory management
+- - List important capabilities of Modern C++ and demonstrate how to use them to make code faster and safer
+- - Follow the C++ Core Guidelines
+
+- ## Functional Capabilities
+	- What is functional programming?
+		- Functions are just another kind of data
+			- You can create functions quickly without naming them
+			- You can pass functions to other functions and you can return functions from functions
+			- Basically they are just data treat them like numbers, strings
+		- You can reason about them
+			- Apply logical rules and transformations on functions
+		- Just a gist because next week we go into it more
+	- #### C++ is not functional
+		- ![[Pasted image 20260208104252.png]]
+		- So here he says it can treat functions like data but it cannot reason about them
+		- C++ is not functional language but there are some features we go into
+	- #### Standard library Algorithms as an example
+		- ![[Pasted image 20260208104444.png]]
+		- C++ has functions that can take functions as input like the ones above 
+		- #### Bit more info on them
+			- ![[Pasted image 20260208104825.png]]
+		- ![[Pasted image 20260208104847.png]]
+			- These functions map to the functional programming name equivalent
+			- The functions rely on anonymous functions these are 
+				- Functions that re just meant to be inputs to other functions
+				- Not to be called by name because we are just passing them to another function
+		- #### Lambda Expressions
+			- ![[Pasted image 20260208105115.png]]
+			- The structure of a lambda is this
+				- [capture list] (parameters) -> return_type { body }
+				- He says he will explain capture list later
+				- We have the function arguments as parameters
+				- Arrow
+				- Return type
+				- Body in curly braces
+			- Then we go through some examples of how to write them and how to make them simpler
+			- The first line is the full function so not a lambda
+			- Second is a lambda
+			- Third onwards is how we can simplify it so removing the return type as compiler can deduce it
+			- Argument types can be auto and this is a generic lambda which is a template 
+		- ![[Pasted image 20260208105745.png]]
+		- Lambdas are far more convenient for functional programming because
+			- **Easy to pass as arguments to functions**
+				- You **literally just pass the lambda as an argument** like any other variable
+			- **Easy to construct and return from functions**
+				- You can **construct them in a function and return them back**, like regular data
+			- **Easy to store in data structures**
+				- You can **easily store them in some data structure**
+			- When we say first class citizens it means you can do with it everything you can do with regular data types - no workarounds
+		- #### More on capture list
+			- ![[Pasted image 20260208110107.png]]
+			- #### Without capture list
+				- ![[Pasted image 20260208110520.png]]
+					- The lambda does not know what threshold is
+			- The capture list contains variables from the local environment that are captured by the lambda so it goes hey you can also use this variable from the outside
+			- What does it do?
+				- It binds a name from the surrounding environment to a name inside the lambdas body without passing it as an argument so now it can go
+					- ![[Pasted image 20260208110623.png]]
+			- The threshold inside lambda gets its value from the threshold outside lambda
+			- Important note
+				- If we change the threshold to a different value the lambda will not change too because its captured its not a reference
+			- Closure
+				- The capability of packaging together some anonymous code with some local state more simply
+					- ![[Pasted image 20260208110911.png]]
+	- #### More on lambda capture
+		- ![[Pasted image 20260208110957.png]]
+		- Lambda captures are useful because standard library algorithms require lambdas with a specific number of arguments
+			- find if -> if we were to pass a function to find if
+				- It must be a unary operator so take one argument
+			- for each -> the lambda/predicate (same thing) must only have one parameter
+			- For sort and reduce its two
+			- So we cant add extra arguments hence we use the capture list to add those parameters
+	- #### Some syntax
+		- ![[Pasted image 20260208111712.png]]
+		- ![[Pasted image 20260208111841.png]]
+		- #### Few clarifications
+			- When I say everything this means all the variables from outside the lambda that you actually use inside the lambdas body not every variable that exists
+			- If its equals its by value 
+			- If its & its be reference
+	- ![[Pasted image 20260208113356.png]]
+- The third one requires you to know that member functions access class variables directly like a reference and so the closest equivalent is capture by reference
+- Without more context about whether `s` might change or needs to be independent, both `[s]` and `[&s]` could work, but `[&s]` is considered the "closest equivalent" to how member functions work. s could work if it was a global variable
+
+
+- ## Range Views
+	- ![[Pasted image 20260208113838.png]]
+	- Range views are another layer of abstraction - basically a handle through which we can access ranges
+	- Range views completely hide the implementation details of the encapsulated range inside a view there may be
+		- - A **container**
+		- **Part of a container**
+		- Some **area of memory
+		- Or most importantly - if its just a recipe for constructing a range - no storage, no actual range just a recipe
+	- Range views abstract all those different cases away so we can
+		- - Write code that operates on **anything range-like**
+		- Treat anything that has **range semantics** as if it was a proper range
+		- If its just a recipe the view will create that range if and when its needed
+			- This is called lazy evaluation and common in functional programming languages like Haskell
+		- ![[Pasted image 20260208114504.png]]
+		- #### Going deeper on these differences
+			- ![[Pasted image 20260208115305.png]]
+			- ![[Pasted image 20260208115353.png]]
+- #### Example
+	- ![[Pasted image 20260208114556.png]]
+	- In this we want to square all numbers in vector v and save to vector s
+	- Method 1 - traditional
+		- ![[Pasted image 20260208114828.png]]
+	- Method 2 Range View Algorithm
+		- ![[Pasted image 20260208115002.png]]
+	- The difference with the view is no actual squared values exist its just a recipe 
+- #### Scenario on why we use them and why?
+	- ![[Pasted image 20260208115605.png]]
+	- Suppose we need tto find the first 8 Mersenne Primes
+		- Calculate the Mersenne numbers
+		- Check if they are prime
+		- Keep the first 8 primes
+		- But we do not know how many Mersenne numbers we need to check before we find 8 primes
+	- #### Solution with Normal range based algorithms
+		- Two vectors one where we write the output and one where we check so holds 1,2,3,4 etc
+		- 63 is a limit due to 64 bit
+			- #### Quick note
+				- Notice how he makes vector v and allocates 63 spaces and sets them all to 0 by default
+				- iota fills the container sequentially increasing values starting from 1
+		-  We use transform it takes each number 1,2,3,4 etc stored in v and it transforms it 
+		- Then we copy elements into the output only if they are prime
+		- back inserter used to append items
+		- Then we resize so it only has 8
+		- This is verbose and a bit inefficient 
+	- #### Solution with Range View Algorithms
+		- ![[Pasted image 20260208120542.png]]
+		- First we create a view of all natural numbers we dont actually generate them its just a reciepe for creating all natural numbers
+			- In theory its infinite
+		- Then we transform the natural numbers view into a view of all mersenna numbers
+			- Again no generation and no upper limit 
+		- Then we filter for a new view of just the mersenne primes again still lazy
+		- Then we limit to just 8 numbers and at this point we still have done no calulcations
+		- The very last line is where the work happens
+			- ![[Pasted image 20260208121029.png]]
+		- This is better because we only compute as many Mersenne numbers as needed to find 8 primes we dont do all 63.
+	- ### Even better?
+		- ![[Pasted image 20260208121139.png]]
+		- Same thing but a bit more concise using the pipes
+	- #### Comparison
+		- ![[Pasted image 20260208121244.png]]
+		- He addresses stuff we already said above
+	- ![[Pasted image 20260208121424.png]]
+	- View based code its high level operations
+		- How they feed into each other
+		- The programmers intention
+		- Not how to achieve it
+		- We dont see where the intermediate results get written
+		- When these operations are executed
+		- The compiler does the work for us
+	- View based algorithms are getting close to proper functional programming but not completely, C++ is still imperative
+
+- #### Move Semantics
+	- Bit of an intro 
+		- When you do a=b it does a copy assignment which will take every single piece of data in b and duplicate it into a for big objects this is slow and wasteful
+		- This is what this video goes into
+	- #### New considered harmful and RAII - revision really
+		- ![[Pasted image 20260208122343.png]]
+		- ![[Pasted image 20260208122420.png]]
+		- As we know manual memory management like new/malloc requires manual cleanup
+			- You can forget to deallocate
+			- Deallocate to early (use after free)
+			- Not handles exceptions properly
+		- Then we introduced RAII where
+			- - Avoid dynamic allocation when possible
+			- OR hide allocations inside well-designed classes with automatic lifetimes
+			- Memory allocated in constructor/methods
+			- Memory deallocated in destructor
+			- Object usage guarantees destructor runs automatically
+		- Still a problem !!
+			- Even with RAII ~15 years ago you still needed manual new for
+				- Creating and returning large objects
+				- Dynamic lifetime patterns that cannot be determined at compile time
+		- #### Returning large objects
+			- ![[Pasted image 20260208123235.png]]
+			- Say you write a function that loads a file into a vector and returns it
+			- The line at the bottom which is where we assign the return value
+				- C++ performs a copy
+				- Every element gets copied from the return vector to a new vector
+				- For large vectors, this copy is expensive
+				- Which is why old code rarely returned large vectors
+				- Whats happening under the hood is 
+					- ![[Pasted image 20260208123517.png]]
+			- #### Workarounds
+				- #### Reference
+					- ![[Pasted image 20260208123604.png]]
+					- We could create a vector before the call and pass it by reference
+					- Function will fill the already made vector and return nothing
+					- Issue with this is it hides the functions intent
+				- #### Return a pointer
+					- ![[Pasted image 20260208123747.png]]
+					- Alloocate vector on heap inside the function
+					- initalise it 
+					- return the pointer after 
+					- Clearer intent but requires manual memory management
+			- #### Returning Large objects
+				- ![[Pasted image 20260208125012.png]]
+				- He mentions that there is no good reason to copy the return vector
+				- The return value is temporary, it gets deleted immediately after copying
+				- This data wont be used elsewhere so copying is wasteful
+				- In java we just use the returned object directly no copying
+				- #### Why this is impossible in C++/C
+					- Stack allocation with automatic lifetimes means objects cant be safely used outside their scope
+					- When readFile exits, everything on its stack frame stops existing 
+					- After the assignment the return value does not exist anymore
+					- We cant fix this directly without completely redesigning the language
+				- ![[Pasted image 20260208125509.png]]
+				- Standard containers have most of their data on the heap, not stack
+				- The vectors actual structure has 3 variables 
+					- Data pointer
+					- Size
+					- Capacity
+					- On the heap: The actual data array
+				- Realization
+					- When returning a vector we must copy the stack parts because they are on the stack
+					- But there is no reason to copy the actual data on the heap
+					- Just copy the pointer value from the return vector to the caller vector
+						- Now the caller vector points to the same heap data - no copying needed
+						- We transfer ownership of the heap allocated data by simply copying the pointer rather than copying all the elements
+		- #### Move Semantics
+			- ![[Pasted image 20260208125959.png]]
+			- In move semantics we have normal references to objects &
+			- Then we have references to objects about to be deleted which are r value references &&
+			- #### R values
+				- Called this because they typically exist on the right hand side of statements
+				- Examples: return values, temporary values created in a statement
+				- They get deleted after the statement, so the compiler marks them as r-values
+			- #### std::move
+				- Converts normal references into r-value references
+				- Tells the compiler that I am transferring ownership of the data inside this variable but it does not actually move the data
+			- #### Move constructors
+				- Similar to copy constructors but take an r-value reference instead of a normal reference
+					- Since the argument is guaranteed to be deleted these constructors can
+						- Steal data from the old object
+						- Move it to the new object
+						- Avoid these copies
+		- #### Do we need to define them??
+			- ![[Pasted image 20260208130720.png]]
+			- ![[Pasted image 20260208130755.png]]
+			- **Most of the time, you don't need to write them:**
+				- The compiler provides a **default move constructor**
+				- It moves member variables **one-by-one** from old to new object
+				- If your member variables handle move semantics correctly, the default **works automatically**
+			- #### When do we need to write custom moves
+				- Only if you are manually managing dynamic resources in your object 
+					- The rule of 5 is if you define or delete ANY of these five operations
+						- ![[Pasted image 20260208131037.png]]
+					- Then you need to define or delete ALL five
+			- What we actually need to know is that they exist and your classes will automatically use them when 
+				- Returning a value
+				- Assigning a temporary valye
+			-  Need to know when this will happen
+			- Dont need to understand full how
+	- ### Container move constructors
+		- ![[Pasted image 20260208131237.png]]
+		- Standard library has proper move constructors that do the right thing
+		- If you use dynamic memory through the standard library you dont need to worry about moving resources
+		- Example up top
+		- ![[Pasted image 20260208131606.png]]
+		- In the original example when you return a vector from a function it will be return as a r-value
+		- So the vector move constructor is called not the copy one
+		- This is almost as fast as returning a pointer but much safer and cleaner
+		- Unless you have a specific reason like data genuinely needs to be on the heap just return values directly
+		- ![[Pasted image 20260208132446.png]]
+		- The first one is a straightforward case of returning an r value so is correct as it returns v
+		- Option 3 is correct explictly calls move
+		- Option 2 is wrong becasue v is gloabl which means v[0] referes to an exisitng element and so v[0] is not going anywhere so we cant steal its data
+		- Option 4 is wrong because although yes v will be destroyed remember within a vector we have a pointer to a dynamic array stored in the heap
+			- v[0] is stored on that heap and they dont have automatic stack lifetimes so it does not work
+
+- ## Smart pointers
+	- The other case where we use new is objects with dynamic life time patterns so dynamic creation or destruction
+	- ![[Pasted image 20260208142001.png]]
+	- Code above highlighted shows that you need a pointer that can point to different types based on runtime conditions
+	- The pointer handles polymorphism such that
+		- ptr is statically Base* but dynamically can point to either type
+	- The challenge is what if you want to create the object based on the condition, not just point to existing ones
+	- ![[Pasted image 20260208142059.png]]
+	- Here we show different attempts
+		- Attempt 1 - Create both objects
+			- This does not work well - you are creating both objects even though you only need one
+		- Attempt 2
+			- Base() and Derived() create temporary objects 
+			- You cannot take the address of a temporary object
+			- Temporaries only exist for the duration of that expression, then they are immediately destroyed. Even if you could ptr would be a dangling pointer and point to deleted memory
+		- Attempt 3
+			- That is correct but dynamically chosen must be dynamically allocated so we cannot avoid new
+	- ![[Pasted image 20260208142141.png]]
+	- The least we can do is manage the new object using RAII
+	- So we need to associate the lifetime of dynamic resources with automatically managed objects by encapsulating dynamic resources in stack objects
+	- This is what smart pointer do
+- ### Smart pointers
+	- ![[Pasted image 20260208143222.png]]
+	- So these pointers can be used like normal pointers so using * and -> operators
+	- But they are full objects, not just addresses
+	- They have constructors and destructors that automatically manage the lifetime of the memory they own
+	- #### Three types
+		- Unique pointers - exclusive ownership
+			- Only one owner a a time
+			- Cannot be copied, only moved
+		- Shared pointers - shared ownership
+			- Multiple owners can share the same object
+			- Memory deleted when the last owner is destroyed
+		- Weak pointers - no ownership
+			- Not really discussed
+- #### Idea of ownership in context of heap data
+	- ![[Pasted image 20260208143758.png]]
+	- Ownership means a pointer owns the data when there is a possibility that it could be the last pointer pointing to that data
+		- If an owning pointer becomes the last one pointing to the data
+		- And then it goes out of scope
+		- The data becomes inaccessible - nobody owns it anymore
+		- At that point we can and should delete the data
+		- Hence
+			- Ownership = responsibility to clean up the data when you're done with it. An owning pointer must deallocate the memory when it's the last one using it.
+	- #### Exclusive ownership example
+		- ![[Pasted image 20260208144148.png]]
+		- In example 1 obj is the only pointer to the allocated object
+			- When obj goes out of scope -> delete the data
+		- In example 2 
+			- obj goes out scope when function returns
+			- But the object stays alive
+			- Ownership transfers to the caller
+		- In example 3
+			- - `obj1` initially owns the object
+			- After swap: `obj2` now owns it, `obj1` is nullptr
+			- When `obj2` goes out of scope → **delete the data**
+			- Even though `obj1` is still alive, it **no longer owns** anything
+		- The keypoint is that ownership can transfer between pointers but there is always one owner responsible for cleanups
+	- ![[Pasted image 20260208144701.png]]
+		- Notes on this
+			- ![[Pasted image 20260208144900.png]]
+- #### Shared Ownership example
+	- ![[Pasted image 20260208145010.png]]
+	- Multiple owning pointers can point to the same data
+	- Need to delete only when all owners are gone
+	- Example 1
+		- Both pointers point to the same data 
+		- Delete when both go out of scope
+	- Example 2
+		- obj1 goes out of scope but data stays alive
+		- Ownership passes to the caller via objs2
+	- Example 3
+		- Conditionally new owner in vector or remove ownership
+		- We delete only when all potential owners are unavailable
+	- ![[Pasted image 20260208145130.png]]
+	- Shared pointers use reference counting like python
+	- Tracks how many shared pointers point to the same location
+	- Destructor: Decrements count when pointer goes out of scope
+	- Constructor/Copy: Increments count when creating new shared pointer
+	- When the count reaches zero we delete
+	- Slower than unique_ptr due to the reference counting overhead
+	- It decrements when yuo reassign pointer because you are replacing the pointers target not adding to it - was confused on this
+	- ### Make unique and Make shared
+		- ![[Pasted image 20260208150225.png]]
+		- We show how to create smart pointers here and they internally do the new for us and wrap it in an object
+	- #### Using smart pointers
+		- ![[Pasted image 20260208150627.png]]
+		- Can use * to dererfernce and -> to call methods on that object
+		- We can use get to retireve the raw pointer and the smart pointer still owns it
+		- Reset deletes current object and pointer becomes null
+		- release -> Smart pointer gives up ownership and returns raw pointer
+		- swap -> exchanges the contents of two smart pointers
+	- #### Smart vs Raw pointers
+		- ![[Pasted image 20260208150958.png]]
+		- Smart pointers -> when you need to manage ownersip (who is responsible for deleting)
+		- Raw pointers -> WHen you just need access no ownership transfer
+		- Example 1
+			- Function just reads/uses the object
+			- Does not store it or affect its lifetime
+			- Use raw pointer - no ownership needed
+		- Example 2
+			- Function stores the object in a list
+			- Extends the objects lifetime
+			- Need smart pointer - ownership is transferred
+		- How to call make unique and make shared
+			- ![[Pasted image 20260208151556.png]]
+- #### Modern C++ does not need new?
+	- Library code might still use new internally for performance
+	- You still need heap objects but smart pointers handle the memory management
+	- Basically the code we right we never really need new there are workarounds that are better
+		- ![[Pasted image 20260208152000.png]]
+
+- ## Compile-Time Evaluation
+	- ![[Pasted image 20260208173644.png]]
+	- For the top piece of code you get just 5 instructions + static array so 32 instructions
+		- Everything is calculated when you compile
+		- Super efficient
+	- For the bottom code
+		- Assembly result: Hundreds of lines and multiple function calls
+		- Everything is calculated when you compile
+		- A lot slower
+	- His point is that compilers love constants because they can do the math ahead of time
+	- Generate much simpler code
+- Weak application of optimisation -01 optimization 
+	- ![[Pasted image 20260208174354.png]]
+	- When applied the first section get optimised and the compiler pre calculates everything and the entire code is just a single instruction
+	- Bottom code is shorter than before btu still lots of code
+	- His point is that with optimization constant expressions get completely eliminated but runtime still need to do some work
+- ### constexpr
+	- People used to do something called template metaprogramming to try and force this calculations at compile time but this was really bad instead we have constexpr
+	- ![[Pasted image 20260208174730.png]]
+	- Instead of making the compiler guess whats constant you tell it explictly
+	- Its a promise to a compiler that this can be calculated at compile time
+	- ![[Pasted image 20260208175014.png]]
+	- If we made the fibonacci function constexpr then the compiler will calculate
+	- it at compile time
+	- The assembly goes from hundreds of lines to much simpler code
+		- ![[Pasted image 20260208175336.png]]
+		- We can use std::array instead of vector.
+			- Vectors allocate memory on the heap at runtime which is more flexible but slower and has overhead for managing memeory dynamically
+			- An array is known at compile time and is allocated on the stack simpler and less overhead
+			- Since we know the size ahead of time array is more efficient 
+		- #### Where do you use them?
+			- Since they are compile time constants, you can use them anywhere you would normally need a literal
+			- The guideline is not to use macros when contxpr works instead
+		- ![[Pasted image 20260208175811.png]]
+		- There are restrictions on what constexpr but dont worry too much about them
+		- Basic rules are
+			- The types need to simple
+				- Built in types
+				- Arrays of built ins
+				- Class containing built in
+		- Dont overthink it mark it as contexpr and try to compile and if complains you know it cant be done
+
+- ## Modern C++
+	- ![[Pasted image 20260208180133.png]]
+	- Basically saying lots of new features as C++ has progressed
+	- Out of all this these are some we are likely to encounter
+		- ![[Pasted image 20260208180255.png]]
+	- ### Null is bad
+		- ![[Pasted image 20260208180426.png]]
+		- Null is not a real language feature
+		- The preprocessor just replaces null with 0 before compliation
+		- The compiler never sees the word NULL
+		- #### Problem 1 - Type Safety
+			- You are comparing between a pointer and an int this is mixng types - not type safe
+			- C allows this; C++ hates it
+		- #### Problem 2: Can be redefined 
+			- Anyone can redefine NULL in a header file
+			- Now NULL means 1 instead of 0
+			- This will silently break any code using that header
+	- ### Nullptr
+		- ![[Pasted image 20260208180919.png]]
+		- nullptr is a real keyword not a macro
+			- Its part of the C++ language itself
+			- The compiler understands it directly
+		- Its a pointer type so type safe
+		- It cannot be redefined 
+	- ### Auto
+		- ![[Pasted image 20260208181116.png]]
+		- ![[Pasted image 20260208181227.png]]
+		- We use it to avoid writing long types for example
+			- ![[Pasted image 20260208181416.png]]
+		- We use it with generic lambdas again type stuff covered before
+			- ![[Pasted image 20260208181454.png]]
+		- Auto return types
+			- No need to write the return type when its obvious
+		- Named functions with auto parameters
+			- Like generic lambadas but for regular functions
+			- Compiler creates different versions for each type you call it with
+		- Value template parameters
+			- In the picture above
+			- Compiler deduces the type of the template value
+		- Everything still has a type, C++ is still strongly typed auto just means compiler you figure it out
+	- #### decltype
+		- ![[Pasted image 20260208181808.png]]
+		- auto says -> compiler deduce the type from what I am assigning
+		- decltype -> use the exact same type as this other expression
+		- ![[Pasted image 20260208182302.png]]
+		- ![[Pasted image 20260208182337.png]]
+- #### if/switch/range-for initialisation
+	- ![[Pasted image 20260208182423.png]]
+	- Often times you will need to create a variable just to check it in a condition like the one on the far left
+	- on the far left
+		- We have two separate statements that are logically one thing
+		- Scope is too wide - c lives until the end of the function, not just the if block
+		- The object may hold resources longer than needed
+	- Ugly workaround
+		- Is the middle picture we add an extra pair of curly braces and this works but nobody likes code like this
+	- Modern solution is the right
+		- if(init-statement; condition)
+		- Initialization and condition are one statement 
+		- c only exists within the if block
+	- This works for switch statements and for statements its a small feature but makes code neater and fixes potential performance and scope issues
+- ### Returning multiple values
+	- ![[Pasted image 20260208183046.png]]
+	- C/C++ functions can only return one value directly. When you need multiple return values, the old approach is
+	- The picture above which is not clear and theres no convention where values go in which
+	- You cant tell from the prootype what the function actually does
+	- #### C++ kinda containers
+		- ![[Pasted image 20260208183450.png]]
+		- ![[Pasted image 20260208183553.png]]
+		- They are like anonymous structs so quick composite types without defining a full strut
+		- a pair holds 2 elements
+		- A tuple holds 3+
+		- Compiler can auto detect them but you can be explicit with std::make_pair if you want
+	- #### Structured binding
+		- ![[Pasted image 20260208183859.png]]
+		- Eventhough you can return a pair accessing values is clunky
+			- ![[Pasted image 20260208184011.png]]
+			- With structured bindings we can do
+				- ![[Pasted image 20260208184433.png]]
+			- Compiler automatically decomposes the pair
+			- first element goes into ret1
+			- Second element goes into ret2
+- #### Smaller and Clearer language
+	- ![[Pasted image 20260208192010.png]]
+- - **Old C++** was already huge and complicated
+- **C++11 and later** added tons of new features
+- **Backward compatibility** - almost nothing was removed
+    - Valid C++98 code still works in C++11+
+- **Result:** The language is **massive**
+
+- **You don't need to know all of C++** to write good code!
+
+**What you DON'T need:**
+
+- The C subset of C++
+- Deprecated C++98 features
+- Library-writing features
+- Domain-specific capabilities
+
+**What you DO need:**
+
+- A **tiny part** of the language
+- The **core guidelines** capture this essential subset
+
+The **C++ Core Guidelines** exist to tell you:
+
+- What subset of C++ to actually use
+- What to avoid
+- How to write modern, safe, clean C++ without needing to master the entire language
+
+#### Not discussed before
+- ![[Pasted image 20260208192237.png]]
+- ### Some guidelines
+	- ![[Pasted image 20260208192432.png]]
+	- ![[Pasted image 20260208192454.png]]
+	- ![[Pasted image 20260208192543.png]]
+- #### Guidelines and the exam
+	- Dont need to memorise them
+	- Using them
+		- - Encounter a problem
+		- Check the relevant guideline
+		- Learn how to write better code
+		- Apply that knowledge going forward
+- #### Guidelines enforcement
+	- ![[Pasted image 20260208192757.png]]
+	- Guidelines are optional you can ignore them and the compiler will not complain
+	- Some guidelines cannot even be checked automatically
+	- Tools available
+		- - **ClangTidy** - checks code against guidelines
+		- **CppCoreCheck** (Microsoft) - another checking tool
+		- IDEs integrate these or have their own checks
+	- #### Clang-Tidy
+		- ![[Pasted image 20260208193051.png]]
+		- Example of it being used
+		- There are other checks apart from cppcoreguidelines
+		- ![[Pasted image 20260208193205.png]]
+	- Style guides
+		- ![[Pasted image 20260208193238.png]]
+		- - Additional rules for clearer/safer code
+		- **NOT universally accepted** because:
+		    - Some are domain-specific
+		    - Some are points of disagreement
+		    - Some are arbitrary choices (not inherently better, just **consistent**)
+		- Especially for **large projects/organizations** with thousands of contributors:
+			- One style isn't necessarily "better" than another
+			- BUT **consistency** is crucial
+			- Everyone using the **same style** makes code cleaner and easier to maintain
+- C++ good practices follow on from C too
+	- ![[Pasted image 20260208193511.png]]
+
+
+- ## Lecture stuff
+	- ![[Pasted image 20260413162604.png]]
+	- ![[Pasted image 20260413163603.png]]

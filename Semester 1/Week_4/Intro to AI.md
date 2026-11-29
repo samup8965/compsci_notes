@@ -1,0 +1,366 @@
+### 12.1 - 12.5 - Reading
+- #### Quantifying Uncertainty
+	- ##### Acting under Uncertainty
+		- The problem
+			- Real-world agents face uncertainty from partial observability, nondeterminism, and adversaries
+			- Agents can't know their exact current state or predict outcomes with certainty
+		- Solution - Belief states
+			- - Track a **belief state**: representation of all possible world states the agent might be in
+			- Generate a **contingent plan** that handles every possible eventuality sensors may report
+		- Three key Requirements
+			- - Must consider _every possible_ explanation for sensor observations (no matter how unlikely) → leads to large belief states
+			- Contingent plans can grow arbitrarily large and involve arbitrarily unlikely contingencies
+			- Sometimes there's no guaranteed plan to achieve the goal → must compare plans not guaranteed to succeed
+		- An example
+			- - Example: Taxi planning to reach airport - can't deduce with certainty the plan will work (road might be closed, meteorite could hit car, etc.)
+			- No logical solution exists for this problem
+		- Moving forward
+			- - Need an approach where plan A₉₀ _is_ the right thing to do
+			- What does "right" mean? → Maximize expected performance (iterational decision-making)
+			- For example the agents knowledge cannot guarantee any of these outcomes for A90 but it can provide some degree of belief
+				- Other plans like A180 may incrwae the agents belief that it will get to the airport in tme but increase the likelihood of a long boring wait
+				- Hence the right thing to do is the rational choice and depends on
+					- - Decision depends on relative importance of goals, likelihood of achievement, and degree to which goals will be achieved.
+	- #### Summarizing Uncertainty
+		- Example
+			- - Simple rule: _Toothache ⇒ Cavity_
+				- Problem: This rule is **wrong** - not all toothaches have cavities (could be gum disease, abscess, etc.)
+				- Need to add qualifications: _Toothache ⇒ (Cavity ∨ GumProblem ∨ Abscess...)_
+				- This requires an unlimited list of problems → impractical
+			- Why logical rules do not work
+				- - **Laziness**: Too much work to list all antecedents/consequences and exceptions
+				- **Theoretical ignorance**: Medical science lacks complete theory for the domain
+				- **Practical ignorance**: Even with complete theory, we might not have run the necessary tests
+			- The solution is probability theory
+				- - Connection between toothaches and cavities isn't strict logical consequence - it's typical of many domains
+				- Instead of absolute logical rules, use **degrees of belief** in best current knowledge
+				- Probability provides the framework for this
+			- Example
+				- - We believe there's, say, 80% chance a patient with toothache has cavity
+				- This belief comes from **laziness and ignorance** - we don't know for sure, but probability captures our uncertainty
+				- It is important to remember that probability states are made with respect to your knowledge state this is why we say the probability that something happened "given something"
+	- #### Uncertainty and rational decisions
+		- The airport planning problem extended
+			- Plan A90 gives say a 97 percent chance of catching the flight is this rational?
+			- Well not necessarily as Plan 180 which could be leaving 24 hours early might have the higher probability and it its vital not to miss the flight the longer wait might be worth it
+			- We need to consider trade offs like waiting time, guaranteed arrival 
+		- ##### Preferences 
+			- Agents need preferences among different possible outcomes of plans
+			- Outcome = complete specified state including everything the agent cares about
+			- We use *utility theory* to represent preferences and reason quantitatively with them 
+				- What does utility mean?
+					- The quality of being useful
+			- We say that every state has a degree of usefulness/utility and agents prefer states with higher utility
+		- #### Utility is subjective
+			- For example white checkmating black has high utility for white but low for black
+			- Utilities can account for any preferences - quirky, or alrtustic
+	- #### What is Decision Theory
+		- This combines preferences with probabilities
+		- So we have Decision Theory = probability theory + utility theory
+	- #### When is an agent rational
+		- An agent is rational if and only if it chooses the action that yields the highest expected utility averaged over all possible outcomes
+		- When we say expected we mean statistical mean weighted by probability
+		- #### How it works
+			- ![[Pasted image 20251024125600.png]]
+- #### Revision on Basic Probability Notation
+	- We have a sample space
+		- Set of all possible worlds
+		- Possible worlds are mutually exclusive and exhaustive
+		- We cannot have two simultaneously; one must be the case
+		- For example 6 dice rolls give us 36 possible worlds
+		- **ω** (lowercase omega) = particular possible worlds (elements of the space)
+	- Some basic axioms
+		- - Every world has probability between 0 and 1
+		- Total probability of all possible worlds sums to 1
+	- Events
+		- - Sets of possible worlds (not individual worlds)
+		- Example: "two dice add up to 11"or "doubles are rolled"
+		- The probability associated with a proposition is defined to be the sum of the probabilities of the worlds in which it holds so
+			- ![[Pasted image 20251024130659.png]]
+				- P(φ) = Σ P(ω) for all ω where φ is true
+- #### Probability Concepts
+	- Unconditional (Prior) Probabilites
+	- These are the degree of belief in propositions in the absence of other information
+	- Based on evidence already revealed (background knowledge)
+	- #### Conditional (posterior) Probabilites
+		- Probability given that some other information is observed
+		- Notation: P(a | b) pronounced "P of a given b"
+		- Why is it important?
+			- When making decisions, agent needs to condition on _all_ evidence observed
+		- #### Big distinction
+			- **Critical distinction**: P(cavity | toothache) = 0.6 does NOT mean:
+			- "Whenever toothache is true, conclude cavity is true with probability 0.6" ❌
+			- It means: "Whenever toothache is true _and we have no further information_, conclude cavity is true with probability 0.6" ✓
+			- So you must consider all available evidence
+		- ![[Pasted image 20251024131200.png]]
+		- Product rule
+			- For a and b both to be true we need to be true and a to be true given b
+			- ![[Pasted image 20251024131240.png]]
+- #### The language of Propositions in Probability Assertions
+	- Random Variables
+		- These are names that begin with uppercase letter
+		- Function that maps from the domain of possible worlds so sample space to some range of values
+		- Example total has a range of {2...12} from the original {1...36} or Die1 has just {1...6}
+		- These can be discrete or continuous
+	- Notations for Random Variable
+		- Boolean so Cavity = True or just Cavity
+		- Or to say die is odd we say Die Die₁ ∈ {1,3,5}
+		- _Doubles = true_ or _¬doubles_ (doubles not rolled)
+	- Ranges
+		- They can arbitrary token like age and weather
+		- When they are unambiguous we can use a value by itself so just saying sun for weather = sun
+	- Expressing Propositions
+		- - Can combine elementary propositions with logical connectives
+		- Example: P(cavity ∧ ¬toothache ∧ teen) = 0.1
+	- Abbreviations
+		- - Use commas for conjunction: P(cavity, ¬toothache, teen)
+		- For random variable values: P(Weather = sun) = 0.6 can be written as:
+	    - P(Weather = sun, rain, cloudy, snow) or
+	    - **P(Weather) = (0.6, 0.1, 0.29, 0.01)** ← vector notation for probability distribution
+	- Probability Distributions
+		- - **P(Weather)** defines a probability distribution over the random variable
+		- Assignment of probability for each possible value
+		- Discrete: called distribution; Continuous: called **probability density function**
+	- Bit on Continuous Random Variables
+		- - For continuous variables with infinite possible values, the probability of any _exact_ value is essentially zero
+		- Can't list P(x) for every real number like we can for discrete values
+		- #### The pdf
+			- - Instead of probabilities at exact points, we use a **probability density function**
+			- Defines probability over _intervals_ rather than exact values
+			- #### What does probability density means
+				- ![[Pasted image 20251024132636.png]]
+				- Think of this as the probability per unit of x at that point
+				- Or probability per degree
+			- Example
+				- ![[Pasted image 20251024132724.png]]
+				- We have 1/26-18 givign 1/8 per degree otherwsie 0
+				- To get actual probability we integrate the density
+				- The disctinction is that proability density is not a probability and it can be greater than 1
+				- The density just tells you the concentration of probability as different points
+				- Bear in mind probabilities are unitless while densities do have units
+	- #### Joint Probability Distributions
+		- **P(Weather, Cavity)** denotes probabilities of all combinations of Weather and Cavity values
+		- - This is a 4 × 2 table of probabilities (4 weather values × 2 cavity values)
+		- Called the **joint probability distribution** of Weather and Cavity
+		- Can mix variables and specific values: **P(sun, Cavity)** would be a two-element vector
+		- It can be written as
+			- ![[Pasted image 20251024133403.png]]
+		- We could do something like
+			- - **P(sun, Cavity)** means: "Fix Weather = sun, but keep Cavity as a variable"
+			- This gives us only 2 values: P(sun, C = true) and P(sun, C = false)
+			- Result: a two-element vector instead of 8 values
+	- #### The degernate case is
+		- **P(sun, cavity)** - note both are lowercase/specific values, not variables
+		- We have no variables left as we have specified two specific values its called degenerate because its collapsed to 0 diemensions and is the simplest case
+	- #### Possible worlds
+		- This is when we have complete assignment of values to all random variables
+		- For example
+			- Example: One possible world might be (Cavity = true, Toothache = false, Weather = sun) so its just one assignment
+		- With 3 variables we have 16 possible worlds
+			- Each world is mutually exclusive
+			- Any propositions truth can be determined by checking which world satisfies it
+	- #### Redundant variables
+		- - Say we have Die₁ and Die₂ (2 dice)
+		- Possible worlds: 6 × 6 = 36 combinations
+		- Now add Doubles variable (whether both dice match)
+		- Naive calculation: 6 × 6 × 2 = 72 possible worlds
+		- But Doubles is redundant - its value is determined by Die₁ and Die2
+		- So actually only 36 worlds are possible; the other 36 have probability 0
+		- For example
+			- Example: (Die₁ = 3, Die₂ = 5, Doubles = true) is logically impossible
+	- #### Full joint probability Distribution
+		- - The **complete** probability model for a domain
+		- Includes ALL random variables under consideration
+		- Example: **P(Cavity, Toothache, Weather)** is a 2 × 2 × 4 = 16-entry table
+	- #### Probability Axioms and Their Reasonableness
+		- ![[Pasted image 20251024134817.png]]
+	- #### The dutch book - good example in the book
+		- Suppose you claim to believe something with a certain probability. De Finetti says if you tuly believe that you should be willing to bet on it at those odds
+		- Suppose you say I believe proposition a has a probability of 0.4
+		- So you think theres a 40 percent chance a is true
+			- You should be willing to accept a bet where you pay 4 dollars for a ticket that pays 10 if a happens
+				- If a happens you win 6 dollars but you pay 4
+				- If a does not happen you lose you 4 but you pay nothing
+				- Expected value here would be
+					- 0.4 x 6 + (0.6)(-4) = 2.4 - 2.4 so its fair
+	- #### They key insights and why axioms matter
+		- If your beliefs violate probability axioms someone can create a guaranteed winning strategy against you and you will lose no matter what
+		- #### Example of this
+			- - P(a) = 0.4
+			- P(b) = 0.3
+			- P(a ∧ b) = 0.0 (you think _a_ and _b_ can't both be true)
+			- P(a ∨ b) = 0.8 (you think at least one will be true)
+			- The problem here is that these vioate the inclusion exlcusion principle
+				- - According to axioms: P(a ∨ b) should = P(a) + P(b) - P(a ∧ b) = 0.4 + 0.3 - 0.0 = 0.7
+				- But you claim P(a ∨ b) = 0.8 (too high!)
+		- #### We create a bet to exploit this
+			- We define a 10 dollar payoff bet for any event
+			- If the event happens you recieve 10 and it does not you get nothung
+			- What is this bet worth to you?
+				- The expected value is probability p x 10
+				- For example:
+					- ![[Pasted image 20251024140542.png]]
+				- Your oppenent knows your probabilities are inconsistent and they take the opposite side of each bet and that is they are the house
+				- What I mean by opposite side
+					- Remember that a bet always has the person who buys the bet and the one that sells the bet and so for any event a
+					- ![[Pasted image 20251024141124.png]]
+					- Another way to look at the same bet is that you flip it
+						- You are selling the bet so if a happens you must pay 10
+						- If a dosent happen you keep the 4 they payed
+						- You are saying I think a probably wont happen so I will risk paying 10 if it does in exchange for 4 now
+				- #### Dutch Example
+					- You make 3 fair bets of 4 , 3 and 8
+					- Agent 2 collects your payments and if the event occurs they must pay you 10 for each one that happens
+					- lets go through all the cases
+						- if a happens and b dosent
+							- Net 5
+						- if a does not happen and b happens
+							- you get 5 again
+						- if they both happen
+							- You get 15 net
+						- #### How does the opponent exploit you?
+							- Agent2 will bet on a
+							- Agent 2 will bet on b
+							- Bet against a or b
+							- WHat does this mean now you are the seller
+								- Pay you 4
+								- Pay you 3
+								- Pay you 2 as they are betting agaisnst 
+								- Now you pay them 10 if any of these happen and you will take these bets as these go along with what you think
+							- #### Case 1
+								- a is true b is false
+								- You collect the 4 + 3 + 2
+								- But you pay 10 as a happened so you lose 1
+							- #### Case 2
+								- A is false b is true
+									- Again You pay 10
+									- So you lose 1
+							- #### Case 3
+								- You lose big as they both happened so lose 11
+							- #### Case 4
+								- Neither happen
+								- You collect 9
+								- You pay 10 as a or b is false
+								- You lose 1 against
+					- #### What is the conclusion?
+						- No matter what actually happens in the world - whether _a_ is true, _b_ is true, both, or neither - **you always lose money**. This is called a "Dutch book" - a guaranteed loss.
+					- #### Why this matters
+						- - If your probability assignments violate the axioms, you're vulnerable to this exploitation
+						- A rational agent shouldn't have beliefs that guarantee losing money
+						- Therefore, rational agents must follow probability axioms
+						- This provides philosophical justification for why probabilities aren't just arbitrary - they must follow mathematical rules
+				- #### Addressing objections
+					- ![[Pasted image 20251024143501.png]]
+- #### 12.3 Inference Using Full joint Distributions
+	- So suppose you have a knowledge base about three things like toothache Cavity And catch
+	- Catch means does the dentists probe catch on something we have a complete distribution table on these things
+	- ![[Pasted image 20251024144223.png]]
+	- We have evry possible combination of three things and how likely each combination is
+		- Having a toothache, cavity, AND the probe catches: 10.8% chance
+	- #### What is marginalization
+		- This just means ignoring things we dont care about if you only care about cavities we sum all the rows where cavities is true regardless of other variables
+		- ![[Pasted image 20251024144458.png]]
+	- ![[Pasted image 20251024144915.png]]
+	- We are doing separate calculations so all the caluculations where Cavity is true as shown above and where its false
+- This gives an example of doing conditional probability
+	- ![[Pasted image 20251024181416.png]]
+	- In this example we always divide by 0.2 as this is the normalisation factor
+- #### Conveniant way to write it
+	- ![[Pasted image 20251024181735.png]]
+	- In the example alpha would be 5 to normalise the result so that it adds to 1
+
+#### 12.4 Independence
+- Previously, we had 3 variables (Toothache, Catch, Cavity) requiring a table with 8 entries (2×2×2).
+
+- Now let's add a 4th variable: **Weather**. This would normally require a table with **32 entries** (2×2×2×4, assuming 4 weather types)! That's getting complicated fast.
+- The text makes an assumption
+	- Your dental problems do not influence the weather
+	- In probability terms: **P(cloud | toothache, catch, cavity) = P(cloud)**
+- When we know that variables are independent we can multiply their probabilities so
+	- P(toothache, catch, cavity, cloud) = P(cloud) × P(toothache, catch, cavity)
+- #### Why is this valuable?
+	- Instead of a **32-entry table**, we can use:
+	- One **8-entry table** for (Toothache, Catch, Cavity)
+	- One **4-entry table** for Weather
+	- ![[Pasted image 20251024182318.png]]
+- #### Formally 
+	- **P(X|Y) = P(X)** or **P(Y|X) = P(Y)** or **P(X,Y) = P(X)P(Y)**
+- #### Example with coin flips
+	- If we didnt have coin flips and assumed one flip influenced the other we would get say for 5 coins 2^5 combinations but if you assume that one flip does not affect the other which is correct well you just get one value
+- #### Some warnings
+	- - **Independence is rare in practice**: Toothache and weather are independent, but in dentistry, many symptoms are interconnected (toothache might relate to cavity, which relates to catch, etc.)
+	- **Indirect connections matter**: Even if X and Y don't directly affect each other, if they're both connected to other variables, full independence fail
+
+### Bayes Rule
+- Simple just a rule
+	- ![[Pasted image 20251024183050.png]]
+- A doctor knows a patient has a **stiff neck** and wants to know: "Does this patient have **meningitis**?"
+- **P(m) = 0.7** - The patient has meningitis with probability 0.7 (prior belief)
+- **P(s) = 0.01** - Stiff necks occur in 1% of all patients
+- **P(m) = 1/50,000** - Meningitis occurs in 1 in 50,000 patients overall
+- The doctor also knows:
+	- **P(s|m) = 0.7** - If you have meningitis, there's a 70% chance of a stiff neck
+- #### What we want
+	- We want **P(m|s)** - the probability of meningitis **given** a stiff neck (the diagnostic direction).
+	- But we know **P(s|m)** - the probability of a stiff neck **given** meningitis (the causal direction).
+	- Bayes rule flips it so
+	- P(m|s) = [P(s|m) × P(m)] / P(s) giving
+		- P(m|s) = (0.7 × 1/50,000) / 0.01 = **0.0014**
+	- Just simple bayes rule
+- #### General formula
+	- **P(Y|X) = αP(X|Y)P(Y)**
+		Where α is a normalization constant
+	- So instead of dividing we multiply by alpha
+
+- #### More on Bayes Rule - with combining Evidence
+	- We discuss what happens when we have multiple pieces of evidence and how to handle them efficiently
+	- #### Problem
+		- What if a dentist finds **both** a toothache **and** the probe catches? How do we calculate:
+			**P(Cavity | toothache ∧ catch)**
+			
+			Using the full joint distribution, we can read this off directly:
+			
+			P(Cavity | toothache ∧ catch) = α(0.108, 0.016) ≈ (0.871, 0.129)
+			
+			So there's about an **87% chance of a cavity** given both pieces of evidence.
+		- But this does not scale well as using the full distribution is impractical
+	- #### Conditional Independence
+		- Two variables X and Y are conditionally independent given Z if
+			- ![[Pasted image 20251024184311.png]]
+			- SO once you know Z learning X tells you nothing new about Y
+			- In this example Given whether theres a cavity tootache and catch are independent of each other
+			- Why?
+				- - If there's a cavity → it independently causes both toothache and catch
+				- The toothache doesn't directly cause the catch (or vice versa)
+		- #### Applying it 
+			- ![[Pasted image 20251024184605.png]]
+		- #### The difference between Conditional and absolute
+			- Why it matters if you have a toothache it is more likely you have a cavity 
+			- If you have a cavity the probe is more liekly to catch
+			- So toothache does tell you something about catch and hence they are correlated
+			- However once you know you whether there is a cavity toothache tells you nothing additional about catch and they become independent
+	- ### The original problem and how we solve it
+		- P(Cavity | toothache ∧ catch)
+		- Apply bayes rule
+			- P(Cavity | toothache ∧ catch) = α P(toothache ∧ catch | Cavity) P(Cavity)
+			- Then we assume toothache and catch are conditionally independent gievn cavity
+			- P(toothache ∧ catch | Cavity) = P(toothache | Cavity) × P(catch | Cavity)
+			- The full equation becomes
+				- P(Cavity | toothache ∧ catch) = α P(toothache | Cavity) P(catch | Cavity) P(Cavity)
+				- Then plug your numbers 
+			- So instead of 7 independent numbers we have 5
+
+- #### 12.6 Naive Bayes Rule
+	-  The dentistry example showed a common pattern
+		- One cause (cavity)
+		- Multiple effects (Toothache, Catch) that are conditionally independent given the cause
+	- #### What is Naive Bayes?
+		- A naive bayes model makes the simplifying assumption that all effect varaibles are conditionaly independent given the cause
+		- ![[Pasted image 20251024195314.png]]
+		- The final line equation is saying - we have a normalisation constant which alpha
+		- We have a prior which is the P(Cause)
+		- Multiply all evidences given the causes together assuming they are conditionaly independent given the cause
+		- ![[Pasted image 20251024195536.png]]
+		- **One cause → Many independent effects (given the cause)**
+
+		This assumption is often wrong but **useful anyway** - it's one of the most successful "wrong" assumptions in machine learning

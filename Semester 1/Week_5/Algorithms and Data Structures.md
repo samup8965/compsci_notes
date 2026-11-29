@@ -1,0 +1,188 @@
+
+
+### Video 1 - General Strategy of Amortisation
+- Main book is Introduction to Algorithms Chapter 16th
+- We have only discussed best case and worst case of algorithms and we skipped the average case 
+- That is what we are doing now focusing on the average case
+	- But we are not going to use probabilistic functions
+- We explain dynamic table and how they can be implented efficiently
+- Explain the aggregate method and describe various examples of its application -> a technique of amortization
+
+- #### What is Amortised Analysis
+	- In an amortised analysis, we average the time required to perform a sequence of data structures operations over all the operations performed
+- #### How is it different to average case?
+	- Amortised analysis differs from the average case analysis in that probability is not involved
+		- Amortised analysis guarantees the average case performance of each operation in the worst case
+- #### Types of it - 3 common types
+	- Aggregate method: Obtain the average cost per operation
+		- Compute the cost for a sequence of operations and then a single and try to get the average
+	- Accounting method -> Determine the amortised cost of each operation
+	- Potential Method -> Determine the amortised cost of each operation and may overcharge operations early on to compensate for undercharges later
+- #### What is the idea
+	- When you use amortised analysis we get additional knowledge and information into a particular data structure and this can help us optimize the design
+
+
+- #### Amortised analysis of dynamic tables
+	- Direct Address tables known as lookup tables
+		- Some use cases
+			- Used in embedded systems where timing is critical like in medical devices measuring blood oxygen
+			- Computations like multiplication with floating point numbers can be too slow so to optimise results of frequently used operations can be precomputed and stored in a lookup table
+			- Then later instead of performing the actual computation the system can just retrieve it
+		- ![[Pasted image 20251031113020.png]]
+		- Heres some examples of operations so
+			- Search given some table t and position we return the item
+			- Insert so again given some table t and an item
+				- We insert the item with some key
+			- Delete
+				- Given some table and item we delte the item
+				- Returns null if we then try to access it 
+	- ![[Pasted image 20251031113228.png]]
+	- Little intro to hashtables so here
+		- The number of keys is less than the items we want to store
+		- Hence the key which for a set is just the position now no longer makes sense to be a key hence we need a hash table
+		- We touch on this to motivate dynamic tables
+	- #### How large should hash tables be?
+		- We want to make the table as small as possible (memory reasons) but large enough so that it will not overflow
+		- The problem is that we do know the proper size in advance
+			- The solution to this is dynamic tables
+	- #### The idea?
+		- Whenever the table overflows we grow it by allocating via malloc (which is for C) and new (which is for C++) a new larger table.
+		- We then move all items from the old table into the new one and free the storage for the old table
+- #### Example of this
+	- ![[Pasted image 20251031113835.png]]
+	- We insert an item no issues
+	- When we go to insert the second item we get an overflow what do we do
+		- Create a new table which is larger
+		- We pass the items from the old table to the new table
+		- We free the memory allocated for the old table
+		- Store the element
+	- We can do this again
+		- ![[Pasted image 20251031114022.png]]
+		- Notice how it doubles in size
+			- ![[Pasted image 20251031114043.png]]
+			- Typical defintions of a dynamic table are ArrayList in Java
+- #### Some pseudocode to describe what we just said
+	- ![[Pasted image 20251031114401.png]]
+- #### Consider the worst case analysis 
+	- If we consider a sequence of n insertions. The worst case time to execute one insertion is O(n)
+	- Therefore the worst case solution for n insertion is O(n^2)
+	- But this is wrong -> the worst case cost for n insertions is O(n)
+- #### Worst case analysis continued 
+- When I put O I mean theta really
+	- In reality resizing happens rarely. Most insertions are just at constant time
+		- Suppose you perform n insertions
+			- Most take O(1)
+			- Only a few take O(n)
+			- When you average the total cost over all n insertions the cost per insertion is still O(1)
+- #### Tighter analysis
+	- ![[Pasted image 20251031120116.png]]
+	- Okay so here we can determine the cost so take the first one
+		- 0 is not an exact power of 2 so cost is 1
+		- Then look at 2 => i -1 is 1. 1 is an exact power of 2 so cost is 2
+		- 3 => i -1 is 2. 2 is an exact power of 2 so cost is 3
+		- So on and so on
+		- The size doubles as we fill it up
+		- He captures this as an equation
+			- ![[Pasted image 20251031121156.png]]
+- #### Aggregate Method
+	- We use it on the stack push and pop
+- ##### Aggregate Analysis
+	- We show that for all n, a sequence of n operations takes worst case time T(n) in total. 
+	- Since n operations cost t(n) each operation costs T(n) / n on average
+	- This is true eventhough individual operation may cost more or less
+	- Bear in mind this is different from the average case analysis we are doing average cost
+	- This amortized cost applies to each operation even when there are several types of operations in the sequence
+- #### Stack operations
+	- Consider the two fundamentals stack operations each of which take O(1)
+		- Push and pop which we know well
+	- Basically explain them but makes a point that we have dynmaic tables in the case that we reach overflow and this usually works UNLESS you have ran out of memory on your computer
+- Anyway since these operations run in O(1) we consider the cost to be 1 each
+- The total cost of a sequence n PUSH and POP operations is n and the actual running time for n operations in theta n
+- ![[Pasted image 20251031125758.png]]
+	- We introduce this which basically pops k objects
+
+#### The method itself
+- Identify the worst case cost of individual operators
+	- What is the worst case cost of multipop on a stack size n
+		- answer is O(n) because it might pop all n elements
+	- A naive analysis
+		- If we do n operation and multipop costs O(n) each time
+		- The total cost is n × O(n) = **O(n²)** but this is too pessimistic
+- Analyse Total cost of a sequence
+	- Start with an initially empty stack
+	- Key insight
+		- You can only pop what you have pushed
+	- Observation
+		- - Each element can be pushed **at most once**
+		- Each element can be popped **at most once**
+		- Maximum number of pushes in n operations: n
+		- Maximum number of pops (including those inside MULTIPOP): n
+		- Hence total cost of n operations ≤ **O(n**)
+- Amortised cost?
+	- Total cost / Number of operations
+	- = O(n) / n = **O(1)**
+- Conclusion
+	- **Worst-case cost:** O(1), O(1), O(n) respectively
+	- **Amortized cost:** O(1), O(1), **O(1)** 
+
+- #### General method
+	- **Step 1:** Identify worst-case cost of each operation
+
+		**Step 2:** Analyze the total cost T(n) of n operations in worst case
+		
+		**Step 3:** Amortized cost = T(n) / n
+		
+		**Key:** No probabilistic reasoning - this is worst-case analysis of a sequence!
+
+
+#### Binary Counter Example
+- Consider the problem of implementing a k-bit binary counter that counts upward from 0
+- So if k is 4 the counter counts from 0 to 2^4
+- So you start with an arrayA(0.. k-1) bits and it would work like
+	- ![[Pasted image 20251031131658.png]]
+- ![[Pasted image 20251031131934.png]]
+- The formula there is converting the binary representation to a decimal number
+- Suppose we have k is 5 so 5 bits which in binary is : 01101
+- Suppose this is already in the array we use this to get 13 so
+	- a[0] x 2^0 + a[1] x 2^1 + a[0] x 2^2 so on
+		- 1+0+4+8+0 giving 13
+- #### To increment by 1
+	- To add 1 to the value in the counter we do
+	- ![[Pasted image 20251031132240.png]]
+	- So we keep looping until we find a 0
+	- Then we add 1
+	- When we get overflows it just wraps back to 0 by converting everything to 0 but does not add the extra bit
+	- 00111 -> 01000
+- Here is a run of it running
+	- ![[Pasted image 20251031132954.png]]
+	- Interesting to see how LSB is changing every iteration then the one after it after 2 iterations and the one after that 3 and so on
+	- ![[Pasted image 20251031133405.png]]
+	- So firstly the cost of each increment = the number of bits flipped
+	- So the worst case for a single increment is when an array is all 1s and we have to flip k bits to get them all to 0
+	- Hence the cost is Θ(k)
+	- What is the Naive analysis
+		- If we do n increment operations and each costs Θ(k) in the worst case then the total cost is n x k
+	- Key insight
+		- Mentioned above actually
+		- a(0) flips every increment so flips n times
+		- a(1) flips 2 increments so flips n/2 times
+		- a(2) flips every 4 increments  so flips n/4
+		- a(3) flips every 8 increments so flips n/8
+		- a(i) flips every 2^i increments  so flips n/2^i times
+	- To get the total bit flips we add them all up so
+	- 8+4+2 = 14 flips for 8 increments
+	- #### Formula
+		- Total cost of n increments = sum of all bit flips but we get a geometirc series
+			- n x (sum of geometric series)
+		- Sum of geometric series is
+			- ![[Pasted image 20251031134452.png]]
+			- This is for infinite so since we have finite we can say 
+				- ![[Pasted image 20251031134715.png]]
+				- ![[Pasted image 20251031134743.png]]
+			- So total is 2n which is O(n) 
+			- The amortized cost is O(1)
+			- ![[Pasted image 20251031134913.png]]
+			- This expresses the same thing as above
+- Last video in One notes
+- SOme useful properties
+	- ![[Pasted image 20251031142117.png]]

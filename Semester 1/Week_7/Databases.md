@@ -1,0 +1,117 @@
+- Inserting Data into a table within a Database
+- We are using the example of a registration form with a username and password
+
+- #### Example
+	- ![[Pasted image 20251111150249.png]]
+	- #### Name?
+		- The server uses name to know which piece of data is which
+			- The browser sends the data as key value pairs where name is the key
+		- Without name the data wont be sent to the server
+		- id -> is for styling and javascript selection
+	- #### Data sent to itself?
+		- ![[Pasted image 20251111150727.png]]
+		- Explicit vs implicit form actions
+			- In the example above we show a case of explicit form actions as it clearly states the form sends data back to the same php page
+			- We could do the same thing implicitly by omitting the action attribute
+		- POST vs GET
+			- Post methods send data securely hidden from the URL these appropriate for passwords
+			- GET which is the implict default would append the data to the URL where its visible which is insecure for sensitive data
+		- Problem and solution
+			- When a form submits data to itself the page must do two different things
+			- In the first visit: Show the empty form to the user
+			- After submission Process the data that was submitted
+			- How does the page know which one to do 
+		- We achieve this by moving the form into a PHP function and then calling the form if no data has been posted otherwise we dont and we call another function 
+	- #### Here are the snippets
+		- ![[Pasted image 20251111151616.png]]
+		- This function simply returns the form
+		- Next step is to invoke this at the appropriate time with some flow control
+			- If we dont have the user input call show the form so post
+			- Else we process the user input so GET
+	- #### How do we know if we have User Input
+		- We can use PHP to check whether we have user input
+		- If we dont have user input the POST variable with either not exist or be empty
+		- How do we know if its empty
+			- ![[Pasted image 20251111152017.png]]
+		- ![[Pasted image 20251111152103.png]]
+	- #### The use of echo
+		- In PHP theres a difference between returning something from a function 
+		- Displaying something to the users browser
+		- If we did
+			- ![[Pasted image 20251111152308.png]]
+			- It just returns the HTML
+		- Echo is what outputs the HTML to the browser so the user can see it
+		- ![[Pasted image 20251111152358.png]]
+		- The point we need to echo we could store the return value in a variable do some stuff but then eventually we must echo
+		- Now we need a function to process the data
+- #### Processing the input
+	- ![[Pasted image 20251111152613.png]]
+	- This is where name comes in 
+	- Then we can construct an SQL statement to insert these values
+		- ![[Pasted image 20251111152818.png]]
+		- Notice the column there with :userId and :userPassword these are named placeholders the database treats this as data no executable code
+		- He makes a point about question marks you can equally do
+			- ![[Pasted image 20251111153107.png]]
+			- With the same security
+		- The point of them is to prevent SQL attacks
+		- We cant do much if we do not connect to server
+		- ![[Pasted image 20251111153212.png]]
+			- We specify the location of server
+			- Specify database name
+			- Specify the username and password
+				- We use root as an admin user so you have access to all privileges but you should set up users so you dont have access to everything
+				- Admin user has no password so its blank
+		- We create a PDO which is PHP data objects it provides you a consistent interface for accessing databases
+		- The second line 
+			- **PDO::ERRMODE_WARNING** - Show warnings when something goes wrong (helpful for debugging)
+		- ![[Pasted image 20251111153955.png]]
+		- In prepare we give an SQL query template and get ready to execute it the pdo obkects returns a staement object
+		- The we execute by replacing placeholders
+		- so then the database will recieve for example
+			- INSERT INTO user (username, password) VALUES ('john', 'secret123')
+		- AGain this is secure because placeholders prevent SQl attacks
+- #### Here we see some of the results
+	- ![[Pasted image 20251111154418.png]]
+	- However we should hash passwords before storing them 
+	- ![[Pasted image 20251111154616.png]]
+	- lengths could change as algorithms change so we need to be able to account for this hence 255 is recommended
+
+
+### Video 2
+- Selecting Data FROM a Table within a Database
+- To ask the user log in and if the credentials are correct then we will display their username and password
+
+- Shows the general structure of php and how it can get repetitive
+	- ![[Pasted image 20251111171702.png]]
+	- Here we see how the format is similar for pages that process their own data
+	- Here is the function which contains the form to get the user input
+		- ![[Pasted image 20251111171826.png]]
+		- Exactly the same as registering and the only different is the value of the submit 
+	- #### How do we process
+		- Well instead of inserting we want to use SQL SELECT statement
+		- The only additional thing is we consider where we need to store the data
+		- ![[Pasted image 20251111171938.png]]
+		- Data returned from databases are returned as associative arrays which are Hashmaps/dictionaries
+		- ![[Pasted image 20251111172131.png]]
+		- Similar from before but the sql is different see how we still use the placeholders
+		- We do prepare and execute like before
+		- We do not need to hash the password
+		- Look how in execute we do not send the password 
+		- When the SQL runs we get the hashed password
+		- The result is stored in stmt which stores a dictionary
+			- ![[Pasted image 20251111172515.png]]
+			- setfetch mode will return true or false and it configures how fetch behaves
+			- When we run it we configure fetch to return dictionaries
+			- Hence when we run the condition in the loop we get a dictionary
+				- The we use helper method and compare the password and then access the value using the key "password"
+			- Here there is only one dictionary returned so this runs once
+			- #### The need for password verify
+				- The salt problem
+					- When you hash a password with password hash it generates a random salt each time so the same password will give a different hash
+				- Instead password)verify will extract the salt from stored password
+				- Hash the input password using that exact same salt and compare the results
+		- #### A closer on look on multi dimensional hashmaps
+			- ![[Pasted image 20251111173543.png]]
+- #### Stuff from lab
+	- ![[Pasted image 20251111193926.png]]
+	- For purposes of time I have left out Task 3 and Task 4 as this goes on to other things now

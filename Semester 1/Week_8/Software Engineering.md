@@ -1,0 +1,154 @@
+- #### Reading, Optimising, Tuning
+	- #### What is code reading
+		- Approaching an unfamiliar codebase and then figuring what it is what it does
+- We look at code reading and optimising
+
+#### Code Construction
+- Creating
+	- We want functionality!
+- Debugging
+	- We want correctness
+- Refactoring
+	- We want comprehensibility!
+- Optimising
+	- We want efficiency
+- #### Additional two
+	- Reading 
+	- Testing 
+	- Penetrate all aspects of these activities
+- #### Code reading -> The act of Reading code
+	- Code reading can be more important than code writing
+		- Code reviews to ensure good QA
+			- Colleague checks your code
+		- When researching or evaluating solutions
+			- Look at open source or someone elses method or function and decide its suitable for our task
+		- When debugging
+			- 
+		- When optimising
+	- Good code reading skills can help you to get a good understanding of the underlying code base
+	- Approaching large code bases will require good code reading skills
+	- Code reading comes with a caveat which is you will not understand everything when given thousands of classes and millions of lines of code
+		- This is okay provided its not relevant to the task you are given
+- #### How do I read code?
+	- Run the code see what it does
+		- What are the inputs
+		- Outputs
+	- Start at the main function
+		- Trace execution paths through the code
+	- Examine Tests
+		- We can learn a lot about how a codebase works from how it is tested
+		- Looking at the test suite gives you a lot of information
+	- Develop Hypothesis or Theories on how code works
+	- Appreciate that you wont need to understand everything within a code base
+
+- #### Resources to Optimise
+	- Optimise for Space
+		- Running space (ie: memory used)
+			- At all levels
+				- Disk Space
+				- RAM space
+				- Amount of data transmitted across a network
+		- Persistence
+		- Transmission
+		- Code
+	- Optimise for Time
+		- Response vs Throughout
+			- Latency
+			- The rate you process things
+		- Wall time / CPU Time / Instructions
+			- Wall time -> The actual time that passes in the real world start to finish as measured by a clock on the wall
+			- This includes CPU time waiting for I/O 
+		- CPU time
+			- The actual time the CPU spent executing your programs instructions
+			- Only time when the CPU is actively running your code
+- #### What is optimisation
+	- Optimisation is the transformation of code into some sufficiently functionally equivalent code, which has better resource utilisation
+		- User observable/ desirable behaviour is preserved
+		- Resource utilisation type and pattern must be specified
+- #### Optimisation vs Tuning
+	- Optimisation is any general transformation to software to gain improvement
+		- Can be done by any optimiser
+	- Tuning is a manual process, and is specific to your application and environment
+		- Selecting more efficient instructions on my specific CPU architecture
+		- Using specific and focused optimisations
+- #### Trade-offs when tuning
+	- Space vs Time
+	- Performance vs Readability
+		- Though algorithmic improvement may not sacrifice readability
+	- Performance vs Correctness
+		- Why may an improvement in performance affect correctness
+			- The main answer to this is heuristics
+			- Solution is good enough but not the best
+	- Performance vs Cost
+- #### Is there an Alternative?
+- Instead of trying to optimise you could
+	- Buy more hardware
+	- Buy faster hardware
+	- Use an optimiser
+	- Better compilers/frameworks/libraries
+	- Input manipulation
+		- is it slow when I run for 100,000 things
+		- So dont run it for 100,000 things
+- #### Safety first!
+	- Tuning and optimisation can be risky
+	- It is surprisingly easy to made code fast
+		- Make it incorrect
+	- It is easy to modify code, and simultaneously
+		- Not improve performance
+		- Make performance worse
+		- Why is that the case?
+			- Could be that i substitute stuff for functions but since I do not understand how those functions work they are actually very computationally expensive
+- #### Tuning can be Performance Debugging
+	- ![[Pasted image 20251121121658.png]]
+	- ### 1. **Start with an indication of a performance defect**
+
+		You need evidence that there's actually a problem:
+		
+		- Users complaining it's slow
+		- Benchmark shows poor results
+		- System times out
+		- Response time exceeds requirements
+		
+		**Don't optimize blindly** - have a concrete reason to believe there's a problem
+	- ### 2. **Stabilise and isolate**
+
+		Make the problem reproducible and controllable:
+		
+		- **Stabilise**: Ensure the problem happens consistently (not randomly)
+		- **Isolate**: Identify which part of the system is slow
+		    - Is it the database? Network? A specific function?
+		    - Remove variables (close other programs, use consistent test data)
+	- #### Use a profiler
+		- A profiler is a tool that measures where your programs spends time
+		- Which functions take the most time 
+		- How many times each function is called
+	- #### TEST TEST
+		- Create tests that mearue current performance
+		- Document the baseline
+		- Create automated tests you can run after changes
+		- WHy? So you can verify optimisations actually help
+	- #### Explain what is wrong with the code
+		- Understand the ROOT causes
+			- Not just it seems slow or I think this loop might be the problem
+			- Needs to be the profiler shows 80 percent of time is spent in the database query
+	- #### Replace the slow code
+		- Now you can actually optimise so refactor the problematic code
+		- Use a better algorithm
+	- #### TEST
+		- Now check that your changes made a difference
+		- Check for sufficiency, side effects, Bugs
+			- Sufficiceny -> has the performance improved enough
+	- Carry on next lecture from this point
+- Just making a note on this the slides at the end were not covered in the following week so when revising make sure to go through these slides 
+
+
+#### Software engineering Reading
+- #### Writing is thinking
+	- Scientific writing is essential not only for communicating research but also for clarifying and discovering ideas.
+	- The act of writing forces structured thinking, helping researchers turn extensive data into a coherent message.
+	- Despite the rise of large language models (LLMs) capable of producing full articles, they cannot replace human authors because they lack accountability and often generate errors or fabricated references.
+	- Editing LLM output can even take more time than writing from scratch.
+	- Still, LLMs are useful for tasks like improving readability, summarizing literature, brainstorming, and overcoming writer’s block.
+	- Ultimately, relying entirely on LLMs risks losing the reflective and creative benefits of writing, reinforcing the importance of human-generated scientific work
+- #### The second
+	- This is a blog again another personal reading

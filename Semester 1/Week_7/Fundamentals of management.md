@@ -1,0 +1,55 @@
+- Required reading for this week was 182-188
+
+
+#### 7.5 Motivating
+- Motivation is the energy which enables people to achieve an organisations objectives.
+- Motivations are sometimes called drives
+- Motivation determines the goals a person attempts to achieve -> the energy that is devoted to attaining the goal and the persistence with which the goal is pursued
+- Can be increased through intrinsic enjoyment in their work through job design
+- Other techniques needed to add extrinsic motivation to a job
+	- pay, recognition or social pressure
+	- provided by formal or informal leader
+
+
+- #### Four theories of motivation
+	- Hierarchy of needs (Maslow)
+		- people are motivated by unfulfilled needs
+		- Needs are intrinsic, hierarchically organised and universal to every person
+		- Certain needs have priority over others
+		- ![[Pasted image 20251116125608.png]]
+		- ![[Pasted image 20251116125648.png]]
+	- Equity Theory (Adams)
+		- This suggests that people compare the effort they put into a job with the rewards they receive. They aim to keep this input-output balance fair
+			- If rewards are **lower** than their effort, they will **reduce effort** to restore balance.
+			- If rewards are **higher** than their effort, they may **increase effort** to even things out.
+		- Implying that raising wages should raise motivation. Research shows this is not always true while reduced rewards reliably lower effort, increasing rewards does not always increase effort
+	- Expectancy Theory
+		- This explains motivation by focusing on how people evaluate rewards and their chances of earning them
+		- Highlights that different people value different rewards , such as money, status, or security and identifying what each person values is essential
+		- Theory centres on two key expectations
+			- Effort Performance Expectancy
+				- This is a persons belief about how likely it is that their effort will result in the required level of performance
+				- If they believe their effort can realistically meet the target (high expectancy), they are motivated to work hard
+				- If they believe the target is unrealistic or external conditions make success unlikely (low expectancy), motivation drops
+			- Performance-Reward Expectancy
+				- This the belief that achieving the performance target will actually lead to the promised reward
+				- If they trust that performance will be rewarded (high expectancy) motivation increases
+				- If they doubt the organisation will deliver the reward (low expectancy) motivation decreases
+		- Implication for Managers
+			- To maximise motivation:
+				- Recognise that not everyone is motivated by money; identify which rewards each person values
+				- Clearly specify what performance is required
+				- Set realistic, attainable targets
+				- Ensure employees trust that meeting targets will lead to rewards-> never break reward promises
+			- ![[Pasted image 20251116131954.png]]
+	- Goal-Setting Theory (Locke)
+		- This argues that people are motivated and work harder when they are given clear, challenging, but achievable goals. 
+		- Goals help focus attention, direct effort, and increase commitment, meaning people often persist longer when facing difficulties
+		- Motivation is strongest when
+			- Goals are difficult but realistic
+				- Goals must be within an employees capability but still challenging
+				- Using actual performance levels helps set appropriate targets
+				- Specific goals -> fell 40 trees per day, with branches removed and delivered are far more motivating than vague ones like work hard
+			- People are committed to the goals
+				- Employees must view the goals as fair and reasonable 
+				- Goals can be set collaboratively or delegated - both can work as long as commitment is present 

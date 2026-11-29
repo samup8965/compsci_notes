@@ -1,0 +1,467 @@
+Natural language Processing: Information-seeking Tasks
+
+![[Pasted image 20251129113628.png]]
+- Knowledge acquisition -> is dealing with ambiguous natural language and trying to extract the information from documents and written text
+	- Does this via text classification
+	- Information retrieval
+	- Information extraction
+- These are all important part of NLP in order to extract information 
+#### Text Classification
+- ![[Pasted image 20251129113911.png]]
+- This is a method where you have a predefined set of categories or classes and is used for tasks like language identification or genre classification as in what type like (scientific paper, news article, blog posts) 
+- That is an example of predefined categories and then we have the input text like pages or web pages we extract the text and identify which categories they belong to
+- #### Pre processing text
+	- ![[Pasted image 20251129114248.png]]
+	- Before feeding the input text to the language model the text needs to be pre processed
+	- For text classification the ways are listed above and
+	- Case folding
+		- This is transforming characters to lower case
+		- So upper case characters are treated the same as lower case characters
+		- However in some cases we may not want to do that and we have something called entity recognition where we want to preserve the capital 
+	- Removal punctuation
+		- Punctuation themselves carry no meaning to the sentences in text classification so they do not help us to categorise 
+			- Raises a point that sometimes punctuation may change the meaning like hyphens may change the meaning of words as in do we separate a word or do we treat it as one word?
+			- Its context dependent and you could preserve the hyphens
+			- Bear in mind this will not hurt the meaning of the text overall as if you have a large text input the meaning of one hyphenated word when you have millions will not do much damage
+	- Removal of stop words
+		- Words that appear frequently and yet do not bear meaning on their own
+		- There is a particular list of these but it can be subject dependent
+		- An example
+			- ![[Pasted image 20251129115306.png]]
+			- Here it is of and are or
+			- They appear in every category and therefore the words by themselves will not help you distinguish the category the text belongs to
+	- normalization
+		- So that words that are variants of each other all appear in the same canonical form
+		- What does this mean?
+			- Helps us standardise our input text so two examples are stemming and lemmatisation
+		- ![[Pasted image 20251129115615.png]]
+		- Stemming is stripping out word endings (suffixes) to retrieve the root bear in mind the root is not always a word in a dictionary
+			- Crude fast way to normalise the text
+			- creat is the stem of
+				- creating
+				- create
+				- created
+				- creates
+					- ![[Pasted image 20251129120605.png]]
+					- cats -> cat
+					- pawed -> paw
+		- Lemmatisation
+			- Identifies the root word that exists in the dictionary 
+			- We say identifying the lemma, the base form of a word
+			- For example
+				- Create is the base form of
+					- Creating 
+					- create
+					- created
+					- creates
+					- ![[Pasted image 20251129120637.png]]
+					- Here it happens that the dictionary word is the same as the root so cats -> cat
+					- pawed -> paw
+		- #### What is the need for normalisation?
+			- Raw text contains variablility and noise and text can be messy and inconsistent as in a model will see tokens that are similar in reality but the model thinks they are completely unrelated for example
+				- I'm, im I am these all convey the same meaning but the model will treat them as completely different hence we need this step
+			- 
+	- tokenisation
+		- ![[Pasted image 20251129120751.png]]
+		- A language model will take an input as a unit
+		- We want to split our sentences into units which in this case its tokens which are single words
+			- **Tokenization** is the standard way of preparing text for most NLP models.  
+			- It involves splitting the text into tokens, and by default, these tokens are **words**.  
+			- Only when we use specific models like **n-gram language models** or **character-level models** do we use different token types (like sequences of n words or individual characters).  
+			- Otherwise, tokenizing text into words is the usual first step
+- #### Moving on from pre processing text to -> the actual text classification
+	- ![[Pasted image 20251129121318.png]]
+	- The most standard approach for text classification is bag of words
+	- Each input text (document) as feature-value pairs (a feature vector)
+		- Features: tokens (words/characters)
+		- values: number of times each token appears in the document
+	- As an example you can see the word at the bottom and the value 
+- Bear in mind the frequency is after all the pre processing steps 
+- This is the count from only the text in the middle that is highlighted hence the values will vary depending on the document
+
+- #### More on this method
+	- ![[Pasted image 20251129121929.png]]
+	- When we say that the vector is sparse this means that in the example above a lot of words has 0 frequencies
+	- The word order is lost since we just have a bag of words
+		- High order n-gram word models may only maintain local order so maybe 2,3,4 words before
+	- High dimensionality if we have a large corpus out feature vector can get quite long
+	- #### Some techniques to address this
+		- Feature selection
+			- Discard stop words now this can be the standard stop words 
+			- But they can also be dependent on the corpus where we see specific terminology that appears everywhere
+		- Supervised learning algorithms
+			- support vector machines
+			- decision trees
+			- logistic regression
+				- You give them your data and it learns the pattern in your input text and it gives you an out
+				- NOT COVERED IN THIS COURSE UNIT
+- ### Information Retrieval
+	- ![[Pasted image 20251129122546.png]]
+	- Whats it about
+		- Given a users need for information so a query we find relevant documents like a google search
+		- documents are mainly web pages
+	- So the corpus is all the documents we have in whatever form
+	- The query is how we express which document we want
+		- Can be natural language or boolean operators
+	- Result set -> The documents returned as a result of out query
+		- So a ranking maybe (page rank) -> most relevant will be at the top
+	- Presentation -> how we view this result
+- #### Earliest approach was
+	- ![[Pasted image 20251129123047.png]]
+	- Each word is a boolean feature (so the word and its boolean property)
+	- 1 if it exists in d and 0 otherwise
+	- Then in your query you would need to type aritifical AND intelligence
+		- This meant you wanted a subset of all documents that have both of these words
+		- In the venn diagram there you can see a visual of this
+	- This worked well in the 90s where there was not many web pages to return 
+	- The drawback now is that you cannot rank them as there will be so many documents that contain the relevant words 
+	- It cannot tell how frequently the word is mentioned
+- #### Modern approach
+	- ![[Pasted image 20251129123611.png]]
+	- Based on the document and the query it will assign a numeric score being the relevance 
+	- #### What it does
+		- ![[Pasted image 20251129124406.png]]
+		- IDF(qi)
+			- This measures how rare the word is across all documents
+			- A rare word has a high IDF so its more important and the opposite
+			- number of documents containing the word
+		- TF(qi, dj)
+			- How many times the query word appears in the document
+			- more occurrences give a higher relevance
+		- DOcument length normalisation
+			- Long documents naturally contain more words from the query, so BM25 penalises long documents using the denominator
+	- #### Example of this
+		- ![[Pasted image 20251129124633.png]]
+		- TF -> Documents that contain farming or kansas will have a higher score
+		- IDF -> inverse of document frequency -> DF is the number of documents that contain IDF -> number of documents that do not contain the word
+		- Hence if we have a high DF we have a low IDF so its not important
+		- length of document
+			- a document may be long and mention all the words in a query at least once, but not be about it
+	- #### Some more detail
+		- ![[Pasted image 20251129125048.png]]
+		- k and b just constant values you inject
+		- ![[Pasted image 20251129125250.png]]
+	- k controls how much term frequency matters in the equation
+	- b controls how much we penalise longer document
+- #### Inverse document Retrieval (IR)
+	- ![[Pasted image 20251129125822.png]]
+	- Just the formula behind the meaning of IDF - useful for lab
+- #### How do we evaluate it
+	- ![[Pasted image 20251129130102.png]]
+	- Precision: proportion of documents in the result set that relevant
+	- Recall: propertion of documents returned out of all the relevant documents
+	- F1-score -> harmonic means of precision and recall
+		- Tells us if its a good combination of precision and recall
+- #### Refinements
+	- This can happen during scoring
+	- ![[Pasted image 20251129130734.png]]
+	- Similar defined techniques
+	- normalisation here can hurt the meaning 
+	- recognising synonyms like couch and sofa 
+	- #### Normalisation can hurt precision
+		- If you normalise or stem too aggressively you erase distinctions between different words and this will reduce precision
+		- As you will retrieve more irrelevant documents
+	- #### Missing context causes errors
+		- If you recognise that couch and sofa are synonyms this will retrieve the number of documents retrieved which is good for recall
+		- But sometimes you bring unwanted ones so it hurts precision
+	- #### Expanding synoynms
+		- If you expand a query to include synonyms like searching for couch also searches for sofa you will potentially retrieve more relevant documents and so your recall increases
+		- But you may include some irrelevant documents that mention sofa in a different context and precision decreases
+		- There is always this trade off between them
+- #### Pagerank algorithm
+	- ![[Pasted image 20251129131617.png]]
+	- #### The motivation behind it
+		- If the query is IBM, it is desirable to return IBMs home page as the top result, even if another document mentions IBM more frequently
+		- So not just on BM 25 but also how the web works
+	- in-link can be defined as the pages that go into a page 
+	- Outlinks can be defined as the pages that go out of a page
+	- pagerank will count these inlinks and outlinks
+	- d -> dampning factor 
+	- ![[Pasted image 20251129132530.png]]
+	- page rank consistently changes as the in links and out links change
+- ## Information Extraction
+	- ![[Pasted image 20251129132831.png]]
+	- Information extraction is an approach similar to when your reading some text but you know what you are looking for
+	- So you skim through the paper and you only highlight those terminologies that you are interested in and then the relationships between them
+	- #### Clearer version
+		- We want to find entities like names prices dates companies
+		- We want to find relationships between these entities IBM has a price 4025
+	- 3 approaches
+		- They are not a large part of this unit so a high level understanding of them will do
+- #### Finite state Automata
+	- ![[Pasted image 20251129133159.png]]
+	- Say we have an input text which is unstructured but it has certain attributes
+	- The finite state automata will extract these attributes and assign the attributes some values
+	- So that when it sees the text again it can assign different values to the attributes
+	- ![[Pasted image 20251129133448.png]]
+	- Pattern or template is defined using a regular expression
+	- #### Explanation
+		- It looks a text attributes and tires to extract them so if you want track stock prices FSA can indentify numbers preceeded by $ in the text
+		- Uses regular expressions to do this
+	- ![[Pasted image 20251129133628.png]]
+	- Works well for specific patterns
+	- If the text format changes slightly the regex might fail we see an example above
+	- FSA is good for extracting structured into from patterns in text
+
+- #### Probabilistic Models - Hidden Markov Model
+	- ![[Pasted image 20251129134205.png]]
+	- HMM is a model used to analyse sequences
+	- Its called hidden because the actual labels we want to predict like a persons name or date are not directly visible they are hidden states
+	- What we do see is the text itself, called observations
+		- Observation = the words in the text
+		- Hidden state = the type of entity that word represents (name, date, place)
+	- #### Example in the picture
+		- Words in the sentence are observations
+		- We want to identify named entities here its Dr ANdrew Mccallum
+		- Each word is assigned a hidden state label
+			- Target = the word is part of the entity we want to extract
+			- Prefix -> words leading up to the target entity
+			- Postfix -> words immediately after the tarhet entity
+			- None -> words that are irrelevant
+	- The model can learn patterns like if you see by following words starting with a capital letter thats probably a persons name
+	- HMM can extract entities from new sentences even if they are not exactly the same
+	- ![[Pasted image 20251129134948.png]]
+
+- #### Conditional Random Fields CRFs
+	- ![[Pasted image 20251129135201.png]]
+	- #### Big picture
+		- CRFS are an improvement over Hidden Markov Models for information extraction
+			- The main difference is 
+				- HMMs are generative they model how the text is created which lets you generate new sentences
+				- CRFs are discriminative: they only care about predicting the labels for existing text. They do not try to model or genrate text itself
+			- For information extraction we only care about labelling words, not generating new sentences
+	- #### How they work
+		- ![[Pasted image 20251129140221.png]]
+		- Its like sequence labelling 
+			- We have an input sequence X'
+			- Output sequence Y: the labels we want for each word
+				- Labels are like before
+		- The goal is to find the most probable sequence of labels given the input sequence
+		- Formally given above
+			- Lambda represents the learned model weights
+	- #### Feature Functions
+		- ![[Pasted image 20251129140258.png]]
+		- Feature functions are used to help us decide the label of each word and they describe the characteritics one example shown above is 
+			- Is the word capitalized
+			- Other examples are
+				- digits
+				- part of speech -> is it a noun or verb
+			- These features help the CRF decide that Dr. Andrew McCallum is likely a person
+	- #### Why are CRFs better than HMMs for IE
+		- HMM are too complex and computationally expensive if we only want to extract a few keywords
+		- HMMs try to model probabilities of generating the text which we do not need
+		- CRFs focus purely on predicting labels for words in context
+	- #### Applications of CRFS
+		- ![[Pasted image 20251129140650.png]]
+		- Ontology refers to things that exists and the relationships between them
+
+- # Lecture 2 - Generative AI
+	- ![[Pasted image 20251129142228.png]]
+	- We step back and look at the history
+	- Started with rule based data processing - 50s 
+		- Logic was pre programmed by humans no data just pure logic
+	- Machine learning -> Data classification
+		- More data availability and also a big hardware expansion with cameras so more data available
+		- Neural networks, decision trees SVM started to pop up
+	- Neural networks 90s-2000s
+		- Got attention because of back propagation and became popular with the large availability of data
+	- Transformer models
+		- The emergence of models called transformers like BERT, C5, GPT
+	- Quick view 
+		- ![[Pasted image 20251129142854.png]]
+- #### What do we mean by generative AI?
+	- These are machine learning based models that learn complex patterns from data in the training stage and then it generates new data points 
+	- That it has not seen in the training stage and so the models that are able to do this are called generative AI
+- #### Most simple example of this
+	- ![[Pasted image 20251129143143.png]]
+	- N-gram word models will predict the next work based on the previous n-1 words
+	- #### Process
+		- Start with the beginning symbol 
+		- Sample the next word based on probabilities conditioned on the previous word
+		- Repeat until 
+			- An end of sequence symbol is generated 
+			- Predetermined length is reached
+	- Limitation is that the context is only the word before
+- #### Text completion with n-gram word models
+	- ![[Pasted image 20251129143643.png]]
+	- One problem is that if we always pick the highest probability word you will generate the same word repeatedly and stuck in loops like want want want
+	- The solution is to use random sampling with probabilities
+		- Instead of always choosing the most likely word we randomly sample based on the probability distribution
+	- #### Example with word increase
+		- After increase different words have different probabilities
+		- So the is the most common and ployphonic is rare
+	- What we do is look at the cumalative frequencies and view them as intervals right
+		- We generate a random number from 0 to 1 here its 0.14
+		- We choose the word that falls in this interval so here 0.14 falls between 0.13 and 0.15 so we get in
+	- The benefit
+		- Probable words are still chosen
+		- Less probable words occasionally appear 
+		- Avoids repetitive loops
+- ### Move onto RNN but first what are neural networks?
+	- Recurrent neural network: This is a network that contains a cycle so a unit uses its own earlier outputs as input
+	- #### What is a neural network?
+		- ![[Pasted image 20251129144815.png]]
+		- Its built up of layers
+		- We have an input layer that takes the input
+		- And in this example we have one hidden layer as the simplest form
+		- Then the output layer
+		- Data is passed left to right from input to output layer
+		- #### Zoom in on one node
+			- ![[Pasted image 20251129145011.png]]
+			- Each of the nodes take inputs and the inputs can be a sequence so as an example
+				- first character or first word or maybe data image
+				- Then it is weighted and inside the node we calculate the sum of the weighted inputs
+				- The weight signifying how important the input is
+				- We pass this to an activation function and this decides whether its important or not
+					- Many nodes all doing this 
+		- #### Nodes compared with neurons
+			- ![[Pasted image 20251130101559.png]]
+			- The dendrites collect the data and then there is some information processing and if its important enough its passed to the axon terminals
+		- #### Mathematical formulation for output
+			- ![[Pasted image 20251130101742.png]]
+			- Each output node has an activation function and within that we sum our inputs multiplied with its weight
+			- bias -> covered in machine learning
+		- #### Going back to recurrent neural networks
+			- ![[Pasted image 20251130101910.png]]
+			- The hidden layer has a recurrent connection the activation value of the hidden layers depends on the current input and the state (working memory) of the hidden layer from the previous time step
+			- #### Clearer explanation
+				- We have input at time t but now we also have hidden state from time t-1 -> hidden layer -> Output
+				- So we feed back the hidden layers output back into the network for the next time step
+				- Allowing it to understand sequences not just single outputs
+				- ![[Pasted image 20251130102420.png]]
+				- Again good at dealing with sequential data and not just text
+				- Sensory data or stock predictions where stock value depends on the previous value
+				- #### Zooming on RNN nodes
+					- ![[Pasted image 20251130102631.png]]
+					- We see we have input from the working memory n-1 and the input data they are concatenated 
+					- Then the out put from the activation function is passed to the current output n and to next working memory
+		- #### Autoregressive generation with RNN
+			- the word generated at each time step t is conditioned on the word selected by the RNN from the previous time step t-1
+			- ![[Pasted image 20251130102917.png]]
+			- At each time step the RNN generates one word and that word becomes part of the input for the next time step
+			- So it remembers past context through its hidden state 
+			- #### Process
+				- Start symbol goes through the embedding layer -> becomes a vector
+				- This is fed into the RNN
+				- The hidden state encodes everything the RNN has seen so far 
+				- The softmax layer takes the RNN hidden state and it outputs probabilities for the next word
+				- We sample word based on these proabilities 
+				- Then So is passed through the the embedding layer and the hidden state from the previous state so s and this gives RNN enough context to produce the next word
+			- ![[Pasted image 20251130105453.png]]
+			- The hidden node can incorporate information from all the preceding words that have been built up
+		- #### Its applications
+			- ![[Pasted image 20251130105556.png]]
+			- Not only used for text completion but also used in the tasks above
+			- Autoregressive generation is not only used to predict the next word but for broader tasks like sequence to sequence tasks
+			- What these tasks have in common is that you do not only feed the first word but you feed the entire sentence or paragraph so like
+				- Inputting a long paragraph and getting a short summary
+		- #### We need a new architecture for this
+			- ![[Pasted image 20251130105944.png]]
+			- This is an encoder decoder network
+			- Here the encoder will take a sequence of words
+				- At each step the RNN updates its hidden state  and after the final token the RNNS last hidden state contains the learned relationships and context of the sequence
+			- The context is the last hidden node that contains all the input vectors so far
+			- The decoder will only see the context and generates an output sequence
+				- Takes the previous output token combines it with its own hidden state and generates the next output token
+		- #### Example
+			- ![[Pasted image 20251130110552.png]]
+			- The explanation above matches with this
+			- #### Shortcomings
+				- The context hn might not contain sufficient information about the source text -> especially for large text and after a very large chain perhaps the information fades
+				- Not possible to perform calculations in parallel as you can see we only generate the words at a time
+				- Due to these limitations we created more powerful models called transformers
+		- #### Transformers
+			- ![[Pasted image 20251130111001.png]]
+			- A transformer will not read tokens one by one like an RNN
+			- Instead when processing any token the model has direct access to every other token in the input including the token this is currently being processed
+			- Notice how each token can attend only to earlier tokens so left to right never future ones
+			- Hence if its long range text we will know every input until the current one and hence the complex learning is done in the embedded layer
+			- #### Attention mechanism
+				- It lets the model calculate how important each token is to every other token, so we get an understanding of context
+				- Similar to how early when we skim read and find important relevant information
+		- #### Transformers as Language models
+			- ![[Pasted image 20251130111750.png]]
+			- #### The process
+				- Takes the embedding of the token at that position
+				- Then it uses attention look at relevant information from all previous tokens (casual masking)
+				- Produces a contextual output vector at that position
+				- So at position long for example the model looks at "So" and "Long" at thanks it looks at so long and
+				- The linear layer
+					- Turns the contextual layer into a big vector with one number per word
+					- Softmax converts those numbers into probabilities for every possible next token
+				- #### What is the loss
+					- Because this is training we know the correct next word from the dataset
+					- The loss is computed as the difference between the models predicted distribution and the true next token
+					- This loss trains the model through backpropagation
+			- #### Why can it be computed independently
+				- Each token only depends on its own embedding and attention over earlier tokens
+				- There is no sequential dependency like in RNNs so you can compute the predicition for long and the others at the same time
+	- #### Example Model: Transformer Model BERT
+		- ![[Pasted image 20251130112813.png]]
+		- BERT looks at both left and right and sees tokens all at once as you can see the starter token has access to the future tokens
+		- It is not a generative model -> it does not predict the next word in a sequence
+	- #### What does it mean to train BERT
+		- ![[Pasted image 20251130113331.png]]
+		- ![[Pasted image 20251130113523.png]]
+		- When we train bert it is not to generate text instead to understand language deeply by predicting missing words
+		- Like giving it loads of fill in the blank quizzes
+		- Pre training means learning meaning (embeddings)
+			- Meaning of words the relationship between them
+			- It builds embeddings numeric representations that encode meaning
+		- #### Masked language modelling
+			- Take a sentence
+			- Randomly hide (mask) some word
+			- Ask Bert to guess the missing word
+		- This is not the same as predicting the next word which is why BERT is not generative
+		- To do this however it requires huge amounts of data
+		- As a result after pre training we get a general language understanding model that can be reused
+		- #### Fine tuning
+			- After pretraining it can be fine tuned for specific tasks called downstream tasks
+				- Examples in picture
+		- #### Why BERT cannot generate text
+			- BERT is bidirectional so it looks at previous and future tokens which is good for understanding but impossible for generation
+			- Generation requires predicting the next word using only the past
+			- Since it uses future context during training which is not available when generating text
+		- #### Example of downstream task
+			- ![[Pasted image 20251130114409.png]]
+			- Say you give BERT the sentence I really like the movie
+			- The sentence is broken down into tokens 
+				- The  can be whole words
+				- Subwords, special symbols
+			- BERT uses wordpiece tokenisation which is the pink but at the bottom
+				- CLS special classification for token at the start
+				- SEP -> end of input
+			- It creates embeddings that contain things like
+				- Token embedding position embedding transformer bedding which goes to the transformer layers
+			- For classification we only care about the CLS token as this is the only meaning we care about
+			- So it will tell us the sentiment analysis like positive negative
+		- ![[Pasted image 20251130115114.png]]
+		- Give it a passage and a question and it will tell you the tokens that answer it
+- ### Transformer model GPT
+	- ![[Pasted image 20251130115348.png]]
+	- Generative pre-trained transformer
+	- Autoregressive means it generates one token at a time and each new token depends on all previous tokens
+	- GPT sees the prefix/input text and everything it has generated so far and it will predict the next token only one step a time and this is repeated
+		- ![[Pasted image 20251130120036.png]]
+	- #### Text summarisation
+		- ![[Pasted image 20251130120107.png]]
+- #### T5 model
+	- ![[Pasted image 20251130120238.png]]
+	- A unified framework that casts many different NLP tasks as a text generation (sequence to sequence modelling) problem
+	- Built on the encoder decoder archetecture
+	- Pre trained on massive datasets using a masked language modelling style but generalized so it can handle any downstream task
+		- Use this model for multiple NLP tasks
+	- It basically combines both BERT and GPT as frames it all as a generative text problem
+- #### Pre trained LMs and LLMs
+	- ![[Pasted image 20251130120632.png]]
+	- #### Pre trained language models
+		- Models that are trained on large amounts of text data to learn language patterns, grammar, context 
+		- After pre training you can fine tune them for specific tasks like translation so on
+			- BERT
+			- GPT-2
+			- T5
+	- #### LLMS
+		- Pre trained langauge models but scaled up massively in terms of paramters training data 
+			- Learned from huge datselts
+			- It is capable of few shot or zero shot learning as it can handle tasks without much fine tuning
+				- GPT 3 GPT 4

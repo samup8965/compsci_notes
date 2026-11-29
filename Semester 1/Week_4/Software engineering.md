@@ -1,0 +1,281 @@
+#### Lecture 1 Covering Coverages
+- Full unit test coverage ensure line coverage?
+	- No why?
+		- This means **every unit (e.g., function, class, or module)** in your codebase has at least one test.  
+		- It checks **which parts of your codebase are tested**, not **how much of each unit’s code is executed**
+		- So you could technically write one test per function so every unit is covered but not execute all possible code paths or lines within that function
+		- Line coverage this measures which lines of code are actually executed when your tests run. It is more granular and it shows if certain branches, conditions or statements were never hit
+- Above I talk about unit coverage and line coverage but there are more
+- When thinking about testing we are not just thinking about units and we are not just thinking about lines
+- ![[Pasted image 20251025130216.png]]
+- In the first version all the business rules are explicitly coded in the if elif else statements
+- In the second before calling fizzkill we validated the input and made a decision based on the input
+- Each function has ONE job
+- What is the idea?
+	- We now have more focused units
+		- We know exactly how many decision paths there are
+		- We clearly indicate the mapping of inputs
+			- More modifiable
+			- We separate the concerns
+- #### Our new updated tests
+	- ![[Pasted image 20251025131049.png]]
+	- We could instead of having one big test we could have
+		- ![[Pasted image 20251025131231.png]]
+	- This passes all unit tests but it fails the system tests but why?
+		- ![[Pasted image 20251025131528.png]]
+		- We are not testing the whole system together and it would fail because of the typo at the bottom
+		- The error that he is pointing out here is that in the actual system flow we handle input which validates and only passes y or n to fizzkill and so fizzkill will not recieve anything but y or n
+		- Hence the errorpath is fizzorkill is unreachable
+		- We could make use of type hinting to make it explicit what fizzkill should receive
+	- ![[Pasted image 20251025132408.png]]
+	- Okay so now we add type hinting to handleinput but the type checker my py complains we ask why?
+	- The problem is that when we call print(fizzkill(handle_input(p)))
+	- handle_input returns a str but fizzkill accepts specific three strings so not just any str
+	- Eventhough we know that handle_input returns 3 strings my py does not know that from the type hint
+	- What is the solution
+		- ![[Pasted image 20251025132710.png]]
+		- Even though we know that if the code reaches the else branch decision then decision will be "y" or "n" but from mypys perspective decision could be any type str. MyPy cant do logical reasoning about what values are possible after the if check so we need to explicit
+		- ![[Pasted image 20251025133217.png]]
+		- He comments that is the ability to check that handle_input and fizzorkill are necessarily compatible worth the maintainability and readability costs?
+- #### Different levels
+	- We have unit tests
+		- For decent units
+		- The more isolatable the unit the easier to write and verify tests
+	- System tests
+		- In the example before we saw how important these are
+	- Inbetween units and tests
+		- Need for some tests between units without having to test the whole system
+		- Sometimes called integration tests which can test maybe 2 or 3 functions working together and verifying data flow between functions but you do not need to test the entire function
+- #### Component and paths
+	- ![[Pasted image 20251025133924.png]]
+	- Here it is made more explicit we have unit tests on each unit
+	- We can use typing to check the interaction between
+		- Called integration tests
+	- System tests to make sure the whole thing works
+	- But of course this itself could be a subsystem of a larger one and system tests themselves could become integration tests
+- #### When have we created enough test cases?
+	- Suppose we have 100 percent unit coverage 
+		- 1 test per unit
+	- Suppose you have 100 percent line coverage
+	- We have some of that typing stuff
+	- Is this enough?
+		- Assuming your tests are correct and you pass all of them
+			- Can you conclude your code is correct and with what sort of confidence?
+		- ![[Pasted image 20251025135038.png]]
+		- We may test all the functions and we may test every line as each is executed and both branches of the if else are hit
+		- But we are still missing something
+			- We miss all the "n" tests
+			- User types 'n' → handle_input('n') → returns 'n' → fizzkill('n') → returns 'Fizzbuzzkill!'
+			- So eventhough we have all these tests we still have a gap
+			- Hence we introduce input coverage
+
+- #### Making sense of the input space
+	- ![[Pasted image 20251025135350.png]]
+	- We have all these inputs with a particular property
+	- But he argues that we do not need to test all of these
+- #### Input partinoning
+	- This is the practice of dividing all possible inputs into groups where inputs in the same group should behave the same
+	- Instead of testing each possible input which is impossible, you test one representative from each partition
+	- Each dot represents a specific possible input in that partition
+	- ![[Pasted image 20251025135740.png]]
+- ![[Pasted image 20251025140032.png]]
+- So here with y lower or higher with surrounding spaces
+- Same with n so n lower and upper with surrounding spaces
+- Then neither so all other strings
+	- This is one partition as they should all be rejected with the error message
+- Because our sanitiser as two subfunctions we need to test both the strip() and the.lower as bugs could exist in either
+- ![[Pasted image 20251025140245.png]]
+- Same with n
+
+#### pytest Parametrization for neatness
+- This fixes an issue so remember we said that we need to make tests like
+- ![[Pasted image 20251025140649.png]]
+- Repetitive code 
+- Instead we can do
+	- ![[Pasted image 20251025140845.png]]
+
+#### Discussion on Comprehensiveness
+- ![[Pasted image 20251025141319.png]]
+- Path coverage means whether you have tested all possible paths through the code so all the different ways execution can flow from start to finish
+- The difference between branch and path coverage
+- ![[Pasted image 20251025141502.png]]
+- So yes we tested both branches and so we have 100 percent branch coverage
+- But only 2 paths tests  100 percent path coverage would need all combinations for the if statements so true and false and this grows exponentially 
+#### Key message
+- In most cases you cannot get anywhere near 100 percent input coverage
+- Instead you must understand your problem domain and have a strategy ask yourself 
+	- - What are the **meaningful categories** of input?
+	- What **edge cases** exist in my domain?
+	- What **combinations** of conditions matter?
+	- What could **realistically go wrong**?
+
+
+
+
+
+
+
+
+
+
+
+
+I need to make sure that the statements I make hold for the next 10 20 years
+- Need to make sure what silver bullet is (order of magnitude increase in productivity)
+- LLMS or agent systems
+- Are we for against or both sides - this decision is not important
+	- They look at the quality in the argument
+- Think about the arguments for each of them
+- Yes
+- No
+	- The challenge is not generating code it is generating the right code
+	- Coding isnt the bottleneck
+	- Buy vs build 
+	- What is the difference between buying an generating - this is the key
+	- The challenge of telling a system exactly what I want is very difficult
+	- I might not know how to articulate it properly
+	- I might not be able to tell if a result is right for me
+	- The more code the system generates the harder it is for me to assess if its right
+		- The harder the system validation
+	- Overall the savings of generating is dwarfed by the requirements challenge
+
+### Lecture 2 - Software engineering
+- #### Rounding Out Correctness Testing
+	- So more on input coverage
+	- Recapping the previous lecture
+	- ![[Pasted image 20251025142823.png]]
+	- He asks the question  are manual samples the only or best best way not only for input coverage but for branch and line coverage
+	- What sort of evidence there is a different or better way that we can do this
+- #### Sampling Strategies
+	- Since our input space is always infinite we always have to sample
+		- How do we pick a sample?
+			- Larger samples are not always more informative
+		- There are three basic concepts when it comes to input space:
+			- The domain (or type) i.e the set of all possible values
+				- E.g, integers, strings, lists of strings etc
+			- The distribution, ie. the probability of each value showing up
+				- Application dependent... sometimes user dependent
+				- For example
+					- Fizzbuzz users are more likely to type y or n that xjibi
+					- Or for a login form real names are more common than DROP table
+					- The point is that you focus testing on common cases users will actually encounter
+			- The distinctiveness, i.e the similarity of each value to all other values
+				- Limit case: All the elements of the space form their own, single partition
+				- For example
+					- ![[Pasted image 20251025150647.png]]
+		- Two key concepts about an input given a system
+			- Riskiness: how likely is a given input to expose a defect
+				- Edge cases: Null, negative, zero
+				- Boundary values ", max length string"
+			- Representiveness: "how many" other elements of the input behave identically in this system
+				- The more representative the more that input tells you about the rest of the space
+					- For example in fizzbuzz inputting a will tell you how "b" to "z" behave so one test covers many similar cases
+					- While a hash function abc wont tell you about abd so you need more diverse tests
+				- A test suite with tests using equally representable inputs (from the same partition) is redundant the second test is uninformative
+		- #### TLDR
+			- ![[Pasted image 20251025151104.png]]
+- ### Example
+	- ![[Pasted image 20251025151544.png]]
+	- Some other risky bits
+		- In some setups e.g 32 bit integers, integers close to the max
+		- This can lead to overflow on addition and subtraction
+
+#### Risk?
+- What do we mean by risk?
+	- Typically, the risk that a certain input would trigger an error condition
+- Some standard high risk cases
+	- Boundary conditions
+		- MAXINT and MININT are boundary cases
+		- Things can get weird at the frontier
+	- Unusual/distinctive cases
+		- 0 requires special handling with division
+		- Very large inputs often require special handling
+		- "Goofy" cases that no one sensible would ever enter
+		- Cases a developer never thought of
+		- These are often where the security risks are !
+- #### Manual Sampling Strategies
+	- For example, include
+		- Some very typical cases
+			- Look at the common pathways
+			- Look at the expected error path ways
+			- Aim for path coverage
+		- Partition the input space in some way and pick some representatives
+		- Look for the boundary and unusual cases
+		- Collect cases from fixed bugs
+			- These form the basis of regression testing
+				- You are testing your whole code base again to ensure old bugs dont come back so you have you set of tests you make a change and you run all the tests again
+				- that is ensuring that a fixed bug does not creep back in
+				- i.e., that your system does not regress to a prior buggy state
+		- Hand crafted, artisianal test suites!
+		- Can be hard to reason about 
+			- We have to be careful about our input coverage claims
+- ### Automated Sampling Strategies
+	- Usually some sort of random sampling
+		- Instead of manually picking inputs the system randomly generates inputs to test your code
+		- Hypothesis is a python library for property based testing
+	- #### How property based testing works
+		- Declare a domain and often implicitly a distribution
+		- Tell the system what type of inputs are valid so
+			- ![[Pasted image 20251025165242.png]]
+			- st.text() declares the domain so any text string
+			- ![[Pasted image 20251025165730.png]]
+			- You can look into this more if needed
+	- ### An example of it being used
+		- ![[Pasted image 20251025170018.png]]
+	- Lets consider our manual sample
+		- ![[Pasted image 20251025170111.png]]
+		- We have n sample size which is 19 here
+		- (7,7,5) over 3 major partitions
+		- #### What do we think about this?
+			- Only one input has a non wordspace but of whitespace
+			- None of the arbitrary string inputs have leading/trailing spaces
+			- So we have missed parts also no NON ASCII characters.
+			- But it should catch most errors
+		- #### So what about our automated sample?
+			- ![[Pasted image 20251025170407.png]]
+			- Sample size is 300 where its split 100 3 ways. What do we think about this sample?
+				- One of the key things is that the samples are not visible whereas previously in our manual ones they were
+				- Or at least we cant without more tooling
+				- There are lots of tests we would never write
+					- Distribution was biased toward short strings
+			- #### Comparing
+				- ![[Pasted image 20251025170852.png]]
+				- In this example the failed sample will be repeatable but with the automated that configuration may not come up again so we need the config to be repeatable
+				- Some other differences
+					- ![[Pasted image 20251025171034.png]]
+					- So the last point we would need to understand the regex example
+					- A good point is yes the automated one has more coverage but this does not mean its more meaningful
+			- We ask the questions?
+				- If a system passes all manual tests is it verified correct?
+				- If a system passes all automated tests is it verified correct?
+				- Answer
+					- The answer is no we still do not have all the possible crazy inputs we could give it 
+				- Is it more verified if you run only manual vs only only automated?
+					- Again this depends on what samples are actually tested
+- #### Testing mini wc
+	- ![[Pasted image 20251025171438.png]]
+	- Here we have some implementation of mininwc
+	- Is by inspection this correct
+		- Does it ever get the right number of lines
+		- Does it always get the linecount right?
+		- How about words an dchars
+		- Errors?
+	- #### System verifying?
+		- He asks do I have test cases in my test suite that will fail for
+			- Line count
+			- word count
+			- "char" count
+			- error?
+			- Check my test suite against this implementation
+			- Do you have definitions for all those
+				- Do I have a system test?
+	- #### My job
+		- I need to make a test suite which invalidates that code
+		- I need to write out definitions in some form for
+			- wc line
+			- wc word
+			- wc -c char
+			- wc error
+			- Check my test suite conforms to these definitions
+		- The definitions are given easily
+			- ![[Pasted image 20251025172555.png]]

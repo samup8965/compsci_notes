@@ -1,0 +1,336 @@
+- We are concerned here about allowing transactions to run at the same time or concurrently
+- We do not want one transaction to interfere with another transaction -> if it did it would lead to erroneous data
+
+- Some learning objectives
+	- ![[Pasted image 20251119155542.png]]
+
+- #### What is a transaction
+	- A transaction is a mechanism for describing logical units of database processing
+		- It is a sequence of database operations that is treated as a single indivisible unit of work which either completes entirely or has no effect at all
+- Transaction processing systems are systems with large databases and hundreds of concurrent users
+	- Banking systems
+	- Credit card processing
+	- Online retail purchases
+	- Stock markets
+	- Airline reservations
+- #### Single User vs MultiUser systems
+	- One criteria for classifying a database system is the number of users that can access the database concurrently
+	- A DBMS is single user if only one user at a time can use the system
+	- A DBMS is multiuser if the system is access by multiple users at the same time (concurrently) so what they perceive 
+	- Concurrency is achieved using the concept of multi programming
+		- Allows the operating system to execute multiple processes at the same time
+		- But a single core CPU can only execute at most one process at the same time, so how is concurrency achieved?
+			- This is done by the use of context switching and this one example using the operating system and CPU
+		-  Database systems create a transaction schedule consisting of different transactions that do not interfere with each other
+- #### Interleaving
+	- ![[Pasted image 20251119161119.png]]
+	- Processes are added to the ready queue
+	- Operating system has some scheduling algorithm that schedules a process in to a running state then after some CPU cycles an interrupt occurs and its switched to ready
+	- Interrupts could occur based on I/O events so waiting for a user to input something and while it waits the scheduler dispatch can switch in and run another process
+	- These applications do not run at the same time 
+
+
+- #### More on transactions
+	- executing programs that forms a logical unit of database processing 
+	- They can include one or more database access operations
+		- Like INSERT DELETE
+	- can be embedded within the application program or within the SQL server
+	- two classification of transactions
+		- Read only and read write transactions
+			- SO like select is read
+			- Read write -> UPDATE INSERT
+- #### Database Items
+	- The database model that is used to present transaction processing is relatively simple
+	- A database is seen as a collection of named data items
+	- There are various levels of granularity that could be represented
+		- The table
+		- A record within the table
+		- The field within the table
+	- However the same principles can be added independent of the level 
+	- Here we think of a data item as a field within a table
+
+#### Read and Write Operations in DBMS
+- ![[Pasted image 20251119162213.png]]
+- There are three places data exists
+	- Disk -> permanent storage -> actual database
+	- DBMS buffer -> temporary memory managed by the database system
+	- Program Variables (RAM used by your application code)
+- #### Read and with example
+	- Read_item(X)
+		- Check if X is in DBMS buffer
+		- If not in buffer compy X from disk to buffer first 
+		- Copy X from buffer to program variable
+- #### WRITE
+	- write_item(x)
+		- If X not in buffer -> -> Load X from disk to buffer first
+		- Copy value from program variable -> buffer
+		- Does not write to disk yet !!
+- #### Why this matters
+	- The buffer acts as a staging area
+		- Reads are faster if data is already buffered
+		- Writes are delayed until commit so they can be rolled back if needed
+		- Multiple operations work on buffered data before touching disk
+- #### A big Example
+	- ![[Pasted image 20251119162945.png]]
+	- First we have an assignemet which has nothing to do with the databases so in program memory N = 100
+	- ![[Pasted image 20251119163112.png]]
+	- Then we have a read into X so we look at whats in the buffer and X becomes equal to nothing because item x is not in the buffer
+	- Then we take a look at permanent storage and we put item X into the buffer
+	- ![[Pasted image 20251119163241.png]]
+	- Then we get another program instruction which has nothing to do with the database
+	- ![[Pasted image 20251119163321.png]]
+	- Then we have a write so X becomes 0
+	- ![[Pasted image 20251119163523.png]]
+	- We read Y since there is nothing in the buffer we read from physical to get into the buffer and we read it into the variable Y
+	- ![[Pasted image 20251119163631.png]]
+	- The add N to Y
+	- We write item Y in the buffer
+- One important thing to mention is that in the buffer x and y are 0 and 1600
+- However on the physical storage they stay the same and this stays as that until we see a commit
+- Or if the transaction terminates then we get an implicit commit 
+
+
+- #### Motivation for Concurrency
+	- ![[Pasted image 20251119163920.png]]
+	- Makes a point that allowing concurrency can come with its issues and we need some concurrency control
+	- If something does go wrong we go back to a consistent state but ideally the original state should not have changed in the first place hence the use of the buffer
+
+- #### Example with context
+	- ![[Pasted image 20251119164243.png]]
+- A key point here
+	- When we talk about a database item we are talking about what unit of data we are locking or controlling access to
+	- The item could be the entire thing so if you lock this you lock it all
+	- It could be a table so so if you lock this its all the rows in that table
+	- It could be a row so if you lock this one customers data is locked
+	- It could be a field so one specific value is locked
+	- When we call read or write X could be any of those levels and they work the same regardless of X
+- #### Back to concurrency
+	- If we are concurrently accessing the same database items from different transactions it could to conflicts in and around the state and hence we need concurrency control otherwise it could affect the integrity of the data
+	- #### Concurrency problems 
+		- These are
+			- The lost Update
+			- The Temporary Update (Dirty Read)
+			- The Incorrect Summary
+			- The Unrepeatable Read
+- #### Lets see an example of how things could go wrong
+	- ![[Pasted image 20251119165530.png]]
+	- ![[Pasted image 20251119165636.png]]
+	- Transaction 1 if you look at what is going on we transfer N reservations from X and then give them to Y
+	- Transaction 2 just shows the reservation of M seats for the first flight
+	- We want these transactions to run concurrently
+	- #### Lost update problem
+		- ![[Pasted image 20251119170055.png]]
+		- We have X which are the current reservations on a flight
+		- N = 5 which are seats to transfer
+		- M = 4 seats to reserve on this flight
+		- Y = 50 which are reservations on another flight
+			- Transaction T reserves from THIS flight to ANOTHER fligt
+				- so X - N is 75
+			- Transaction P 
+				- Reserves M seats on this flight so X + M = 84
+			- #### Look at the timeline
+				- ![[Pasted image 20251119170407.png]]
+				- T1 reads  x = 80
+				- Then we subtract N and now X is 75 in the local memory of T1 but not the database buffer
+				- Then T2 reads 80 and then it adds 4 this is stored in its local memory
+				- Then T1 executes and writes 75 to the buffer so now X has 75
+				- Then T1 reads Y as 50
+				- T2 writes 84 overwriting 75
+				- Then T1 adds 5 to Y
+		- What is the final value of X?
+			- its 84
+		- What should it be?
+			- What we want the result to be is to mirror as if the transactions ran indivdually so if you run t1 first you x is 75
+			- Then you read item X as 75 not not 80 and then we add 4 hence it should be 79
+		- #### The essence of the lost update
+			- Look at the diagram the update done in T2 is basically lost because when following we read the value in T1s memory
+- #### Committed and aborted
+	- A transaction must be successful before it committed and hence
+	- Whenever a transaction is submitted to a DMBS for execution the system is responsible for making sure that all the operations in the transaction are completed successfully
+	- If this is the case then the data is committed 
+	- If something were to go wrong the database must not be committed but aborted
+		- If we did not do this then we would take the database from a consistent state to a non consistent state
+	- Bear in mind that a transaction is a logical unit of instructions if the transaction fails changes for that transaction must be rolled back
+- #### The Temporary Update problem (dirty Read)
+	- One transaction updates the database item
+	- That transaction fails for some reason
+	- Meanwhile the updated item is accessed before it can be rolled back to the original
+	- ![[Pasted image 20251119172603.png]]
+	- Here we see how t2 uses the data that was updated from t1
+	- If you look at the bottom of t1 though the transaction fails
+	- We see there how transaction 2 writes 79 to the buffer
+	- When we go back to transaction we must rollback to the top so X goes back to 80
+	- Then transaction 2 is commited and the final value of X is 80 because it was rolled back
+	- However assuming Transaction 1 did not fail it should have been 79
+- #### Why may a transaction fail
+	- Computer failure
+	- Transaction Error -> like division by 0 or integer overflow
+	- Logical Errors Or exception conditions detected by the Transaction -> like if the data required is not found or some constraint like say a balance is not allowed to go less than 0 so if the withdrawl results in less than 0 it should be cancelled
+	- Physical problems like tsunamis
+
+
+- #### Transaction States and Additional Operations
+	- ![[Pasted image 20251119173102.png]]
+	- Assuming all transactions happen successfully they are partially committed not fully then we perform some additional checks and then we fully commit however if at this point if there is a hardware failure then it goes to failure
+
+
+#### Second video
+- How is the lost update problem solved?
+- Concurrency control enforcement?
+- If a transaction violates serializability they will be aborted
+	- This is because if they do they could interfere with one another
+- We look at schedules and serializability
+- ![[Pasted image 20251120130946.png]]
+- #### Desirable properties of Transactions
+	- Transactions should possess several properties which are called the ACID properties
+	- Stands for
+		- Atomicity
+			- A transaction is treated as a single indivisible unit of work. Either all operations in the transaction succeed or NONE of them do.
+		- Consistency Preservation
+			- This means a transaction takes the database from one valid state to another valid state. The database must satisfy all defined rules, constraints and invariants before and after the transaction.
+			- A transaction preserves the correctness of the database
+		- Isolation
+			- Isolation means that concurrent transactions execute independently without interfering with each other. Each transaction should execute as if its the only transaction running on the database
+			- The lost update problem is a reflection of isolation failure
+		- Durability or Permanency
+			- Once a transaction is successfully committed, its changes are permanently saved even if the system crashes, there is a power failure, the database restarts
+- #### Schedules
+	- When executing transactions concurrently in an interleaved fashion we need to create a schedule
+	- A schedule is just a list showing the order in which all the operations from all transactions happen
+	- A schedule is defined as S of n transactions T1,T2,T3, Tn
+	- A shorthand notation describing a schedule uses symbols b,r,w,e,c,a
+		- b -> begin a transaction
+		- r -> read something
+		- w -> write something
+		- e -> end/exit transaction
+		- c -> commit
+		- a -> abort
+	- When reading and writing we include the database item in parenthesis
+	- To identify the transaction we include it in subscript
+- #### Example
+	- ![[Pasted image 20251120134505.png]]
+	- He makes a point that when reading this we do not include the stuff that is not a database operation so it does not appear in the schedule
+	- For each one we include the database item in brackets too
+	- ![[Pasted image 20251120135048.png]]
+	- Here is another example again just tracing through it and ignoring the none database operations
+	- we put a subscript 1 too in order to show the abort was in transaction 1
+- ### Conflicting Operations in a Schedule
+	- Two operations in a schedule are said to conflict if they satisfy all three conditions
+		- Condition 1 -> They belong to different transactions
+		- Condition 2 -> The access the same item X
+		- Condition 3 -> At least one of the operations is write
+	- Conflicting Operations in a Schedule could result in inconsistent data
+- #### Example of this
+	- ![[Pasted image 20251120135707.png]]
+	- If we look at each one and compare the conditions we see how they are examples of conflicting operations
+	- The third one is a bit different because they are both write operations
+- #### What is a complete Schedule?
+	- The goal is to establish a complete schedule, which is defined as:
+		- The operations in S are exactly those operations in T1,T2...Tn
+			- You cannot add new operations
+			- You cannot remove any operations
+			- You are just reordering the original operations
+		- For any pair of operations from the same transaction their relative order in S is preserved
+			- Inside a single transaction T1, the order must stay the same
+			- You cannot do write write before read if the transaction originally had read then write
+		- Conflicts must be ordered, not simultaneous
+			- If two operations conflict the schedule must decide who goes first they cannot happen at the same time
+- #### The easy approach to making them
+	- ![[Pasted image 20251120141038.png]]
+	- In the two approaches we do one instance where all of transaction 1 runs. In the second instance we have it where transaction 2 runs first
+	- This is an example of serial schedules because one runs after the other in series
+	- With two transactions there can only be two possible schedules using a serial schedule
+	- In practice its not great as there is long I/O waits and a large transaction might hog the CPU
+- #### Non Serial Schedules
+	- ![[Pasted image 20251120141347.png]]
+- ![[Pasted image 20251120141437.png]]
+- The difficulty though is that when we interleave items we could potentially come across the lost update problem 
+- We would need to determine this through running through these schedules
+- Lets take the first one
+	- This is serial so it is correct
+	- ![[Pasted image 20251120141633.png]]
+	- x = 89 and y = 93
+- Second one 
+	- ![[Pasted image 20251120141744.png]]
+- Third one
+	- ![[Pasted image 20251120141926.png]]
+	- SOmething went wrong here and you can tell from the top
+	- We read subtract but then we do not write back to the buffer so the transaction 2 reads the old value and basically that update is ignored because transaction 1 uses its value
+
+#### What is the point?
+- Serial transactions always give us the correct result
+- Non serial is a bit of hit or miss
+	- But we want it because of concurrency
+- What if there was a way to determine if a non serial schedule gives us the correct result then our problems would be solved
+	- This brings us to Serializable Schedules
+
+#### Serializable Schedules
+- A schedule S of n transactions is serializable if it is equivalent to some serial schedule of the same n transactions
+	- It produces the same effect as some serial schedule#
+- Databases want speed so concurrency but they also want correctness so the same result as if you ran things one-by-one and and serializable schedules give you both
+- #### There are n! possible schedules
+	- If you have n transactions, they can be ordered in n! different serial ways
+	- If n is 3 its we can order in 6 ways
+- #### But what do we mean by equivalent?
+	- Result equivalent = the final database state is the same
+	- This sounds good but has a huge problem
+	- Final states can match by coincidence he then proceeds to give an example
+		- ![[Pasted image 20251120142826.png]]
+		- If X = 100 then we get 110 and 110 
+		- If you take 20 then we do not get the same value
+		- The point is just because two schedules produce the same final value for one specific input does not mean they are equivalent
+		- They must be equivalent for all possible database states
+		- Hence result equivalence is not strong enough
+- #### Safe and General Approach to Equivalence
+	- ![[Pasted image 20251120143429.png]]
+	- Inside a transaction there may be many internal operations like read x then do some maths then write x
+	- But when checking whether schedules are equivalent we ignore the internal maths and only look at 
+		- Reads
+		- Writes
+	- We do this because these are the only things that affect the database state and the interaction between transactions
+	- When it says do not make assumptions about the other internal operations
+		- You cannot assume what happens between a read and a write
+		- You cannot assume addition multiplication or any logic
+	- Third bullet in the picture
+		- If two schedules perform the same reads/writes on each data item in the same order then they will behave the same
+	- Fourth bullet
+		- Two schedules are conflict equivalent if 
+			- They contain the same operations
+			- Every pair of conflicting operations happen in the same order in both schedules
+- #### More on conflict equivalence
+	- ![[Pasted image 20251120144250.png]]
+
+- #### Examples
+	- S is serializable if its conflict equivalent to some serial schedule
+	- Therefore by reordering the operations in a schedule it could become serializable
+		- ![[Pasted image 20251120144556.png]]
+		- We get X = 10 for schedule A now we do the non serial ones
+		- ![[Pasted image 20251120144713.png]]
+		- ![[Pasted image 20251120144818.png]]
+		- We see how the order of how we interleave these things can give us the correct result and we determine if its serializable if it is equivalent to the Serial schedule
+		- ![[Pasted image 20251120144939.png]]
+		- Here X is 10 in both but remember we said that we should not determine serializability this using final states
+- #### Use graph theory to test the serializability of a Schedule
+	- ![[Pasted image 20251120145842.png]]
+	- Here we work from top to bottom
+		- We remember the three rules so 
+			- Different transaction
+			- Same item
+			- At least one write operation
+		- These satisfy these conditions and we have a read write conflict 
+		- ![[Pasted image 20251120150148.png]]
+		- Here he draws a graph as we go from one transaction to another showing the conflict
+		- However the fact we have this conflict does not mean its not serializable so we continue
+		- ![[Pasted image 20251120150336.png]]
+		- We get another if you look at the table and we get this cycle
+		- When we get a cycle this means its not serializable
+- #### Examples of this 
+	- ![[Pasted image 20251120150706.png]]
+	- ![[Pasted image 20251120150800.png]]
+	- In this example we see two instanced where we get a conflict from transaction 1 to transaction 2 but since we already drew the one line he says it does not matter
+	- So once we found one for that transaction we can essentially skip the rest
+	- In this example it is serializable
+- #### More complicated example
+	- ![[Pasted image 20251120151119.png]]
+	- ![[Pasted image 20251120151451.png]]
+	- Here we find a cycle does not matter that it does not cover all the nodes as long as you find one you can conclude that is not serializable

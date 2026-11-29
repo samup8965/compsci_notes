@@ -1,0 +1,302 @@
+#### Code generation
+- Where we are?
+	- ![[Pasted image 20251210105422.png]]
+	- Based on engineering and the back end is one problem how to choose instructions of the target language and how to optimise these instructions
+		- We break the problem into 3 subproblems
+		- The task of the back end is to take the partly optimised intermediate representation and generate target code
+			- Select target language instructions -> a pattern matching problem
+			- Optimise in line with what the target platform offers
+		- We are going to focus on - the three problems
+			- instruction selection -> mapping intermediate representation into target code
+			- register allocation -> decide which values will reside in registers
+			- instruction scheduling -> reorder operations to hide latencies
+	- These problems do not cover everything that happens in the back end
+- #### Instruction Selection
+	- ![[Pasted image 20251210105809.png]]
+	- Take the intermediate representation and take it to the target language does not need to be optimised
+	- Match intermediate with target so its a pattern matching problem
+	- We make optimal choices local choices like an if statement but the way we map an if statement may interact with something later in the code so choosing globally optimal is NP complete
+	- At this state we assume enough compilers because at this stage we do not care about optimisations just mapping
+	- He walks through a simple example above so the target language is RISC here
+- #### Code generation for arithmetic expressions
+	- ![[Pasted image 20251210110210.png]]
+	- If the intermediate representation is 3 based here 
+	- We scan the tree is post order and generate the code
+	- S here in the first case we check the left node then the right node
+	- Then we allocate a register for the current nodes result
+	- Then we emit the appropriate instruction based on node type
+- #### Issues with this
+	- ![[Pasted image 20251210110801.png]]
+	- If a variable is already in a register from a previous computation you do not want to reload it from memory so the identifier case needs to check if the value is already available in a register
+	- Which subtree should you evaluate first?
+		- you should evaluate the heavier subtree first when you have more registers available then the lighter one
+	- Second passes for register optimizations
+		- SO after generating initial code a second optimization pass can reduce register usage and improve performance
+	- Compiler can take advantage of operations like + and * which are commutative and associative so rearrange for optimizations for integers
+	- Strength reduction
+		- Replacing expensive multiplication with cheaper operations like
+			- ![[Pasted image 20251210111239.png]]
+- #### Array references
+	- ![[Pasted image 20251210111540.png]]
+	- So how 2d arrays are stored in memory and how to calculate the address of any element as we have only one dimension of memory
+	- Row-major operations 
+		- Store all element of row 1 then row so on
+		- In the picture you can see this
+		- Elements in the same row are adjacent in memory
+	- Column major order
+		- Store all elements of column 1 the column 2 so
+		- Elements in the same column are adjacent in memory
+	- Address calculation 
+		- Is give above
+- #### Control flow statements
+	- ![[Pasted image 20251210112235.png]]
+	- Now code generation for control flow statements so if statements and loops
+	- For ifs we evaluate the expression to rue or false
+	- If its true execute statement 1 then branch around statement 2
+	- If its false branch to else execute that then continue
+
+	- While just read slide
+
+
+	- Boolean expressions can be evaluated using the tree walk approach so evaluate the entire expression as an arithmetic tree
+	- Short circuit evaluations you stop as soon as the result is known
+		- For and -> if the left side is false do not evaluate right side as its false
+		- For OR -> if the left side is true do not evaluate right side as its rue
+	- ![[Pasted image 20251210112640.png]]
+
+- #### Procedures / Functions / Methods
+	- ![[Pasted image 20251210112935.png]]
+	- How compilers implement procedure function calls ad this is a challenge because hardware does not natively support high level function concepts
+	- Procedures are a high level abstraction and the CPU does not have a built in call function instruction that handles complexity. The compiler must generate code to emulate procedure behaviour -> which are the prologue pre call so on so it must add these bits in
+	- Prologue (the start of the procedure)
+		- Allocates space for local variables
+		- Saves registers that need to be preserved
+		- Initializes parameters
+	- Pre call (before calling another procedure)
+		- adds instruction to allocate memory for procedure specifics which is de allocated post return
+	- Post return
+		- Cleans up after the call
+		- De allocates memory that was allocated in pre call
+		- Retrieves return values
+	- Epilogue(at the end of procedure)
+		- Restores saved registers
+		- De allocates local variable space
+		- returns the control to the caller
+- #### Method inlining
+	- All this code generation is expensive in terms of 
+		- Instructions executed and memory used and performance overhead
+	- Method inlining is where the compiler inserts the code directly into the caller eliminating all the prologue/epilogue/pre-call/post-return overhead
+	- However the trade off is it increases code size
+
+
+- ### Second problem -> Register allocation
+	- ![[Pasted image 20251210114153.png]]
+	- Initial code registers makes use of many many number of registers called virtual registers but the machine has only a limited number of registers (physical registers) say k
+		- The task
+			- Use K register code
+			- What values are we going to store in memory and load when needed. This transfer from main memory to the registers is known as spill code because the best option is to keep it all in registers but we cant so we spill it
+			- Must be efficient
+	- #### Background -> key concepts
+		- ![[Pasted image 20251210114627.png]]
+		- Basic block
+			- A maximal segment of straight line code with no branches so no jumps calls
+			- Code enters at the top and exits at the bottom
+			- No internal control flow
+			- This matters because branch free code is easier to analyse and optimize you can make strong guarantees about execution order
+		- Register allocation types
+			- Local register allocation
+				- Works within a single basic block
+			- Global register allocation
+				- Works across an entire procedure (multiple basic blocks)
+		- Allocation vs Assignment
+			- Allocation is which values should be kept in registers
+			- There are fewer registers than variables so choices must be made
+		- Assignment
+			- Once you have decided what gets registers assign them to actual hardware
+		- Register classes
+			- Modern CPUs have different types of registers
+				- General purpose registers
+				- Floating point registers
+				- Branch target registers
+			- Problem is that these classes do not interact well so the compiler does separate allocation for each class
+	- Complexity
+		- Only simplified cases of local register allocation can be solved efficiently in linear
+		- Everything else is NP complete
+			- Global register allocation for just 1 register
+			- There is no known polynomial time algorithm that guarantees optimal solutions. Compiler must use heuristics that work well so we are not making 100 percent optimal solutions
+- #### Liveness and Live ranges
+	- ![[Pasted image 20251210121516.png]]
+	- How many registers do we actually need in a basic block?
+	- The naive approach would be to assign each variable its own register through its lifetime
+		- This wastes registers! A variable might be used at the beginning and end of a block but not in the middle -> another variable could use that register in between
+	- The actual approach is to compute live ranges and see which variables live at the same time. Variables can share registers if their live ranges do not overlap
+	- #### Liveness concept
+		- ![[Pasted image 20251210121800.png]]
+	- ### MaxLIVE
+		- This is the number of variables simultaneously live at any single instruction in the basic block
+		- I**f MAXLIVE ≤ k** (where k = number of physical registers):
+			- Allocation is **trivial** - every live variable can have its own register
+			- No need to save anything to memory
+		- **If MAXLIVE > k**:
+			- We have **register pressure** - not enough registers for all live values
+			- Must **spill** some values to memory (save them, free the register, reload later)
+			- This is when allocation becomes hard
+- #### Exercise 
+	- ![[Pasted image 20251210122136.png]]
+	- Subtle point -> if a live range starts at an instruction where another live range terminates many instruction sets but not all permit the use of the same register for both live ranges look at r4 and r5
+
+- #### Basic (Local) Register Allocation
+	- ![[Pasted image 20251210122635.png]]
+	- Top down register allocation
+		- Reserve registers for the most frequently used values -> everything else is kept in memory and loaded/stored as needed
+		- How it works
+			- - Analyse which variables are used most often
+			- Give those variables permanent registers
+			- Other variables live in memory - load them when needed, store them back after use
+		- Problem
+			- A value might be used heavily used in the first half of the code
+			- But rarely used in the second half
+			- It still occupies a register throughout wasting a register when it is no longer hot
+	- Bottom up register
+		- Dynamically allocate registers based on **live ranges**. Give registers to values only when they're live, return them to the pool when they're dead.
+		- ![[Pasted image 20251210122950.png]]
+- #### Register allocation via graph colouring
+	- ![[Pasted image 20251210123213.png]]
+	- Based on the lab
+	- ![[Pasted image 20251210123338.png]]
+
+- #### Building the interference graph
+	- ![[Pasted image 20251210123440.png]]
+	- r1 terminates at 9 and r9 starts at 9 we do not consider this as an interference and so no edge is drawn
+- #### Construct k-colouring
+	- ![[Pasted image 20251210123711.png]]
+- #### The big picture
+	- ![[Pasted image 20251210123839.png]]
+	- Global live ranges via control flow graph
+		- For global allocation (across multiple basic blocks) we need to track liveness across control flow
+			- At some point p in a procedure, a value v is live if
+				- it has been defined along a path from the procedures entry to p and
+				- a path exists from p to a use of v along which v is not redefined
+				- #### In Practice
+					- - Compute which values are **live-in** to each basic block (live on entry)
+					- Compute which values are **live-out** from each basic block (live on exit)
+	- #### Spilling decisions
+		- When you must spill so theres no enough registers, which live ranges should you spill?
+		- Estimate the cost of spilling each candidate
+		- ![[Pasted image 20251210124443.png]]
+
+
+### Video 3 -> Instruction Scheduling
+- ![[Pasted image 20251210132359.png]]
+- Every instruction in processors does not return the result straight after the instruction is called
+- Instruction latency: length of time elapsed from the time the instruction was issued until the time the results can be used.
+- For an add this may be one cycle it could be more
+- The problem
+	- If instruction B needs the result of instruction A, and A has a 5-cycle latency, B must wait 5 cycles. This creates pipeline stalls and wastes time.
+- The instruction scheduling problem
+	- - A code fragment (often a basic block)
+	- Target machine specifications
+	- Latency for each instruction type
+	- Modern processors with **multiple functional units** (can execute multiple instructions simultaneously
+- The task is to reorder the instructions to minimize total execution time while preserving program correctness
+
+#### Background
+- ![[Pasted image 20251210160310.png]]
+- Operations have delay latencies so results do not appear immediately
+- How it works
+	- A load instruction is issued (starts executing)
+	- The result appears (delay) cycles later
+	- Execution continues in the meantime 
+	- Stall only occurs if you try to use the result before its ready
+- Execution time is order dependent so the order in which you execute instructions affects total execution time
+- A solution
+	- Move loads earlier in the instruction stream at least delay cycles before their results are needed
+- However moving loads earlier increases register pressure 
+	- The loaded value must be held in a register for longer
+- #### The ideal goal
+	- - Schedule too aggressively → need more registers (may cause spills)
+	- Schedule conservatively → more stalls, slower execution
+
+- #### Motivating example
+	- ![[Pasted image 20251210161025.png]]
+	- Our assumptions are that load instructions have a 3-cycle latency 
+	- All other instructions have a 1 cycle latency
+	- The left version has poor scheduling
+		- At instruction 5 (cycle 5), we try to add but r2 was just loaded in cycle 2, so we must wait until cycle 5 for it to be ready
+		- At instruction 9 (cycle 9), same problem with the newly loaded c value
+		- Uses only 2 registers
+	- The right version
+		- This loads all values first before doing any additions
+		- By cycle 5 both r1 and r2 are ready 
+		- By cycle 6 r3 is ready
+		- No stalls
+		- But we use 3 registers instead of 2
+	- We highlight that hardware will stall until result is available
+
+- ![[Pasted image 20251210173129.png]]
+- Here we present a systematic algorithm for instruction scheduling within a basic block
+- Step one -> build a dependency graph
+	- Nodes = instructions in the basic block
+	- Edges =  data dependencies (if instruction B uses a result from instruction A, there's an edge A → B)
+- Step two -> Compute a priority function
+	- **Assign a priority value to each node** to guide scheduling decisions.
+- Step three -> List scheduling algorithm
+	- Build the schedule iteratively one cycle at a time
+	- ![[Pasted image 20251210173506.png]]
+
+- #### Example of this
+	- ![[Pasted image 20251210173544.png]]
+	- Now we have the graph we build the priority function
+		- ![[Pasted image 20251210173705.png]]
+		- Trying to give a weight to every node
+			- Instruction latency of current node + max (the weight of all successor nodes) so the children
+			- We assume here that a division tales 4 cycles and mult 3 cycles and the rest take 1
+		- We start with the nodes that have no children because these nodes will have a weight of just their instruction latency
+			- 8 is a multiplication if you look at the picture so 3
+			- 9 is a store so latency of 1
+			- Now we have 8 and 9 we can compute 7 
+			- 7 is the latency of itself plus the max of the children so 3 + 1 is 4
+			- 5 has a latency of 1
+			- So on
+	- #### Local list scheduling
+		- Now we have this we can try and schedule
+			- ![[Pasted image 20251210174239.png]]
+		- What are the ready set of operations?
+			- 1,3,4,6 so 6 is executed first since it has the highest weight
+		- ![[Pasted image 20251210174419.png]]
+		- Follows through the process maybe rewatch the video if you cannot remember
+- #### More on list scheduling
+	- ![[Pasted image 20251210174749.png]]
+	- Two classes of list scheduling
+		- Forward list scheduling the algorithm above 
+		- So we work forward in time, scheduling operations cycle by cycle
+		- As operations complete, their successors become ready
+	- Backward list scheduling
+		- Start with the leaves so operations with no successors
+		- Work backward in time from the end of the block
+	- Neither approach is better try both and keep the best result they both. They may not give the same result
+- Priority function variations
+	- Different priority functions optimize for different goals
+		- Maximum Path Length Containing Node
+			- Reduces register usage
+		- Prioritize critical path
+			- Give highest priority to operations on the critical path
+		- Number of immediate successors or total descendants
+		- Increment weight if node contains a last use
+- With a small modification the algorithm can deal with more than one instruction per cycle 
+
+#### Further issues
+- ![[Pasted image 20251210175510.png]]
+- The compiler back end consists of multiple optimization passes
+	- Instruction selection
+	- Register allocation
+	- Instruction scheduling
+- Each aims to generate better target code but they do not operate independently they interact
+- Register Allocation ↔ Instruction Scheduling Interference
+	- These two optimizations have a problematic interdependency
+	- ![[Pasted image 20251210175822.png]]
+	- ![[Pasted image 20251210175836.png]]
+
+
+### Big Summary
+- ![[Pasted image 20251210180040.png]]

@@ -1,0 +1,303 @@
+- ![[Pasted image 20260205130711.png]]
+- Lab sessions are not summative but help for the practical aspect which will be assessed so important to go
+- Coursework will be released in week 9 
+- Content
+	- ![[Pasted image 20260205131200.png]]
+- Prioritise lecture notes and recording
+- Provisional teaching material will be released early each week
+- Emphasise weekly revision by revisiting lecture notes and recordings enhanced by exercises
+- Build practical skills by working on lab exercises
+
+![[Pasted image 20260205131828.png]]
+Tom M.Mitchell defines it as 
+- How can we build computer systems that automatically improve with experience
+- A more precise definition
+	- A machine learns with respect to a particular task T, performance metric P and type of experience E, if the system reliably improves its performance P at task T, following experience E
+	- Examples of tasks could be prediction, decision making, pattern discovery
+- #### What can machine learning do
+	- It can be used to
+		- Automate a process 
+		- Automate decision making
+		- Extract knowledge from data
+		- Predict future event
+		- All these fall under Task T
+	- What can it not do?
+		- Machine learning is NOT about writing code to explicitly do the above tasks - maybe in 2026 its arguable because AI can code now
+			- But The AI agent that can do that is like the product but to achieve this we use machine learning techniques
+				- In order to get that AI agent we gave it the knowledge of humans so its a slight distinction
+	- Machine learning writes code to make the computer learn from the data how to do the above tasks
+- Many roles it plays
+	- ![[Pasted image 20260205133310.png]]
+- Machine learning in Data science
+	- ![[Pasted image 20260205133352.png]]
+	- Makes a point that there is vasts amount of data on real world phenonmenons -> the world is driven by data 
+	- What may we want to do with that data?
+		- What could we predict about this event (phenomenon)
+		- How can we describe and understand this event in a new way
+	- Humans cannot manually handle data in such a scale. A machine learning system can learn from data and offer insights
+- #### Machine learning history
+	- ![[Pasted image 20260205133836.png]]
+	- Goes on about the history for the next few slides
+- #### Machine learning strategy
+	- ![[Pasted image 20260205134131.png]]
+	- Data: X - Collection of Experience E
+		- Examples of data you can collect
+			- Numbers
+			- Images
+			- Sensor readings
+			- Text
+	- Model
+		- theta - parameters that control the models behaviours
+		- x = the data (input)
+	- Example
+		- `P = θ₁·x₁ + θ₂·x₂`
+		- P is the predicted price
+		- - **x₁** = Income/tax level
+		- **x₂** = Population level
+		- **θ₁, θ₂** = Parameters (unknown weights we need to find)
+		- - **X₁** = Income level (the variable in general)
+		- **x₁₁, x₁₂, x₁₃...** = Specific income values from past years (individual examples)
+		- You collect historical data from the past 10 years
+			- - Year 1: income = x₁₁, population = x₂₁, price = P₁
+			- Year 2: income = x₁₂, population = x₂₂, price = P₂
+	- The machine learning process
+		- Define components - step 1
+			- Task T: What you want to accomplish (predict prices, recognise faces etc)
+			- Experience E: Historical data you have collected
+			- Performance P: How well your models works
+		- Step 2 - Set up the model
+			- Choose model structure F(theta,x)
+			- Define objective function O(theta): Measures how well your model performs - computes performance P of T
+		- Step 3 - Optimization (Training)
+			- Tons of data (10 dimensions) - humans cant process this mentally
+			- Use a computer and optimization algorithms to automatically find the best θ₁, θ₂
+				- - Takes all your historical data (X matrix)
+				- Runs optimization algorithms
+				- Outputs the best parameters θ
+		- Step 4 - Evaluate performance
+			- - Use your model to predict last year's price: **P̂** (P-hat)
+			- Compare with actual price: **P**
+			- Measure difference: |P̂ - P| (or squared difference, etc.)
+		- Step 5: Make new predictions
+			- Once you have θ₁, θ₂, you can predict 2026 prices:
+			- Get current income and population levels
+			- Plug into model: `P₂₀₂₆ = θ₁·x₁ + θ₂·x₂`
+			- Get prediction!
+		- #### What is our goal?
+			- **Improve performance P at task T following experience E**
+				- **P** = Accuracy metric (how close predictions are)
+				- **T** = Prediction/decision-making task
+				- **E** = Historical data
+			- How do we do this -> We use optimization algorithms this is the smart part to automatically learn the best parameters from data
+			- Why machines? -> Humans cant mentally process high dimensional data or solve complex optimization problems 
+- #### What is Optimization?
+	- ![[Pasted image 20260206190115.png]]
+	- Optimization = The process of making something the best
+	- Its a branch of applied mathematics used to find the input that gives
+		- Minimum output (minimise error)
+		- Maximise output (maximize rewards)
+	- ##### Systematic view
+		- - **Define allowed inputs** - What values are you allowed to try? (the search space)
+		- **Systematically choose input values** - Test different combinations
+		- **Compute output** - Calculate the function's result for each input
+		- **Find the best** - Identify which input gives the minimum or maximum output
+	- #### Example
+		- ![[Pasted image 20260206192850.png]]
+		- **Without visualization:** Very hard to imagine this 3D shape mentally!
+		- **With software (MATLAB/Python/Mathematica):** You can plot it and visually see the peak.
+		- Constraints: Setting boundaries
+			- These limit the search space they define where you are allowed to look of the maximum
+					- - **0 ≤ x ≤ 5** (x between 0 and 5)
+					- **0 ≤ y ≤ 3** (y between 0 and 3)
+			- Constraints matter so you dont search everywhere
+		- #### General Optimization Problem formulation
+			- ![[Pasted image 20260206193622.png]]
+			- Then to apply to our scenario
+				- ![[Pasted image 20260206193647.png]]
+		- Our objective function is the function we want to optimise so either maximise or minimise
+		- Constraints f1 -> functions that restrist which input values are allowed
+		- **Unconstrained optimization:** When all variables can be any real number (no restrictions)
+		- **Constrained optimization:** When variables must satisfy certain conditions (like our box)
+		- This is just showing us how to write the problem mathematically not the solution method
+- #### Machine Learning Pipeline
+	- ![[Pasted image 20260206193828.png]]
+	- Model construction - Prepare Experience/Data
+		- Collect and format your data properly
+		- Example: Historical housing prices, income levels, population data
+	- 2. Define the Task and Model class
+		- What is a model class?
+			- The type of function structure you will use, parameterized by theta and taking input x
+			- Linear model
+				- `f(θ, x) = θ₁·x₁ + θ₂·x₂`
+				- Parameters: θ₁, θ₂
+				- Linear relationship with inputs
+			- Nonlinear model
+				- f(θ, x) = θ₁·x₁² + θ₂·sin(x₂)
+				- - Still has parameters θ₁, θ₂
+				- But nonlinear relationship with inputs
+			- Deep neural networks
+				- - Very fancy models
+				- Millions of parameters (θ)
+				- Input: images (pixels), text, etc
+				- Same concept though f(θ, x)
+	- 3. Define Performance metric P
+		- Characterise how well your model works using an objective function
+		- **Example from earlier:**
+			- Compare predicted price P̂ with actual price P
+	- 4. Training (Model Learning/Optimization)
+		- Process: Use optimization algorithms to minimize (or maximize) the objective function
+		- Terms used are training model learning optimizing
+	- 5. Evaludation
+		- Asses the trained model using your performance metric on new data
+			- How accurate is it?
+	- Section where he gives an example but its on a whiteboard and I could not follow
+- #### Classification
+	- ![[Pasted image 20260206195230.png]]
+	- Classification is using a model to categorize things into different groups/classes
+	- This is different from regression which predicts a single numerical value
+	- Checmists know these quantifers differ between wines listed above
+	- An example data point so just one would be the one in the picture
+		- Each number represents a measurement
+	- Using ML to classify - the model learns to separate wines into categories based on these measurements
+	- #### Difference between classification and Regression
+		- ### **Regression:**
+
+			- **Goal:** Predict a **single numerical value** (scalar)
+			- **Example:** Predict housing price = $450,000
+			- **Output:** Continuous number
+			
+			### **Classification:**
+			
+			- **Goal:** Assign to a **category/class**
+			- **Example:** Classify wine as:
+			    - Class 1: Red wine 🍷
+			    - Class 2: White wine 🥂
+			    - Class 3: Rosé wine 🌹
+			    - Class 4: Sparkling wine 🍾
+			- **Output:** Category label (1, 2, 3, or 4)
+	- #### Classification problem here is
+		- **Given:** Measurements (13 chemical quantities)
+
+		**Goal:** Determine which category the wine belongs to
+		
+		**How:** Train a model that learns the **decision boundaries** between different wine types based on known examples (labeled training data)
+
+- #### More on wine classification
+	- ![[Pasted image 20260206195838.png]]
+	- We turn wine into vectors this is called feature extraction
+		- To a computer, a bottle of wine is just a collection of numbers. The lecturer is showing how we take 13 chemical properties (Alcohol, Magnesium, etc.) and turn them into a **feature vector**.
+		- The input here is the feature vector
+		- The output is the label so grape type 1 eg y1 so on
+		- Sample size is the total number of observations so 30 bottles total (15 of each type)
+	- How exactly do we do this though?
+		- In machine learning, we are looking for a **function ($f$)** that can take an unknown bottle's 13 features and spit out the correct label: 
+		- S**elect a Model:** Since you only have two types (Type 1 and Type 2), this is a **Binary Classification** problem. Common models include Logistic Regression, Support Vector Machines (SVM), or Decision Trees.
+		- The computer looks for a "line" (or in 13D, a "hyperplane") that separates the Type 1 dots from the Type 2 dots based on those 13 features.
+		- The algorithm adjusts its internal weights to minimize errors on those 30 bottles.
+		- When a 31st bottle arrives, you plug its 13 numbers into the formula, and it tells you which side of the boundary it falls on.
+	- ![[Pasted image 20260207122350.png]]
+	- So how do we turn this wine data into a functioning mathemataical decision maker
+	- #### The mathematical model
+		- We have the chemical features
+		- The weights - These are the importance assigned to each chemical. This is like the theta from before
+		- The bias which is w0 -> This is a constant number used for alignment -> imagine a featurer x0 that is always 1 so you can multiply it with w0
+	- The decision is made using a simple threshold
+		- **Type 1:** If the calculation $\sum w_i x_i + w_0$ is **$\geq 0$** (positive).
+		- **Type 2:** If the calculation is **$< 0$** (negative).
+	- Classification vs Regression
+		- In the housing example we needed the exact number which was say 500,000
+		- In classification we only care about which side of the zero the result falls on so a yes or no task
+	- Training and loss functions
+		- The system training is the process of finding the absolute best values for those 14 parameters
+		- We want to minimise the loss functions which represents the predictive error
+		- The performance metric here is quite simple
+			- - In this specific classification case, the performance is simple: if the computer's prediction ($\hat{y}$) matches the real grape type ($y$), it's a "check" (correct); if not, it's an "X" (wrong).
+		- Optimizations
+			- The computer tries different combinations of weights until it finds the set that results in the fewest "X" marks (the minimum loss).
+- ![[Pasted image 20260207123310.png]]
+- Here we can plug in the numbers and the optimal weights we have and then sum then and use our simple decision rule
+- Linearity - The model uses a "linear combination," meaning it just adds up features multiplied by weights ($w_i x_i$) without complex math like squares ($x^2$) or trigonometry ($\sin x$).
+- Also this is simple because there are only two types of wine so its yes or no based on greater than or less than 0
+- Once you have the parameters for 30 bottle dataset you can take new wine sample from the future and instantly predict its class by plugging 13 features
+- Linear models rarely capture the complexity of real chemistry and there are more advanced models 
+	- Non linear
+	- Neural networks
+	- Advanced architecture like transformers for even better results
+- #### Handling multiple classes
+	- A student asked what happens if there are more than two types of wine. The lecturer provides two hints for future lessons:
+		- **Probability Distributions**: Instead of a hard "yes/no," the model can output probabilities (e.g., 20% chance it's Type 1, 30% chance it's Type 2).
+		    
+		- **Multi-threshold Rules**: You could set multiple ranges for a single function (e.g., if the value is between 1 and 2, it's Class 1; if between 2 and 3, it's Class 3).
+- #### Machine Learning Ingredients
+	- ![[Pasted image 20260207124849.png]]
+	- Loss function -> the function that judges how well the parameters are set important that it has synonyms so onbective function, error function, 
+	- Training algorithm -> the algorithm that optimises the model parameters using the loss function to judge how well a model is performing
+		- This is the actual heavy lifting right this is what changes the parameters
+
+- #### A few applications
+	- ![[Pasted image 20260207125240.png]]
+- #### Supervised learning
+	- ![[Pasted image 20260207125313.png]]
+	- In supervised learning there is a supervisor providing the correct answers
+	- The mapping -> The goal is to learn a mathematical function that maps an input to an output based on these provided pairs
+	- Each pair of input data (the features) and its corresponding target output (the label) is called a **training example**.
+	- Classification and regression fall under this
+- #### Unsupervised Learning
+	- ![[Pasted image 20260207125733.png]]
+	- Unsupervised learning involves algorithms that learn patterns from untagged data
+		- No teacher so no explicit target output system must learn from the data alone
+		- The goal is for the system to form a natural understanding of the inherent structure within the unlabled data
+	- #### Examples 
+		- Clustering
+			- - **Goal**: To group similar data patterns together.
+    
+			- **The "Colour Blind" Example**: If a person cannot define colours but can see that some chairs are "darker" and others are "lighter," they can cluster them into two groups based on similarity even without knowing the names of the colours.
+			    
+			- **Hyperparameters**: The number of clusters (e.g., choosing 2 groups vs. 4) is a "hyperparameter" selected by the designer to achieve the best performance
+		- Generative Modelling
+
+			- **Goal**: To estimate the distribution of observed data patterns to create something new.
+			    
+			- **The "Car vs. Truck" Example**: By feeding a system thousands of images of cars and trucks, it learns the "essence" of what they look like. It can then generate a new image that a human would recognize as a car or truck based on that learned distribution.
+			    
+			- **Large Language Models (GPT)**: The lecturer notes that training models like GPT is unsupervised because they are fed massive amounts of text from the internet without specific "target" answers. The system learns the structure of languages (like English or Chinese) simply by capturing the patterns in the data
+		- Representation learning
+			- Covered more in another lecture
+- #### Reinforcement Learning
+	- ![[Pasted image 20260207130615.png]]
+	- Just knowing what it is is enough not covered or assessed
+- #### Some examples
+	- ![[Pasted image 20260207130743.png]]
+- #### Types of classification
+	- ![[Pasted image 20260207131113.png]]
+	- We dont cover all of these in this lecture
+- Then there is some successful applications and some more examples of supervised, unsupervised, reinforcement
+
+- The revise mathematical programming in python is quite simple goes through examples of things good to refer to when in the lab maybe
+
+- ### Note 
+	- There is a maths reading on maths basics like linear algebra, quadraticd functions, partial derivatives and gradients, basic calculus
+- #### Optimisation reading
+	- Optimization is about finding input values that give you the smallest or largest output of a function.
+	- General form is given as
+		- ![[Pasted image 20260207132645.png]]
+		- We are trying to find the best value of O subject to some constraints that the solution must satisfy
+		- Unconstrained Optimisation would be where we have no constraints, the problem simplifies to just minO(x)
+	- A few notations
+		- so we write like a special x to represent the feature vector with all the features and we sub that in so it looks simpler
+			- ![[Pasted image 20260207132953.png]]
+			- We could further simplify to
+				- ![[Pasted image 20260207133027.png]]
+	- #### Example of formulating an optimisation problem
+		- ![[Pasted image 20260207133123.png]]
+		- The thing we want to optimize is the objective function and we write it as
+			- ![[Pasted image 20260207133214.png]]
+		- The constraints so the subject to can be written as
+			- ![[Pasted image 20260207133237.png]]
+		- Then theres a few general ways we can put this together
+			- ![[Pasted image 20260207133310.png]]
+- #### Stuff from menti
+	- ![[Pasted image 20260207133817.png]]
+	- With this quesiton you would just trial answers with b and see if they are right or not so if we do b=10
+		- Then perform the calculations with b = 1 giving 50% error and b = 10 giving 0% error choose b = 10
+	- All other questions seem easy enough 

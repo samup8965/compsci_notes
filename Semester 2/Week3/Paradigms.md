@@ -1,0 +1,195 @@
+- Functional programming in Haskell
+	- All we need to know for coursework and exam is Haskell
+	- In a functional programming language we can treat functions just like any other data
+		- This means we can define them without naming them like numbers we can use them without having to define it while a function we have to construct it in a special way
+		- We want to able to pass functions in and out of other functions (As inputs/outputs of other functions)
+	- Functions that take other functions as inputs or give other functions as outputs are called higher order functions
+	- We want to reason about programming language functions as if they were mathematical language functions an example of this is
+		- ![[Pasted image 20260218110145.png]]
+		- He talks about function extensionality 
+			- **Extensionality ($f = g$):** In mathematics, two functions are considered identical if, for every possible input $x$, they produce the exact same output.
+				If $f(x) = g(x)$ for all $x$, then $f = g$.			
+			- He notes that while in programming the result stays the same the performance may change 
+		- Purity
+			- Most programming languages allow functions to be impure such that a function might return 1 today and 2 tomorrow because it checks the clock or a database.
+			- For functions to be truly mathematical they must only depend on their inputs
+				- Impure functions are "leaky." They rely on or change things outside of themselves.
+		- Haskell point of View
+			- Functions should be pure mathematical mappings making reasoning easier
+			- Other languages may not have this view
+		- Example of this purity
+			- ![[Pasted image 20260218111350.png]]
+			- In my many languages other funny business could happen like generating a random number or look at the current time
+			- Scenario of this difference
+				- ![[Pasted image 20260218111631.png]]
+				- Now the code is not equal
+	- However this is a dream
+		- The reason the speaker says "as much as possible" is that a program that _only_ does math is technically useless. To be useful, a program must eventually interact with the physical world. This creates a tension between two worlds
+
+- ## Basic definitions
+	- Can write some stuff like
+		- ![[Pasted image 20260218112101.png]]
+	- He runs it like
+		- ![[Pasted image 20260218112118.png]]
+	- Integer types
+		- ![[Pasted image 20260218112138.png]]
+	- Comparisons
+		- ==
+		- /= (not equal)
+		- ![[Pasted image 20260218112228.png]]
+		- Here b2 is equal to the boolean evaluation of n == 7 which is false
+	- Note
+		- ![[Pasted image 20260218112439.png]]
+		- You cant allow this to happen where evaluations happen on the next line
+		- If we are continuing definitions from next lines we do
+			- ![[Pasted image 20260218112529.png]]
+		- New definitions must begin at the beginning of the line
+		- pairs
+			- ![[Pasted image 20260218112609.png]]
+		- If then else expressions
+			- ![[Pasted image 20260218112653.png]]
+			- Everything in haskell is the definiton of a value
+			- What does that mean?
+				- ![[Pasted image 20260218112846.png]]
+			- So here v = 6 and we can use manipulate that
+				- ![[Pasted image 20260218112945.png]]
+				- Forgot the bracket
+				- But if then else is not an instruction its just a way of writing a math definition by cases
+	- #### Defining functions
+		- ![[Pasted image 20260218113055.png]]
+		- prints 15
+		- We can also do things like
+			- ![[Pasted image 20260218113153.png]]
+			- 0 and 1 are small and all the others are not
+			- #### Order matters
+				- ![[Pasted image 20260218113308.png]]
+				- Here its true but if we do
+				- ![[Pasted image 20260218113341.png]]
+				- One of the pattern matches is redundant which is the last one because it will never happen
+		- #### We can define with pairs like
+			- ![[Pasted image 20260218113506.png]]
+			- This returns 11
+			- We can ignore inputs 
+				- ![[Pasted image 20260218113612.png]]
+		- #### Recursive definitions
+			- ![[Pasted image 20260218113740.png]]
+			- Gives 8
+- ## High Order functions
+	- Lets see how functions can output other functions
+	- We want to write a function that takes any number as input 
+	- Returns a new function
+		- That function adds that number to its input
+	- So if you input 7 you return a function that adds 7 to numbers  so on 
+	- ![[Pasted image 20260218130147.png]]
+	- We define a function that if you provide n and m it adds them
+	- We then partially define it using add three
+		- Notice how we only pass one of the two numbers
+		- Since addConst is a value handing it a 3 results in a brand new function that specifically adds 3 to things
+	- Why is this maths
+		- ![[Pasted image 20260218130505.png]]
+	- This way is not very explicit and here is a more explicit way
+	- ![[Pasted image 20260218130716.png]]
+	- This looks a bit like lambda function
+	- This will print 10
+	- We could also write it as
+		- ![[Pasted image 20260218130856.png]]
+		- So no we do not even put any parameters on the left 
+- All of these have been examples of functions that output other functions
+- What about functions that take functions as input?
+	- ![[Pasted image 20260218131023.png]]
+	- Thrice takes in a function f and then applies that function 3 times in a row to 0
+	- What if we did?
+		- ![[Pasted image 20260218131118.png]]
+		- This outputs 9
+	- What if we did it with an anonymous functions
+		- ![[Pasted image 20260218131256.png]]
+		- This outputs 7
+- How anonymous functions behave
+	- ![[Pasted image 20260218131534.png]]
+	- On line 40 we define a function h that takes an argument named n
+		- This returns an anonymous function that takes n and returns the same n
+	- The trick here is that the n in the lambda overwrites the n from the other function
+	- Here it ignores the 1 that was passed into h and only cares about the 2 because that was passed into the lambda
+	- The most recent definition is the one we care about
+	- ![[Pasted image 20260218131902.png]]
+		- This would return 1
+	- This event is called shadowing 
+- Recursive high order functions
+	- ![[Pasted image 20260218132157.png]]
+	- The recurisve like says apply a function which you have to give n times
+	- So in the print we define the repetition function with how many times we want to repeat and the function we want to repeat
+	- We start from base case and repeat 3 times giving 3
+	- Watch out for brackets
+		- ![[Pasted image 20260218132622.png]]
+		- Without the brackets we learn that function application has the highest priority and it will do
+			- (repFromZero n) - (1 f)
+
+- ### Useful Forms of definition
+	- Recall the function
+		- ![[Pasted image 20260218134936.png]]
+		- Lets see how we can write this in a different form which will not be that useful for this function but be more useful for more complicated functions
+		- ![[Pasted image 20260218141442.png]]
+		- This works the same way but it is more useful when we want to modify n
+		- We could do something like
+			- ![[Pasted image 20260218141530.png]]
+			- Results in false
+		- Another example
+			- We want to write a function that outputs -1 if n is less than 5 1 if its greater and 0 if it equal 5 we could do this with an if expression. It is more convenient to write a guard expression
+			- ![[Pasted image 20260218141845.png]]
+			- This works well
+			- Notice how we keep repeating n - 5 it would be more useful if we did
+				- ![[Pasted image 20260218141926.png]]
+				- The where expression is part of the guard expression
+				- We can also write otherwise to cover everything
+					- ![[Pasted image 20260218141956.png]]
+		- #### let expression
+			- ![[Pasted image 20260218142024.png]]
+			- let allows you to define a local value to be used specifically within a certain block
+			- So we define x as being equal to 10 + 10
+			- Then we tell the computer to take the definition of x and use it to solve x + x giving 40
+		- let also has the definition of shadowing
+			- ![[Pasted image 20260218142306.png]]
+			- This gives 20 and the 10 has been shadowed
+			- He says that usually the = sign is to change a piece of memory
+			- In haskell = is the sign of eternal truth
+			- In python you do x = 10 then x = 20 the computer sees this as a sequence with haskell its impossible and nothing ever changes.
+	- We can see this with the following experiment
+		- ![[Pasted image 20260218142650.png]]
+		- We first define x as 5
+		- We then define a function `let f = \n -> x` is created in a context where `x` is **5**. Because `f` is a mathematical object, it "captures" that definition permanently.
+		- - **Second Definition:** `let x = 6` is introduced.
+		- **The Result:** When `f 0` is called, it returns **5**.
+		- When f is defined the most recent definition of x is 5 therefor f is mathematically defined as the function that always return 5
+		- Defining x = 6 later does not update the previous x it simply creates a new definition of x that is used ofr any code appearing after that line
+	- Why is this easier
+		- because you can look at the physical location where a function was defined to know exactly how it will behave, regardless of when it is called later in the program.
+
+- #### Stuff that goes wrong
+	- ![[Pasted image 20260218143339.png]]
+	- The oops function is defined  but its not an assignment 
+	- Its saying whenever you see oops followed by true replace the whole thing with true
+	- The problem arrises with false because the function does not know what to do with false
+	- ![[Pasted image 20260218143608.png]]
+- Next example
+	- ![[Pasted image 20260218143735.png]]
+	- This works with 0
+	- Anything else we would get an undefined recursion as it never reaches the base case
+- Next example
+	- ![[Pasted image 20260218143842.png]]
+	- We get infinite recursion
+	- We create a definition where x = 1 but this is immediately shadowed
+	- In the second line we let x = 1 + x in x
+	- The in x is the final calculation we are trying to obtain so the computer looks for that definition which is 1 + x
+	- But then we need that x so we sub 1 + (1 + x) and so on until infinity
+- ![[Pasted image 20260218144553.png]]
+- Also leads to infinity
+- If we pass yikes or oops or false it becomes hard to reason about what functions mean
+- So we tend to assume that the functions inputs do not go wrong
+- Later we learn how to reason about function inputs that go wrong
+
+
+- #### Quiz
+	- need to do
+
+- #### Lecture
+	- We use data Light = Red pipe Green Amber - is like a set

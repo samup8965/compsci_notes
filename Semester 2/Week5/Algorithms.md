@@ -1,0 +1,161 @@
+- #### Introduction to linear programming
+- Looking at optimisation problems 
+- The first kind of optimization problem we are looking at is linear programming
+	- Programming here means finding the best plan of action
+	- Think of it like when someone says "what is your progamme for today" that means what is your plan
+	- So linear programming means finding a way to find the best plan when you have limits
+	- ![[Pasted image 20260302141650.png]]
+	- Here we have a farmer who has two decision variables $x_B$ (amount of barley) $x_w$ (amount of wheat)
+	- He knows the price he get for each $P_B$ and $P_W$
+	- The goal is to multiply the amount of each crop by its price and add them together
+		- $\text{Maximize: } P_B x_B + P_W x_W$ -> The objective function
+	- However we have some constraints that stop him from planting infinite crops
+	- #### Constrains
+		- **Land** $x_B + x_W \leq A$ 
+			- He cannot plant more crops than he has total Land A
+		- **Fertilizer** $F_B x_B + F_W x_W \leq F$ 
+			- He only has a certain amount of fertilizer F to spread
+		- **Pesticide** $Pe_B x_B + Pe_W x_W \leq P$
+			- He only has a certain amount of pesticide available
+	- This is a linear problem because
+		- The variables ($x_B, x_W$) arent squared or cubed
+		- Theres no mixing: The variables are not multiplied by each other e.g., you don't see $x_B \cdot x_W$
+		- The prices and resource requirements ($F_B, P_B, etc.$ are fixed numbers known at the start
+	- Summary
+		- If you can write your goal as a simple addition of variables, and your limits as a list of "less than or equal to" rules, you have a Linear Program that can be solved perfectly using math.
+	- ![[Pasted image 20260302142708.png]]
+- ### Visualising Linear programming Problems as Graphs
+	- The reason we are doing this is because it helps behind the intuition of the simplex method
+	- She goes over the same problem and replaces some variables but its the same thing and now we put in some numbers
+		- ![[Pasted image 20260302143436.png]]
+		- Now we need to just plug these numbers into the equation 
+			- ![[Pasted image 20260302143557.png]]
+			- So now we try and visualise as a graph and by graph we mean like maths graph
+			- Our decision values 
+				- $x_B$ (amount of barley) $x_w$ (amount of wheat)
+				- Are this axes
+				- ![[Pasted image 20260302143814.png]]
+				- We want both these values to be positive
+				- Next  $x_B$ (amount of barley) $x_w$ (amount of wheat) need to be less than or equal to 4
+					- ![[Pasted image 20260302143956.png]]
+					- We draw the line for this constraint and anything at the top of this line is not allowed
+				- For the next constraint all she does is ignore one variable and then solve whats left so for example
+					- $10x_w = 30$ 
+					- So $x_w$ is 3 and so we mark that point
+					- ![[Pasted image 20260302144424.png]]
+					- Is the other line is up at 15 so we just estimate
+					- ![[Pasted image 20260302144453.png]]
+			- We repeat this process for the last equation
+				- ![[Pasted image 20260302144553.png]]
+				- The whitespace is the reigon that solves our problem
+				- How does this help us though to solve the problem
+					- So she gives a hypothesis for what a solution could be and says
+					- $5x_b + 4x_w = 10$
+					- Then she sets each one to and solves for the other 
+					- $x_b = 2$ and $x_w = 2.5$ for example and she draws the line
+						- ![[Pasted image 20260302144839.png]]
+						- This line passes through the feasible region but can we do better?
+				- She makes a profit line and starts at a low profit ($5x_B + 4x_W = \text{Total Profit}$ starting with 10
+				- ![[Pasted image 20260302145402.png]]
+				- She then slides the line upward keeping the same gradient and as the line moves up 
+				- The secret with this is that the highest profit will always occur at a vertex (a corner point)
+				- ![[Pasted image 20260302145741.png]]
+				- This is the point where the maximum profit that we want
+				- Simplex methods looks at each vertex and picks the highest one
+		- #### Standard form
+			- ![[Pasted image 20260302145856.png]]
+			- The way this problem has been set out is called standard form so rules such as
+				- The goal is to maximise always
+				- The variables must be non negative
+				- All constraints must use $\leq$ 
+	- Went over reading 1 just goes over exact same as videos just goes over another example
+	- The books way of translating problems into linear programs
+		- ![[Pasted image 20260302152000.png]]
+	- One key thing is that a point that intersects all the reigons is a point of interest
+	- A half plane is just where one side is legal and the other is not
+		- ![[Pasted image 20260302152342.png]]
+		- The text points out that because all linear constraints are straight lines, the resulting legal area will always be a convex shape
+		- We use this standard from is to guarantee that our math creates one of these convex polygons and if we have a convex polygon then we reach this max profit at one of the corners
+- #### Converting to Standard Form
+	- ![[Pasted image 20260302152837.png]]
+	- The objective function so what we want to maximise is not initially explicit but implicitly we know that the council wants to maximise its approval rating
+		- ![[Pasted image 20260302153016.png]]
+	- The next thing is our constrains and that it has a budget of 300k 
+	- They are required to spend at least 100k on homelessness and social care
+		- ![[Pasted image 20260302153330.png]]
+	- We also need non negativity for all of them
+		- ![[Pasted image 20260302153406.png]]
+	- Thats our first stab at making this a linear programming problem but if we wanted standard form we have some issues
+		- The first constraint is an equals not less than or equal
+		- The second constraints has a greater than or equal inequality not less than or equal
+		- So we need to manipulate these so we 
+	- In the reading there is a section on this here
+		- ![[Pasted image 20260302153738.png]]
+	- So we apply the first equal one to the third rule
+	- 
+		- ![[Pasted image 20260302153837.png]]
+	- Then we can negate the last two
+		- ![[Pasted image 20260302153913.png]]
+		- Now its in standard form
+- ### Example 2
+	- ![[Pasted image 20260302153935.png]]
+	- Again the objective function is left implicit but we can deduce that we want this meatloaf for the minimum cost
+	- She then does the same process and changes the percentages to decimals as a first stab
+	- ![[Pasted image 20260302154209.png]]
+	- ![[Pasted image 20260302154316.png]]
+	- There is a flaw in this fat constraint which is that it assumes the total meatloaf weight weighs exactly 1kg as its 25% x 1 is 0.25 but if the meatloaf weighs more than 1kg then 0.25 would be higher
+	- Since the goal is to minimise though the butcher likely wants to make the smallest meatloaf possible so we could do $x_b + x_p = 1$ to make the percentage calculation ($0.25$) valid.
+		- This is not an unreasonable assumption
+	- So she does this
+		- ![[Pasted image 20260302160911.png]]
+		- To make it equal
+	- Then we do the normal transformations as before
+		- ![[Pasted image 20260302160937.png]]
+- The other way we could approach the percentage problem
+	- ![[Pasted image 20260302161030.png]]
+	- This is when we dont assume 1 so we need to make it variable
+	- Its 0.25 the amount of beef and pork but the issue is now we have variables on both sides of the equality not just the left so we do some algebra to move stuff around
+		- ![[Pasted image 20260302161152.png]]
+		- Then we resolve 
+			- ![[Pasted image 20260302161220.png]]
+		- Also we always want to maximise not minimise so we multiply everything by -1
+			- ![[Pasted image 20260302161312.png]]
+- ### Standard form with matrices
+	- ![[Pasted image 20260302161351.png]]
+	- ![[Pasted image 20260302161551.png]]
+	- We start with this problem
+	- She recommends that its helpful for all the variables to appear in the same order
+	- We want to get into this form
+		- ![[Pasted image 20260302161710.png]]
+	- What is x in this notation?
+		- The last equation tells us that x is our variables
+		- ![[Pasted image 20260302161835.png]]
+	- Then we want to multiply this by the transpose of c
+	- Then we can read the coefficents of the objective function to get c
+		- ![[Pasted image 20260302161944.png]]
+	- Then we need to change the constraints into one vector so what goes on the right in one vector here its the b
+		- ![[Pasted image 20260302162113.png]]
+		- The left which is the A will me a matrix of those numbers
+			- ![[Pasted image 20260302162251.png]]
+- #### Couple more examples from the book
+	- Linear programming can also be used to solve classic CS problems like Shortest path problem you could frame the problem using it. Heres how we can turn it into a general format for LP
+		- **$s$ and $t$**: Your starting source and your target destination.
+		- **$d_v$**: A variable representing the shortest distance from the source $s$ to any vertex $v$.
+		- **$w(u, v)$**: The weight (or distance) of the edge connecting point $u$ to point $v$.
+		- We use the triangle inequality
+			- $$d_v \leq d_u + w(u, v)$$
+			- The shortest path to point $v$ cannot be longer than the shortest path to its neighbor $u$ plus the distance of the direct link between $u$ and $v$. If it were longer, the path through $u$ would simply become the new shortest path.
+		- ### LP formalation
+			- **Maximize:** $d_t$ (The distance to the target).
+			- **Subject to:**
+				1. $d_s = 0$ (The distance from the start to itself is zero).
+				    
+				2. $d_v \leq d_u + w(u, v)$ (For every single edge in the graph).
+			1. Why maximise dt?
+				1. The same way that we algorithm initialises $d_t = infinity$ and progressively decreases until all variables meet the termination condition
+- #### Quiz stuff
+	- ![[Pasted image 20260302200753.png]]
+	- Objective function represents the thing you want to maiximise usually profit or revenue intuitvely or minimise ususally cost
+	- The trick here is to look for unlimited values, the problem gives you ceilings for paint and tins but since there is no max money that is almost alwyas what you are being asked to solve
+	- ![[Pasted image 20260302201032.png]]
+	- Its valid because it can be transformed into something valid not being it at face value is invalid

@@ -1,0 +1,368 @@
+- ![[Pasted image 20260304110712.png]]
+- Here we talk about software architecture meaning how the different pieces of a distributed system are organised, connected and talk to each other. Not about the physical hardware
+- Before diving into this the lecturer reminds us of the fundamental physical setup
+	- Multiple independent machines - they dont share a processor or memory
+	- Heterogenous so they can different kinds of machines, different operating system
+	- Connected via a network
+	- Can only communicate by message passing - sending messages over a network
+- #### No shared memory
+	- The most important point is that in a normal computer different programs can communicate by reading and writing to the same chunk of memory. In a distributed system, that is impossible -> each machine only has its own private memory. The only way machines can exchange information is by explicitly sending messages to each other
+	- This is what drives the architectual choices in this video
+
+- ![[Pasted image 20260304112418.png]]
+- You can classify any distributed system by asking: how is the functionality spread across the machines? That spread defines the software architecture
+	- Centralised - One powerful machine holds most of the software and does most of the work.
+		- Other machines are relatively dumb and just connect to it to use its functionality. The classic example is the client-server -> a web server does all the heavy lifting, your browser just sends requests and displays results
+	- Decentralised -> Functionality is spread roughly equally across all machines. Nobody is in charge. Classic example is peer to peer (P2P) networks where every participant is both a consumer and a provider
+	- Hybrid -> A mix of both. Some parts are centralised, some parts are decentralised
+	- The final distribution
+		- Software architecture is the abstract design - so the plan
+		- System architecture is what you actually end up with once you have made all the concrete decisions and deployed everything onto real machines
+- ![[Pasted image 20260304114151.png]]
+- We talk about the vocabulary and categories needed to talk about software architecture precisely
+	- Component
+		- a self-contained, modular piece of software with well-defined inputs and outputs that can be swapped out without breaking everything around it. Think of it like a plug-in module  it has a clear interface and is replaceable
+	- Connector
+		- the mechanism that lets components talk to each other. It handles the flow of data and control between components. This could be something like a network connection, a message queue, or a function call.
+	- Architectural style
+		- the overall pattern of how components and connectors are arranged together into a complete system. It's the blueprint for the whole thing.
+	- By identifying this we get some vocabulary for describing and comparing different systems and we go into four styles that are relevant
+		- Layered
+		- Object based
+		- Resource centred
+		- Event based
+	- Each of these represents a fundamentally different answer to the question
+		- How should components be connected and how should they interact we cover these.
+- ![[Pasted image 20260304114721.png]]
+- Components are stacked in layers like a tower. Each layer can only talk downwards to layers below it -> never sideways to the same layer, never upwards. Responses travel back up
+	- **Requests** travel downward — a higher layer asks a lower layer to do something
+	- **Responses** travel upward — the lower layer reports back with results
+	- You cant skip layers or go sideways
+- What does each layer do?
+	- Lower layers provide services to upper layers.
+	- Each layer hides its internal complexity behind a clean interface so separation of concerns
+- Real example of this network protocol stacks
+	- The most famous example is the internets networking stack like TCP IP each layer handles one specific concern.
+		- One layer handles raw data transmission
+		- Another handles routing
+		- Another handles reliable delivery
+		- Another handles the actual application data
+- Each layer uses the service below it without caring how that service works internally this is how your web browser doesnt need to know about how WIFI transmits signals
+- The advantage
+	- Since each layer hides its implementation behind an interface, you can swap out an entire layer without affecting anything above or below it as long as the interface stays the same 
+
+- ![[Pasted image 20260304115533.png]]
+- SO here each component in the system is an object like in OOP
+- Objects have data and methods and communicate by calling each others methods like in java 
+- What makes this distributed though?
+	- In normal OOP program all objects live on the same machine and call each other directly
+	- In a distributed system objects live on different machines.
+	- So when one object calls anothers method across a network this is whats called a remote procedure call
+		- It looks like a normal method call in your code but under the hood its sending a message over the network and waiting for a response
+- The diagram
+	- The arrows in the diagram represent method calls between objects. Unlike the layered style, calls can go in any direction and there is no strict hierarchy
+- Encapsulation here makes it powerful
+- Quick link to service oriented Architecture
+	- Object based architecture is arguably the ancestor of service oriented architecture a hugely modern approach where systems are built from independent self contained services
+	- We cover this a bit more later
+- ![[Pasted image 20260304120243.png]]
+- Instead of components talking directly to each other, everything revolves around a central pool of resources - a shared data store that all components interact with. The system is essentially organised around data rather than behaviour 
+- The diagram
+	- The cloud shape in the middle is the persistent data space - the central repository.
+	- Components sit above it and interact with it by pushing data in or pulling data out
+	- Components do no necessarily talk to each other directly at all -> the data store is the middleman
+- What does resources mean here?
+	- Resources are anything that can be stored, retrieved, added modified or removed. Files database records, images, documents etc. Each resource is managed by a component but lives in the central store
+- Real world example
+	- The web
+		- When you visit a website you are requesting a resource (URL) from a central server. You can GET, PUT DELETE resources. The architectualstyle that underlies most modern web APIs
+- Difference with Object based style
+	- in object based style components call each others methods directly.
+	- Here components barely interact with each at all they just interact with the shared data store
+
+- ![[Pasted image 20260304121125.png]]
+- Components never talk to each other directly instead they all connect to a central event bus -> a shared channel through which events flow
+	- Components either publish events onto the bus or subscribe to receive certain types of events from it 
+- Publish/subscribe model
+	- Publishers - components that announce something happened like a user logged in or a file was uploaded. They dont know or care who is listening 
+	- Subscribers -> components that say "tell me whenever X type of event happens". They dont know or care who is publishing 
+	- Event bus -> the middleman that recieves published events and delivers them to the relevant subbscribers
+- Some coupling concepts
+	- Referentially decoupled
+		- components have no direct knowledge of each other. A publisher doesnt know who subscribes to its events and the other way around 
+	- Temporally coupled
+		- despite not knowing each other components do need to be running at the same time for coordination to work. If a subscriber is not running when an event is published, it misses it
+- Why is it powerful
+	- You can add a new component that subscribes to existing events -> nothing else needs changing
+	- Remove a component -> nothing else breaks
+	- Modify it -> as long as it still publishes and subscribes correctly everything works
+
+- ![[Pasted image 20260304122256.png]]
+- The most familiar architecture in computing
+	- Server -> a process that sits and waits, offering a specific service. It could be a file system, a database, a web server etc. It's always on, always listening for incoming requests.
+	- Client -> a process that needs something done. It sends a request to the server and then waits for a response before continuing.
+	- Look at the diagram
+		- CLient sends a request
+		- Clients stops and waits -> it cannot do anything else
+		- Server receives, processes and handles the request
+		- Server sends back a reply
+		- Client receives the reply and continues
+	- This waiting behaviour is called synchronous communication which is that the client is blocked until it hears back
+	- Why is this centralised
+		- All the functionality and intelligence lives on the server. The client is dumb it just asks for things
+	- Examples
+		- - Your browser (client) requesting a webpage from a web server
+		- A database application (client) querying a database server
+		- An email client requesting emails from a mail server
+
+- ![[Pasted image 20260304122904.png]]
+- Rather than just client and server, functionality is now divided into three distinct layers
+	- User interface tier - what the user sees and interacts with
+	- Application/Processing tier - the business logic, computations processing
+	- Data tier - the database ,storage, data management
+- Logical is important here as these are conceptual separations not necessarily three separate physical machines
+- We have two types of machines
+	- Client machine which handles the user interface and thats it so its called a dumb terminal
+	- Server machine which handles everything else both the processing logic and the data
+
+- ![[Pasted image 20260304123631.png]]
+	- The message here is there is not just one way to split the three tiers across machines. The diagram she is referencing shows the full spectrum of possibilities look at it
+	- At one extreme everything is on the client machine
+		- This is true when you are developing an app for the first time just on your machine all through localhost
+	- At the other extreme
+		- Everything on the server, client is just a dumb terminal
+	- Everything in between mixes these between the two
+	- The real challenge
+		- Its not understanding these three tiers conceptually -> it is deciding how to distribute them across physical machines in a way that makes sense for your application
+			- This affects all sorts like
+				- - **Performance** — where does processing happen?
+				- **Scalability** — what happens when more users connect?
+				- **Maintainability** — how easy is it to update each part?
+- ![[Pasted image 20260304124149.png]]
+- The key new idea here is that we could split the server side even further
+- Instead of one server handling both processing and data you can split those into two separate physical machines
+	- ![[Pasted image 20260304124458.png]]
+	- Requests flow left to right and responses from right to left notice this follows the layered architecture like before
+	- #### Example
+		- - User's browser requests to see book inventory
+		- Web server receives the request and passes it to the application server
+		- Application server runs the actual code to check inventory
+		- To do that it queries the database server for the raw data
+		- Results flow back the same path in reverse
+	- #### Important terminology
+		- Vertical distribution
+			- This means taking the logically different layers like UI processing, data
+			- Placing each on a separate physical machine
+			- The number of logical layers stays the same you are just spreading them out physically
+	- #### Why do it?
+		- **Scalability** — each tier can be scaled independently. If your database is the bottleneck, upgrade just that machine
+		- **Security** — your database isn't directly exposed to the internet, it's hidden behind the application server
+		- **Maintainability** — you can update the application server without touching the database server
+		- **Performance** — each machine can be optimised for its specific job
+
+
+
+
+- # Video 2
+	- ![[Pasted image 20260304134005.png]]
+	- The core idea is that no central server exists. Every machine is equal running both client and server functionality simultaneously
+	- **Even distribution** -> functionality is spread symmetrically across all machines rather than concentrated on one central server. The goal is better workload balance -> no single machine becomes a bottleneck
+	- Data fragmentation -> as a consequence of splitting functionality evenly, each node only holds and works on a fragment of the complete dataset rather than one machine holding everything
+	- Horizontal distribution -> this is the name for what P2P does
+		- Rather than splitting different logical layers across machines (vertical)
+		- You take the same layer and replicate/distribute it across many machines
+	- The result is peer to peer systems where every participant contributes to and benefits from the the network equally
+
+- ![[Pasted image 20260304134710.png]]
+- Nothing new really said here a point to make about horizontal distribution is that since every node does the same job you can just keep adding nodes to share the load further and further
+	- Symmetric interaction -> every process simultaneously acts as both client and server at any given moment a node might be
+		- Acting as a server
+		- Acting as a client
+- ![[Pasted image 20260304135017.png]]
+- Due to this symmetry mentioned before processes are organised in overlay networks
+- #### Overlay networks
+	- Its a virtual network that is built on top of real physical internet
+	- ![[Pasted image 20260304135219.png]]
+	- The overlay network does not care about physical topology underneath -> it creates is own logical connections between peers
+	- #### Two components of an overlay network
+		- Nodes - the processes/peers themselves
+		- Links -> the TCP connections between peers representing possible communication channels
+- #### Important constraint
+	- Just because two nodes exist in the network does not mean they can talk directly to each other. A node can only communicate through its established links. If node A wants to talk to node C but has no direct link it must route the message through intermediate nodes
+	- Different from client server where any client can directly reach the server
+- There are two types which are structured and unstructured and these two types lead to very different P2P system behaviours 
+- ![[Pasted image 20260304135700.png]]
+- Unlike unstructured P2P where connections form randomly, structured P2P arranges nodes into a deliberate mathematically defined topology like -> ring, tree, grid
+	- This structure exists for one primary purpose: efficient data lookup
+- #### Problem it solves
+	- In an unstructured system, finding a piece of data means potentially asking every node  -> expensive and slow. In a structured system you always know _exactly_ where to look
+- #### How data is locating -> hashing
+	- The key = hash(data item's value)
+		- Every piece of data gets a unique key generated by running it through a hash function this key then maps directly to a specific node in the network
+			- Data item → hash function → key → identifies responsible node
+	- Every node has a role
+		- Each node is assigned a range of possible hash values and is responsible for storing all data whose keys fall within that range. So the entire dataset is neatly partitioned across all nodes 
+- #### Lookup advantage
+	- Because of the structured topology, any node can efficiently route a lookup request towards the correct node and you dont need to ask every node
+- #### The diagram
+	- Shows the Chord protocol, a famous structured P2P system organised as a ring. Notice the "shortcuts" these allow requests to jump across the ring rather than travelling all the way around, making lookups very fast even in large networks.
+- ![[Pasted image 20260304140900.png]]
+	- The setup is this: A hypercube shaped P2P network with 16 nodes. Each node has a 4 bit binary identifier 0000 -> 1111. Data items get hashed to one of these 16 keys and the node with that identifier is responsible for storing that data 
+		- The clever thing about a hypercube is how nodes are connected. Two nodes are directly linked if their binary identifers differ by exactly one bit which means
+			- 0111 connects to: 
+			- 1111 (differ in bit 1) 
+			- 0011 (differ in bit 2) 
+			- 0101 (differ in bit 3) 
+			- 0110 (differ in bit 4)
+		- This gives the network its structure and enables efficient routing
+	- #### Lookup example
+		- Start node: 0111 (has the request) 
+		- End node: 1110 (holds the data, key 14)
+			- Step 1 -> start node 0111 checks am I directly linked to 1110? No
+			- Step 2 -> Find a neighbour closer to 1110 looking at the coloured nodes in the diagram that are yellow we have
+				- - **0110** (yellow) — differs from 1110 by one bit
+				- **1111** (yellow) — differs from 1110 by one bit
+			- Both are directly linked to both start node and end node
+			- Step 3 Forward request to either intermediate node (0110 or 1111)
+			- Step 4 -> That intermediate node forwards directly to end node 1110
+			- Step 5 -> Data retrieved from 1110 and returned
+	- #### Why is this efficient
+		- In a 16 node hypercube any lookup will take at most 4 hops and if scale to millions of nodes lookups only take a logarithmic number of hops
+
+- ### Unstructured Peer-to-Peer Systems
+	- ![[Pasted image 20260304142018.png]]
+	- There is no planned topology at all
+	- Each node just maintains a casual, ever changing list of neighbours it happens to know about
+	- The resulting network looks like a random graph connections exist somewhat by chance rather than by design
+	- #### How a node joins
+		- - It contacts a well-known node to get an initial list of peers
+		- It uses that list to discover more peers
+		- It drops some, adds others, continuously updating its neighbour list
+		- This list never settles -> it changes almost constantly as nodes join and leave
+	- #### Random graph property
+		- Any connection between two nodes exists only with some probability P. There is no guarantee that any two specific nodes are connected just depends if they happen to discover each other
+	- #### Data lookup problem
+		- This is where unstructured P2P pays a price for its flexibility. Because there's no structure:
+			- You can't hash a key and know exactly where data lives
+			- You can't follow a predetermined route to find data
+			- Instead you have to **search** -> asking neighbours, who ask their neighbours, spreading outward
+- ![[Pasted image 20260304143052.png]]
+- How flooding works step by step
+	- ![[Pasted image 20260304144531.png]]
+- The request spreads outward like a wave from the source node touching every reachable node in the network
+- Its called flooding because the request literally floods the network spreading in every direction simultaneously 
+- Problem with this -> cost
+	- In a large network this is enormously expensive. Every node gets asked every node forwards to all its neighbours. The number of messages grows exponentially with each hop
+- The TTL solution
+	- To control this each request carries a Time to live value -> maximum number of hops its allowed to travel
+		- TTL = 3 means: U → neighbours (hop 1) → their neighbours (hop 2) → their neighbours (hop 3) → stop
+	- This comes with the tradeoffs
+		- ![[Pasted image 20260304144907.png]]
+- ![[Pasted image 20260304144928.png]]
+- ![[Pasted image 20260304145152.png]]
+- Compared to flooding which sends to all neighbours simultaneously. Random walk sends to just one at a time
+- Looking at both diagrams side by side tells the story perfectly:
+	- **Flooding** -> request spreads like a wave in all directions at once
+	- **Random walk** -> request follows a single wandering path through the network
+- Clever fix for slowness
+	- Since a single random walk might wander slowly, the issuing node can simply launch multiple random walks simultaneously each taking a different random path through the network
+- Stopping the walk
+	- - **TTL** — same as flooding, limits maximum hops
+	- **Check-back** when a node receives a forwarded request it asks the original issuer "do you still need this?"  useful if another walk already found the data
+- Scalability issue
+	- In unstructured P2P, as the network grows:
+	- There's no deterministic routing — you can never just _know_ where data is
+	- You're always reduced to either flooding or random walking
+	- Both become increasingly expensive as the network scales up
+
+- ![[Pasted image 20260304145628.png]]
+	- We have established the issues with flooding and random walks and how they dont scale well
+	- Solution -> special index nodes
+		- Rather than every node being equal, some nodes take on a special node: maintaining an index of where data lives in the network. 
+		- Instead of searching blindly, a node can just ask an index node "where is data X" and get an answer
+	- Tradeoff with this
+		- This works but it comes at a philosophical cost which is that it breaks the symmetric nature of P2P as you now have
+			- Regular nodes - just store and share data
+			- Special index nodes - act almost like traditional servers
+	- This is a significant compromise. The whole point of P2P was that everyone is equal. Now some nodes are more important than others, making the system somewhat centralised again.
+	- **The real world example — CDN**
+		
+		A Content Delivery Network is a great practical example:
+		
+		- Special nodes distributed geographically store copies of popular web content
+		- When you request a webpage, instead of fetching it from the original distant server, you get it from a nearby CDN node
+		- This is faster because the data is physically closer to you
+
+- ![[Pasted image 20260304150154.png]]
+- Simply a mix of both worlds  taking elements of centralised client-server and combining them with decentralised P2P. Neither purely one nor the other
+- #### Why they exist
+	- She highlights this in orange because it's the key point. Hybrid architectures exist specifically to solve the weaknesses of the two pure approaches:
+	- Problem with pure unstructured P2P:
+		- - Data search doesn't scale
+	- Problem with pure client server
+		- Workload balancing is difficult — one server handling everything
+- #### Hybrid solution
+	- Rather than accepting either set of problems, hybrid architectures cherry pick the strengths of each:
+		- From client-server: structure, reliability, efficient lookup
+		- From P2P: distributed workload, scalability, no single bottleneck
+
+- ![[Pasted image 20260304150603.png]]
+- ##### How bitTorrent works (Peer to peer file downloading system)
+	- Phase 1 joining (Centralised)
+		- User → 
+		- Web server (global directory) →
+		- gets torrent file torrent file → 
+		- points to File Tracker (central server) 
+		- File Tracker → gives list of nodes that have the file chunks
+	- Phase 2 -> Downloading
+		- User → connects directly to other peers → downloads chunks from multiple nodes simultaneously → assembles chunks into complete file
+	- The centralised bits
+		- - **Global directory** — a website listing torrent files, the entry point
+		- **Torrent file** — contains metadata about the file and points to the tracker
+		- **File tracker** — a server maintaining a live list of who has which chunks
+	- Decentralised part
+		- Once a node knows who has the chunks it downloads directly from peers no server is involved
+		- Multiple chunks from multiple peers simultaneously, assembled into the complete file.
+	- Collaboration mechanism
+		- To download you must also upload so you share chunks with others while downloading yourself
+			- - The more popular a file, the more peers have chunks, the faster everyone downloads
+			- The system gets _stronger_ with more users, not weaker
+	- ![[Pasted image 20260304151348.png]]
+	- Edge servers are servers placed at the boundary between the core internet and end users right at the edge of the network
+		- ![[Pasted image 20260304151641.png]]
+	- Why the edge
+		- Instead of every user fetching content from a distant central origin server, edge servers sit physically closer to users -> at the ISP level which means
+			- - Less distance for data to travel
+			- Faster response times
+			- Less strain on the core internet infrastructure
+	- How content flows
+		- - One **origin server** holds the master copy of all content
+		- High demand content gets **replicated** out to edge servers geographically
+		- Users automatically get served from the nearest edge server
+		- Edge servers can also filter or transcode content before serving it
+	- #### Modern extensions
+		- Distributed cloud systems - edge servers now assist data centres with cloud computing and sotrage, not just content delivery. Essentially  how modern cloud providers like AWS cloudfare work
+	- ### Fog computing
+		- takes this even further. Even end user devices themselves become part of the system, partly controlled by cloud providers. Your phone or smart device essentially becomes an edge node in the network.
+	- #### Real world connection
+		- This is exactly how CDNs like Cloudflare, Akamai, or AWS CloudFront work  and why a website hosted in America loads just as fast in the UK. The content isn't travelling all the way from America  it's already sitting on an edge server nearby.
+
+
+
+
+- ### Stuff from lecture
+	- ![[Pasted image 20260304152400.png]]
+	- a -> true
+	- b-> false - thought local function calls on the same device was not part of this style but it is. It can hadle both and the programmer just sees the same thing hence this is true
+	- c -> true
+	- d ->true
+	- ![[Pasted image 20260304153415.png]]
+	- a -> true
+	- b -> true
+	- c -> true
+	- d -> false one architecture style will not constrain anything  -> so it can be !!
+	- ![[Pasted image 20260304153948.png]]
+	- a -> true
+	- b-> false
+	-  c-> false
+	- d -> true

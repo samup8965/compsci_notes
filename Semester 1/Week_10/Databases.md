@@ -1,0 +1,194 @@
+
+- Looking at querying and sorting the results in a mongoDB database
+- Overview
+	- ![[Pasted image 20251203110146.png]]
+- We have a collection of documents called the media collection
+	- ![[Pasted image 20251203110244.png]]
+	- Say we want the books written by tom Carroll and it is the one at the bottom
+	- But here we have an array of documents so how do we search?
+		- We can use the identical finding technique as with a single value, when dealing with arrays of values
+		- A generic way would be
+			- ![[Pasted image 20251203110515.png]]
+			- In our example it would be
+				- ![[Pasted image 20251203110627.png]]
+				- ![[Pasted image 20251203110844.png]]
+				- The first parameter finds documents where their type is equal to book AND the authors equals/contains book
+				- The second field is the projection so what to return which is the title and the id by default
+			- We then increase the complexity as we have some documents whose fields consist of more documents (embedded documents) and if we ask the question
+				- ![[Pasted image 20251203111122.png]]
+				- You could try this but will mongoDB look through the embedded documents. No!
+				- **![[Pasted image 20251203111238.png]]**
+				- The fact we have an array which has embedded documents -> the embedded documents are the reason we cannot do this
+				- ![[Pasted image 20251203111322.png]]
+				- We use dot notation to handle this scenario
+				- A generic way would be
+					- ![[Pasted image 20251203111412.png]]
+					- Here parent is the field name of the outer document 
+					- Child is the field name from the embedded document 
+					- So as an example
+						- ![[Pasted image 20251203111558.png]]
+						- tracklist is the parent and title is the child and our value is the "blazing Ballad"
+		- #### Getting distinct values
+			- In SQL we would use the distinct keyword when we think we have duplicates
+			- He first inserts another book into the media collection
+				- ![[Pasted image 20251203111824.png]]
+				- This one has the same title but has the different isbn
+			- So now we say we want to get a list of unique titles from the media collection
+			- So we dont want the title to be listed twice
+			- If we just do
+				- ![[Pasted image 20251203112000.png]]
+				- This would list all the document titles
+				- However we can do 
+					- ![[Pasted image 20251203112036.png]]
+					- And this will solve the problem for us
+	- #### Sorting, Limiting, Skipping
+		- Sorting allows us to sort by a particular field, in ascending or descending order
+		- Limiting allows us to limit the number of returned documents from a find query
+		- Skipping allows us to disregard the first X documents returned by the query
+			- An example with sorting would be
+				- ![[Pasted image 20251203112336.png]]
+				- The 1 here would 1 for ascending or -1 for descending
+				- ![[Pasted image 20251203112425.png]]
+				- Only show 10 documents with limit
+				- Skip the first 10 documents with skip
+				- ![[Pasted image 20251203112523.png]]
+				- Sort first descending so from z->a
+				- Then skip the first 10 and show the next 10
+	- #### The natural Order ($natural)
+		- ![[Pasted image 20251203113324.png]]
+		- When we query collections, MongoDB will order them in a default way
+		- This is the "natural order"
+		- When we obtain a collection of documents, the default behaviour is to sort in the forward natural order
+			- What this is saying is that MongoDB will always return results in forward natural order by default but for regular collections that natural order is undefined
+		- #### Example of when it is and is not
+			- ![[Pasted image 20251203113829.png]]
+			- ![[Pasted image 20251203113845.png]]
+		- For the cases where we want to enforce natural sort
+			- ![[Pasted image 20251203114144.png]]
+			- Then for reverse we could do -1
+	- #### Capped collections
+		- Have a fixed maximum capacity, declared at creation
+		- Have a defined and guaranteed natural order -> the order that documents are inserted
+		- When a capped collection is full, oldest data is purged and newest is inserted at the end
+		- Useful for logging and autoarchiving of data
+		- Documents in a capped collection can be updated, but must not grow in size
+		- ![[Pasted image 20251203114649.png]]
+
+#### Video 2
+- Indexing in MongoDB -> using python
+- The syntax here is specific to python and we use mongo-mock
+- #### Why is we need an index
+	- ![[Pasted image 20251206114614.png]]
+	- We search though a very large collection with many car brands models and engine
+	- Say we want to search for dreamdrive cars
+		- When we have lots of cars we would need to traverse the entire collection
+	- This can take a very long time and uses excessive energy
+- #### What is an index
+	- This is a mapping of values to pointers (pointing at documents in memory)
+	- We can create an index on any single field, or compound indexes on multiple fields
+	- Indexes can help to reduce query execution time and allow for fewer documents to be searched
+		- ![[Pasted image 20251206114926.png]]
+- #### Creating an index
+	- ![[Pasted image 20251206115013.png]]
+	- In the previous example what we could do is create an index on brand 
+		- ![[Pasted image 20251206115048.png]]
+	- Then this creates an index that may look like this
+		- ![[Pasted image 20251206115117.png]]
+		- So there the pointer is to documents in memory
+		- If we had multiple DreamDrive cars then there would be 3 keys and values for that car in the table
+- #### Using an index
+	- ![[Pasted image 20251206115247.png]]
+	- They are used in a find command and generally useful for large collections so in this example if we did not have an index then all documents in the collections need to be traversed
+	- But with an index mongoDB can skip to only relevant document and traverse only the relevant documents
+- #### Compound Indexes
+	- ![[Pasted image 20251206115521.png]]
+	- This is a single index that is built on multiple fields
+	- In this example the car models also have varying engine types so we have several DreamDrive brand cars model thunderbolt 5000 but they vary in engine
+	- So the command is
+		- ![[Pasted image 20251206115756.png]]
+	- Now lets apply it
+		- ![[Pasted image 20251206115835.png]]
+		- Here we create an index on brand and model and then the 1 represents a sort in ascending order
+	- This could have a result like this
+		- ![[Pasted image 20251206115958.png]]
+- #### Using and the usefulness of them
+	- Compound indexes are useful for large collections where we query or sort on multiple fields
+		- ![[Pasted image 20251206120105.png]]
+		- The index is used to first find the DreamDrive cars and then the models are sorted in ascending order so the sort not needed
+		- ![[Pasted image 20251206120215.png]]
+- SO he mentions the query optimisation however indexes to take time to create and there is a limit in mongoDb for how many indexes you can create
+
+
+#### Video 3 -> Aggregation
+
+- #### What is aggregation?
+	- Aggregation is a powerful technique that allows us to transform collections of documents, process them and calculate various results and statistics
+	- There are many aggregate functions, and they can be arranged in to a pipeline
+		- So individual building blocks that can be arranged in to a pipeline
+- #### Creating a pipeline
+	- A pipeline is a set of operations, where the preceding operation passes the result to a subsequent operation
+		- First to second to third to fourth so on
+	- You can tailor and bundle your operations to meet your needs
+		- Consider your needs and what operations you have available
+	- You can do them in what ever order, and you can also repeat them if needed
+- Example of one
+	- ![[Pasted image 20251206121125.png]]
+	- The things that go inside are the aggregate operations
+	- It returns a cursor over a set of documents that has been generated by your pipeline
+
+- #### Example of this
+	- Say I wanted to count the number of cars belonging to different brands of cars in my Car collection
+	- So what we want as an output is 
+		- ![[Pasted image 20251206121346.png]]
+- In mongoDB we would do something like
+	- ![[Pasted image 20251206121550.png]]
+	- Need to practice this 
+
+
+- We need to do further reading on these operations as we will not go into them in full detail
+- I also in reality need to practice this for the test
+
+
+- ### List of Aggregate functions
+	- #### $match
+		- ![[Pasted image 20251206121759.png]]
+		- This is like a filter when we do a query with the find command
+		- Its good practice to put a match very early in your pipeline due to memory usage considerations
+			- If the aggregation is too large the process will just exit with an error
+			- ![[Pasted image 20251206125551.png]]
+			- ![[Pasted image 20251206125617.png]]
+	- #### $group
+		- ![[Pasted image 20251206125727.png]]
+		- The grouped field becomes _id of the new document
+			- When you group by say car,brand each distinct car brand is made into a new document which the new car brand as the id
+		- ![[Pasted image 20251206125902.png]]
+		- $field to refer to fields in the original document and the reason we need this is because it effectively creates new documents the dollar says look at the original
+		- no dollar says dont look at the original look at the new
+		- ![[Pasted image 20251206130122.png]]
+	- #### Arithmetic operations with $group
+		- We perform the grouping but then we want to perform something on that data
+		- For example counting
+			- ![[Pasted image 20251206130346.png]]
+			- ![[Pasted image 20251206130410.png]]
+			- ![[Pasted image 20251206130427.png]]
+- #### $project
+	- Much more powerful than in any other query though you can use it in a similar way to the regular query projection
+	- In mongo DB the query is split into two the first is the query the filter and then we have the projection -> what do you want to show
+	- ![[Pasted image 20251206130657.png]]
+	- This would be a regular way of doing it
+	- However it can also be used for more powerful things
+		- ![[Pasted image 20251206130733.png]]
+		- We project a field called net pay and then we do some operations with it like here we subtract two values . The first value is the addition of salary and bonus and the second is the pensionContributions.
+		- ![[Pasted image 20251206130902.png]]
+		- We use some date functions to show the year 
+		- ![[Pasted image 20251206130928.png]]
+- #### $unwind
+	- Takes the elements of an array and places them in separate documents
+		- Useful if you want to match particular sub documents
+			- Do an unwind then do a watch on the resulting set
+		- ![[Pasted image 20251206131232.png]]
+- #### $sort limit and skip
+	- Same manner as before but syntax is ever so slightly different
+	- ![[Pasted image 20251206131326.png]]
+- Again all this is syntax but for the exam I need to practice these on some example data and mess around with it so I can figure out how they work
+- ![[Pasted image 20251206131409.png]]

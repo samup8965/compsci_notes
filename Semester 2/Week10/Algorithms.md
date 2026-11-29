@@ -1,0 +1,456 @@
+- By the end of this week, you should be able to do the following:
+
+1. Understand the different kinds of computational problems: decision, verification, search, optimisation.
+    
+2. Understand the different complexity classes of decision problems: P, NP, NP-Complete (NPC), NP-Hard.
+    
+3. Understand the concept of a certificate and apply it to show that problems are in NP.
+    
+4. Understand the concept of a reduction and apply it to enforce bounds on the complexity of some problems.
+
+
+### Video 1 Intractability
+- ![[Pasted image 20260429110556.png]]
+- Here we establish the hardness of problems so measuring how difficult a problem is to solve
+	- Key questions
+		- What is the definition of a problem
+			- - We need a formal abstraction to define problems consistently
+			- This allows us to compare different problems on equal footing
+		- What does hard mean
+			- - In this context, hardness = **time complexity**
+			- Specifically: how long does it take an algorithm to solve the problem (running time)
+		- Why do we care?
+			- If a problem is established as hard pursuing an exact solution may not be worthwhile
+				- Better alternatives for hard problems
+					- - **Approximation algorithms** (close-enough answers)
+					- **Heuristics** and other techniques
+- ![[Pasted image 20260429111629.png]]
+- Class P - Easy problems
+	- Problems that are solvable in polynomial time on a determinstic machine
+	- Running time of the form n^c where c is some constant
+	- Even large polynomials like n^100 are technically in P though impractical
+	- Even a huge polynomial like that will eventually be overtaken by a super-polynoimal fuction like 2^n as the input size grows
+	- Hence for large enough inputs the ap between polynomial and super-polynomoal time is meaningful
+- Class NP
+	- We go into detail what a non-determinstic machine actually is later but
+	- Problems solvable in polynomial time on a non-determinstic machine
+	- Equivalent definition -> These are problems whose solutions can be verified in polynomial time
+		- An efficient verifier algorithm can check whether the certificate is valid
+	- A non deterministic machine is more powerful than a deterministic one 
+	- So if a problem can be solved in polynomial time on a determinstic machine it can be solved in polynomial time on a non determinstic machine hence
+		- **every problem in P is also in NP** — meaning P is a subset of (or equal to) NP, written as **P ⊆ NP**
+- P vs NP - Open problem
+	- Is P = NP, or is P a strict subset of NP?
+	- This is the most famous open problem in cs and maths
+	- Lots of people believe P ≠ NP meaning there are problems in NP not in P but this is unproven
+- NP-HARD
+	- Problems that are at least as hard as every problem in NP
+	- But NP-Hard problems are not necessarily in NP themselves
+	- Meaning they dont have to be verifiable in polynomial time
+		- A good way to look at it
+			- ![[Pasted image 20260429112644.png]]
+- NP-Complete
+	- These are problems that are both in NP-Hard and NP and the "hardest problems within NP itself"
+		- - n NP (verifiable in polynomial time), **and**
+		- NP-Hard (at least as hard as everything in NP)
+	- So it sits exactly on that yellow line under the NP label
+- Completeness
+	- Completeness exists for most complexity classes
+	- Showing a problem is complete for a class is powerful because it tells you the problem is among the hardest in that entire class 
+
+- ![[Pasted image 20260429113402.png]]
+- A reduction is a way to solve a problem A by transforming it into a problem B that you already know how to solve
+- How it works
+	- Problem A (what you want to solve)
+	- Problem B (already know how to solve)
+- Steps
+	- Build a transformation function f that maps an input instance of A (I_A) into an input instance of B (I_B)
+	- Feed the transformation input I_B into the algorithm for B that we already know 
+	- The output yes/no is also the answer to problem A
+	- Formally written as
+		- Formally: **f(I_A) → I_B → solve B → answer for A**
+- This matters because reductions are they key tool used to establish hardness of problems
+- If you can reduce A to B, it shows A is no harder than B
+- This is how NP hardness is proven by reducing known hard problems into new ones
+
+- #### Video 2 - Encodings and P
+	- We give a precise definition of the P complexity class as the informal definition is easy to understand but to define it formally we need to deal with how we represent problems
+	- ![[Pasted image 20260429114116.png]]
+	- A decision problem is 
+		- A function that maps some input 0 or 1
+		- All complexity classes P, NP are defined purely in terms of decision problems 
+	- Is element e in list l? → `SEARCH(e, l)`
+	- Does a path exist from u to v in graph G using at most k edges? → `PATH(G, u, v, k)`
+	- Does boolean circuit C have inputs that make its output 1? → `CIRCUIT-SAT(C)`
+	- ![[Pasted image 20260429114154.png]]
+	- Key contrast here we have the Hamiltonian Cycle
+		- Give graph G, is there a cycle visiting every vertex exactly once 
+		- Yes/No
+	- Then we have the travelling salesman
+		- Given a weighted graph G, find the Hamiltonian cycle with the smallest total weight
+		- A value/solution
+	- Why focus only on decision Problems?
+		- The decision and optimisation versions of a problem are closely related
+		- To solve the optimisation problem you must first be able to solve the decision version
+		- Therefore
+			- **decision problem ≤ optimisation problem** in hardness (the decision version is no harder)
+		- The consequence is that if you can show the decision version is hard, the optimisation version is automatically also hard
+		- Meaning that proving hardness of decision problems is sufficient no need to analyse optimisation problems separately
+- ![[Pasted image 20260429114859.png]]
+- In problem descriptions, inputs like graphs, lists circuits are abstract
+- But algorithms need inputs to be concrete -> represented in a way a computer understands
+- We also need a standard representation to fairly compare hardness across different problems
+- The solution -> Encodings
+	- Map abstract data structures (graphs, lists, circuits) into **binary strings**
+	- Everything — the problem description and its inputs — is represented as a binary string
+	- This gives a uniform framework for comparing problems
+- Does the exact encoding matter?
+	- Not really as long as different encodings are polynomially related
+	- Polynomialy related means -> you can translate from one encoding to another using a polynomial time algorithm
+	- So the choice of encoding will not affect whether a problem is in P or NP as long as translations between encodings are efficient 
+- The key takeaway is that we just need to assume a standard encoding exists 
+- All results covered in this lecture hold as long as the encoding used is polynomially related to this standard encoding
+
+- ![[Pasted image 20260429115630.png]]
+- Key Idea
+	- Now that all inputs are encoded as binary strings, a decision problem can be reinterpreted as a language
+	- A language is the set of all binary strings for which the answer is 1 (yes)
+	- Solving a decision problem = an algorithm deciding whether an input string belongs to the language
+- Example 
+	- PATH = { ⟨G, u, v, k⟩ : G = (V, E) is an undirected graph, u, v ∈ V,
+	- k ≥ 0 is an integer, 
+	- and there exists a path from u to v in G of length at most k }
+
+	- The angle brackets ⟨G, u, v, k⟩ denote that everything is encoded as a binary string
+	- The graph, vertices, and integer are all represented in standard binary encoding
+- Why does this matter?
+	- Previously, different problems had different types of inputs like (graphs, lists, matrices) making the comparison difficult 
+	- With binary encoding all inputs are just strings of a certain size
+	- Giving a unified framework for measuring and comparing complexity across all problems
+- ![[Pasted image 20260429120333.png]]
+- The issue
+	- The binary encoding of a number n takes k = log₂n bits
+	- So the size of the input in bits is k not n
+	- Creating a subtle but important distinction between being polynomial in the value vs polynomial in the size 
+- The problem with "linear in Value"
+	- An algorithm that is O(n) -> linear in the numerical value n -> is actually exponential in k (the input size) because 
+		- O(n) = O(2^log₂n) = O(2^k)
+			- So what looks like a linear algorithm is actually exponential when measured correctly by input size
+- Example - Naive primalitu checking
+	- Naive approach: try dividing by every number from 2 up to √n
+	- This is linear in the value n
+	- But since k = log₂n, this is actually **exponential in the input size k**
+	- A true polynomial time primality algorithm does not not exist -> out of scope of course
+- Pseudo-Polynomial
+	- Algorithms that are polynomial in the numerical value of the input, but not in the size of the input are called pseudo-polynomial 
+	- This commonly appears in dynamic programming solutions where complexity is linear in value rather in size
+	- They are not truly polynomial — the name is a warning that they may be slower than they appear
+
+- ![[Pasted image 20260429121331.png]]
+- Classs P -> Formal definition
+- Building up to the definition
+	- Algorithm A accepts a binary string x if A(x) = 1
+	- Language L is decided by A if 
+		- A(x) = 1 for all x in L
+		- A(x) = 0 for all x not in L
+	- L is decided in polynomial time if there exists a constant k such that for any n-length input stringA runs in time O(n^k) -> a speed requirement
+- Formal definition of P
+	- __P = { L ⊆ {0,1}_ : there exists an algorithm A that decides L in polynomial time }_*
+		- The {0,1}* just means "all possible binary strings" — so we're looking at every possible decision problem and asking which ones have a polynomial time solution.
+- The formal definition only requires the algorithm to run in polynomial time when the answer is yes
+- However for class P specfifically, it turns out if you can answer yes quickly, you can also answer no quickly
+- This is because P and its complement are the same class
+	- This is not true for NP though
+
+- #### Video 3
+	- Here introduce the idea of having a certificate that can be used to verify that we have a solution to a problem. This is then used to introduce the NP class of problems as those that can be verified in polynomial time
+		- ![[Pasted image 20260429123738.png]]
+		- Given a graph G = (V,E) and an integer k, is there a subset C -> C ⊆ V such that
+			- |C| ≤ k (the subset has at most k vertices), and
+			- For every edge (u, v) ∈ E, either u ∈ C or v ∈ C (every edge has at least one endpoint in C)
+		- In plain terms you say: Can you select at most k vertices such that every edge in the graph touches at least one of them 
+		- ![[Pasted image 20260429123920.png]]
+		- In the example we find a solution to this
+			- Graph G with vertices, k ≤ 3
+			- Solution found: C = {2, 3, 4}
+			- Every edge in the graph has a least one endpoint in C
+		- The key observation on why this is NP
+			- Verifying a given solution C is easy -> just check every edge to see if one of its endpoints is in C runs in **O(kn)**
+			- However finding the solution is hard as we must brute force must check all **2^n subsets** of V
+			- There is no known polynomial time algorithm that exists to find C
+		- The core NP idea Introduced here
+			- In NP problems, given a solution you can verify it quickly, even if finding it is hard
+			- The solution C here acts as a certificate -> a proof that the answer is yes, which can be efficiently checked
+- ![[Pasted image 20260429124702.png]]
+- What is a certificate?
+	- A certificate is a proposed solution to a problem so like the one we gave earlier in the vertex cover
+	- For NP problems there exists an efficient verifier algorithm that takes the certificate and the input and checks whether the solution is valid 
+- The formal definition of NP
+	- A problem is in **NP** if
+		- A **certificate** (solution) can be produced, and
+		- The certificate can be **verified in polynomial time** by an efficient algorithm
+- Why P ⊆ NP
+	- Every problem in P is also in NP because
+		- For a P problem the certificate can simply be the solution itself
+		- Since the problem can be solved in polynomial time you can just re-run the algorithm to verify and this itself is a polynomial time verification
+	- Therefore every P problem automatically satisfies the NP definition
+- Quick summary
+	- ![[Pasted image 20260429125226.png]]
+- ![[Pasted image 20260429125258.png]]
+- A literal is boolean  variable or its negation
+- An n claude is a disjunction of at most n literals
+- #### The SAT problem
+	- Given a boolean expression B over variables V, does there exist an assignment A of truth values to V that makes B true?
+		- This is asking -> can we set each variable to true/false such that the whole expression evaluates to true
+		- SAT is the canonical NP-complete problem -> the first problem ever proven to be NP complete
+	- #### 3-SAT
+		- Given a set B of 3-clauses over variables V, is there an assignment A of truth values to V that makes **every clause** in B true?
+			- Same idea as SAT but the expression into clauses of at most 3 literals each 
+	- 2-SAT
+		- Given a set B of 2-clauses over variables V, is there an assignment A of truth values to V that makes **every clause** in B true?
+
+		- Same as 3-SAT but with clauses of **at most 2 literals**
+		- Note: 2-SAT is actually in **P** — it can be solved efficiently, unlike 3-SAT
+- ![[Pasted image 20260429125935.png]]
+- We go over some concrete examples
+	- SAT example
+		- Variables x₁, x₂, x₃ take values 0 or 1
+		- To solve it: We can build a truth table checking all configurations -> exponential in the number of variables
+		- To verify a given configuration we just plug in the numbers and check
+		- Hence its NP
+	- 3-SAT
+		- S = (x₁ ∨ x₂ ∨ x̄₁) ∧ (x̄₂ ∨ x₁ ∨ x₃)
+		- The formula is converted into CNF
+	- The relationship between SAT, 3-SAT and 2-SAT
+		- SAT can be reduced to 3-SAT meaning 3-SAT is at least as hard as SAT
+		- However SAT and 3-SAT cannot be reduced to 2-SAT because 2-SAT is solvalbe in polynomial time 
+			- - 2-SAT is fundamentally easier -> it is in **P**
+- ![[Pasted image 20260429130732.png]]
+- Some more NP examples
+	- Task selection
+		- Given n tasks T each with a start time sᵢ and finish time fᵢ, is there a subset S ⊆ T of size k such that no two tasks in S conflict?
+
+			- **Certificate:** the subset S
+			- **Verification:** check all pairs of tasks in S for conflicts → O(n²)
+			- Finding the subset efficiently is not known
+	- Edit
+		- Given two strings s₁ and s₂, is there a sequence of at most k edit operations that transforms s₁ into s₂?
+
+			- **Certificate:** the sequence of k edit operations
+			- **Verification:** just apply the operations to s₁ and check if you get s₂ — easy and efficient
+			- Finding the sequence is the hard part
+	- Longest Common Subsequence problem (Decision)
+		- Given two sequences, is there a common subsequence of at least length k?
+
+		- **Certificate:** the common subsequence itself
+		- **Verification:** check that it appears in both sequences and has length ≥ k — efficient
+		- Finding it is hard
+	- The key characterisitc to remmeber is that to verify a solution is polynomial time
+
+- ![[Pasted image 20260429131530.png]]
+- The verifier Algorithm
+	- A verification algorithm A takes
+		- **x** — the input/instance of the problem
+		- **y** — the certificate (proposed solution)
+	- And outputs 
+		- - **1** if x is a valid solution
+		- **0** otherwise
+- Formal definition of NP
+	- A problem with language L is in NP if there exists a polynomial time algorithm A and a constant c such that:
+		__L = { x ∈ {0,1}_ : there exists a certificate y with |y| = O(|x|^c) such that A(x, y) = 1 }_*
+		- #### Breaking it down
+			- __L = { x ∈ {0,1}_ : ... }_* This just means: L is the set of all binary strings x where the answer is yes. Same as before — the language is just all the "yes" inputs.
+			- For each input x there must be some certificate y -> a prposed solution that acts as proof that x is a yes answer
+			- |y| = O(|x|^c -> this is just saying the size of the certificate must be polynomial relative to the size of the input. 
+				- So if your input x has size n, the certificate can't be astronomically larger than n^c for some constant c.
+			- **A(x, y) = 1** The verifier algorithm A, when given both the input x and the certificate y, outputs 1 (yes, this is a valid solution).
+- NP is only for Yes answers
+	- The verifier only needs to work efficently for yes answers
+	- The class for no answers is called co-NP
+	- Whether co-NP =NP is an open problem and is not covered
+- Equivalent definitions
+	- Problems verifiable in **polynomial time** (what we use here)
+	- Problems solvable by a non-determinstic machine in polynomial time
+
+
+- ![[Pasted image 20260429132644.png]]
+- What is a nondeterministic Machine?
+	- A theoretical machine that whenever an algorithm reaches a decision point (branch), it can try all possible paths simultaneously in constant time
+	- Alternatively: think of it as a machine that is **always perfectly lucky** — it always chooses the correct path that leads to a yes answer
+	- So all branches leading to a no are simply ignored
+- ![[Pasted image 20260429132658.png]]
+- Here we see that in action
+
+- A problem is in NP if there exists an algorithm that solves it in **polynomial time on a nondeterministic machine**
+
+- Why is it equivalent
+	- - The path the nondeterministic machine takes to reach yes is essentially a **certificate**
+	- That path can then be **verified in polynomial time** by a deterministic machine
+- Another way to look at it is
+	- If a nondeterministic machine **could exist** → NP problems solvable in polynomial time → **P = NP**
+	- If such a machine **cannot exist** → some problems are fundamentally harder → **P ≠ NP**
+
+
+- #### Video 4 -> Reducibility
+	- ![[Pasted image 20260429141721.png]]
+	- We have many notions of reducability, but this course focuses on one specific type
+		- Polynomial-time Mapping Reducibility also known as
+			- Polynomial-time Many-one Reducibility
+			- **Karp Reducibility** (named after Richard Karp who formulated the definition)
+	- Why this type?
+		- This is the specific reduction used to establish complexity classes
+		- In particular it is the reduction used to show NP-completeness
+			- All the complexity class relationships NP-Hard.. are established used Karp reductions
+- ![[Pasted image 20260429143112.png]]
+- The definition is that "A is reducible to B" means we can use a solution to B to solve A
+	- Written as **A ≤p B** (A is polynomial-time reducible to B)
+
+- Example of this
+	- - **Problem A:** You are lost in a city and must return to your hotel
+	- **Problem B:** Find a map of the city
+- A reduces to B because if you have a map (solve B) you can find your hotel (solve A)
+- This gives us two key conclusions
+	- - If finding a map (B) is easy → finding the hotel (A) is easy
+	- If finding the hotel (A) is hard → finding a map (B) must also be hard
+- Key Interpretation of A ≤p B
+	- A is no harder than B
+	- B is at least as hard as A
+	- Solving B is harder or equal in difficulty to solving A because B can be used to solve A
+		- But not necessarily the other way around
+- Why this matters for hardness
+	- The reduction operator gives us a way to transfer hardness
+		- If we know A is hard, and A ≤p B then B must also be hard
+- ![[Pasted image 20260429144120.png]]
+- What we can and cannot conclude
+	- Recall: A ≤p B (A reduces to B, B solves A)
+		- A = find your hotel
+		- B = find a map
+	- What we can conclude
+		- If B is easy -> A is easy
+		- if A is hard -> B is hard
+	- What we cannot conclude
+		- If A is easy we cannot say much about B
+			- B is at least as hard as A but could be much harder
+			- Finding the hotel being easy tells us nothing about how hard finding a map is
+		- If B is hard we cant say much about A
+			- A is at most as hard as B, but could be much easier
+- #### Hardness scale
+	- ![[Pasted image 20260429144454.png]]
+	- We can think of line where problems are placed left to right and the further right the harder
+	- Given that we can use B to solve A so A reduces to B
+		- B sits to the right of or at the same point as A on this scale
+	- Now we go through some examples of conclusions we can and cannot make
+	- ![[Pasted image 20260429144517.png]]
+	- If A is easy well B could be anywhere hence we cannot conclude
+	- ![[Pasted image 20260429144530.png]]
+	- If A is hard then B is hard
+	- ![[Pasted image 20260429144545.png]]
+	- If B is easy then A is easy as A is to the left of B
+	- ![[Pasted image 20260429144626.png]]
+	- If B is hard A could be anywhere to left so cannot conclude
+	- ![[Pasted image 20260429144742.png]]
+	- This is useful because we can take a hard problem like A
+	- we can build a reduction like A ≤p B and this proves that B is at least as hard as A
+	- This is how NP completeness is proven we reduce a known hard problem to the new problem
+	- ![[Pasted image 20260429144830.png]]
+	- Reductions are transitive so 
+		- If A ≤p B and B ≤p C, then A ≤p C
+		- - B is to the right of A
+		- C is to the right of B
+		- Therefore C is always harder than A
+
+- ![[Pasted image 20260429145400.png]]
+- The formal definition 
+	- A is polynomial-time mapping reducible to B written A ≤p B if there exists a polynomial time function f such that
+		- w ∈ A if and only if f(w) ∈ B
+			- For every input w, applying f maps it from the world of A into the world of B
+			- The answers is preserved -> yes maps to yes, no maps to no
+- The diagram intuition
+	- Two sets -> A on the left and B on the right with f mapping between them
+		- If w is **inside** circle A (a solution to A) → f(w) lands **inside** circle B (a solution to B) ✓
+		- If w is outside circle A so not a solution to A, f(w) lands **outside** circle B ✓
+		- The mapping perfectly preserves yes/no answers across both problems
+- Why is this powerful
+	- - Take any instance of problem A
+	- Apply f to transform it into an instance of B
+	- Solve B
+	- The answer to B is also the answer to A
+	- The transformation f must run in **polynomial time** — so it doesn't add unreasonable overhead
+- ![[Pasted image 20260429145530.png]]
+- If A ≤p B and B ≤p C, then **A ≤p C**
+
+- You can chain reductions — if f maps A→B and g maps B→C, then g(f(w)) maps A→C directly.
+
+
+- ![[Pasted image 20260429145958.png]]
+- We look at the formal treatment of Decision vs Optimization
+	- Let **D(x, k)** be a decision problem -> given input x and value k, does a solution of size k exist
+	- Let O(x) be the optimization version -> given input x find the maximum/minimum k such that D(x, k) holds
+- We give a concrete example
+	- **CLIQUE(G, k):** does graph G contain a clique (fully connected subgroup) of size k? → yes/no
+	- **OPTCLIQUE(G):** find the largest clique in G and return its size k
+- ![[Pasted image 20260429150119.png]]
+- The reduction -> CLIQUE ≤p OPTCLIQUE
+- If we can solve OPTCLIQUE, we can solve CLIQUE:
+	- Run OPTCLIQUE(G) → get the size of the largest clique
+	- If the answer equals k -> return yes otherwise return no
+- Then the same logic as the A and B stuff applies
+- Why we focus on decision problems
+	- Decision problems are always at most as hard as their optimization counterparts
+	- If we prove a decision problem is hard the optimization version is automatically hard too
+	- Decision problems are much simpler and cleaner to work with formally
+
+- ![[Pasted image 20260429150724.png]]
+- A problem L is NP-Complete (NPC) if it satisfies both:
+	- **L ∈ NP** — the problem is in NP (solution verifiable in polynomial time)
+	- L' ≤p L for all L' ∈ NP -> Every other problem in NP reduces to L meaning L is at least as hard as everything in NP
+- NP Hard vs NP- COmplete
+	- If condition 2 holds but condition 1 does not L is not in NP itself -> L is NP-Hard
+	- NP-Complete = NP-Hard + in NP
+	- HP hard problems can be even harder than NP complete they sit beyond the NP boundary
+
+- As we see in the image it sits exactly at the right boundary of NP
+- Nothing within NP is harder than an NP-Complete problem
+- Proving a problem is NP-Complete is a very strong statement — it places the problem at an **exact position** in the complexity landscape
+
+- Practical significance
+	- Integer factorisation is an example of a problem known to be in NP but not known to be NP complete it sits somewhere in NP but exact hardness is not known
+	- If you found a ploynomial time algorithm for any single NP complete problem you would prove P =NP because all NP problems reduce to it so they would all become solvable
+- Problem with the definition
+	- Condition 2 requires reducing all NP problems to L but thats infitnely many NP problems how can we build infinite reductions thats next week!
+
+
+- Video 5 postponed for next week as recommeneded
+
+
+#### Directed Reading
+- #### 34.1 pg 1048-1054
+	- Why is polynomial time used as the definition of tractable (efficiently solvable) so why do we draw the line at polynomial time specifically and theres three reasons
+		- 1.
+			- **High degree polynomials are rare in practice** Yes, n^100 is technically polynomial but absurdly slow -> however in practice, real problems rarely need such high degree polynomials. Once a first polynomial algorithm is found, faster ones tend to follow.
+		- 2.
+			- **Polynomial time is model-independent** Whether you use a standard computer model, a Turing machine, or a parallel computer (with polynomially many processors), the class of problems solvable in polynomial time stays the **same**.
+		- 3.
+			- **Polynomial time has nice mathematical closure properties** Polynomials are closed under addition, multiplication, and composition — meaning if you combine polynomial time algorithms together (chain them, call subroutines etc.),
+	- #### Abstract problems
+		- AN abstract problem Q is formally defined as a binary relation between
+			- - A set **I** of problem **instances** (the inputs)
+		- A set **S** of problem **solutions** (the outputs)
+- #### 34.2 Polynomial-Time verification - 1056-1057
+	- We go over the Hamiltonian Cycle problem as a key NPC example and the concept of verification algoriths
+		- A **Hamiltonian cycle** is a simple cycle that visits every vertex in a graph **exactly once**. The decision problem asks: does graph G contain such a cycle?
+		- A brute force approach would be
+			- - List all permutations of vertices and check each one
+			- If G is encoded as an adjacency matrix with n entries, the number of vertices m = Ω(√n)
+			- There are m! permutations, so running time = Ω(m!) = Ω(√n !) = Ω(2^√n)
+			- This is **not O(n^k)** for any constant k — so it is **not polynomial**
+	- However its verification 
+		- ![[Pasted image 20260429153952.png]]
+- #### 34.3 NP completeness
+	- Why Theoretical CS believes P != NP
+		- - NP-complete problems have been studied for decades with **no polynomial time algorithm found for any of them**
+		- If even **one** NP-complete problem were solved in polynomial time, **every NP problem would be solvable in polynomial time** (P = NP)
+		- HAM-CYCLE is given as a concrete example -> if it could be solved in polynomial time, all of NP could be
+	- An important theorem
+		- If any NP-complete problem is polynomial-time solvable, then P = NP. Equivalently, if any NP problem is not polynomial-time solvable, then no NP-complete problem is polynomial-time solvable.
+- Cba with 34.5.1

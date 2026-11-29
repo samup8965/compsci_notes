@@ -1,0 +1,62 @@
+[
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "year": 1925,
+    "genres": [
+      "Fiction",
+      "Classic"
+    ],
+    "rating": 4.5,
+    "pages": 180,
+    "_id": "1"
+  },
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949,
+    "genres": [
+      "Dystopian",
+      "Political Fiction"
+    ],
+    "rating": 4.7,
+    "inStock": true,
+    "_id": "2"
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "year": 1960,
+    "genres": [
+      "Fiction",
+      "Classic"
+    ],
+    "rating": 4.8,
+    "awards": [
+      "Pulitzer Prize"
+    ],
+    "_id": "3"
+  },
+  {
+    "title": "Harry Potter",
+    "ISBN": -67756,
+    "_id": "4"
+  },
+  {
+    "title": "Lord of the Rings",
+    "ISBN": -67756,
+    "publisher": {
+      "name": "Samuel Parra",
+      "location": "Manchester"
+    },
+    "_id": "5"
+  },
+  {
+    "title": "The power of habit",
+    "reviews": [
+      "Best book ever",
+      "Changed my life"
+    ],
+    "_id": "6"
+  }
+]

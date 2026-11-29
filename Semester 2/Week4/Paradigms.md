@@ -1,0 +1,220 @@
+- This week we look at Haskells type system, which allows us to define our recurisive data structures
+
+
+#### Types and Type inference
+- Haskells types are checked at compile time and every expression always has a type
+- We look at how we tell Haskell explicitly what a functions type is
+	- ![[Pasted image 20260225164253.png]]
+	- We define the types of f
+	- Then we define its structure as we get the expect output
+	- We can also specify the type of input in the print statement
+		- ![[Pasted image 20260225164344.png]]
+		- But now the compiler complains as it cant match the type int which the actual type which was double
+		- Int and double are types we are used but because Haskell is a more mathematical language you also have type integer
+			- ![[Pasted image 20260225164459.png]]
+			- Which is unbounded by that I mean Int is a fixed precision integer bounded by the machines word size
+			- Integer is an arbitrary precision integer and it can grow as large as your memory allows no overflow
+			- The code here would still fail
+		- ![[Pasted image 20260225164922.png]]
+		- This still does not work 
+			- ![[Pasted image 20260225164948.png]]
+			- This is because Haskeel sees the first number is int so interprets the + as addition on the int type and the second argument has double
+		- ![[Pasted image 20260225165059.png]]
+		- This returns true
+		- In haskell every expression has a type but last week we could do
+			- ![[Pasted image 20260225165158.png]]
+			- But notice how we dont give j a type but this still works how we would expect
+			- If we dont provide a type the haskell compiler infers it
+				- It will infer it from the usage we make so it infers it from the True in the parameters
+			- We could define it though
+				- ![[Pasted image 20260225165343.png]]
+				- This still works but then he changes the True to a 10
+					- ![[Pasted image 20260225165414.png]]
+					- Now it complains because it expects a boolean
+						- ![[Pasted image 20260225165515.png]]
+						- Notice how here we dont get an error message 
+		- Something stranger
+			- ![[Pasted image 20260225165602.png]]
+			- How does the compiler infer the type from the usage of j if we have two uses of j and different types for both
+			- #### Why this works
+				- j x = False
+					- No matter what you give it throws x in the bin and returns false
+					- Then haskell asks wht types does x need to be ?
+					- It looks for clues in the parameters but it never appears so x can be anything
+					- Haskell gives it a type
+						- ![[Pasted image 20260225170042.png]]
+						- a is a type variable which says j works for all input types but it can only output in the type bool
+
+- ### Type Constructors
+	- These are a way of taking types that we already have and combining them into a new type
+	- An example is a constructor that takes type A and B and constructs a set of pairs whose first element is of type A and whose second is of type B
+	- Example of this
+		- ![[Pasted image 20260225171141.png]]
+		- We define this function
+		- How do we define the type of this expression which takes a pair
+			- ![[Pasted image 20260225171217.png]]
+			- We do it like this
+	- Given two types A and B, we can construct the type of functions from A to B
+		- 5 has type Int
+		- True has type bool
+		- \x -> x + 1 has type Int -> Int
+			- The arrow is just how you write the type definition
+		- ![[Pasted image 20260225171648.png]]
+		- So here we are saying that sumpair is an element of the type highlighted 
+		- How do I read this type
+			- Its an expression involving the function type constructor which is the arrow !
+			- Its a type of functions so the left side is the input type and the right is the output type
+		- ![[Pasted image 20260225172149.png]]
+		- The atten function is a higher order function because it takes another function as its argument
+			- Since its in parenthesis it sees the whole function type as a single argument and returns bool
+				- Give me any function `f` that transforms an integer into a boolean. I will then plug the number `10` into that function and give you back the result."
+		- ![[Pasted image 20260225172419.png]]
+		- SO when this runs 
+			- `atTen` is called with the function `(\x -> True)` as its argument `f`.
+			- Inside `atTen`, the code says `atTen f = f 10`.
+			- `f` is replaced by your lambda, so it becomes `(\x -> True) 10`.
+			- The number 10 is passed into the lambda as x since the lambda is programmed to always return true it does
+			- ![[Pasted image 20260225174032.png]]
+			- We could do this but we do not need this and the type inference is good enough
+		- ![[Pasted image 20260225173351.png]]
+		- Myapp 
+			- **First Argument `(Int -> Bool)`**: This is a function (like the lambda `\x -> True`) that expects an integer and returns a boolean.
+			- **`Int`**: This is a concrete integer value (like `10`).
+			- This is what the function ultimately returns after it finishes the application.
+			- He says that because the code says fx (applying f to x) the type of x must match the input type that f expects. If f expects an Int then x must be an Int
+			- Output consistency
+				- The third part which is what my app returns must be the output type of the function f
+				- This is because myApp is a defined as f x, so whatever type f produces when it finishes its works is what myapp returns
+			- So we basically copy what f does 
+- #### More general type
+	- ![[Pasted image 20260225174346.png]]
+	- We use multiple type variables
+	- And the meaning is that the second parameter for myapp has to match the input parameter that f allows hence why they are both a 
+	- We could do
+		- ![[Pasted image 20260225174530.png]]
+		- Just means now all types have to be the same
+		- If we were test it for this we would get an error
+			- ![[Pasted image 20260225174618.png]]
+			- We get a type error 
+		- He says that we need to watch out for is that if we are defining a generic function is to make sure it is really general
+		- What if we think it can be even more general than in reality and we do
+			- ![[Pasted image 20260225174824.png]]
+			- We get a complicated type error
+			- Which is a sign of a too general error
+- #### Algebraic DataTypes
+	- We can make our types using the data keyword and the simplest example is making an enumeration and we can do that as follows
+		- ![[Pasted image 20260225175102.png]]
+		- data tells haskell we are defining a brand new type
+		- We give it a name and define its constructors so what it can be
+		- We can define a function by pattern matching
+			- ![[Pasted image 20260225175252.png]]
+			- ![[Pasted image 20260225175315.png]]
+			- He mentions that you should explictly give types but when you are just doing experiments you dont have to
+			- ![[Pasted image 20260225175549.png]]
+			- This works however if we just tried to print toggle on we would get
+				- ![[Pasted image 20260225175622.png]]
+				- Dosent go into why yet but in a later week
+				- Main idea is that because SwitchState is a newly defined datatype haskell does not know how to print one of its values
+		- #### Data constructors
+			- These contain pieces of information from other data types as an example we could implement our version of a pair
+			- ![[Pasted image 20260225180002.png]]
+			- MyIntPair is the type name
+			- IntPair is the constructor
+			- And it holds two ints 
+			- Difference between MyIntpair and Intpair
+				- ![[Pasted image 20260225180326.png]]
+			- Now we can define some functions using this
+				- ![[Pasted image 20260225180519.png]]
+			- Then when we use it in a function like above we do
+				- ![[Pasted image 20260225180824.png]]
+				- We can also ignore elements
+					- ![[Pasted image 20260225180902.png]]
+		- #### Another example
+			- ![[Pasted image 20260225181122.png]]
+			- We combine the concept of enumeration with data fields
+			- We define a type that can hold either a boolean or an integer
+				- - **`Abool Bool`**: This constructor "wraps" a boolean value.
+				- **`Anint Int`**: This constructor "wraps" an integer value.
+			- To create an element of this type you must use the constructor name followed by the data such as Abool False
+			- Then we write the function int val to do conversions
+				- If it sees Abool true it returns 1 ..
+				- Anint x will just return the number back to you
+	- #### Useful for error handling
+		- ![[Pasted image 20260225181748.png]]
+		- Goof for error handling
+			- NoInt which is null like but type safe
+			- Int just a wrapper for the actual int
+			- Instead of returning magic numbers like -1 or 0 to represent errors which could be mistaken for a real result you return a different constructor
+	- #### Creating our own type constructors
+		- ![[Pasted image 20260225182056.png]]
+		- Instead of making a pair that only holds integers he uses type variables
+			- **`data MyPair a b`**: The `a` and `b` are placeholders for any types (like `String`, `Int`, or even another function)
+			- **`Pair a b`**: This is the constructor. It says, "To make a `MyPair`, give me one thing of type `a` and one thing of type `b`"
+			- myfirst uses pattern matching to extract data
+				- It looks at the input (Pair a b) it ignores g and returns a
+			- **Type Inference in Action**: When he runs `myFirst (Pair "Hi!" 10)`, Haskell automatically figures out that `a` is a `String` and `b` is an `Int`
+		- What really is an algebraic data type
+			- : An Algebraic Data Type is just a set of one or more constructors, where each constructor can carry zero or more pieces of data
+	- #### Maybe type constructor
+		- ![[Pasted image 20260225182633.png]]
+		- Defined by default
+		- Which would help our error handling idea from above we can use maybe for it
+		- ![[Pasted image 20260225182708.png]]
+	- Having these type constructors which construct an algebraic data type is useful
+- #### Summary on Type COnstructors and Data COnstructor
+	- In the example `data MyPair a b`, **`MyPair`** is the Type Constructor.
+	- -> is also a type constructor as it takes two types and creates a function type: Input -> Output then the whole thing is a function type
+	- The data constructor is what use in your actual code
+		- o create an element, you write the Data Constructor name followed by the data fields, like `Pair "Hi!" 10`.
+- Recursive algebraic datatype
+	- ![[Pasted image 20260225183508.png]]
+	- In the type constructor for list we have the base case which is empty
+	- **`Append a (MyList a)`**: The recursive step case. It takes an element `a` **and** another `MyList a`.
+	- COde here has an error as it needs to be Just x as per maybe constrcutor
+	- ![[Pasted image 20260225183526.png]]
+	- To use this list the speaker writes myHead which extracts the first element
+	- This combines the recursive list with the `Maybe` error-handling concept discussed earlier:
+		- `myHead Empty = Nothing`. Since an empty list has no "head," we return the `Nothing` constructor.
+		- `myHead (Append x rest) = Just x`. We pattern match to "catch" the first element `x` and wrap it in `Just`. - 
+	- ![[Pasted image 20260225183545.png]]
+	- Example of us grabbing the element we inserted
+	- ![[Pasted image 20260225183603.png]]
+	- Same here but with a list 
+- ### List Syntax
+	- Previous video defined our own syntax for lists but the syntax was quite cumbersone
+	- Haskell has a  built in type of list
+	- We do this by wrapping any type in square brackets so
+		- ![[Pasted image 20260225185727.png]]
+	- We could define a function as 
+		- ![[Pasted image 20260225185751.png]]
+	- What do data values of the list value look like?
+		- Empty list is a pair of square brackets
+		- Step case defined with a single colon
+			- ![[Pasted image 20260225185845.png]]
+		- We can test this
+			- ![[Pasted image 20260225185933.png]]
+			- Mentions that 1:2:3:[] is cumbersome so some syntax sugar where we can do
+				- ![[Pasted image 20260225190009.png]]
+			- We then make this whole definition generic
+				- ![[Pasted image 20260225190039.png]]
+	- Another syntax which is conveniant which is that string is just a list of characters so type char and hence we can represent it as a list of chars
+		- ![[Pasted image 20260225190138.png]]
+		- Another tyoe of syntax sugar which means the EXACT same thing
+		- ![[Pasted image 20260225190217.png]]
+	- When working with numerical lists there are some shorthands which are useful
+		- ![[Pasted image 20260225190250.png]]
+		- Using the .. lists it for you
+		- ![[Pasted image 20260225190314.png]]
+		- If we specify a second element then the difference between them is 2 and so now it increments in 2
+		- ![[Pasted image 20260225190411.png]]
+		- #### List comprehension
+			- Instead of defining a list by ptting something in we can do something like in python
+			- ![[Pasted image 20260225190553.png]]
+			- We get
+				- ![[Pasted image 20260225190618.png]]
+				- Does h with 1,2,3
+				- i with 1,2,3
+				- !,12,3
+			- Can also add conditions
+				- ![[Pasted image 20260225190734.png]]
+				- ![[Pasted image 20260225190757.png]]

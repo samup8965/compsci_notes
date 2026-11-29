@@ -1,0 +1,262 @@
+- #### What is Planning
+	- A scheme which specifies the future  resources and actions that an organisation needs  in order to perform in an efficient way
+- #### Essential Features of Planning
+	- A goal
+	- An analysis of resources
+	- An arrangement of the statges to minimise delays and waste
+- #### 6 main types of plan
+	- Mission statement
+	- Vision STatement
+	- Strategy
+	- Tactical
+	- Operational
+	- Action Procedures
+- #### What is planning
+	- ![[Pasted image 20251013101826.png]]
+- #### Mission and Vision Statements
+	- Succinctly describe the reason (overarching purpose)  for the organisation’s existence
+	- Often contain
+		- core values or ethics, target customers/market, products or services growth expectations
+- #### Vision statements
+	- Detail the picture of what the organisation is likely to be in the future when efficiently following its mission
+	- Often contain
+		- ore ideology, sense of direction, timeline of the vision, etc.
+- ### Examples of Mission statements
+	- ![[Pasted image 20251013102030.png]]
+- ### Examples of Vision Statements
+	- ![[Pasted image 20251013102106.png]]
+- mission statements - who and what we are
+- vision statements - where we want to be
+
+#### Mission vs Vision Statements
+- ![[Pasted image 20251013102246.png]]
+
+Mission vs Statements
+- Often filled with lofty language and position the org on a moral high ground
+- Condescending
+- Can be overdone
+- Vision statements can fail to recognize and orgs capabilities
+
+#### Examples of problems
+- ![[Pasted image 20251013102911.png]]
+
+#### Strategic Plans
+- Overall master plans that outline the direction of an organisation based on its vision
+	- Aim: to guide the organisation to efficiently achieve its objectives while resisting challenges from competitors
+		- aka directional plans
+- #### For strategic plans to be effective
+	- #### Competitive advantages
+		- Key success factors
+		- Core competences
+		- Critical success factors
+			- place an organisation in a favourable or superior business position
+- #### Competitive Advantages
+	- ![[Pasted image 20251013103413.png]]
+- #### More on this
+	- ![[Pasted image 20251013103836.png]]
+	- ![[Pasted image 20251013103927.png]]
+	- ![[Pasted image 20251013104251.png]]
+	- ![[Pasted image 20251013104337.png]]
+	- ![[Pasted image 20251013104544.png]]
+	- ![[Pasted image 20251013104507.png]]
+
+#### Reading Chapter 4
+- #### Learning Objectives
+	- define planning and list the five main stages in the planning process
+	- define and differentiate between mission and vision statements
+	- differentiate strategic plans from tactical and operational plans
+	- produce SWOT and PESTLE analyses for an organisation you know well
+	- compare and contrast the dangers of three strategies: choose one strategy concerning size, one concerned with customers and one strategy concerned with adaptation
+	- explain the nature of tactical plans and their place in the planning cycle
+	- explain the nature of operational plans and their place in the planning cycle
+	- describe briefly single-use, standing and contingency plans
+	- discuss in detail the advantages and disadvantages of planning
+
+- ### 4.1 Definition of planning and the various types of plan
+	- A plan is a scheme which specifies the future resources and actions that an organisation needs in order to perform in an efficient way.
+	- It anticipates challenges and sequences activites to reduce delays and waste that might occur if events unfolded naturally
+	- It has three essential features
+		- A goal - the desried future state
+		- An analysis of resources and stages
+		- An arrangement of the stages to minimise delay and waster
+	- The planning process should start with an analysis of the organisations mission 
+	- ![[Pasted image 20251019163815.png]]
+	- Planning should start with an organisations mission statement
+		- This is a succinct statement of the reason for the organisations existence called its overarching purpose
+	- WHen a mission statement refers to a group of related organisations it is often called a team charter
+	- The mission statement refers to the present purpose of the organisation and is intended for use by all stakeholders both internal exployeers or external such as customers
+	- #### What do they contains?
+		- a statement of core values or ethics
+		- target customers or marker and sometimes corporate relationships
+		- the products or services offered and the geographical reigon of availability
+		- expectations for growth or profitability
+	- #### What is a vision statement?
+		- A vision statement is a picture of that the organisation is likely to be at a time in the future when its performing its mission in an effective way
+		- Sets out the organisations chosen way of achieving its purpose
+		- They are longer ans may stretch out to several pages while mission statements are shorter
+		- Have specific dates stating when various components of the vision will be realised
+	- ### Issue with mission and vision statements
+		- Mission and vision statements use elevated language and superlatives to position organizations as morally principled, but have faced criticism as a 1990s management trend that can appear condescending and hypocritical
+		- Enthusiasm for vision statements and strategy can become excessive exemplified by KPMG, a major global accountancy firm, commissioning a company song performed at a 2001 consultants conference to promote its vision and strategic goals
+- #### A clear comparison of their differences
+	- ![[Pasted image 20251019165354.png]]
+- So once these mission and vision statements have been formed we need to get to the nitty gritty of planning. In principle there are three other major types of plans
+	- strategic plans
+	- tactical plans
+	- operational plans
+- #### 4.3 Strategic plans
+- #### What are strategic plans?
+	- These specify the major objectives of an organisation and are derived from the vision statement
+	- These can be thought as the overall master plan that will shape its destiny and achieve its vision can be called directional plans
+	- This diagram shows that strategy is a part of planning
+		- ![[Pasted image 20251019165910.png]]
+		- strategy is a vital part of marketing
+		- #### First aim
+			- The aim of any strategy is to guide the organisation to areas where the organisation will find it easiest to achieve its objectives and resist challenges from competitors
+			- #### How does a strategy do this?
+				- It must identify the competitive advantages which are sometimes key success factors. They are also called core competences or critical success factors
+				- #### What is that?
+					- It is a medium or long term factor where the organisation has such strength that its competitors are deterred from entering its market
+					- Ideally have should have several layers of competitive advantage so even if a company neutralises one they still face a dauting challenge 
+				- ### Types of it
+					- Cost leadership
+					- brand recognition
+					- technological superiority
+					- uniqueness
+				- They are not permanent and companies may seek to sustain an advantage by using patents trademarks and copyrights but there are more effective methods such as
+					- improvements and innovations to produce “layers of technological advantage”
+					- economies of scale which allow for cost-cutting
+					- “strategic alliances” with suppliers which deny raw materials to competitors
+			- ### Counteracting threats to competitive advantages
+				- This requires a system of competitive intelligence which scans the business environment for information about the activities of competitors vast of it available from public sources
+		- ### Second aim
+			- To direct an organisation towards promising markets to support this goal marketers use several analytical frameworks
+				- BCG matrix
+				- GE matrix
+				- Ansoff Matrix
+				- michael Porters competitive advantage framework
+				- So its not just setting goals but also using analytical tools to identify which markets offer the best opportunities 
+	- ### Methods of producing strategic plans
+		- The best known method to identify an appropriate strategy is a SWOT analysis which covers four main features that involve internal and external factors
+			- Factors internal to the organisation
+				- 1. Strengths may include closeness to customers, management expertise and other skills, financial strength, branch network, market position and brand image
+				- 2. Weaknesses - poor reputation, out of date equipment, difficult markets poor industrial relations
+			- Factors in the external environment
+				- Opportunities can arise from either strengths or weaknesses and often occur from a change in technology legislation or markets where there is a gap
+				- Threats - arise from competition like new entrants in the market and substitution products and new government regulations
+			- By listing these four things you get a view on a company
+		- #### Disadvantages
+			- It can be unsystematic and easy to miss important factors
+	- #### Pestle analysis
+		- Is more comprehensive and gives a good checklist of important strategic factors it has six factors
+			- Political factors such as government stability, privatisation, government regulation and control or health issues
+			- Economic factors such as phases of the business cycle economic growth 
+			- **Sociocultural factors** – population trends, educational levels, lifestyles and changes in consumer tastes and values
+			- **Technological factors** – new discoveries, new production methods, better communications, technology transfer
+			- **Legal factors** – changes in the law concerning employment, companies or business regulation
+			- **Environmental factors** – discovery of new supplies of energy or raw materials, shortages of water, climate change, nationalisation
+
+- Anyway once an organisation has analysed position and competitive advantages it must decide upon the appropriate strategy and now we talk about the main categories of ones
+	- #### Strategies concerned with size
+		- Globalisation (expanding to other countries)
+		- Industry dominance: Capturing such a large part of a market that there is little room for competitors
+		- Growth: to obtain economies of scale and market dominance. Growth can be
+			- organic - natural growth of present business
+			- acquisition (takeover) of other organisations
+			- merger with other organisations
+			- Retrenchment is a defensive strategy aimed at increasing efficiency by reducing the size of organisation takes several forms
+				- downsizing usually removing middle managers and support staff
+				- selling parts of the organisation to refocus on core competencies
+				- liquidation - closing parts of an organisation to eliminate debt 
+		- #### Dangers
+			- overexpanding into unfamiliar markets, losing focus, becoming too large to manage effectively, or shrinking too aggressively and losing competitive advantage
+	- #### Strategies concerning focus - stop an organisation spreading itself too thinly
+		- Core competencies: restricting activities to those the organisation does best. So selling minor parts
+		- Geographical focus: restricting activities to a well defined area so that regional dominance is achieved 
+	- #### Strategies concerning customers
+		- This focuses on building a clear difference from its competitors in the minds of its customers
+			- Product Differentiation - making a product appear different to others
+			- Cost leadership - offering a product or service cheaper than competitors
+			- Imitation - following the ideas of a market leader and incurring risk of development costs
+			- High speed: delivering services to customers more quickly than competitors
+		- Dangers include: becoming too specialized and missing opportunities, focusing only on cost and sacrificing quality, copying competitors without innovation, or moving so fast you make poor decisions
+	- #### Strategies concerning adaptation and innovation reflect how the organisation intends to respond to changes
+		- Prospectors (pursue new opportunities),
+		- defenders (protect existing position), 
+		- analysers (balance both), 
+		- reactors (only respond when forced)
+		- Dangers include: prospectors taking too many risky bets, defenders becoming stuck in declining markets, analysers moving too slowly, and reactors having no clear strategy
+		- #### Comparing the dangers
+			- All three share a common risk organizations can get stuck in one approach and fail to adapt to changing circumstances.
+	- #### Contrasting the dangers of all strategies
+		- Size strategies risk losing control or competitiveness through scale;
+		- customer strategies risk losing market position through narrow focus; 
+		- adaptation strategies risk confusion about direction or missed opportunities through hesitation.
+
+- Strategies are not mutually excusive and companies may use multiple
+
+#### Critical Thinking - Criticisms of strategic planning
+- **Assumption 1: Organizations can predict the future** Strategic planners assume they can forecast what will happen and plan accordingly. However, the business environment is so dynamic and unpredictable that the future cannot be reliably predicted. Even if a strategy seems sound initially, it may fail due to unforeseen events. Strategic plans often become outdated quickly in today's fast-changing environment
+- **Assumption 2: Planners are objective** Planners assume they can remain detached from current organizational biases and politics. In reality, planners are influenced by subjective views and political interests just like anyone else. Their strategies are not as purely logical as they claim to be
+- **Assumption 3: Strategic planning can be reduced to a formal process** Planners adopt rigid checklists and "tick box" procedures, assuming good strategy comes from following a structured format. However, real strategy requires imagination, insight and creativity qualities that don't fit neatly into formal procedures. This approach is too mechanical
+
+#### 4.4 Tactical plans
+- These are also called functional plans or intermediate plans
+- They transform a firms strategic plan into specific goals for organisational subunits
+- They are concerned with how things are done while strategic is more concerned with what is done
+- Tactical plans have a timescale of one to five years contrasting with strategic plans and visions which generally have a timescale of 10 years or more
+- Strategic plans involve top managers while tactical involve middle managers
+- Main tools of a tactical plan is a gantt chart
+	- ![[Pasted image 20251019181057.png]]
+
+
+### 4.5 Operational plans
+- These are sometimes called action plans or production plans
+- They are the most detailed level of planning and specify the actions or results which individuals or small groups must achieve
+- Examples
+	- May specify that a production line should produce 150 objects per week or a sales representative should obtains orders worth a 100 000 per month
+- Operational plans should be linked to tactical in the same way tactical should be linked to strategic
+- They are short term
+- They can span months but can involve time intervals that are as short as a week or less
+- Operational plans involve first line managers and should incorporate suggestions and input from employees at lower levels
+- Strategic and tactical plans are not altered over long periods operational plans constantly change 
+- #### Action plans
+	- These divide large goals into small discreet stages which are placed in optimum sequence and completion dates can be estimated
+	- Action plans show more detail than Gantt charts and specify the results that must be achieved by individuals
+		- These methods are fairly simple but not adequate for complicated projects this is where PERT charts are often used
+		- PERT - Program Evaluation and Review Technique 
+		- Its a flowchart that shows sequences durations and timings of events needed to achieve an objective
+		- #### Action plan Example
+			- ![[Pasted image 20251019183327.png]]
+			- 
+		- They start duration and completion point (known as milestones)
+		- Start point governed by completion of previous activity
+		- Events which govern the start of an activity are usually called dependencies 
+		- ![[Pasted image 20251019183614.png]]
+- #### Single Use Plans
+	- These are devised to meet unique situations and are never used against
+- #### Standing plans
+	- These are plans that are used repeatedly over time for situations that occur regularly or predictably. They have the advantage of ensuring
+- ### Contingency Plans
+	- These are needed because the business environment can change rapidly make it difficult to plan for the future with certainity
+		- So companies develop parallel plans to cover likely eventualities 
+		- Two or more parallel plans which are in place and activated if certain conditions arise are called contingency plans
+		- These enable organisations to respond to events in a flexible ways
+- ### Whats an MBO?
+	- MBO is a coordinated approach where all types of plans (strategic, tactical, operational, single-use, standing, and contingency) work together toward a common purpose. It links organizational goals down through all levels, ensuring everyone's objectives align with the overall mission.
+	- Management by objectives starts with someone's goals often called "key results" which are then broken down into specific objectives at different organizational levels. These are developed as key results for the worker. If a manager is subordinate to someone else, their objectives must align with their superior's objectives. Therefore, MBO is a top-down system where the organization's goals link to department goals, which link to individual employee goal
+
+#### Advantages and disadvantages of planning and strategy
+- #### Advantages
+	- They give direction and focus to organisational activites
+		- Provided the plans are well communicated. Without plans people will make decisions in isolation and ignore the goals that need to be achieved
+	- Indicate the required standard of performance
+	- Improve speed of decision making
+	- Plans allow lower levels of staff to participate in making decisions
+	- they give context and an explanation of many decisions which are handled down from senior management
+	- Focus attention on the future and the way an organisation must marshal its resources
+- #### Disadvantages
+	- Strategies are only useful with hindsight.
+	- Advocates of strategy often ignore that strategic plans have gone wrong. For example, one of the biggest business failures in recent decades was the fall of the Marconi Company and the RBS. The falls of Marconi and the RBS were explained further in Case 4.4.
+	- **Strategies consume large quantities of management time and effort** Creating and maintaining strategies requires substantial managerial resources. If an organization operates in a new, unpredictable and constantly changing environment, strategies have limited value. It's better to spend time ensuring the organization is adaptable so it can respond appropriately to whatever happens,
+	- **Strategies induce rigidity** Once planners become committed to their strategies, they're reluctant to change them. Instead of responding to the environment, strategies are likely to argue that their plans will work if "only" the organization will provide more resources. Continued failure may lead to the claim that the strategy is correct and the difficulties are only short-term problems.

@@ -1,0 +1,661 @@
+ ##### Notes on Linear Least Squares Model
+
+- - **Rows ($N$):** Each row is a different "person" or "sample" in your study. If you have 1,000 samples, $N=1000$.
+    
+- **Columns ($d$):** Each column is a "feature" (like age, height, or income).
+    
+- **Notation Check:** When you see $x_{ij}$, it’s just the value for the **$i$-th person's $j$-th feature**
+	- ![[Pasted image 20260312212921.png]]
+- $\mathbf{x}_i$ as a **column vector**. which represents all the data for just one sample but notice that when its for one sample its a column but when its in a matrix its a row
+	- ![[Pasted image 20260312213147.png]]
+- #### The Target Vector
+	- In the single output case each training samples is associated with one target output and for each sample we get a value in the column vector
+		- ![[Pasted image 20260312213257.png]]
+		- In regression the y could be a number
+		- In binary classification its usually a 0 or a 1
+	- #### If its multi output
+		- If you are predicting multiple things for each sample then we then have a matrix 
+		- ![[Pasted image 20260312213938.png]]
+		- We then use a c dimensional c being the amount of things you want to predict for each feature -> as the column vector for the i-th training sample
+			- ![[Pasted image 20260312214032.png]]
+- #### Linear model
+	- A linear model just means you estimate an output by taking a weighted sum of your input features.
+	- The form is
+		- ![[Pasted image 20260312214743.png]]
+	- The a values are the weights and they control how much each feature contributes to the prediction. Learning a linear model is just finding the best weights
+	- #### Simple output case
+		- For a sample with features
+			- ![[Pasted image 20260312214906.png]]
+		- The estimated output is
+			- ![[Pasted image 20260312214921.png]]
+			- **ŷ** (y-hat) means _estimated/predicted_ y
+			- **w₀** is the **bias term** (intercept) — it shifts the output up or down regardless of the features
+			- **w₁...w_d** are the feature weights
+		- Writing out the full sum ever time is tedious so we introduce **x̃** by prepending 1 to a feature vector
+	- #### Clever trick
+		- ![[Pasted image 20260312215211.png]]
+	- Then the entire linear model colllapses to
+		- ŷ = wᵀx̃
+	- Allows for clean matric multiplication
+	- Remember that x hat is a column vector
+		- ![[Pasted image 20260312215320.png]]
+- #### Multi Output case
+	- In the multi output case each c output gets its own linear function with its own weight vector so we get something like
+		- - ŷ₁ = **w₁ᵀx̃** (first output)
+		- ŷ₂ = **w₂ᵀx̃** (second output)
+		- ...
+		- ŷ_c = **w_cᵀx̃** (c-th output)
+	- The weight vector for each y looks like
+
+		- ![[Pasted image 20260312215555.png]]
+- If we stack into a matrix each column of the matrix is an output for the samples and how many features we test for each sample
+	- ![[Pasted image 20260312221231.png]]
+	- - **Column 1** = w₁ = all the weights needed to predict ŷ₁
+	- **Column 2** = w₂ = all the weights needed to predict ŷ₂
+	- **Column c** = w_c = all the weights needed to predict ŷ_c
+	- When you compute **Wᵀx̃**, the transpose flips things so that each row of Wᵀ (which was a column of W) gets dot-producted with x̃ independently
+	- So the final thing looks like
+		- ![[Pasted image 20260312221553.png]]
+- #### Least Squares
+	- This section answers the questions which is how do we know if our models weights are any good? We need a way to measure error, then minimize it
+	- #### The idea
+		- For each training sample our model makes a prediction ŷᵢ but we know the true answer yᵢ
+		- Hence the mistake model made is **(ŷᵢ - yᵢ)** and we want this to be as small as possible
+	- #### Sum of squares error
+		- Single output its 
+			- ![[Pasted image 20260312222057.png]]
+			- Sum the squared errors over all N samples
+			- The 1/2 is convenience since it cancels nicely when you take derivatives later
+			- O(**w**) is a function of the weights  different weights give different error values
+		- Multi output is
+			- Now we sum the squared error across every output of ever sample
+			- ![[Pasted image 20260312222252.png]]
+	- Both of these equation define loss functions - this is a single number that tells you how badly your current weights are performing and our goal is to find the w or W that makes this number as small as possible hence the name "least squares"
+- #### Normal Equations
+	- This section is about rewriting the error in a cleaner matrix form which makes it easier to solve for optimal weights
+	- Single output 
+		- ![[Pasted image 20260312222551.png]]
+		- Here ‖·‖² is the **L2 norm** - in last weeks lecture (sum of squared elements of a vector)
+	- Multi output
+		- ![[Pasted image 20260312222606.png]]
+		- ‖·‖²_F is the **Frobenius norm** (same idea but for matrices — sum of all squared elements)
+	- #### Error of zero
+		- Error is zero if we have  **X̃w = y** or  **X̃W = Y**
+			- In which case we have a system of linear equations so finding the best weights is solving a linear system
+	- #### Overdetermined vs Undetermined
+		- N > d (more samples than features) -> overdetermined
+			- We have more equations than unknown
+			- No exact solution exists but a unique solution exists if X̃ᵀX̃ is invertible
+		- N ≤ d
+			- Fewer samples than features is underdetermined which is more unknowns than equations and infinetly many solutions exist
+	- #### Solving for Case N > d
+		- When N > d, instead of solving X̃**w** = **y** directly (which has no exact solution) we instead solve
+			- ![[Pasted image 20260313090417.png]]
+		- This is with assuming the conditions for this case are met
+		- The intuition is that multiplying both sides by X̃ᵀ transforms the overdetermined system into a a square, solvable system
+			- X̃ᵀX̃ is always a square (d+1)×(d+1) matrix, which can be inverted (as long as it's invertible, which we assumed).
+	- The solutions are given be rearranging normal equations by multiplying both sides by (X̃ᵀX̃)⁻¹
+		- For single case its
+			- ![[Pasted image 20260313090640.png]]
+		- For multi-output case
+			- ![[Pasted image 20260313090655.png]]
+	- #### Solving for case N <= d
+		- Here we invert
+		- ![[Pasted image 20260313090908.png]]
+		- (when its invertible and the )
+		- Notice how the transpose changed and we solve
+			- ![[Pasted image 20260313091606.png]]
+		- #### Why this works
+			- With this case you actually have infinitely many solutions and too many weights, not enough equations to pin them all down
+			- These formulas give you the minimum norm solution, meaning the solution where the weights are kept as small as possible
+	- ##### Pseudo-inverse
+		- A standard matrix inverse only works for square matrices that meet specific conditions and in machine learning your data matrix $\mathbf{\tilde{X}}$ is rarely square (you usually have many more rows of data than features).
+		- The pseudo-inverse is a mathematical workaround that acts like an inverse for any matrix, regardless of its shape here are the cases
+			- Case 1: $N > d$
+				- $$\mathbf{\tilde{X}}^\dagger = (\mathbf{\tilde{X}}^T \mathbf{\tilde{X}})^{-1} \mathbf{\tilde{X}}^T$$
+			- Case 2 $N \le d$
+				- $$\mathbf{\tilde{X}}^\dagger = \mathbf{\tilde{X}}^T (\mathbf{\tilde{X}} \mathbf{\tilde{X}}^T)^{-1}$$
+			- Now when you solve for optimal weights denoted by the asterik it becomes a single multiplication step
+			- For single step you multiply by the target vector y
+				- $$w^* = \mathbf{\tilde{X}}^\dagger y$$
+			- If you are predicting multiple things at once like price, age and size you use the target matrix
+				- $$W^* = \mathbf{\tilde{X}}^\dagger Y$$
+		- Libraries like `numpy.linalg.pinv`, do this maths for you
+- #### Regularised Least squares
+	- The goal here is to prevent overfitting 
+	- So in linear regression you only care about minimising the difference between your prediction ($\hat{y}$) and the actual value (y). Here we add a penalty to the equation
+		- $$O(\mathbf{w}) = \underbrace{\frac{1}{2} \sum_{i=1}^{N} (\hat{y}_i - y_i)^2}_{\text{Standard Error}} + \underbrace{\frac{1}{2} \lambda \left( w_0^2 + \sum_{i=1}^{d} w_i^2 \right)}_{\text{Regularisation Penalty}}$$
+		- **$\lambda$ (Lambda):** This is a knob you can turn. If $\lambda$ is high, you are telling the model: "I really don't want my weights ($w$) to be large."
+		- **The Penalty:** By squaring and adding the weights to the error, the model is forced to keep the weights small. Large weights are usually a sign that the model is trying too hard to fit every single data point perfectly.
+	- #### The new normal equations
+		- Just like before when we showed a formula for the optimal weights, this one provides the regularised version
+			- ![[Pasted image 20260313092854.png]]
+		- The difference?
+			- We’ve added **$\lambda \mathbf{I}$** (where $\mathbf{I}$ is the Identity matrix—basically a matrix with 1s on the diagonal) inside the parenthesis before inverting.
+		- Why?
+			- Sometimes $(\mathbf{\tilde{X}}^T \mathbf{\tilde{X}})$ is impossible to invert (it's "singular"). Adding $\lambda \mathbf{I}$ ensures that the matrix is always invertible, making the math more reliable.
+- # Lecture - Training and Optimization
+	- We answer the question of how do we minimise the loss function and the maths behind it
+	- #### What we cover
+		- ![[Pasted image 20260314133805.png]]
+		- Training by optimality Condition
+			- She defines a simple approach and this refers to the nature of the model which will be linear rather than the complexity of the maths
+			- Optimality condition
+				- We want to minimise the loss function
+				- We use calculus to find the exact point where the error is at its lowest
+				- The best point (optimum) occurs when the graident of the loss function equals 0
+		- Linear least Squares Solution
+			- We will apply this optimiality condition to linear models
+			- The goal here is to find the line that minimises the sum of squared differences between the data points and line itself
+				- We get an exact formula that gives you the best parameters immediately without needing to iterate or repeat
+		- Part 2 of lecture
+			- We go through some examples 
+		- Part 3 - Gradient Descent
+- #### Optimality Condition
+	- ![[Pasted image 20260314134537.png]]
+	- The objective is to minimize the **Loss Function**, denoted as $O(\theta_1, \theta_2, \dots, \theta_m)$.
+		- These $\theta$ values are the knobs or parameters of your model that you are trying to tune to get the lowest error
+	- Geometric feeling
+		- She explains that if you imagine the loss function as a landscape with hills and valleys:
+
+		- At the very bottom of a valley (the **minimum**), the ground is **flat**.
+		    
+		- If the ground is sloping up or down, you haven't reached the bottom yet.
+		    
+		- Mathematically, "flat" means the **gradient is zero**.
+	- Gradient
+		- Simple derivatives when you have only one variable like $2x^2$ the derivative is $4x$.
+		- Partial derivatives
+			- - If you have many variables, you calculate the derivative for each one individually while pretending the others are just "constant" numbers. (covered in math notes)
+		- Gradient vector
+			- This is a vector where you collect all those individual partial derivatives. If your inputs are in a grid (matrix), your gradient will be a matrix too
+	- Optimality condition rule
+		- Take your loss function
+		- Calculate the partial derivative for every single input variable 
+		- Set each one to zero
+		- Solve the resulting equations
+		- **The key takeaway is that the optimality condition is simply the requirement that every partial derivative must equal zero simultaneously**
+			- $$\frac{\partial O}{\partial \theta_1} = 0, \quad \frac{\partial O}{\partial \theta_2} = 0, \quad \dots, \quad \frac{\partial O}{\partial \theta_m} = 0$$
+			- Since the analytical solution (solving an equation), it does not loop like a computer program.
+- #### Case study of this
+	- ![[Pasted image 20260314140953.png]]
+	- The lucky case: Linear models
+		- When you apply the optimality condition (setting the gradient to zero) to a linear model, the math works out perfectly
+			- **The Result:** You end up with a **Linear Equation**
+			- **The Solution:** We can use **Linear Algebra** to solve these equations directly. It's like finding $x$ in $5x = 10$. It’s a straight path to the answer.
+			- This is called the linear least squares solution
+	- Hard case
+		- If you are training something more complex, like a neural network 
+			- Setting the gradient to zero creates a **Non-linear Equation**.
+			- These are usually impossible to solve "quickly" or directly with a simple formula.
+			- There is no easy x = solution
+			- Because we cant solve these directly, we have to use other methods like the gradient Descent to find the best parameters
+- #### Linear Least squares: single output
+	- ![[Pasted image 20260314141451.png]]
+	- #### Lazy notation trick
+		- She mentions that writing $y = wx + b$ is tedious. To simplify:
+		- They add a **1** at the start of the feature vector $\tilde{\mathbf{x}}_i$.
+		- This allows the "bias" (the $b$ or intercept) to be treated as just another weight $w_0$ in the vector $\mathbf{w}$.
+		- **Result:** The model is simply $\hat{y}_i = \mathbf{w}^T \tilde{\mathbf{x}}_i$.
+	- #### Why square
+		- She asks why we use $(y - \hat{y})^2$ instead of just $y - \hat{y}$.
+
+		- **The Reason:** If you don't square the errors, positive errors and negative errors will **cancel each other out**.
+		    
+		- **Example:** An error of $+10$ and $-10$ would look like $0$ total error, which is wrong. Squaring them ($100 + 100$) ensures we measure the **amplitude** (magnitude) of the mistake regardless of direction.
+	- #### Vector to Matrix Conversion
+		- She shows a transition from a summation ($\sum$) to a matrix form:
+
+$$O(\mathbf{w}) = \frac{1}{2} \|\tilde{\mathbf{X}}\mathbf{w} - \mathbf{y}\|_2^2$$
+	-  **$\tilde{\mathbf{X}}$ (Feature Matrix):** All your training data stacked into one big table.
+	- **$\mathbf{y}$ (Label Vector):** All the actual answers stacked into one column.
+	- She says its not important to know the derivation for this module, but the matrix form is neat and much easier for a computer to calculate
+- #### Some complexity notes
+	- **Termination:** This isn't an algorithm yet; it's just a definition of the loss. However, calculating the matrix product $\tilde{\mathbf{X}}\mathbf{w}$ is a single mathematical operation.
+	- **Complexity:** If you have $N$ samples and $d$ features, the complexity of creating this matrix form is roughly $O(Nd)$.
+- ![[Pasted image 20260314142309.png]]
+- This is covering stuff I covered in the math notes already just showing the form for a multi-output
+
+- #### Linear Least Squares
+	- ![[Pasted image 20260314142456.png]]
+	- The perfect wish
+		- She explains that the best possible outcome is for the error to be exactly zero and mathematically this would mean our prediction perfectly matches your target
+			- **Single-output:** $\tilde{\mathbf{X}}\mathbf{w} = \mathbf{y}$
+			- **Multi-output:** $\tilde{\mathbf{X}}\mathbf{W} = \mathbf{Y}$ (This is just the same thing but with multiple prediction columns).
+			- Rarely we get this though
+		- Overdetermined systems ($N > d$)
+			- The most common scenarios in machine learning are when you have more samples N that features d
+				- You have too much information -> because data often contains noise or conflicting patterns, it is impossible to draw a single line that passes through every single point perfectly
+				- Hence you need to "sacrifice" some accuracy on specific points to satisfy the majority or general trend
+		- Underdetermined systems ($N < d$)
+			- This happens when you have **fewer samples ($N$) than features ($d$)**.
+				- The problem is you do not have enough information to pin down a single answer
+				- This means there are infinetly perfect models that could fit your few data points you could please all the training examples but you wont know which model is actually correct for new data
+- ![[Pasted image 20260314143442.png]]
+- Do not need to memorise these as these are standard used by almost every programming languages ML library
+- **Over-determined ($N > d$):** $\mathbf{W} = (\tilde{\mathbf{X}}^T\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^T\mathbf{Y}$
+	- _The Logic:_ Since we have too many points and can't hit them all, this formula finds the **one unique solution** that creates the smallest total error.
+- **Under-determined ($N < d$):** $\mathbf{W} = \tilde{\mathbf{X}}^T(\tilde{\mathbf{X}}\tilde{\mathbf{X}}^T)^{-1}\mathbf{Y}$
+	- Since there are infinite solutions, this specific formula picks the one with the **"minimum norm"** (the "simplest" version of the weights).
+- #### Invertible condition
+	- Biggest catch with these is the invertible term
+	- Just like you cant divide by zero in basic maths, you cannot invert a matrix if it is non-invertible 
+	- This happens essentially if the matrix acts like a zero in the matrix world
+
+- ![[Pasted image 20260314144007.png]]
+- Now we connect the optimality condition (setting the gradient to zero) and the normal equations we just saw
+- #### How it connects 
+	- If we take the loss function from the previous slide and perform the partial derivative calculations we get the gradient formula
+		- $$\nabla O(\mathbf{w}) = \tilde{\mathbf{X}}^T\tilde{\mathbf{X}}\mathbf{w} - \tilde{\mathbf{X}}^T\mathbf{Y}$$
+		- When you apply the optimality condition and set the entire equation to zero and then re arrange to solve for w you get the exact normal equation shown previously
+- #### Engineering view 
+	- The other way to write the gradient using summations is 
+		- $$\nabla O(\mathbf{w}) = \sum_{i=1}^{N} (\tilde{\mathbf{x}}_i^T\mathbf{w} - y_i)\tilde{\mathbf{x}}_i$$
+		- The error term is literally the error for a single training sample
+		- The gradient is not just a random result it carries the error information
+		- The gradient will tell use how much it messed up on each specific example
+- ![[Pasted image 20260314145606.png]]
+- Here we show what we said above
+	- **Start:** You have the gradient of the loss function.
+	- **The Rule:** You apply the **Optimality Condition** by setting that gradient to zero ($\nabla O(\mathbf{w}) = 0$).
+	- **The Math:** By setting $\tilde{\mathbf{X}}^T\tilde{\mathbf{X}}\mathbf{w} - \tilde{\mathbf{X}}^T\mathbf{Y} = 0$, you can move the terms around to isolate the weights ($\mathbf{w}$).
+	- **The Result:** You arrive at the **Normal Equation**:
+
+$$\mathbf{w} = (\tilde{\mathbf{X}}^T\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^T\mathbf{Y}$$
+- She emphasies again that we should see the gradient as more than just a formula
+- Again its usefulness is that it acts as a signal that tells the model exactly how much error is left for each sample
+
+
+- ![[Pasted image 20260314145953.png]]
+- #### PseudoInverse stuff
+	- The terms $(\tilde{\mathbf{X}}^T\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^T$ and $\tilde{\mathbf{X}}^T(\tilde{\mathbf{X}}\tilde{\mathbf{X}}^T)^{-1}$ are both knows as the PseudoInverse
+	- A shorthand is using the dagger $\tilde{\mathbf{X}}^\dagger$ 
+	- This is important because it unifies the solution no matter the case the command you give the computer is the same and this is what is done in practice
+	- #### How its really done
+		- **Prepare** your feature matrix $\tilde{\mathbf{X}}$.
+		- **Calculate** the pseudoinverse of that matrix ($\tilde{\mathbf{X}}^\dagger$).
+		- **Multiply** it by your ground truth answers ($\mathbf{y}$).
+			- $$\mathbf{w} = \tilde{\mathbf{X}}^\dagger\mathbf{y}$$
+		- In python you dont do any of this by hand instead you call the method
+			- numpy.linalg.pinv
+		- This function handles all the under the hood logic whether the system is over or not 
+- ![[Pasted image 20260314150708.png]]
+- #### Summary of whole thing
+	- ##### Setup
+		- - **$N$ training samples:** The total number of examples you have.
+		- **$d$ input variables:** The "features" (e.g., square footage, number of rooms).
+		- **$c$ target variables:** What you want to predict. She notes that $c$ can represent different things:
+	    - **Classification:** $c$ could be the different categories/classes.
+	    - **Regression:** $c$ could be multiple different numbers you are trying to estimate at once.
+	- ##### Data preparation
+		- To get the model ready for the "one-shot" training, you organize your data into two matrices:
+			- **$\tilde{\mathbf{X}}$ (Expanded Feature Matrix):** You take your features and add that column of **1s** at the start (the "lazy" trick for the bias/intercept).
+			- **$\mathbf{Y}$ (Target Matrix):** You stack all the "correct answers" for your training samples.
+	- ##### One Step training
+		- Instead of a long process you can train the model in a single calculation
+			- $$\mathbf{W} = \tilde{\mathbf{X}}^\dagger\mathbf{Y}$$
+		- You use the pseudoinverse which is the dagger unifying both cases to find the weights that minimise the squared error for all N samples at once
+		- Once you have $\mathbf{W}$ you prediction function for any new data $\tilde{\mathbf{x}}$ will be
+			- $\hat{y} = \mathbf{W}^T\tilde{\mathbf{x}}$.
+- ![[Pasted image 20260314151618.png]]
+- This is an addition to the model to make it more robust and prevent it from overreacting to noise in the training data
+- #### Problem of overfitting
+	- She explains that if we only minimize the error on our training data we may lead to overfitting
+		- The logic is that training data is not perfect it often contains noise or errors. If the model tries too hard to hit every single data point it wont work well on new unseen data
+		- We want the general trend not the specific noise
+- #### Fixing it
+	- To fix overfitting, she adds a second part to the loss function: $\frac{\lambda}{2} \mathbf{w}^T \mathbf{w}$.
+	- **What is it?** This is the **$L_2$ norm** (the squared length) of the weights.
+	- **Why do it?** By adding this, we are telling the model: "Try to keep the error low, but also try to keep the weights small." This "distracts" the optimization from focusing purely on the training data.
+- If $\lambda$ is high, you care more about keeping weights small (simpler model).
+- If we consider this and now we apply the optimlaity condition again the math turns out as
+	- $$\mathbf{w} = (\tilde{\mathbf{X}}^T\tilde{\mathbf{X}} + \lambda \mathbf{I})^{-1} \tilde{\mathbf{X}}^T \mathbf{Y}$$
+- This is very efficent for models with a manageable number of features and its a key part for lab 3
+
+- ![[Pasted image 20260314153734.png]]
+- - **Parameters ($\mathbf{W}$):** These are the weights the model "learns" automatically by solving the equation (the Optimality Condition). You don't pick these; the math does.
+    
+- **Hyperparameters ($\lambda$):** These are settings you must decide **before** the math starts. Since $\lambda$ controls the balance between fitting the data and avoiding overfitting, you have to choose it in advance.
+
+- She mentions that using the same data for everything is bad practice and to find the best solution $\lambda$ without cheating we divide it into three standard ways
+
+- ![[Pasted image 20260314154009.png]]
+
+### Part 2 of Lecture
+- We go through some examples of regularised linear least square solution
+- ![[Pasted image 20260314211347.png]]
+- Here we show an example of how raw data is converted into the matrices used for training
+	- Our goal is to predict the travel time for a specific road segment at a future time 
+	- We assume that there is a relationship between how traffic looked over the last 15 hours and what it will look like in the next hour
+	- #### Converting data to matrices
+		- **$X_{tr}$ (The Feature Matrix):** This table has 15 columns, each representing one of the "past" time measurements. Each row represents a different day or historical instance.
+		- **$Y_{tr}$ (The Target Vector):** This is a single column containing the "correct answer"—the actual travel time that occurred at the future target time.
+		- **$\tilde{X}_{tr}$ (The Expanded Matrix):** She highlights the red circle in the slide. This is where she adds the **column of 1s** to account for the **bias** (the $w_0$ intercept), turning the 15 input variables into 16 model parameters.
+	- In this example our d is 15 and our n is 11 from what we can see so the system is under-determined
+- ![[Pasted image 20260314212048.png]]
+- #### Training plot
+	- - **Goal:** Calculate the weights ($\mathbf{w}$) using the **Normal Equation** formula we saw earlier.
+    
+	- **The Result:** The "observed" blue circles (real data) and the "predicted" red squares (model results) are very close.
+	    
+	- **Key Point:** She notes that the model favors the **major pattern**. It doesn't hit every point perfectly because it’s a "best-fit" approximation, but it captures the overall trend.
+- #### Testing plot
+	- - **Goal:** Use those same weights ($\mathbf{w}$) on **new data** that the model never saw during training.
+    
+	- **The Result:** The model still predicts the travel times reasonably well.
+	    
+	- **Health Check:** She calls this a **"fairly healthy"** result. Since the error on the test set looks similar to the error on the training set, it means the model actually learned a useful pattern rather than just memorizing the training data (overfitting)
+
+- ![[Pasted image 20260314212639.png]]
+- Now we show how the one shot technique is used to solve a classification problem instead of a prediction (regression) problem
+- #### Setup
+	- **The Data:** She uses 60 samples of Iris flowers.
+	- **The Features ($d=2$):** Each flower is described by two measurements: **Sepal Length** and **Petal Width**.
+	- **The Goal:** Predict if a flower is a _Virginica_ or a _Versicolour_.
+- #### Preparing the matrices
+	- **Labelling ($Y_{tr}$):** Since it's a binary (two-choice) problem, she labels one type of flower as **$1$** and the other as **$-1$**.
+	- **Expanding Features ($\tilde{X}$):** Just like before, she adds a column of **1s** to the feature matrix to account for the bias.
+- #### Training the model
+	- She shows that "training" is still just one line of code. She points to a snipper of matlab code
+		- pinv(X)*Ytr (the peseudo inverse stuff)
+		- This calculates the weight vector w. In this specific case it found three values
+			- $[-3.7094, 0.0946, 1.8723]$
+	- Now our trained classifier is shown in the purple and we have our decision rule for thresholding
+
+- ![[Pasted image 20260314213243.png]]
+- The linear model is represented by the black line when we do
+	- $$-3.7094 + 0.0946x_1 + 1.8723x_2 = 0$$
+	- In a 2D space (where $x_1$ is sepal length and $x_2$ is petal width), this formula creates a perfectly straight line that acts as a **separating boundary**.
+	- We see that its successful and that the positive class is Virginica
+	- The negative class is Versicolour 
+	- Eventhough it is not perfect it is still fairly successful
+
+- ![[Pasted image 20260314213639.png]]
+- Here we show how the model works on data it has not seen before
+- #### Generalisation to New data
+	- **The Test Set:** She uses **40 new samples** (20 from each flower class) that were not used during the training phase.
+	- #### Prediction process
+		- The model takes the new features ($X_{te}$) and calculates a raw score ($\hat{y}$).
+		- She applies the **threshold rule**: Positive scores are one flower type; negative scores are the other.
+
+- ![[Pasted image 20260314214030.png]]
+- #### Basis functions
+	- She addresses the problem that a basic linear model only draws a straight line
+	- If your data points are scattered in a curve, a straight line will never fit them
+		- The trick is to transform your single input x into many "non linear" features
+		- **The Formula:** She uses **Polynomial Basis Functions**: $\phi(x) = [1, x, x^2, \dots, x^D]$.
+		- #### What that means?
+			- Instead of just giving he model the raw input you create new versions of that input
+				- You take $x$ and square it to get $x^2$ or you cube it
+				- These "versions" ($x^2, x^3$, etc.) are your **basis functions**.
+				- So you tell the model here are three different features $x_1$, $x_2$, and $x_3$, eventhough they all came from the original x 
+					- - Feature 1 = $x$
+					- Feature 2 = $x^2$    
+					- Feature 3 = $x^3$
+			- #### Linear trick
+				- Now the model treats the linear problem with three inputs
+					- $$\hat{y} = w_1(x) + w_2(x^2) + w_3(x^3) + w_0$$
+				- The reason this works because as far as the model is concered its still down a linear calculation on the features you provided and we did the hard work of curving the data
+		- #### The power of D
+			- The power of D tells use the expressive power and we see how the models change as we increase it
+				- - **$D=1$ (Linear):** The model produces a straight line. It fails to capture the wavy or curved patterns of the blue dots.
+    
+				- **$D=3$ (Cubic):** The line starts to bend. In the bottom graph, it fits fairly well, but in the top graph, it’s still too "stiff" to hit all the points.
+				    
+				- **$D=7$ (High Degree):** The curve becomes very flexible. It "wiggles" through almost every single data point. She calls this a "perfect fitting
+	- #### Design Freedom
+		- As a designer we have two choices
+			- Choose our basis function type here we use the powers of x
+			- Choose our degree
+- ![[Pasted image 20260314215654.png]]
+- #### The trap of D = 7
+	- - **Training:** As we saw before, the $D=7$ curve (the wavy black line) hits the blue training dots almost perfectly.
+    
+	- **Testing:** When she adds the **red squares** (testing data), the model fails. Specifically, at the edges of the graph, the curve shoots off in the wrong direction.
+	    
+	- **The Lesson:** Because there were no training dots at the very ends of the graph, the model had no "information" about those areas. It fit the middle perfectly but "guessed" the ends completely wrong
+- #### Accidental Success of D = 3
+	- - She points out that $D=3$ (the simpler curve) actually looks better on the red testing squares than the complex $D=7$ model does.
+    
+	- **The Logic:** This is often just "good luck." Because the model was simpler (less "wiggly"), it didn't deviate as wildly in the areas where there was no data
+
+- ![[Pasted image 20260314220509.png]]
+- She uses the Iris dataset again, but this time she divides the data into three distinct sets to find the best $\lambda$ (regularization parameter):
+	- **Set A (Training):** Used to build the model (find the weights).
+	    
+	- **Set B (Validation):** Used as a "practice test" to see which $\lambda$ works best.
+	    
+	- **Set C (Testing):** Used for the final grade once the model is finished.
+- #### Choosing the best $\lambda$
+	- She tests three different options for $\lambda$ and looks at how they perform on the **Validation Set (B)**:
+
+		- **$\lambda = 0$ (Standard):** Validation error = **6.7%**.
+		    
+		- **$\lambda = 0.5$ (Moderate Regularization):** Validation error = **3.3%**.
+		    
+		- **$\lambda = 10$ (Heavy Regularization):** Validation error = **13.3%**.
+- We see on the graph how they vary
+- #### Re-training
+	- She mentions a specific engineering step: once you find the best $\lambda$ (0.5), you **combine** sets A and B (training + validation) to retrain the model with all available data. Then, you perform a final check on the **Test Set (C)**, which resulted in a **5% error rate**
+
+- ![[Pasted image 20260314221403.png]]
+- Here is another way to pick the hyperparameter
+	- ## 1. The Experiment Setup
+		- **Data:** 200 training samples.
+		    
+		- **The "Menu" ($\lambda$):** She checks **31 different values** for $\lambda$ (plotted on a logarithmic scale, $\log_{10}\lambda$).
+		    
+		- **The Goal:** Find which of those 31 settings results in the lowest error.
+	- #### Random Sub sampling
+		- Instead of trusting just one data split, she uses a repeated trial approach
+			- **Split:** Randomly pick 100 samples to train and use the remaining 100 to calculate the error.
+			- **Repeat:** Do this random split **50 times** for every single $\lambda$ option.
+			- **Calculate:** Find the **Mean** (average error) and the **Standard Deviation** (the "error bars" showing how much the result varied across those 50 trials).
+		- #### Better explained
+			- For **one specific** $\lambda$ value (e.g., $\lambda = 0.5$):
+			- You randomly grab 100 samples to **train** the model.
+			- You use the other 100 samples to **test** it and record the error.
+			- You **repeat** this random "grab-train-test" process **50 times**.
+			- Finally, you calculate the **average** error of those 50 runs.
+		- You repeat that entire 50 run cycle for each of the 31 different options
+		- Proving you are not just lucky
+
+- ## Part 3 - Iterative optimisation
+	- ![[Pasted image 20260315102840.png]]
+	- ![[Pasted image 20260315102907.png]]
+	- She explains that for complex models like neural networks, setting the gradient to zero creates non linear equations that are impossible to solve directly
+		- You need to start with a random guess ($\theta^{(0)}$) and keep adjusting it until the error is minimised
+	- The updating process looks like
+		- $$\theta^{(t+1)} = \theta^{(t)} + \text{change}(\theta^{(t)})$$
+		- - **$t$:** The current step (iteration).
+		- **$\theta^{(t)}$:** Your current guess for the parameters.
+		- **$\text{change}$:** The adjustment you make to improve the guess.
+	- #### How do we decide the change?
+		- You need information to tell you which way to move
+			- The signal is the gradient
+			- The logic: the gradient points in the direction where the function **increases** the most.
+			- The strategy -> since we want to decrease the error (Loss) we should move in the opposite direction of the gradient
+	- ![[Pasted image 20260315103556.png]]
+	- ![[Pasted image 20260315103701.png]]
+	- We repeat that the gradient ($\nabla O$) will always point uphill (where the loss increases)
+		- To minimise the error we move in the opposite direction of the gradient so we have
+			- $$\text{change}(\theta) = -\eta \nabla O(\theta)$$
+		- #### Learning rate ($\eta$)
+			- The purpose of this is to control the step size
+				- **High $\eta$:** You take big jumps. You might find the bottom faster, but you risk overshooting it.
+				- **Low $\eta$:** You take tiny steps. This is safer but can be very slow.
+				- choosing a "smart" learning rate is one of the most critical factors for success in modern AI.
+		- #### New update equation
+			- $$\theta^{(t+1)} = \theta^{(t)} - \eta \nabla O(\theta^{(t)})$$
+			- computer takes the current guess, subtracts a fraction of the gradient, and produces a slightly better guess. It repeats this over and over.
+- #### Examples
+	- ![[Pasted image 20260315104134.png]]
+	- Our function
+		- **Function:** $O(x) = (x-1)^2 + 2$
+		- We can see by looking at the equation that the smallest possible value happens when the squared part is zero which is when x = 1
+		- But can gradient descent find the same answer (x = 1) starting from a random guess of x = 3?
+	- #### Setup
+		- The gradient is $\nabla O(x) = 2(x-1)$.
+		- Calculate the update equation
+			- $$x^{(t+1)} = x^{(t)} - \eta \cdot 2(x^{(t)}-1)$$
+	- #### Testing the learning rate
+		- We set up three scenarios to show how the step size changes the behaviour of the search 
+		- ![[Pasted image 20260315104903.png]]
+		- She plugs in the formula and tests with different stepping sizes with a small one it slowly gets there
+		- What if we increase it?
+			- ![[Pasted image 20260315105029.png]]
+			- Here she picked a value to show how we can correctly pick the learning curve so it decreases fast enough to hit the minimum but we can overshoot to
+				- ![[Pasted image 20260315105127.png]]
+				- We can see how we bounce around and even at iteration 15 we have not found the true minimum
+		- ##### How do I choose it?
+			- Generally safer to start with a small learning rate and increase it
+			- Modern libraries like PyTorch have optimizers that adjust the learning rate for you automatically using these smart models
+	- ![[Pasted image 20260315105704.png]]
+	- Now we go back and instead of the one shot normal equation, we use the same sum of squares error loss function (O(w)) but minimize it step by step
+	- #### Gradient formula
+		- She provides the derivative of that loss function in matrix form which is
+			- $$\nabla O(\mathbf{w}) = \tilde{\mathbf{X}}^T \tilde{\mathbf{X}} \mathbf{w} - \tilde{\mathbf{X}}^T \mathbf{Y}$$
+			- Then the GD update equation becomes
+				- $$\mathbf{w}^{(t+1)} = \mathbf{w}^{(t)} - \eta \left( \tilde{\mathbf{X}}^T \tilde{\mathbf{X}} \mathbf{w}^{(t)} - \tilde{\mathbf{X}}^T \mathbf{Y} \right)$$
+				- #### Logic
+					- At every step $t$, the computer takes the current weights, calculates the gradient, multiplies it by the learning rate ($\eta$), and subtracts it to get a "better" weight for step $t+1$.
+			- DONT need to memorise this for an exam but it is the actual logic inside libraries like scikit-learn when you train a linear model on massive data
+	- #### Example: Iris Classification
+		- ![[Pasted image 20260315110619.png]]
+		- #### Iterative Process in Action
+			- **The Starting State:** The green dashed line is the random initial guess. It’s nowhere near the data and doesn't separate anything correctly.
+			- **The First 500 Steps:** After 500 iterations, the line has tilted and moved significantly toward the middle of the data points
+			- **The Final State (15,000 Steps):** By iteration 15,000, the line has stabilized (converged). It has found the "valley" of the loss function and now separates the blue circles and red squares with high accuracy.
+		- #### Computational bottleneck
+			- In gradient descent the goal is to reach the bottom of the error hill. To take one single step, the model needs to calculate the gradient (the slope)
+				- However to calculate the gradient descent the slow and steady way
+					- Look at every single training sample ($N$).
+					- Calculate the error for that sample.
+					- Multiply it by the features ($d$).
+					- Sum them all up.
+			- Scaling bottleneck
+				- If you have 1,000,000 samples (common in modern AI), the computer must perform **one million calculations** just to take **one tiny step**.
+				- Since you often need 15,000 steps to finish we get (15,000 steps) $\times$ (1,000,000 samples).
+				- If the dataset is too big to fit into the computer's **RAM**, the system has to keep fetching data from the slow hard drive
+- ![[Pasted image 20260315113629.png]]
+- We solve this issue with sequential training
+- #### How it works
+	- - **The Process:** You update the model parameters after seeing just **one training sample** (or a very small group of them).
+    
+	- **Also Known As:** You might hear this called "Online Training" or "Mini-batch Training."
+- #### Stochastic Gradient Descent
+	- Stochastic means random here. Instead of calculating the perfect, exact gradient for the whole dataset, we calculate the estimate based on a random sample
+	- Estimate logic
+		- Even though one sample does not give you the perfect direction for everyone it gives a good enough direction
+	- #### Step by step fix
+		- **Pick:** Select one random sample from the dataset
+		- **Calculate:** Find the gradient for **only that one sample**.
+		- **Update:** Immediately change the weights.
+		- **Repeat:** Pick the next random sample and repeat.
+		- Why it works
+			- Because you aren't summing up 1,000,000 items per step, each individual step is lightning-fast. You can take thousands of small, quick steps in the time it would take to take one giant "batch" step.
+- ![[Pasted image 20260315114151.png]]
+- We clarify the three main variations of gradient descent used in machine learning
+	- ![[Pasted image 20260315114458.png]]
+- #### Iterations and Epochs
+	- She introduces two critical terms for understanding how these algorithms terminate
+		- **Iteration:** One single update of the weights (one step).
+		- **Epoch:** One complete pass through the **entire** training dataset.
+			- _Example:_ If you have 10,000 samples and use a mini-batch of 100, one **epoch** consists of 100 **iterations**
+	- Example
+		- In reality you do not stop after seeing the data once. You recycle the data over multiple epochs
+			- **Shuffle** the 10,000 samples.
+			- **Process** them in small batches until you've seen them all (**Epoch 1** complete).
+			- **Reshuffle** and repeat the process (**Epoch 2** starts)
+			- Keep going until the model stops improving.
+	- Whats the advantage
+		- Because the batch size is usually small and fixed (like 32), the "cost" of taking a step no longer grows even if your total dataset ($N$) grows to billions of samples. This is how we train Large Language Models.
+- #### Example
+	- ![[Pasted image 20260315114905.png]]
+	- GD (left)
+		- The loss curve is **smooth**. Because it uses the "true" gradient (calculated from all 60 samples), it always moves in the best mathematical direction to decrease the error. It goes straight down and levels off.
+	- SGD Middle
+		- The loss curve is **noisy (jagged)**. Because it estimates the gradient using only **one sample** at a time, it makes "mistakes." Sometimes a single sample points the model in a slightly wrong direction, causing the loss to jump up momentarily.
+	- The result is that the up and down does not matter much. Over time the average direction is still correct and it eventually stabilizes at an acceptable solution
+- #### Comparing the decision boundaries
+	- ![[Pasted image 20260315115307.png]]
+
+- ## Insurance Prediction Example 
+	- ![[Pasted image 20260315115403.png]]
+	- #### The dataSet
+		- - **Input ($x$):** Driving Experience in years.
+    
+		- **Output ($y$):** Monthly Auto Insurance Premium (MAIP) in dollars.
+		    
+		- **Goal:** Train a one-input, one-output linear model ($y = w_1x + w_0$) to learn the relationship between experience and cost
+	- #### The task
+		- **Format the Data:** Build your feature matrix $\tilde{\mathbf{X}}$ (remembering to add the column of 1s for the bias) and your target vector $\mathbf{y}$.
+		- **Train the Model:** Use the **Normal Equation** ($\mathbf{w} = \tilde{\mathbf{X}}^\dagger\mathbf{y}$) to find the optimal weights $w_1$ and $w_0$
+		- **Predict:** Once you have the weights, plug in the years of experience for the two new drivers (**Driver G** with 2 years and **Driver H** with 25 years) to find their predicted monthly premiums.
+- ![[Pasted image 20260315115623.png]]
+- No extra notes needed here. We set up our model, set up our loss function and now we train the loss function - notice how we uses the sum of squares error as our loss
+- ![[Pasted image 20260315115737.png]]
+	- - She takes the **partial derivative** of the error with respect to $w_0$ and sets it to 0.
+	- She takes the **partial derivative** of the error with respect to $w_1$ and sets it to 0.
+		- We plug in the 6 drivers data into those derivatives formulas and we create
+			- - $63w_1 + 6w_0 - 345 = 0$
+			- $767w_1 + 63w_0 - 3515 = 0$
+		- When we solve we get the optimal weights
+		- Need practice doing this by hand for exam
+- ![[Pasted image 20260315120006.png]]
+- ##### Three ways to train the model
+	- By hand
+		- What we did in the previous slide by setting partial derivatives to zero etc
+		- Fine for two variables by not for 2000
+	- Psudo-Inverse Equation (matrix Math) - we use the normal equation $\mathbf{w} = \tilde{\mathbf{X}}^\dagger\mathbf{y}$
+		- You let python do it for you 
+		- **The Process:** You build the $\tilde{\mathbf{X}}$ matrix (with the bias column of 1s) and the $\mathbf{y}$ vector from the table.
+	- Iterative Updates
+		- Taking gradient -> what we have been learning
+	- In this slide we show the matrix way
+		- $$\mathbf{w} = [68.199, -1.020]^T$$
+- ![[Pasted image 20260315120458.png]]
+- #### Starting point
+	- $w_0^0 = 2$ (the intercept)
+	- $w_1^0 = 4$ (the slope)
+	- **Learning Rate ($\eta$):** $0.001$
+- #### Calculate the gradient
+	- She does a similar calculation from before partially derives for both and subs in all six values sums them to get for each
+		- - **For $w_0$:** The gradient formula is $63w_1 + 6w_0 - 345$.
+		- **For $w_1$:** The gradient formula is $767w_1 + 63w_0 - 3515$.
+- #### 1st Iteration Update
+	- **The Math:** $w_0^1 = w_0^0 - \eta \times (\text{Gradient at } w_0^0, w_1^0)$
+	- **The Plug-in:** $w_0^1 = 2 - 0.001 \times (63 \times 4 + 6 \times 2 - 345)$
+	- **The Result:** $2 - 0.001 \times (-81) = \mathbf{2.081}$
+		- since the gradient was negative ($-81$), the formula (which subtracts the gradient) tells the model to **increase** the weight to reduce the error.
+
+- ![[Pasted image 20260315120908.png]]
+- In the previous one we summed for all 6 drivers to find the true gradient here we just look at driver A so now our error function is 
+	- $$\frac{1}{2}(w_0 + 5w_1 - 64)^2$$
+	- From the sum of squares formula from before but just with one sample
+	- Now we derive only this and weight vector looks like
+		- ![[Pasted image 20260315121305.png]]
+	- Now we do the same thing as before for both
+		- ![[Pasted image 20260315121338.png]]
+- #### Results
+	- ![[Pasted image 20260315121412.png]]
+	- ![[Pasted image 20260315121516.png]]
+	- Once we trained the model we go for driver G
+		- $$\hat{y}_G = -1.02(2) + 68.2 \approx \mathbf{66}$$
+		- For driver H
+			- $$\hat{y}_H = -1.02(25) + 68.2 \approx \mathbf{43}$$
+	- Then we look at the error
+		- **Driver G:**
+
+			- **Real Price:** $\$87$
+			    
+			- **Predicted Price:** $\$66$
+			    
+			- **Error:** $66 - 87 = \mathbf{-21}$ (The model underestimated the cost significantly).
+		- Driver H
+			- - **Real Price:** $\$42$
+    
+				- **Predicted Price:** $\$43$
+				    
+				- **Error:** $43 - 42 = \mathbf{1}$ (The model was almost perfect!).
+- 

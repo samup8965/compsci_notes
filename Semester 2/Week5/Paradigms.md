@@ -1,0 +1,278 @@
+- We look at how functions in Haskell deal with the fact that something could go wrong when calculating their inputs
+
+#### Error values
+- ![[Pasted image 20260303145509.png]]
+- Infinite recursion
+	- In the example of x = x  because Haskell is lazy it wont try to evaluate x until you actually need it like when you call print(x)
+	- Once you ask for the value the computer enters an infinite loop trying to resolve the definition, it never returns a result, never crashes with a message it just runs forever
+- Concept of bottom
+	- bottom represents a computation that never results in a value
+	- Bottom is the base of every type because it represents the absence of any data and so if a functions loops forever it is stuck at the bottom
+- Partial functions
+	- The badhead example in the picture is a partial function
+		- The function badhead (x:xs) only tells Haskell what to do if the list has at least one element. It says nothing about what to with an empty list []
+		- When you call badhead [], Haskell looks for a matching pattern, finds none and throws an non exhaustive patterns error
+- In previous weeks we ran with the assumption that the inputs of those functions dont go wrong, so dont run forever or dont have the value bottom or runtime errors
+- But now we want to find out what happens to functions when the inputs do go wrong
+- ![[Pasted image 20260303150805.png]]
+- We use the error function to simulate bottom
+	- **The "Hang on..." metaphor:** As the instructor explains, a program that loops forever is like it's saying, "Hang on, I'm just about to give you a value," but it never actually does.
+	- We use the error shortcut to explictly create a bottom value instead of having to create a program that loops forever 
+	- Something else to notice is that `eInt` is an `Int` and `eBool` is a `Bool` but they both use the same error function and thats because bottom exists in every data type
+	- We are basically  setting up eInt and eBool so that you can pass them to other functions to see if they are smart enough to ignore the error or trip over and crash
+		- When it says eInt :: Int -> usually you expect it be a number like a 5 or -10 but because error "Hang onn" is a stand in for bottom, it can masquerade as any type
+- He strongly advises NOT to use the error expression to actually deal with errors as for example we should change the badhead example so that it takes an empty list he goes through this example here
+	- ![[Pasted image 20260303152211.png]]
+	- This is much better 
+- The error expression is very good for letting us test a function with errors "probing a function"
+
+- Example of him doing this
+	- ![[Pasted image 20260303152312.png]]
+	- This works fine and prints 4
+- But then we test with an error int
+	- ![[Pasted image 20260303152343.png]]
+	- This is not much of a surprise though but not all functions behave this way 
+	- ![[Pasted image 20260303152509.png]]
+	- This function prints 5 but if we pass error value eInt the result will be runtime error but g outputs 5 why
+		- ![[Pasted image 20260303152615.png]]
+		- The reason is that x is never used on the other side so g does not need to be evaluated
+- ![[Pasted image 20260303152728.png]]
+- We say that f is strict in its argument because if the argument is an error so is f
+- But g is non strict in its argument because no matter the argument its outputs 5 so because of this we can take it a step further and do 
+	- ![[Pasted image 20260303152919.png]]
+	- This still works
+- #### Is multiplication strict?
+	- ![[Pasted image 20260303153033.png]]
+	- The instructor is trying to see if Haskell's multiplication is "smart" enough to know that $0 \times \text{anything} = 0$, even if that "anything" is an error (Bottom).
+
+	- **`0 * eInt`**: The first argument is `0`, but the second is our "Hang on..." error.
+	    
+	- **`eInt * 0`**: The first argument is the error, and the second is `0`.
+	- n both cases, Haskell produced an **error** rather than returning `0`.
+	- He concludes that multiplication is strict in both of its arguments.
+		- **The Findings**: Even though mathematically we know the answer should be `0`, Haskell's implementation of `*` insists on evaluating both sides. Because one side is an error, the whole operation "trips" over it and crashes.
+
+- ### Reasoning with errors part 1
+	- He makes a point that after this multiplication experiment we see that haskells behaves a bit differently to real maths.
+	- The lecturer previously established that Haskell values behave purely mathemetical and in maths multiplication is commutative
+	- ![[Pasted image 20260303153858.png]]
+	- ![[Pasted image 20260303153910.png]]
+	- They show that if you multiply two different error values together, the _order matters_ — you get a different error depending on which way you write it:
+		- `error "left" * error "right"` → produces `error left`
+		- `error "right" * error "left"` → produces `error right`
+		- This breaks the commutativity principle
+		- Tempting but wrong conclusion
+			- The error that comes out must be the argument that multiplication evaluated first but this is wrong
+		- Why?
+			- Normally we think of an expression as having a single value. But if an expression could produce a runtime error (like error, an undefined case, or an infinite loop), then its true theoretical value is not one thing its the whole set of possible outcomes.
+				- So `error "right" * error "left"` doesn't have the value `error "right"`. Its true value is the **set**: `{ error "right", error "left" }`  because either could legitimately come out depending on circumstances.
+			- The actual result you see when you run the program is just the implementation choosing one element from that set and that choice could depend on
+				- - Which compiler you use
+				- Which compiler flags/optimisations are active
+				- Even the state of the machine at runtime
+			- Its essentially arbitrary not a guaranteed semantic property of multiplication
+		- Why is multiplication still commutative then?
+			- Here's the clever resolution. Commutativity means `a * b` and `b * a` have the **same value**. And they do  both have the same theoretical value, which is the set `{ error "right", error "left" }`. The set is identical either way you order the arguments.
+				
+				When you _run_ the program, you only ever see one element drawn from that set. So it can _look_ like the results differ, but that's just because you're seeing a single sample from the same underlying set, not two different sets.
+	- ![[Pasted image 20260303155816.png]]
+	- ![[Pasted image 20260303155837.png]]
+	- We can use backticks in haskell to allow to write infix notation which is where we can do
+		- '10 `div` 2' -> This is infix
+	- #### What is going on
+		- This is a "short-circuiting" multiply — if the _first_ argument is `0`, it doesn't even need to look at the second argument, it just returns `0` straight away.
+			- `print (0` stimes `eInt)` → returns `0` because the first argument matches the `0` pattern, so `eInt` is never evaluated
+			- `print (eInt` stimes `0)` → **hangs/errors** ❌  because Haskell tries to match the first argument against `0`, which forces it to evaluate `eInt`, which blows up.
+	- #### Key insight
+		- This reveals how Haskells pattern matching works
+			- To decide which equation to use Haskell must evaluate the first argument enough to check if its 0 - so stimes is not truly commutative as the order of arguments does matter
+	- Could we fix this by adding an extra case
+		- ![[Pasted image 20260303163048.png]]
+		- But we cant because this still goes wrong because to decide whtehr the first case holds we have to check the first argument and so we need to look at eInt and we get an error
+		- However we could do
+			- ![[Pasted image 20260303163341.png]]
+			- This would work and 
+	- He makes a point that no matter how you order the cases stimes is forced to be strict in one argument and non strict in the other and you cannot make it strict in both at once
+	- #### Sequentiality
+		- This is the deep point. The reason you _can't_ have non-strictness in both arguments simultaneously is that Haskell is **sequential**  pattern matching works by checking conditions one at a time, in order, in a single thread of evaluation. There's no way to check both arguments "simultaneously" to see which one is `0`.
+	- #### Conclusion
+		- For "normal" inputs (no errors/bottoms), `stimes` behaves like regular multiplication commutative. But once you include **bottom** (⊥) the mathematical name for values that error or loop forever — it breaks commutativity:
+		- **The surprising payoff — `&&` and `||`**
+			This isn't some exotic edge case. Haskell's built-in logical operators work exactly the same way:
+		
+			
+			```haskell
+			False && undefined    -- → False  (short-circuits, never looks at second argument)
+			undefined && False    -- → error  (must evaluate first argument to proceed)
+			```
+
+- Haskell values _mostly_ behave like pure mathematics  but bottom values live outside that clean abstraction. Once you include them, familiar properties like commutativity can break down, and this is a _fundamental consequence_ of sequential evaluation, not a quirk or bug
+
+- ## Reasoning with Errors Part 2
+	- ![[Pasted image 20260303164150.png]]
+	- Hes comparing this
+		- ![[Pasted image 20260303164245.png]]
+		- We asking if a pair whose components are errors is different from the pair itself is an error
+	- Why is this subtle
+		- In maths a pair is completely defined by its two components and there is no notion of the pair itself being undefined separately from its components. But in Haskell, these might be different
+			- You might be able to pattern match on `strangePair` and get a pair structure back, before ever looking inside it
+			- Whereas `errPair` would blow up the moment you try to pattern match on it at all
+	- What is he really probing
+		- Is there just one ⊥, or is there a "the pair is ⊥" separate from "the pair exists but its components are ⊥
+	- ![[Pasted image 20260303164820.png]]
+		- The first one pattern matches on the pair structure so it looks to confirm its a pair but it never inpects the components inside
+		- The second completely ignores its argument. Does not look whatsoever
+			- `j strangePair` → `10`  never touched the argument
+	- ![[Pasted image 20260303165119.png]]
+	- Still 10 because it dosent look at its argument at all
+	- ![[Pasted image 20260303165158.png]]
+	- Bear in mind h tries to confirm that its argument is a pair and the moment it does this it blows up
+	- ![[Pasted image 20260303165337.png]]
+	- However this works because eventhough its contents would blow it up it matches the structure of a pair
+- Hence there is a difference between them -> we could have used bottom to test it
+- #### Key point
+	- **A computation that never returns a pair at all**  the whole thing loops forever or errors. You wait for a pair and nothing ever comes.
+	- **A computation that returns a pair, but whose components loop forever**  you _get_ a pair back, you can hold it and pattern match on it, but the moment you ask "what's the first element?" or "what's the second element?", _that_ loops forever.
+	- These are conceptually different situations
+- #### What other languages do
+	- n a **strict language** (like Java or Python), when you construct a pair `(a, b)`, both `a` and `b` are evaluated _immediately_ before the pair is handed to you.
+	- So a pair with two bottoms for components would never finish constructing  it would just bottom out. The two cases collapse into one.
+	- #### Why haskell does distinguish them
+		- Because Haskell is **lazy**  it doesn't evaluate the components until you actually ask for them. So a pair can genuinely exist as a structure before its contents are known. This means you can have:
+			- ⊥  the pair itself never arrives
+			- (⊥, ⊥) — the pair arrives, but its contents are ⊥
+	- #### Levels of looking at a value
+		- - `j` — doesn't look at the argument _at all_. Fully non-strict.
+		- `h` — looks at the _shape_ (is this a pair?) but not the _contents_. Strict in the **spine**.
+		- What does spine mean?
+			- The spine is the _structural skeleton_ of a data type  the fact that a pair is a pair, that a list has a head and tail (or is empty), etc. without caring about the actual values stored inside.
+
+- He then goes onto to make a point about why Haskells design is actually necessary to preserve mathematical laws
+	- ![[Pasted image 20260303170149.png]]
+	- fst (x, y) = x
+		- It seems true that the first element of a pair should just be the first element but in a strict language
+			- In a strict language, if _either_ component is bottom, the whole pair is bottom:
+				- (1, ⊥) → ⊥
+			- ![[Pasted image 20260303170657.png]]
+
+	- ![[Pasted image 20260303170228.png]]
+	- Because in Haskell, `(1, ⊥)` is a real pair — it has a spine so
+		```haskell
+		fst (1, ⊥) = 1    
+		```
+
+- Sorry in the pictures he put above hes just testing that because of this property in haskell the equation holds I mixed it with claude stuff too
+
+- ![[Pasted image 20260303171137.png]]
+- He goes to show there are two natural equations about pairs and they cannot both hold once you allow bottom values
+	- ![[Pasted image 20260303171432.png]]
+	- ![[Pasted image 20260303171457.png]]
+	- The second equation is just showing any pair should equal the pair you get by pulling it apart and putting it back together. This seems true
+	- Now look at the picture above epairB should be the same as epair because epairB is just the elements of epair
+- Now if you run the picture he shows its spine is a pair so it runs eventhough its components are errors
+- #### Why one of the two equations must break
+	- These two equations are incompatible with the existence of bottom values any language must sacrifice them
+	- Haskell sacrifices equation 2 in order to preserve equation 1 
+- #### Final bit
+	- Reasoning about Haskell programs is clean and mathematical _as long as nothing goes wrong_. The moment you introduce errors or non-termination, some intuitively obvious mathematical properties must break  and this isn't a flaw in Haskell specifically, it's an **unavoidable consequence** of adding bottom to any language.
+
+- # Infinite Data
+	- ![[Pasted image 20260304092306.png]]
+	- He defines a list that is either empty or has a value Cons which contains an Int followed by another MyIntList
+	- He then defines v1 as
+		- a proper list `[10, ⊥]`. The _structure_ is fully defined (two `Cons` cells and an `Emp`), but the second element's _value_ is bottom
+	- He then defines v2
+		- `v2`  a list with first element `10`, but the _entire tail_ is bottom. This is like the `ePair` situation the spine itself is broken after the first node
+	- He says that with pairs you only had two components but with recurisve types you can have a broken spine at any depth
+	- He then creates a probe function
+		- This just retrieves the first element safely ignoring the tail entirely 
+			- Remember the first line is the signature and then the two other lines are the cases 
+	- #### SO what happens
+		- Well when inputted with v1 he gets 10 and the same with v2
+		- It does not matter whether the tail is a broken value or a broken spine the error is never evaluated
+		- My head is strict in the head of the list but not in the tail of the list
+	- #### Haskells list type
+		- ![[Pasted image 20260304093129.png]]
+		- This functionality is given by haskells own list type so either spine or structure does not matter as he also shows here
+			- ![[Pasted image 20260304093223.png]]
+	- #### What he is building towards
+		- If you can have a list whose tail is bottom and still get useful work done, then you can also have a list whose tail is another infinite list and as long as you ever look at the finite portion of it -> it works
+		- Laziness in this sense is not just about effciency but it enables a new programming technique which is working with infinite data
+	- #### Length function example
+		- He creates a standard recursive length function
+		- ![[Pasted image 20260304093324.png]]
+		- So what happens here?
+			- ![[Pasted image 20260304093359.png]]
+			- We print 3 so works fine 
+			- ![[Pasted image 20260304093441.png]]
+			- Now we get an error which means length works differently to head as in
+				- Its not strict in the elements of the list
+				- But it is strict in the spine of the list as it must traverse it to count so if its broken it will blow up.
+			- #### Take feature
+				- ![[Pasted image 20260304093959.png]]
+				- This allows you to get the first element and it makes into a separate list you can imagine that if you tried take 2 this would fail but
+				- ![[Pasted image 20260304094054.png]]
+				- Then it works fine so take 2 is strict in the head of a list but not in the spine of the list or the tail of the list
+	- #### Recursion and lists
+		- ![[Pasted image 20260304094302.png]]
+		- We define a recursive value not a function 
+		- Why does this not crash?
+			- Because Haskell is lazy ones is never fully evaluated. Each cell is only constructed when something actually asks for it so the infinite list exists conceptually, but physically only the requested portion is ever built
+				- Using take we get as make ones as we want
+			- Why is this powerful
+				- You can simply define what the data is -> an infinite list of ones defined simply and mathematically 
+				- How much you need -> handled by take or whatever consumes it
+				- Then leave it to laziness to handle the rest
+		- There are built in bits of syntax which denote infinite lists like
+			- ![[Pasted image 20260304094956.png]]
+			- This does it
+			- You can also do this
+				- ![[Pasted image 20260304095029.png]]
+				- So remove the first 6 and then take the first 5
+				- He tries implementing this list in the syntax ourselves
+	- ![[Pasted image 20260304095148.png]]
+	- So at first he tried nats = 0:nats but this would just give you zeros forever you need transform each element
+	- He uses list comprehension
+		- [n + 1 | n <- nats]
+		- Read it as: **"give me `n + 1`, for each `n` drawn from `nats`"**
+		- - The `|` means "where" or "such that" — like in mathematical set notation
+		- `n <- nats` means "draw each element from `nats` and call it `n`"
+		- `n + 1` is what you produce for each `n`
+		- Its very similar to python but with some different syntax
+			- ![[Pasted image 20260304095554.png]]
+- # Infinite Data part 2
+	- Double exclamation mark
+		- ![[Pasted image 20260304095653.png]]
+		- So !! is haskells indexing operator to grab items and this works fine on infinite lists
+		- We can use it to write complex infinite list
+	- #### Fibonacci numbers
+		- ![[Pasted image 20260304100017.png]]
+		- We hard code the two bases cases of fibonacci numbers
+		- Then for every n from 0 upwards produce the nth element plus the n+1 element
+		- What is different about this to strict languages?
+			- The list is indexing into itself to compute its own future values
+			- This would not work in a strict language as you cant index into a list that does not exist yet
+			- But haskells laziness makes it work because
+				- The first two `1`s are already defined - Each new value only needs elements that were computed in *previous* steps
+				- So each element is always available by the time it's needed
+	- #### Making a list of primes
+		- ![[Pasted image 20260304101401.png]]
+		- The core idea of the Sieve of Eratosthenes which is an algorithm for finding primes
+		- The idea behind it is say we start with all the numbers from 2 upwards
+			- 2 3 4 5 6 7 8 9 10 11 12 13...
+			- Take the first number 2 we keep it but then remove all multiples of 2
+				- 2 3 5 7 9 11 13...
+				- Then take the next number 3 keep it and remove all multiples of 3
+					- 2 3 5 7 11 13..
+				- Repeat for 5 so on and will survive is exactly the primes
+			- Looking at the sieve function in the picture
+				- `x` is the head , keep it, it's prime
+				- `sieve xs` recursively sieves the tail
+				- `y mod x /= 0` filters out anything divisible by `x`
+			- Why this works?
+				- In a strict language it would try to evaluate all immediately and loop forever
+				- But laziness means only as many elements as you actually request ever get computed
+	- #### Conclusion
+		- He points out that everything shown with lists generalises to _any_ recursive algebraic data type. Infinite trees, infinite graphs, infinite anything  if the type is recursive, you can define infinite versions of it using the same trick
+		- The reason it works is because non strict functions are the engine that makes infinite data usable 
+			- Since these functions only demand parts of a structure they actually need the rest simply never gets built.

@@ -1,0 +1,244 @@
+
+#### Video 1 Conceptual and Logical Modelling
+- Database theme will be on the mario kart Wii game
+
+- #### Database Application Design Phases
+	- ![[Pasted image 20251006135527.png]]
+	- We will be looking at conceptual design and schema and we will work down this change after that we will look at 
+	- ![[Pasted image 20251006135613.png]]
+	-
+#### From data requirements to Logical model
+- Data Requirements to then a conceptual model to then a logical model
+- The conceptual model is a graphical representation of our requirements
+- #### Conceptual design of Database applications
+	- Entity-Relationship modelling is a popular, high level conceptual data modelling approach
+	- Its formal simplicity and flexibility makes it a good common language to connect end users and database designers
+	- It focuses on data requirements, not overall business logic
+	- There is no information like primary and foriegn keys
+	- Example
+		- ![[Pasted image 20251006140046.png]]
+		- Looks very complicated but we will cover this in more detail but this is an enhanced ER diagram
+- #### Creating a Conceptual model
+	- We have our data requirments which are
+		- Characters are chosen by Players
+		- Players compete in a series (Like bowsers castle)
+			- Characters can be mario, sonic
+			- Players are us the end users
+		- We then map this to an ER diagram
+			- ![[Pasted image 20251006140311.png]]
+			- These are the core structures some are double or single lined and they come up frequently
+- #### What is the outcome of this
+	- A conceptual model (also called schema) is the main outcome of the conceptual design phase
+	- It is a rigorous, but high level, description of the data requirements
+	- It includes detailed descriptions of the entity types relationship types and important constraints of the relationship types
+	- It aims to make the mapping into a more rigorous logical model fairly systematic
+- #### This is how it looks in like a pseudo version of what you would put into a database
+	- ![[Pasted image 20251006140718.png]]
+	- This goes into the logical model a bit more
+	- But again we have the requirements then conceptual model and then in the picture we sort of have the end logical model we want
+		- From this orange box we can then create a database
+- #### Our case
+	- As I have said a conceptual model is suitable to being mapped into an implementation of logical model or schema
+	- In our case the conceptual model is an ER model
+	- What we mean by logical model or schema
+		- We mean one (relational) that is directly supported by the DBMS we intend to implement the database application on
+	- In our case the logical model is a relational model
+
+- #### Little view on conceptual to logical
+	- ![[Pasted image 20251006141053.png]]
+	- The process of doing this is using something called a logical design there is systematic process for doing this
+
+- #### ER modelling: Basic Constructs
+	- The basic constructs in ER modelling that capture the data requirements in the form of
+		- Entity types
+			- Similar to relations
+		- Attribute types
+			- Similar to attributes but less constrained
+		- Relationship types
+			- No direct counterpart in the relational mode
+			- But how are they captured
+				- Covered later
+- #### Er modelling: Attribute types
+	- They can be composite or simple(or atomic)
+	- ![[Pasted image 20251006141500.png]]
+	- Composite has  almost multiple things in it
+	- ![[Pasted image 20251006141621.png]]
+		- Quite similar to the one above
+	- ![[Pasted image 20251006141640.png]]
+	- A stored attribute is like your data of birth
+	- While current age could be derived from this 
+	- Theres also null valued
+		- Not really covered in this course but here are some examples
+		- Flat No. Height Phone No.
+		- These wont break our databases but they are just not present or N/A
+- #### Complex values
+	- These are both composite and multivalued but do not get it confused with composite as these are different
+	- Quite confusing make look further into this
+
+- #### ER modelling Keys
+	- In ER diagrams a key (or uniqueness) constraint holds
+	- Entities must be uniquely identifiable in every possible entity set of an entity type
+	- Keys are attributes whose values are distinct for every individual entity in any set
+	- There can be more than one key in an entity type
+	- An entity type that has no natural or assigned key is said to be weak
+		- Note
+			- They dont need their own indivudual one they can borrow
+	- ![[Pasted image 20251006142224.png]]
+	- The picture notes here which description similar to our relational model which remember is our logical mode
+	- That weak property is different to logical models
+- ### A word of caution
+	- ![[Pasted image 20251006142339.png]]
+	- This is important they are similar but not exactly the same maybe chat gpt the difference later on to get a good difference
+	- Suggests what the key may be and ER diagrams dont really have foriegn keys
+
+### Introduction to ER Diagrams
+- #### Phases of DB design
+	- ![[Pasted image 20251006142657.png]]
+	- We have started at the top so far
+	- The logical design is this ER diagram mention earlier we need to go from the set of requirements into some form of diagrammtic form
+	- The stuff after that we cover later on
+- #### More on ER model concepts
+	- entity: an identifiable unique "thing" which independently exists. Has a type. Its a noun
+		- Like a table
+	- attribute: a property of an entity type. An adjective
+		- Like a column in a table
+	- relationship: a semantic link between entity types
+- #### Some examples
+	- ![[Pasted image 20251006143105.png]]
+	- We say that one must be unique and this is similar to the notion of a primary key.
+	- #### Entity instances
+		- ![[Pasted image 20251006143214.png]]
+		- One type but two instances
+	- Then we can create relationships
+		- ![[Pasted image 20251006143312.png]]
+		- We need to determine what type of relationship this is drawing a line is not enough
+	- #### Another example
+		- ![[Pasted image 20251006143411.png]]
+		- We can create four entities from this description so what do we put in them?
+			- ![[Pasted image 20251006143528.png]]
+			- We put our attributes and also our key
+		- #### More on attributes
+			- We do not worry about foreign keys and links so far
+			- for now in the conceptual design attributes and relationships express logical structure and also semantics
+			- Then in DB implementation we add primary and foreign keys
+			- But it is important to think about keys during the conceptual design too and its not hard to do
+- ### Now relationships
+	- A relationship connects two or more entities with meaning
+		- So for example: entities Customer and Order
+		- "a customer places an order"
+	- places is a binary relationship since it involves two types of entity relationships can also be ternary (3 entity types)
+	- Theres also unary maybe a relationship on itself
+- #### Representing relationships
+	- ![[Pasted image 20251006144129.png]]
+	- There we describe the link above the line 
+	- Now we need to capture how many different instances of entity each type can have 
+		- Can have a customer have one order, multiple orders
+	- #### Cardinality Constraints
+		- When we say cardinality we mean number of times entity can be associated
+		- ![[Pasted image 20251006144357.png]]
+		- We use set notation called crows foot notation
+		- This is a one to many relationship
+			- But an order can only have 1 customer so the minimum is also 1 because an order requires a customer
+		- ![[Pasted image 20251006144642.png]]
+		- This is the notation
+			- The maximum is always closer
+			- Minimum always further
+			- This is an example of a crows foot diagram but there are other like Chen
+- Quick example on Chen
+	- ![[Pasted image 20251006144832.png]]
+
+### Video 3 - ER Diagram Examples
+- ![[Pasted image 20251006152301.png]]
+- Answer
+
+	![[Pasted image 20251006152554.png]]
+
+- Here is another example 
+	- ![[Pasted image 20251006152649.png]]
+	- He made this diagram, in lucid charts or draw.io
+
+- #### Notation Summary
+	- ![[Pasted image 20251006152846.png]]
+	- Think of it as minimum cardinality and maximum cardinality
+	- ![[Pasted image 20251006152954.png]]
+	- My first initial guess is B
+- #### Another Exercise
+	- ![[Pasted image 20251006153228.png]]
+	- Strictly speaking A could make sense but not very likely thats why its saying most likely and not correct
+	- My initial guess is D which strictly speaking is correct but C is correct
+		- As C implies that a course must have students on it 
+- #### Now diagram to text
+	- ![[Pasted image 20251006153612.png]]
+	- Answer is B
+- ![[Pasted image 20251006153837.png]]
+- C
+- We get into this weird area where its hard to point out one that is obvious as technically A, B, C, D are all logical
+- When doing our requirements its open to interpretation and hard to interpret so he says use your best judgement to make the correct choice 
+
+- #### Another Exercise
+	- ![[Pasted image 20251006154229.png]]
+	- A
+	- Oh this exercise it maps text to diagrams
+	- ![[Pasted image 20251006154350.png]]
+	- But he does says in the real world you will never get requirements that are so clear
+	- Does may mean 0 or more or maybe 1 or more there is ambiguity
+- #### Mandatory-mandatory Relationships
+	- ![[Pasted image 20251006154513.png]]
+	- So every employee must have a locker
+	- Every locker must belong to an employee
+	- The issue
+		- You try to add a new employee but you cant because they must already have a locker
+		- You must then try to add a locker but you cant because it must belong to an emloyee
+			- #### What I was thinking
+				- Make an employee with a locker
+				- You cant just make an employee with a locker at the same time because of how databases create and check records
+				- #### Chicken and egg problem
+					- Each one depends on the other to exist first
+					- The database cant validate both records simultaneously when both are mandatory
+		- #### Solution
+			- Need to change the constraints of the diagram
+				- Maybe
+					- Make one side **optional at first** — e.g., allow an employee to exist _without_ a locker when first created, and then assign one afterward.
+- ## Advanced ER modelling
+	- #### Multiple relationships between entities
+		- ![[Pasted image 20251006223623.png]]
+		- Not a common thing 
+	- In a more standard notation we can separate the attributes from the keys
+	- But we are still thinking conceptually and so we are not adding data domains or constraints
+		- ![[Pasted image 20251006223959.png]]
+		- So here we just note the PK and the FK and the notation is the same
+		- ![[Pasted image 20251006224036.png]]
+- ### More on weak entities
+	- An entity that exists without its own key
+	- ![[Pasted image 20251006224121.png]]
+	- So for the child entity to exist the parent entity must exist because it does not have its own key
+	- ![[Pasted image 20251006224258.png]]
+	- Because the child entity does not have its own key it makes use of a composite key denoted by the diagonal lines on the rectangle
+		- We use the primary key of the parent and some attribute in the child here its Employee.PK, FamilyMember.name
+- #### So when do we decide to have entity or attribute
+	- ![[Pasted image 20251006224534.png]]
+	- When do we decide to have a set of attributes or two entities
+		- He reasons that a bonus may not unique to every employee so that is why he separated them
+		- ![[Pasted image 20251006224709.png]]
+		- Again this depends on the requirement and he says to just use your best judgement
+		- There is very rarely a model answer and many correct answers
+		- There can be more suitable ways to denote things like in this example it could be a bit questionable that one employee can have o or more position and a position can only have 1 and only 1 employee.
+- #### Quiz
+	- ![[Pasted image 20251010214535.png]]
+- #### Stuff from additional reading
+	- Quick difference between logical data model and physical data model
+	- Logical model is a more compelx representation of the data structures and it will define entities,attributes and relationships that make up the data
+		- But it will not specify the physical sotrage or implementation details
+	- Physical data model
+		- Main difference is that It includes information about the specific data types sizes and constraints of each field and will include information about the physical sotrage of your data such as the location of files
+			- Use of indexes and other performance optimization this is used to guide the actual implementation of a database
+- #### Data modelling techniques
+	- Most common are relational models which organize data in a table like structure with each table being its own entity and each row representing a specific record
+		- ER is a variation of relational models and the only one we are concerned with
+- #### More on data modelling process
+	- This goes into slightly more depth and is useful
+	- ![[Pasted image 20251010215428.png]]
+- #### Some benefits
+	- ![[Pasted image 20251010215524.png]]
+- #### Some challenges
+	- ![[Pasted image 20251010215605.png]]

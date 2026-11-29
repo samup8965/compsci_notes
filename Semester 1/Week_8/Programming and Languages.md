@@ -1,0 +1,266 @@
+- #### Introduction
+	- ![[Pasted image 20251117173143.png]]
+	- It reads characters and produces sequences of tokens
+	- It recognises the languages parts of speech
+		- In natural languages, mapping words to part of speech is idiosyncratic
+			- This means irregular or unpredictable
+		- In formal languages, mapping words to part of speech is syntactic
+			- While here its consistent and predictable
+- #### Some definitions
+	- ![[Pasted image 20251117173618.png]]
+	- Vocabulary -> like letters characters or tokens
+	- String -> Like a word or sentence
+	- Language -> A set of strings that use the same vocabulary
+	- Grammar -> Rules that describe which strings belong to a language
+	- #### The example
+		- S = CatWord (starting point)
+		- N = {CatWord} (non-terminal that needs expanding)
+		- T = {miau} (the actual sound a cat makes)
+		- P = {CatWord → CatWord miau | miau} (rules meaning: CatWord can become either "CatWord miau" or just "miau")
+- #### Another example
+	- ![[Pasted image 20251117174751.png]]
+	- Our starting symbol is an expression
+	- Our non terminals
+		- Expression, Term, Factor
+	- Our terminals
+		- plus, times, parentheses, variable x
+	- Production rules
+		- - E → T | E+T (Expression is a Term, or Expression plus Term)
+		- T → F | T*F (Term is a Factor, or Term times Factor)
+		- F → (E) | x (Factor is a parenthesized Expression, or just x)
+	- Then he gives an example of a derivation example producing x+x *x*
+		- ![[Pasted image 20251117175026.png]]
+	- At each step replace the leftmost non terminal so what is underlined
+	- Non terminals conventionally start with uppercase letters
+	- This grammar respects operator precedence so * before +*
+- #### Why do we need all this
+	- To avoid writing lexical analysers (scanners) by hand
+	- To simplify specification and implementation
+	- To understand the underlying techniques and technologies
+	- We want to specify lexical patterns (to derive tokens)
+		- Some parts are easy like
+			- ![[Pasted image 20251117175632.png]]
+		- Some parts are more difficult
+			- ![[Pasted image 20251117175659.png]]
+		- We need a notation that could to an implementation
+			- Instead of manually coding "if this character, then check next character, then..." we want a mathematical notation that can be automatically converted into working code.
+		- Lexical patterns are 
+			- Think of them as "rules for recognizing" specific types of tokens. They describe the structure or format that a token must follow
+- #### Regular expressions
+	- ![[Pasted image 20251117180225.png]]
+	- Regular expressions are formulas that describe a possible infinite set of strings
+	- They are a way to specify a language
+	- #### Building blocks of REs over Vocabulary V
+		- **ε** (epsilon): Denotes the empty set {ε} - a string with no characters
+		- **a** (where a ∈ V): Denotes the set {a} - just that single symbol
+		- **Operations on REs** (if r₁, r₂ are REs):
+			- **r₁*** : Zero or more occurrences of r₁ (repetition)
+			- **r₁r₂** : Concatenation (r₁ followed by r₂)
+			- **r₁ | r₂** : Either r₁ or r₂ (choice/alternation)
+		- #### SHorthands
+			- **[a-d]** means a | b | c | d (any character in range)
+			- **r⁺** means rr* (one or more occurrences)
+			- **r?** means r | ε (zero or one occurrence)
+		- The examples in the picture are simple enough
+		- [x-z] match any single charachter from x,y,z
+			- The start followed by anything or nothing
+			- This is not a good example because in shell * means any character but formally as we know it is zero or more of the preceeding pattern
+			- ![[Pasted image 20251117180850.png]]
+	- #### Some more examples
+		- ![[Pasted image 20251117181203.png]]
+		- Integer can optionally have a + or - followed by one or more digits
+		- The second says the same but instead we use * which is for 0 or more digits just shows there are multiple ways to write the same thing
+		- Decimal -> straight forward
+		- identifier -> starts with a letter (uppercase or lowercase)
+			- Followed by zero or more letters or digits
+		- Hints that REs are powerful for lexical analysis but have limitations like they cannot handle nested structures like balanced parentheses
+- #### Building a lexical Analyser by Hand
+	- ![[Pasted image 20251117181806.png]]
+	- This checks character by character and handles different cases to identify tokens
+	- Here we input the character then we check 
+		- Is it end of file is so return EOF token
+		- is it a letter -> call recognise_id to build an identifier
+		- is it a digit call recognise number to build a number
+		- so on
+	- The main loop will call that function and print each tokens type and value
+	- This can be efficient but requires a lot of work and may be difficult to modify
+	- We study REs so that we can automate lexical analysis
+
+- ![[Pasted image 20251117182208.png]]
+- Here we show how regular expressions can be converted into transition diagrams to automate lexical analysis
+	- The problem
+		- Recognise register names that
+			- Start with letter r
+			- Have at least one digit after it
+		- Regular expressions for this
+			- **r (0|1|2|...|9) (0|1|2|...|9)***
+			- or r digit digit
+		- The transition diagram above shows that
+	- The transition diagram is the lexical analyser it shows exactly what actions to take as you read characters. This can be directly implemented as code and tools can generate this automatically from the RE
+- ![[Pasted image 20251117182702.png]]
+- We show how to implement a lexical analyser using a transition table 
+- The transition table concept: Instead of writing lots of if statements convert the transition diagram into a table
+- Columns -> One for each input symbol (r,digit)
+- Rows One for each state
+- Reading the table in the picture
+	- From state 0 if you see r go to state 1
+	- From state 0 if you see a digit we get an error 
+	- From state 1 if you see a digit go to state 2
+	- From state 2 if you see a digit stay in state 2
+- #### The code
+	- We start in state 0
+	- We read a charachter
+	- Look up where you want to go next and return that state into the state variable
+	- If it returns - then its a failure
+	- Otherwise you build the token
+	- We read the next character
+	- If at the end of all that the state reached the final state we accept otherwise we do not 
+	- This is **generic code** that works for ANY regular expression - just change the table! No need to write custom if-statements for each pattern.
+- The next question is though how do we derive these table automatically so given the regular expressions just build the table 
+- Its easy for a human being to do it 
+
+- #### First part of the story
+	- ![[Pasted image 20251117183552.png]]
+	- DFA and NFA covered well
+	- Again 
+		- REs are formulas to describe languages
+		- Every RE can be converted to a DFA usually through an NFA first
+		- DFAs automate lexical analyser construction
+		- Regular Expression → NFA → DFA → Transition Table → Lexical Analyzer Code
+
+- #### Second video
+	- To covert a specification into code
+		- Write down the RE for the input language
+		- Convert the RE to a NFA (Thompsons construction)
+		- Build the DFA that simulates the NFA (subset construction)
+		- Minimise the DFA (Hopcrofts algorithm)
+			- We convert it back to RE -> hence there is a full cycle
+		- Lexical analyser generators also known as scanners
+			- Software tools such as lex or flex work along these lines
+			- Algorithms are well known and understood
+- #### Thompsons Construction
+	- Remember when we said that regular expressions are based on 4 fundamentals so the concatenation OR kleene star well theres the corresponding NFAS that match these
+		- ![[Pasted image 20251117184612.png]]
+	- We can then join them in precedence order and we build the NFA automatically with an algorithm
+	- He makes a point why do we need all those empty symbols
+		- Says he follows the original notation but in reality you do not need them all
+- #### We go through an example
+	- ![[Pasted image 20251117184826.png]]
+	- We start with them individually and we build up
+	- This process is automatic
+	- We could make a simple transition diagram but we are trying to automate the process so we indulge this process and eventually we end up with the simpler one
+- #### Taking the NFA to a DFA
+	- ![[Pasted image 20251117185150.png]]
+	- We have two key functions the move one
+		- Returns all states reachable by following "a" transitions
+	- The empty closure one
+		- What states can I reach from si using only epsilions transitions
+			- epsilon means you can move without reading any input
+			- Returns all states reachable by following epsilon transitions including si itself
+	- Look at the example
+		- ε-closure(3) = {3, 4, 7}
+			- From 3 using only epsilons we can reach 4 and 7
+		- ε-closure({3,10})
+			- 10 only reaches itself but same principle
+		- move(ε-closure({3,10}), a) = 8
+			- What states have an a transition only 7 so reading from 7 we get 8
+	- #### The algorithm named subset construction
+		- Start with epsilon closure of the NFAS starting state
+		- For each set of states found
+			- For each input symbol
+				- Find move(current_states, symbol)
+				- Then find ε-closure of those states
+			- Repeat for any new state sets discovered
+		- Each unique set of NFA states becomes one DFA state!
+		- ![[Pasted image 20251117190125.png]]
+- He goes through a large example which I do on One note
+	- ![[Pasted image 20251117192144.png]]
+	- E is the final states because its the only one that contains 10 which is the final state of the original
+	- Once we have this DFA can we minimise the number of states?
+		- Some of the states can be merged together?
+- #### Key idea
+	- ![[Pasted image 20251117192702.png]]
+	- States can be grouped together if
+		- For each input symbol every state in the group transitions to states in the same group
+		- in other words states are equivalent if they cant be distinguished by any input string
+	- I do this in One note
+- ![[Pasted image 20251117194013.png]]
+- Here is a more complex example however same steps and he notes we build both of these automatically 
+- Then we can apply the minimisation algorithm to make the simpler version a human could of come up with
+- ![[Pasted image 20251117194124.png]]
+
+
+#### Video 3
+- ![[Pasted image 20251117194443.png]]
+- Practical issues in building lexical analysers
+- Why do we convert from RE to DFA
+	- We have learned all this theory because
+	- Once you have the transition table and know the final states, you can build a simple recognizer
+	- The code is straightforward we just loop through charachters using the table
+- #### Problem
+	- Table driven recognizers can be inefficent
+	- Why?
+		- Every character requires a table lookup (memory access)
+		- Table lookups are slower than direct code
+		- For simple patterns this overhead adds up
+	- Better approach
+		- Encode states and actions in the code
+		- Instead of using a table write the code that directly implements the state machine
+		- This avoids table lookups
+- How to deal with reserved keywords?
+	- We need to be able to distingush between keywords and identifiers
+	- #### Solution 1
+		- The lexer uses a regular expression for identifiers
+		- When it sees "if", it recognizes it as an identifier
+		- Then it looks up if in a keyword table like a hash table
+		- If found in the table return keyword
+		- If not found return identifier
+	- #### Solution 2
+		- Define separate regular expressions for each keyword
+		- Give keywords higher priority than the identifier pattern
+		- When the lexer matches it checks keyword pattern first and if nothing matches then identifier
+
+- #### Example of encoding states and direct code
+	- ![[Pasted image 20251117195539.png]]
+	- This is from the register example so instead of doing 
+		- ![[Pasted image 20251117195641.png]]
+	- In the other it reads as follows if we have r we go to s1 otherwise error
+	- Then in s1 we have seen r read next character if it s digit go to s2 otherwise we get an error
+	- Then in s2 we have seen an r followed by a digit read the next character if its another digits go back to s2 and if its EOF we accept otherwise error
+- The advantage here is that
+	- Fewer operations: no array indexing
+	- Avoid memory operations
+- Disadvantage is that
+	- Added complexity: code is harder to read and understand 
+		- Ugly code like goto statements but we do not care about the quality of the code it is the performance
+
+- ![[Pasted image 20251117200116.png]]
+- Lexical analysis theory influenced the development of languages 
+- All this theory has influenced language design 
+- The syntax analyser can match the open and close but lexical cannot
+- ![[Pasted image 20251117200740.png]]
+- This slide introduces **Flex (also called Lex)** - a tool that automatically generates lexical analysers for you.
+	- Define the patterns you want to match
+		- Example: `[0-9]+` for integers, `[a-zA-Z][a-zA-Z0-9]*` for identifiers
+	- For each pattern specify what action to take so
+		- [0-9]+ { return INTEGER; } "if" { return IF_KEYWORD; } [a-zA-Z]+ { return IDENTIFIER; }
+	- Auxiliary C code -> helper function, includes ,definitions 
+	- Any extra C code you need 
+- ![[Pasted image 20251117201210.png]]
+- We define shortcuts/macros for common patterns
+- Makes the rules section cleaner
+- Then we have the rules section so what returns what
+	- For the operator we return its ASCII value
+- Or new line just increments the line counter
+- Then we have the auxillary code where we open the file and read through it
+- equals is not defined so it returns -1 as thats what Errors give
+
+
+#### Conclusion
+- Lexical analysis turns a stream of characters into a stream of tokens
+	- An automated process from REs to NFAs to DFAs
+	- REs are powerful enough to specify patterns and allow us to automate the process
+
+
+
+

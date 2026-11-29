@@ -1,0 +1,215 @@
+- What are we doing?
+	- Given a computational problem how do we devise an algorithm to solve it
+	- Common solution -> Turn it into something we know how to solve
+- Does the problem look similar to a known problem with a known algorithm?
+- Does the problem have properties that allow us to apply a known algorithmic technique? Is it reducible to a generic kind of known problem
+
+- #### Kind of problems>
+	- Decision problems -> yes/no answer
+	- Function problem -> find a unique solution
+	- Search problem -> find a unique solution from a feasible set
+	- Counting Problem -> count the number of solutions in the feasible set
+	- Optimisation problem -> find the best solution from a feasible set ( best depends on the application)
+
+- #### Example -> Making change problem
+	- ![[Pasted image 20251213103732.png]]
+	- You have several piles of coins 
+	- You may ask the question?
+		- Can I make 11p? -> answer is no so decision
+		- Can I make 25p -> Yes -> another decision problem
+		- How many different ways are there of making 25p?
+			- Then you would enumerate all the possible ways and there are 4 ways -> Counting problem
+			- Finding the best way to make 25p? -> Optimisation problem
+			- Searching all the ways to make 25p -> Searching problem
+
+- ### Decomposition view
+	- We look at broad classes of algorithms and divide them into two groups
+- Problem decomposition
+	- Take your problem and split it into sub problems
+		- Divide and conquer
+		- Dynamic programming
+	- Solution Space search
+		- Visualise in some way what the solutions are and then find a path through them
+			- Brute Force (enumeration, Backtracking)
+			- Branch and bound
+			- Greedy search
+			- Heuristic (best-first) Search
+- #### Example of problem decomposition
+	- ![[Pasted image 20251213104340.png]]
+	- Merge sort is an example of this -> there is an error
+	- But you keep breaking the problem down sort the little lists and then merge them together. Generic example
+	- Another example could be
+		- Calculating the fibonacci numbers -> recursion but calculate the sum of its parts 
+			- ![[Pasted image 20251213104545.png]]
+			- Here she mentions that we have some repeated work like calculating fib(n-2) twice and n-3 so we could do better than divide and conquer by keeping track of the problems we have solved already
+			- We briefly saw that in the remembering solutions in week 1 but this is called dynamic programming
+	- #### Making change problem
+		- ![[Pasted image 20251213104824.png]]
+		- We ask can we make a value k using n coins
+		- Look at the tree see how we decompose the problem but repeatedly subtracting k and n 
+		- We aim for 0,0 and then go back
+- #### Solution Space view
+	- The idea here is we look at the possible solutions and then we figure out some way to explore those solutions
+	- #### Simple example
+		- ![[Pasted image 20251213105104.png]]
+		- Suppose we were looking for some number like the number 9
+		- You would look through n items until you found the one you wanted -> This is a brute force solution
+		- There are better ways the list is sorted so we could do binary search on it
+			- She highlights a greedy property of this which is one you make a decision so going left or going right you are committed and will certainly find the right answer in that direction unlike backtracking
+		- ##### Another problem with this list
+			- Suppose we are looking for two numbers that multiply together to give some k
+			- The brute force solution is searching through the list twice practically and looking at all combinations of (i,j) give us the solution we want -> n^2
+			- Another way is sorting the list and using a two pointer approach 
+				- Set two pointer at the ends and multiply
+				- If its greater than the target lower the right pointer
+				- If its smaller increase the left pointer
+				- This gives us O(n)
+			- Then the hash table way most optimal she did not discuss it but exists
+		- #### Going back to the making change problem
+			- ![[Pasted image 20251213110231.png]]
+			- How do we then map this list problem to the making change problem
+			- We can map the amount of coins at each index as a number so [1,1,1,1] means one of each
+			- Now we can enumerate over all the possible combinations
+				- ![[Pasted image 20251213110643.png]]
+				- The brute force way would be to go through all these combinations
+			- But we can take advantage of some structure and get a greedy approach
+				- First we look at the paths where we have one 50p coin if that's too big then ignore all those paths
+				- Then look at the next biggest so the 20p coin and if that's less then we can explore further
+					- So ask if we have two 20p coins and if that's two big then we add 1 to the next lower down
+					- ![[Pasted image 20251213110957.png]]
+					- Branch and bound solution
+- #### Enumerative Search with Pruning
+	- #### Distinction between backtracking and Branch and Bound
+		- Backtracking
+			- Decision/ Search problems so finding any valid solution
+			- The goal is to find a solution that satisfies constrains
+			- Prune when a branch cannot contain a valid solution
+		- Branch and bound
+			- Optimization problems (finding the best solution)
+			- Goal: Find the optimal solution (min/max)
+			- Prune when a search cannot contain a better solution than the current best
+			- Can this path lead to a solution better than what I already have?
+
+
+
+	- #### Solution Space Enumeration
+		- ![[Pasted image 20251213111813.png]]
+		- Brute force as we know is exhaustively checking all possible solutions 
+		- There is no structure required you just try everything until you find what you are looking for 
+		- Enumeration is brute force with structure
+			- You have organised the solution space in a systematic way often as a tree
+				- Then we search this tree
+				- The leaves are normally the set of all possible solutions 
+		- Complexity point
+			- The total number of possible solutions typically grows exponentially with the input size 
+			- If we use brute force/enumeration and n is exponential in the input size then we get exponential time complexity
+- #### Depth first Search + Pruning
+	- ![[Pasted image 20251213112744.png]]
+	- We have mentioned backtracking and branch and bound already these are both implementations of depth first Search + Pruning
+	- The general concept is 
+		- Explore a tree of partial solutions
+		- Prune branches and backtrack
+	- The difference between backtracking and branch and bound I have discussed
+
+- #### Depth first Search with pruning Examples
+	- ![[Pasted image 20251213113414.png]]
+	- SAT stands for satisfiability
+	- We are given a boolean expression B and we have variables V
+	- Is there some assignment A of truth values to the variables that makes B true
+	- Basically can we find a combination that makes the boolean true and there is an example of this
+- #### Before we think of making an algorithm
+	- We ask ourselves what do solutions look like?
+	- A solution here would be an assignment of many n-tuple of boolean values
+	- A partial solution would be like {TRUE, FALSE, ?} where we have not filled it in completely 
+	- Since each variable can be either true or false and there are n variables so 2^n
+		- This is bad
+	- Walk through algorithm in One note
+	- ![[Pasted image 20251213115611.png]]
+	  - Notice how she does the base cases first right
+	  - Then do the step cases
+	  - I did my own trace but she also does one herself
+	  - ![[Pasted image 20251213115904.png]]
+	  - In her example after the first call the we can evaluate to false so we return false back to the very first call so we try SF from the first call so we save ourselves the work
+		  - ![[Pasted image 20251213120835.png]]
+	- Then we carry on in a similar fashion as my trace in oneNote
+		- ![[Pasted image 20251213120934.png]]
+		- At this point we determine that it is satisfiable but she makes the case that what you do at this point depends you just return true for satisfiability or you would look to get some values so you could just insert some value and return it
+- #### Branch and Bound with MAX SAT
+	- ![[Pasted image 20251213121149.png]]
+	- In the last example there was solution and sometimes this may not be the case
+	- In this example we can at most make 3 of these clauses true
+	- We ask what is the largest number of clauses that can be made true by some assignment
+	- A lot of problems it ends up where we have a set of options and we cannot do all of them but we want to know what is the most that we can do 
+	- I walk through the algo in One note
+		- Something I realise about this algorithm is that it always looks at least at both branches even when we find a value for best we call search with the other branch
+
+- #### Greedy Algorithms
+	- A greedy algorithm always makes the best local choice, during search we look at the possible children/ next (partial) solutions and pick the one that looks best.
+	- This is not always guaranteed to find the optimal solution
+	- ##### Greedy choice property
+		- We find our global optimum by making a series of locally optimum choices 
+		- Another way of looking at it is making a series of choices such that we never need to go back and change our choice earlier
+- #### Task selection Problem
+	- ![[Pasted image 20251213134840.png]]
+	- We have n tasks that start and finish
+	- Need to find the maximum set such that no two tasks in S are conflicting
+	- Two tasks are conflicting if they happen at the same time
+- #### We walk through it
+	- ![[Pasted image 20251213135029.png]]
+	- First she reorders the tasks by finishing time
+	- ![[Pasted image 20251213135421.png]]
+	- We build a partial solution -> 1 if we do the task and 0 if we do not do a task
+	- ![[Pasted image 20251213135504.png]]
+	- Shes going to go through these in this order
+		- Conditions are this
+			- We keep track of the current end time
+			- If the current tasks starts after our current end time we add it
+			- If our current tasks starts before our current end time then we ignore it
+			- The way we insert our 0s and 1s corresponds to the index at the top so 1,2,0,4,3
+			- ![[Pasted image 20251213140226.png]]
+			- This always provides a valid solution 
+			- Is this the best solution? If I didnt sort like this would there be another way
+			- The argument we use to say that this is the best solution is called an exchange argument 
+	- #### Exchange argument
+		- Suppose there is a better solution. Let me show you that I can transform it into my solution without making it worse, which means it could not have been better in the first place
+		- We call our greedy solution G with some other greedy solution B, going through the tasks in order of finish time
+	- #### Step process
+		- Case 1: First difference where G has 0 and B has 1
+		- #### Why this cannot happen
+			- If our greedy algorithm did not pick this task it is because it conflicted with an earlier task we already picked
+			- But that earlier task finishes before this one
+			- go to one Note
+
+- #### Another greedy Algorithm
+	- Quite similar to the one before
+	- ![[Pasted image 20251214122924.png]]
+	- Here we want to find the minimum number of machines k such that all tasks can be scheduled on a machine (which can only run one task at a time)
+	- What is the difference with this problem?
+		- Here we want to schedule all tasks not just a maximum subset
+		- Tasks can run in parallel on different machines
+		- We can do one machine doing 0,5
+		- Then machine two can do (1,2) (3,4) since they do not overlap
+	- ![[Pasted image 20251214125300.png]]
+	- Instead of ordering by their finishing time we order by their start time
+	- ![[Pasted image 20251214125351.png]]
+	-  **Sort tasks by start time** (not finish time)
+	- Initialize k = 1 (start with 1 machine)
+	- Keep track of the finish time of the task currently running on each machine
+	- For each task in order:
+	    - Try to assign it to an existing machine that has finished its current task
+	    - If no machine is available (all are still running tasks), increment k and create a new machine
+	- Return k (minimum number of machines needed)
+	- #### Why sort by start times?
+		- In this problem we must schedule all tasks and minimize machines 
+		- We must process tasks as they arrive
+		- When a tasks starts we ask is a machine free? if yes use it if no add one
+		- If sorted by finish time we may process a task that starts at time 10 before a task that starts at time 1
+	- #### Pattern
+		- Sort by finish times when you are selecting which items to include like maximization/selection problem
+		- Sort by start times when you must process all items as they arrive in chronological order where timing matters
+- #### Contradiction argument
+	- The algorithm only increases k when forced to do by overlapping tasks, so it cannot be possibly more machines than necessary
+
+
+- ### Reading
+	- The reading adds that backtracking and branch and bound are methods to tackle NP complete problems

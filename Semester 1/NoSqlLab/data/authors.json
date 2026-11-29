@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Road Dahl",
+    "books": [
+      "Matilda",
+      "The Minpins",
+      "The Witches"
+    ],
+    "bio": "",
+    "_id": "1"
+  },
+  {
+    "name": "J.K. Rowling",
+    "books": [
+      "Harry Potter and the Philosopher's Stone",
+      "Harry Potter and the Chamber of Secrets",
+      "Harry Potter and the Prisoner of Azkaban"
+    ],
+    "bio": "",
+    "_id": "2"
+  },
+  {
+    "name": "Stephen King",
+    "books": [
+      "The Shining",
+      "It",
+      "Carrie"
+    ],
+    "bio": "",
+    "_id": "3"
+  }
+]

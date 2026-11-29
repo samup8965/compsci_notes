@@ -1,0 +1,237 @@
+- ### Video 1 Physical Data model
+	- ![[Pasted image 20251020191956.png]]
+	- We are talking about the stage where are table is normalised and we transition into our physical data model
+	- ![[Pasted image 20251020192104.png]]
+	- First thing she discusses is naming conventions and one of them is not allowing empty spaces in attribute names or table names
+	- So we remove them and have underscores
+	- ![[Pasted image 20251020192244.png]]
+	- Next up is reserved key words to match the database management system
+	- Next is data types
+		- ![[Pasted image 20251020192408.png]]
+		- So int for integers but also varchar(max characters) for strings 
+		- She talks about contraints more on these
+			- defaults is just assigning a default value if none is provided
+				- Here the default is processing but once changed will be changed to confirmed
+			- null constraint is controlling whether a column can store null
+			- Specifying primary and foreign keys
+	- #### Tools that exist with their issues
+		- Tools exist to auto create SQL definition of the DB schema like lucidchart
+		- However
+			- ERD must be sensible
+			- Data types contraints and keys must be given
+			- Better for simple schemas
+			- Some tools do not include relationships 
+		- ![[Pasted image 20251020193105.png]]
+		- Example with lucid chart
+
+
+### ERD to Schema - Video 2
+- #### Some guidelines
+	- Entity - each entity type becomes a relation (table)
+	- attribute - entity attributes become attributes of the relation
+	- the identifier of the entity becomes the PK of the relation
+	- a relationship is expressed as an FK
+- #### Strong entity type
+	- This is about capturing extra information
+	- ![[Pasted image 20251020193447.png]]
+	- We have the ER diagram on the left hand side
+	- We then create our table and each column or attribute we need to determine the contraint the default value and the key notice how PK has AUTO_INCR
+- #### Looking at Weak entities again
+	- ![[Pasted image 20251020193703.png]]
+	- So as we said these cant exist on their own as they rely on the existence of something else
+	- You need to add a foreign link between the two
+	- So in this case we would add the PK of the employee into the child entity and make use of composite key
+	- ![[Pasted image 20251020194018.png]]
+		- This is something that could be addressed in coursework 1
+	- #### 1-to-1 relationships
+		- ![[Pasted image 20251020194200.png]]
+		- The translation for the sentence at the bottom is
+			- Look at which table fully participates in the relationship
+			- The double bars mean that table must always have a relationship it cannot exist without the other table
+			- In this example customer fully participates so this means every sutomer must have a user but not every user must be a customer
+			- SO we would add a foreign key to the customer table that references the primary key of the user table here customer would have a column called user_id (FK) that points to User.id
+			- This gives an insight on when to add FKs
+			- You get something like this
+				- ![[Pasted image 20251020194721.png]]
+		- #### 1 to many relationships
+			- ![[Pasted image 20251020194822.png]]
+			- SO here order cannot exist without a customer and so we add a foreign key to its table and we get
+				- ![[Pasted image 20251020201831.png]]
+		- #### Many to Many relationships
+			- ![[Pasted image 20251020201948.png]]
+			- He says that they cannot be directly implemented and we could try but we would get
+				- ![[Pasted image 20251020202035.png]]
+				- He then introduces the idea of a linking table or joining table and uses
+					- ![[Pasted image 20251020202124.png]]
+					- Notice how he labelled the bounds but anyway with this table you can essentially target specific tables in this fashion
+					- ![[Pasted image 20251020202247.png]]
+					- He gives a great example which links to coursework 1 
+						- ![[Pasted image 20251020202450.png]]
+						- Notice how the dependent is a weak relation but is in its own table 
+
+- #### Basic SQL
+	- We have our fictional database based on Mario kart
+	- ![[Pasted image 20251020202742.png]]
+	- So we go through commands and the example outputs too
+	- #### Select
+		- ![[Pasted image 20251020202904.png]]
+		- So we want to display each character where their handling is less than 3
+		- The command for this Select * FROM Character WHERE handling < 3
+	- #### Projection operation
+		- Projection eliminates all attributes of the input relation but those mentioned in the projection list
+		- Here the relation is for each character, display their name and size
+		- ![[Pasted image 20251020203236.png]]
+		- Pretty simple just grabs all the elements and displays them
+	- #### RENAME Operation
+		- Rename operation can be used to rename a relation or an attribute of a relation - so change size to new_name
+		- For example change the name of size in the character table to new_name
+			- ![[Pasted image 20251020203415.png]]
+	- #### Union Operation
+		- It includes all tuples that are in Tables A or in Tables B. It also eliminates duplicate tuples.
+		- The following must be valid
+			- R1 and R2 must have the same number of attributes
+			- Attribute domains need to be compatible
+			- Duplicate tuples should be automatically removed
+			- ![[Pasted image 20251020205034.png]]
+			- ![[Pasted image 20251020205159.png]]
+			- So here we do an Union select and it returns in set like fashion all the attributes 
+			- When we say R1 and R2 need the same number of attributes it means the amount of attributes referenced in both selects
+	- #### Cartesian Product
+		- Basically merging table together
+		- It means combine and display everything from both tables
+		- What this means is it will take every row from one table and simply pair it up with every row in the other
+		- ![[Pasted image 20251020210001.png]]
+		- Here is the player table
+		- ![[Pasted image 20251020210051.png]]
+		- So it matches each row to each
+- #### Types of JOIN
+	- ![[Pasted image 20251020210153.png]]
+	- We only show what is in both when we join
+	- ![[Pasted image 20251020210222.png]]
+		- Takes the right and the middle
+	- ![[Pasted image 20251020210239.png]]
+		- Takes the left and the middle
+	- ![[Pasted image 20251020210254.png]]
+		- This just takes everything
+		- Outer join on its own is not valid syntax I think here he means full outer join
+- #### Theta Join Theta stands for all three types
+	- ![[Pasted image 20251020210413.png]]
+	- So here all we are saying look at the characters acceleration and compare it to the players rating and show the entries where this acceleration is greater
+	- ![[Pasted image 20251020210545.png]]
+- #### EQUI Join
+	- When theta join uses only equivalence condition it becomes an equi join so for example if we want to display entries where a characters acceleration is equal to a players rating
+	- ![[Pasted image 20251020210726.png]]
+- #### Natural Join
+	- ![[Pasted image 20251020210909.png]]
+	- The way this works is we show all the attributes in Character and then we look at the attribute they have in common so character name it then jumps to the other table and sees the attributes that link to it and then shows that
+- #### Left Join
+	- So this will keep all the tuples in the left hand side of the relation however the right may have some null values if nothing matches
+		- ![[Pasted image 20251020211314.png]]
+		- So here as you can see we print luigi medium but nothing matches to it 
+- #### Right Join
+	- ![[Pasted image 20251020211425.png]]
+	- Exactly the same rules but for the right hand side
+
+- #### More complex examples
+	- So we want to display all unique instances the characters name and the players name where the characters acceleration is less than the players rating
+	- Main difference with this one is the unique key word
+	- ![[Pasted image 20251020211712.png]]
+- #### Another example
+	- ![[Pasted image 20251020211757.png]]
+	- We want to join the two tables and display all unique instances of the characters name and handling and players name and rating where the characters handling is less than the players rating
+	- So we want a join based on a condition here and we want to show the listed fields if that join condition is true so we use inner
+	- We want no duplicates so we use select distinct
+	- ![[Pasted image 20251020212158.png]]
+- #### Another Example
+	- Display the rating of the player who selected toad with the worst rating in a column headed WorstPlayer - basically lowest rated player who selected toad with a column named worstPlayer
+		- ![[Pasted image 20251020212514.png]]
+		- So we use min to find the lowest player.rating as we name that AS worst player
+		- And we only apply this to rows where character name is equal to toad
+
+
+#### Video 4: Null Values, Nesting Queries and Views
+- In SQL an unspecified data value is called NULL
+- This is a state not a data value
+	- a Null INT is not 0
+	- a null FLOAT is not 0.0000
+	- A NULL VARCHAR(25) is not "" or filled with spaces
+	- A null date is not 00/00/000
+	- A PK can never be NULL 
+	- You can set a value to NULL and test if a value is NULL
+- #### What are some semantics for NULL?
+	- the data could be unknown
+	- The data is unavailable
+	- The data is withheld
+	- The data is not applicable
+		- ![[Pasted image 20251020213652.png]]
+- #### Three-values logic in SQL
+	- Whenever you have a statement with unknown the output will always be just unknowm
+	- ![[Pasted image 20251020213835.png]]
+- #### Checking for NULL
+	- ![[Pasted image 20251020214050.png]]
+	- We cannot test for equality as null is not a value we are checking for state so we use IS
+
+- #### Nested query
+	- As implied this refers to a query within a query
+	- The inner query will run first and its result is used in the outer one
+	- an example may be
+		- Find all students who are older than their average age
+			- for example here first we need to calculate the average age and use that result in the outer
+	- #### When do we use them
+		- If we do not know the comparison value beforehand like here we do not know the average age
+	- ![[Pasted image 20251020214524.png]]
+
+- #### Stored Procedure
+	- This is a pre defined set of SQL commands saved in the database that you can call and reuse whenever needed so like creating a custom function
+		- ![[Pasted image 20251020215002.png]]
+		- SO here we create a table and insert some values into it
+		- Then we use this delimiter notation to define the procedure and we can call it at the end
+- #### Views
+	- A view is a virtual table it looks and acts like a table but it does not actually store data instead its a saved result of a query
+		- Its created from a query not physical storage
+		- You can select from a view just like a regular table
+		- Its read only usually 
+		- Its always up to data so shows current data from underlying tables
+- Say you can just save a complicated JOIN query 
+- Or say if we want to grant access to views but not to base tables
+- ![[Pasted image 20251020215638.png]]
+- ![[Pasted image 20251020215806.png]]
+
+#### Additional reading
+- This covers SQL Aliases
+- SQL aliases are used to give tables or a column  in a table a temporary name
+- Aliases are often used to make column names more readable 
+- An alias only exists for the duration of that query and is creaed with the AS keyword
+	- ![[Pasted image 20251021103113.png]]
+	- All this will do is will show the table with the changed column name
+	- ![[Pasted image 20251021103139.png]]
+	- In this example we show that we can skip the AS key word and we get the same result
+- #### We can use it on a column or table
+	- ![[Pasted image 20251021103222.png]]
+- #### Using aliases with a space character
+	- If we want the lias to contain one or more spaces like My Great Products you can surround the alias with square brackets or double quotes like this
+	- ![[Pasted image 20251021103328.png]]
+	- Or you can use double quotes but note that some database systems dont allow both
+	- ![[Pasted image 20251021103401.png]]
+- #### Concatenate Columns
+	- Here what we can do it change the format of the data maybe to show in a more presentable way if we do
+	- ![[Pasted image 20251021103525.png]]
+	- We get
+	- ![[Pasted image 20251021103544.png]]
+	- Insteaf of + could use ConCat this is needed for MySQL
+		- ![[Pasted image 20251021103645.png]]
+- #### Aliases for tables
+	- This may seem useless but its handy when you are using more than one table in your queries and it can make SQL statements shorter
+	- ![[Pasted image 20251021103827.png]]
+
+- #### Question on QUIZ about Inserting, Update, Delete
+	- ![[Pasted image 20251021104353.png]]
+	- This is the general case for when wanting to do that
+	- ![[Pasted image 20251021104508.png]]
+	- ![[Pasted image 20251021104640.png]]
+- ![[Pasted image 20251021104817.png]]
+- We have that some products dont belong to categories in fact outer join itself is not valid syntax if you read the description we want all products and their relationships so its left join
+- ![[Pasted image 20251021105256.png]]
+- Has to be the one thats fully dependent so must look at the bounds 
+
+9MC4Pw6Wd6uMwZijaN8/1tnWc1p23DDhJbzh+zVRqkA

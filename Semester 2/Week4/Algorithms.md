@@ -1,0 +1,360 @@
+- This weeks topic is Minimum Spanning Trees
+- We introduce the problem of discovering MSTs in graphs
+- Present two algorithms that solve the problem 
+- (a) Kruskal's and 
+- (b) Prim's algorithm
+- each with a different approach.
+
+- #### Introduction to Minimum Spanning Trees
+	- ![[Pasted image 20260226101633.png]]
+	- Here the houses are vertices and the edges are possible fibre connections
+	- An MST is a subset of those edges such that
+		- Spans
+			- It connects every single vertex
+				- But note that it is not required for every house to be directly connected to every other house
+				- Just that for every house A and B, there is some connection from A to B, potentially passing through other houses on the way.
+		- Minimum: The total sum of the edge weights is the lowest possible among all spanning trees
+	- In the picture above we meet requirement one as we have connected everything but not meet requirement 2 as we could do
+		- ![[Pasted image 20260226102346.png]]
+		- Everything here is still connected
+		- But if we removed
+			- ![[Pasted image 20260226102413.png]]
+			- Then we have a house that is not connected and we do not meet requirement one
+		- So the problem is about which edges we should include or remove in order to maintain connectivity at a minimum cost
+		- Here is one possible solution
+			- ![[Pasted image 20260226102531.png]]
+- #### Formal definition
+	- ![[Pasted image 20260226102622.png]]
+	- To note here is that it cant have any cycles that was not mentioned before
+	- Now a spanning Tree is just that all vertices are connected and it has no cycles
+	- But a MST is that same but the total cost of all edges is less than or equal to any other spanning tree
+	- A minimum spanning tree solves the problem we were looking at earlier with the houses
+		- Note we are talking about undirected graphs and there are similar problems for directed graphs but the algorithms we look at are for undirected 
+	- An important property
+		- For a graph of V nodes any spanning tree will have V-1 edges and if it has more it must contain a cycle so not a spanning tree and if it contains fewer then the connectivity property is not met
+		- If we have a connected graph a sub graph with V-1 edges that does not contain a cycle will be a spanning tree
+	- #### Unique solutions
+		- ![[Pasted image 20260226103236.png]]
+		- He says we wont necessarily have a unique solution which means that sometimes more than one different tree can have the same minimum total cost and we show two examples below
+		- ![[Pasted image 20260226103254.png]]
+		- ![[Pasted image 20260226103309.png]]
+		- These two both have different structures bit same total cost and hence are valid minimum spanning trees
+		- ![[Pasted image 20260226103322.png]]
+		- #### Step 1 A connected graph always has a spanning tree why?
+			- A spanning tree connects all nodes has no cycles and uses the minimum number of edges which V-1
+			- If the graph has no cycles its already a spanning tree
+			- If it has a cycle we 
+				- Pick a cycle 
+				- Remove one edge from that cycle
+			- Why does this work
+				- In a cycle there is a another path between between two nodes
+				- So removing one edges does not disconnect the graph
+				- If we repeat this we remove one edge from cycles until there are none left
+				- Then we have a connected graph with no cycles
+			- So we have proven that every connected graph has at least one spanning tree
+		- #### Step 2 At least one of those spanning trees has minimum Cost
+			- There may be many spanning trees
+			- Each has a total edge cost
+			- Since there are finitely many spanning trees we can compute their total costs
+			- At least one must have the smallest total cost
+			- And that one is the MST
+	- ### Key Result 1
+		- ![[Pasted image 20260226104304.png]]
+		- #### What this is really saying
+			- If T is a minimum spanning tree and you take and edge that is NOT in T then when you add e to to T (which creates a cycle)
+			- e cannot be lighter than any edge already in that cycle
+			- #### Heres a scenario that cant happen 
+				- Assuming T is MST
+					- ![[Pasted image 20260226104834.png]]
+					- The new edge has weight 3 which is smaller than what we currently have
+					- SO we remove 5 and 7 and keeo 3 but if our original tree didnt use 3 then it was not acutally an MST
+					- This situation cannot happen if T is truly minimum
+		- #### The way he explains it
+			- ![[Pasted image 20260226105002.png]]
+			- We assume T is a minimum spanning tree
+			- Say we have an edge e which is NOT in T
+				- ![[Pasted image 20260226105100.png]]
+				- As T is an MST then there must be a path between u and v
+					- ![[Pasted image 20260226105139.png]]
+					- Assume for some path f the weight of e is striclty less than f
+					- ![[Pasted image 20260226105226.png]]
+					- If we remove f from T and add e we will get a new spanning tree S
+					- ![[Pasted image 20260226105310.png]]
+					- Where the cost of S is strictly less than T but now this contradicts our assumption
+					- Hence the weight of e must greater than or equal to any edge in the cycle for T to be truly MST
+	- ### Key Result 2
+		- ![[Pasted image 20260226105500.png]]
+		- #### What this really means
+			- Let G be a weighted connected graph then it says let U and V be a partition of the vertices into two disjoint non empty sets
+				- This means you
+					- Split all the vertices into two groups
+					- Every vertex is in exactly one group
+					- Neither group is empty
+					- Together they contain all vertices
+			- Then it says 'Let e be the edge with minimum weight among those that have one endpoint in U and the other in V.'
+				- This means we only look at edges start in U and end in V and we ignore edges that completely stay inside each
+				- Amongst those edges pick the one with smallest weight that is e
+			- #### The actual claim
+				- If you take any way of splitting the graphs into two parts the lightest edge crossing the split is guaranteed to be in some MST not every single one but at least one
+		- ### Looking more at this 
+			- ![[Pasted image 20260226110058.png]]
+			- This visualises what we said above
+			- Then he defines a MST of our connected graph G that does not contain e
+			- ![[Pasted image 20260226110229.png]]
+			- If T does not contain e then there must be another path between u and v
+				- ![[Pasted image 20260226110312.png]]
+				- Thus there is another edge that bridges the partition and we call this f
+				- ![[Pasted image 20260226110343.png]]
+				- By our assumption the weight of e must <= f as e is minimal amongst the bridging edges
+				- So by removing f for e we have a new spanning tree S with a total weight <= T
+				- ![[Pasted image 20260226110456.png]]
+				- As T was an MST S must also be one and we have shown there is some MST which contains e
+	- #### Algorithms for finding MSTs
+		- ![[Pasted image 20260226110600.png]]
+		- These are typically greedy
+			- Which means at every step you make the best looking choice right now without worrying about the future
+		- We keep adding edges to the tree until all vertices are connected and no cycles and you have exactly n - 1 edges
+		- However we are finding "safe" edges
+			- A safe edge is one that can be added to the partly constructed tree, while ensuring that the set of edges produced is still a valid subset of some MST.
+			- #### What this means
+				- After adding the edge there is still exists some MST that contains all edges you have have chosen so far
+				- “If I add this edge now, I’m not making a mistake.” and we could still reach a real MST
+			- In the next session we look at the algorithms that determine these safe edges
+- ## Kruskal's Algorithm
+	- ### The idea
+		- ![[Pasted image 20260226111438.png]]
+		- We start with an empty set of Edges T if the graph had 5 vertices it would be
+			- ![[Pasted image 20260226111631.png]]
+		- The graph is partitioned into a collections of clusters with each node initially in its own cluster so each vertex is its own cluster say we had
+			- ![[Pasted image 20260226111730.png]]
+		- We then sort the edges by weight and look in increasing order of weight
+			- ![[Pasted image 20260226111820.png]]
+		- ### Important rule
+			- FOr each edge we consider this
+			- Case 1
+				- U and v are in different clusters so we
+				- Add the edge
+				- Merge the clusters
+			- Case 2 u and v are already in the same cluster
+				- Skip the edges because adding it would create a cycle
+		- Once we have done this for V-1 edges we stop
+	- #### Example run through
+		- ![[Pasted image 20260226112100.png]]
+		- Number of houses that are connected and the cost of each
+		- What is the MST?
+		- He dosent explictly draw the clusters but just picture that each house gets its own cluster
+		- Now we look at the edges in order of weight
+		- Its hard to see but there are two edges of weight one
+		- ![[Pasted image 20260226112315.png]]
+		- We consider the edge and add it and since the two houses are in different clusters we have case 1 and add them
+		- ![[Pasted image 20260226112354.png]]
+		- Same case here look at the lowest edge we have case 1 so merge the clusters
+		- ![[Pasted image 20260226112433.png]]
+		- We have two case 1s for edges of weight 2 however with 3
+		- ![[Pasted image 20260226112458.png]]
+		- Now all the ones with the green are in the same cluster sop the edge at the top that is 3 we do not add
+		- ![[Pasted image 20260226112550.png]]
+		- Similarly the edge with weight 4 connects two vertices in the same cluster so case 2 
+		- Same for 5 and then for 7 which is the one at the very bottom they are in different clusters so we add it
+			- ![[Pasted image 20260226112656.png]]
+			- We have the MST and total cost is 13
+	- He does another example not needed though but I will show you the end result what is important is his next point
+	- ![[Pasted image 20260226112908.png]]
+	- What he mentions is that he could have done things in a different order and he does that so same thing but different order
+	- ![[Pasted image 20260226113024.png]]
+	- But again both have weight 13
+	- But we demonstrate how an MST solution is not unique
+- ### Correctness
+	- So correctness mean that when it terminates its guaranteed to have found an MST
+	- If the graph is connected there is at least one
+	- Proof relies on key result 2 take a look
+	- ![[Pasted image 20260226113421.png]]
+	- Suppose we currently have a partially built T and serveral clusters which are our connected components
+	- ![[Pasted image 20260226115958.png]]
+	- Now suppose we are considering the edge e where u is in cluster 1 and v is in cluster 2
+	- ![[Pasted image 20260226120013.png]]
+	- We define a cut where U is the cluster containing u
+	- V all remaining vertices so we create a partition of the vertices
+	- Why is e the minimum edge across the cut?
+		- Since kruskall considers edges in increasing order of weight
+			- - All smaller edges have already been considered.
+			- Any smaller edge crossing this cut would already have been processed
+		- If there were a smaller edges crossing this cut
+			- It connects two different clusters
+			- We would have added it earlier
+			- e must be the smallest edge crossing this cut
+	- Apply the cut property
+		- The minimum weight edge crossing a cut is safe so e is safe to add which is what key result 2 tells us
+		- How does key result 2 tell us
+			- Read it again by safe we mean adding it will not prevent us from building an MST 
+- So we know we always add safe edges but how do we know we add enough edges to produce a spanning tree?
+	- Because each cluster is a connected subgraph so if we show that when the algorithm finishes there is one cluster then we have a spanning tree
+	- ![[Pasted image 20260226121029.png]]
+	- Lets assume that when the algorithm stops we have at least two clusters
+		- The original G is connected so there is at least one edge connecting Cluster A and B call that e
+		- But this edge was never added to the tree
+		- Kruskall examines every edge in increasing order of weight so the algorithm must have looked at e
+			- At the time we considered e were u and v in the same cluster?
+				- No because clusters only merge never split so if there are in different clusters at the end they must have been in different clusters earlier too
+			- The rule of Kruskal is:
+					If the endpoints are in different clusters → add the edge.
+				- SO e should have been added but we assumed e was not added so contradiction
+	- This with the early argument of always adding  safe edges give the correctness argument
+	- On termination it produces an MST
+
+	- ### Implementation
+		- ![[Pasted image 20260226122002.png]]
+		- In his run through we manually look at the weights and pick the smallest and keep track of which vertices are connected
+		- We use Priority Queue and disjoint Set to help with large graphs
+			- The priority queue
+				- Always consider edges in increasing order of weight so we could sort then iterate or use a priority queue
+				- We dont need to explicitly sort but just have a way to always get the smallest next which is what it does
+			- Disjoint Set
+				- Which vertices are currently connected?
+				- This is what disjoint set does 
+					- find(x) -> which cluster x belongs to
+					- Union(x,y) merges the clusters containing x and y
+		- Full algorithm
+			- ![[Pasted image 20260226122541.png]]
+			- First we create those clusters to we use a disjoint set and create a cluster for each
+			- We then put all edges into a priority queue and the priority is the edge weight
+			- The queue always gives us the smallest edge first so we can just call.removemin to get smallest edge
+			- We start with an empty tree
+			- While this tree has fewer then n - 1 edges
+			- We call smallest edge which will give us two nodes
+			- Then check if they are in the same cluster using DS.find
+				- If they are no add the edge to T and union the vertices
+			- Otherwise it keeps going
+		- Complexity
+			- ![[Pasted image 20260226122608.png]]
+			- V = number of vertices
+			- E = number of edges
+			- Building the queue
+				- You can build a min heap from E edges in O(E) which is the one time setup cost
+			- Remove minimum operation
+				- Each time you want the next cheapest edge you do a remove minimum operation on the heap which is O(logE)
+				- SInce you do this at most once per ede its O(E Log E)
+				- Union find stuff
+					- For each edge you do at most 2 set operations one find for each endpoint to check if they are in the same cluster and possibly a union to merge
+					- With path compression and other things you get
+						- costs **O(α(V))**, where **α** is the inverse Ackermann function this grows so slowly it's essentially constant in practice
+						- E edges × 2 operations × O(α(V)) = **O(E α(V))**
+				- Overall
+					- - Heap management: **O(E log E)**
+					- Union-Find management: **O(E α(V))**
+				- Heap management dominates so O(E log E)
+			- #### How the graph can affect it
+				- FOr simple connected graphs which means
+					- You have enough edges to connect to connect all nodes so
+						- E ≥ V/2
+					- Simple means no self loops so 
+						- E ≤ V² (the maximum possible edges)
+					- This mean E is always within this range and if we do some maths
+						- - log(V/2) = log V - log 2 = **O(log V)**
+						- log(V²) = 2 log V = **O(log V)**
+					- They both equate to O(logV)
+				- The Log E is always a constant factor of Log V
+- ## Prim-Jarnik Algorithm
+	- ### The Idea
+		- ![[Pasted image 20260226133610.png]]
+		- Prims algorithm always keeps a connected subgraph unlike Kruskal which can have separate clusters, Prims tree is always one single connected piece that gradually grows bigger
+		- The cheapest edge leading out of the partial tree to a new node is "safe" to add
+		- Once we add V- 1 edges we are done
+	- #### Example run through
+		- ![[Pasted image 20260226133943.png]]
+		- So he starts down at the bottom and marks that node with an x to show its in the cluster
+			- ![[Pasted image 20260226134026.png]]
+			- Now we look at the minimum weight edge that comes out of the cluster here its only one
+				- ![[Pasted image 20260226134130.png]]
+				- Now here again we pick the minium edge that connected to our node in the cluster here its 1
+				- This repeats essentially nothing complex
+				- End point being
+					- ![[Pasted image 20260226134340.png]]
+					- He forgot to mark one
+					- This gives 13
+			- Then he repeats with another house and sees if he gets a different result
+				- ![[Pasted image 20260226134529.png]]
+				- Same result of 13
+		- He tries another example and does the exact same thing with same conclusion which is MST solution is not unique
+	- #### Correctness of Prims Algorithm
+	- Part 1 sets up that Prims always builds a valid spanning tree
+		- ![[Pasted image 20260226135032.png]]
+		- The cloud C contains all nodes connected so far. The cloud is just a name for the growing group of nodes that have been added to the tree so far
+		- ![[Pasted image 20260226135044.png]]
+		- Node V isnt in the cloud so it cant already be connected. When you add a new edge connecting a node inside the cloud to a node outside it, you cannot be creating a cycle because the new node was not already in the tree at all
+		- After adding v-1 edges we have a spanning tree
+		- ![[Pasted image 20260226135153.png]]
+		- Part now talks about the spanning tree being minimum
+			- Calls the tree Prim produces T
+			- We know a MST T' must exist
+			- If T and T' are the same we are done and Prim produced an MST
+			- If they are different he needs to prove T is still an MST
+				- There must be an edge in T thats not in T' he names the first such edge E
+		- ![[Pasted image 20260226135206.png]]
+		- E connects node U inside the cloud to node V outside it.
+		- Since T prime is a spanning tree, it connects every node so it must have some between U and V even if it dosent use E
+		- That path in T prime starts inside the cloud and ends outside it, so somewhere along that path there must be an edge that crosses the boundary between C and the rest of the graph. He calls this edge **F**
+		- The weight of F must be greater than E because Prim always picks the cheapest edge crossing the cloud and it picked E over F
+		- If we replace E with F in t' we get a connected acyclic graph with total weight <= original t'
+			- He's saying: take T prime, swap out edge F and swap in edge E instead. The result is still a valid spanning tree  still connected, still no cycles  but its total cost can only stay the same or go down, since E costs no more than F.
+		- So T is an MST because if we since we swapped F with E and didnt make things worse and T' is a;ready an MST so is T
+		- The whole argument boils down to: whenever Prim's picks an edge that a known MST wouldn't have picked, you can swap that edge into the MST without making it any worse. This means Prim's result must also be an MST.
+	- #### Implementation
+		- ![[Pasted image 20260226140555.png]]
+		- 
+		- ![[Pasted image 20260226140627.png]]
+		- Set up a distance value D for every node starting node being 0 and everything else gets infinity
+		- We create a priority queue containing every node in the graph where each nodes priority is its D value - so initially S has priority 0 and everything else has priority infinity
+		- Loop starts
+			- Pick the minimum vertex from priority queue so we pick the node with the lowest priority and its associated edge
+			- **For each edge from U to a neighbour V still in the queue"** After adding U, you look at all its neighbouring nodes that haven't been added to the tree yet.
+			- **If the edge weight is less than D(V)"** If the edge connecting U to that neighbour is cheaper than the neighbour's current best known connection cost, you update it  replacing D(V) with this new cheaper weight and updating the queue to reflect this new priority
+		- We require an extended priority queue as we need to update a node priority standard priority dont always uppor tthis but efficent ones do
+- #### Run through with the implementation in mind
+	- ![[Pasted image 20260226141352.png]]
+	- He has labelled each house using letters
+	- We choose a particular start and initialise some estimates
+		- ![[Pasted image 20260226141444.png]]
+	- Then we initilaise the priority queue with the nodes giving a priority of its distances and its edges
+		- In the first case its null for all of them
+		- ![[Pasted image 20260226141549.png]]
+		- We remove from the top so thats A we cross it out at this point the edge is null so we do nothing
+		- ![[Pasted image 20260226141656.png]]
+		- Then we look at A and we look for any edges that come from A to a node thats in the queue
+			- So theres B we look at distance to B and ask is it smaller than our current distance it is so we change it
+			- ![[Pasted image 20260226141846.png]]
+			- Notice how he changes the distance and he changes the priority in the PQ and adds the edge to B
+			- He then looks at C and does a similar thing
+				- So changes C's distance
+				- Changes the priority in the PQ
+				- Added (A,C) to edges for C
+			- Same for D
+				- ![[Pasted image 20260226142116.png]]
+			- Thats A done then we move onto the lowest distance value which is D
+			- We have an edge associated with D so we add that to our tree
+			- Then again we look at the vertices D points at so C with a weight of 2
+				- We update Cs distance from 4 -> 2
+				- Update in the PQ
+				- Replace edge (A,C) with D,C
+			- Repeats for E
+				- ![[Pasted image 20260226142443.png]]
+		- Then  we go back to the queue and again lowest value and repeat ...
+	- #### Complexity
+		- ![[Pasted image 20260226142725.png]]
+		- Building the Priority queue 
+			- Queue starts with one entry per node so O(V)
+		- PQ operations
+			- Both removing the minimum and updating a node's priority cost O(log V). This is standard for a heap-based priority queue  with V elements, any single operation takes log V time
+		- Total cost of removal
+			- You remove each node from the queue exactly once over the whole algorithm. So that's V removals, each costing O(log V), giving **V log V** total.
+		- Total cost of updates - ELogV
+		- Adding the removal cost and update cost together gives **(E + V) log V**.
+		- Simplified stuff
+			- Since E >= V-1 because we have a connected graph this mean the E term dominates So E log V is the bigger term,
+	- #### Prim vs Kruskal
+		- ![[Pasted image 20260226144108.png]]
+		- **Kruskal's is simpler to implement**  it only needs a union-find structure and a basic binary heap, both of which are straightforward to build. 
+		- Prim's needs a more complex version of a priority queue  specifically one that supports updating priorities, which is harder to implement.
+		- Prim's may be faster in practice for dense graphs
+			- Bear in mind the PQ for kruskall store all the edges hence the O(E) while Prim is O(V) hence for graphs with lots of edges Prim is the way to go
+	- Binned off reading

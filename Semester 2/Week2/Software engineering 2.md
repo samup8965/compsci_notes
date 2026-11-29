@@ -1,0 +1,159 @@
+- Model–View Controller (MVC) is a widely used architectural design pattern for building user interfaces.
+- It separates an application into three parts and provides an overall framework for structuring software.
+- Originally developed for desktop applications, MVC is now commonly used in web applications as well
+
+- #### MVC Components
+	- ![[Pasted image 20260210122011.png]]
+	- MVC splits a program into three connected parts so that
+		- the data and rules of the program
+		- the visual display of that data
+		- and the users interactions
+	- are kept separate. This makes programs easier to understand, change and maintain
+- #### Model
+	- The model is the core application
+	- It stores and manages the data, logic and rules
+	- It does not care how the data is shown to the user
+	- Often this is a database plus the code that processes or validates the data
+		- This is what the app knows and how it behaves
+- #### View
+	- The view is how the data is presented to the user
+	- It displays all or part of the models data
+	- You can have multiple views for the same data
+	- So what the user sees
+- #### Controller
+	- The controller handles user input (clicking, typing, actions)
+	- It translates those inputs into commands that affect the model or update the view
+	- It acts as the middleman between the user and the system
+- #### How it works together
+	- - The **user interacts with the view** (clicks a button, submits a form).
+	- The **controller receives that input**.
+	- The controller **updates the model** (change data, apply rules).
+	- The **model changes**, and the view is updated to reflect those changes.
+	- The **user sees the updated view**.
+
+- ### Another look
+	- ![[Pasted image 20260210122746.png]]
+	- In this view the model dosent just send data to view direclt instead responses from the model go back to the controller first
+	- MVC is not rigid so this is allowed
+	- Why the controller plays a bigger role on the web
+		- When a user makes a request -> opening a web page or calling an API they request a specific response format
+		- Browsers -> HTML
+	- The controller knows what the user asked for including the expected format -> because of that the controller is in the best position to choose which view (HTML,JSON,XML) should be used to present the models data
+
+
+- ### Lab Stuff
+	- Extend a Spring MVC application by adding the ability to delete a greeting
+	- First stage
+		- Delete a greeting using the backend API
+		- Tested using curl
+	- Second Stage
+		- You will then add the ability to delete a greeting through the browser UI
+		- This involves views templates 
+	- TDD development
+		- 1. write a test first that describes the delete behaviour 
+		- 2. run the test
+		- 3. Write the code to make the test pass
+- #### Step 1
+	- Note on security
+	- Normally delete are protected so only authorised users can perform them
+	- This has been turned off
+	- This happens in the hello.config.Security class
+	- Its listed in No auth so we dont need user authentication
+- #### Doing a test
+	- ![[Pasted image 20260210130524.png]]
+	- We are expecting a 404 error here so we throw exception
+	- First we mock the behaviour using when so
+		- If the controller asks the service for greeting 1 pretend it does not exist
+		- greeting service itself is a mock and it does not exist
+	- Then we perform the the real HTTP request but entirely in memory
+	- Then we add the expectations from it
+	- ![[Pasted image 20260210130913.png]]
+	- You only use when if the controller is expected to call a service and receive a value back
+	- Here in the post the service should never be called there is nothing to stub
+	- If the user is not authorised the service should not be called in this case
+	- #### What I actually did
+		- First we created a delete test in GreetingControllerAPI that looked like this
+		- ![[Pasted image 20260210164712.png]]
+		- This test checks for the path of status No content and a 204 message
+		- Accept tells us that the server must respond ina JSON format otherwise you may get  a 406 resource not found error
+		- We test this and obviously it fails because we just made the test so we then go to GreetingControllerAPI
+		- We create a method to satisfy this test
+			- ![[Pasted image 20260210165050.png]]
+			- This return an HTTP response 204 No content
+			- .build creates an empty response body
+		- Then we tested the functionality
+			- Using curl
+		- Then we did the same but through the web
+			- - Created a test in `GreetingControllerTest` to verify DELETE functionality works via web interface
+			- Test performs DELETE on `/greetings/1` and expects redirect back to `/greetings` list
+			- **Key difference from API**: Web browsers only support GET and POST natively, so DELETE must be "faked"
+			- Added CSRF bypass using `with(csrf())` for security testing
+		- 2.2
+			- - Created DELETE mapping in `GreetingController` at `/{id}`
+			- Method deletes greeting via service layer, then redirects to greeting list
+			- **Key difference from API version**: Returns a redirect string (e.g., `"redirect:/greetings"`) instead of `ResponseEntity` with status code
+		- 2.3
+			- Modified `index.html` (list view) to include delete buttons for each greeting
+			- Used HTML form with Thymeleaf's `th:method="delete"` to fake DELETE request
+			- Browser sends POST request, but Spring interprets it as DELETE on the backend
+	- **API vs Web Response Differences**:
+		- **API**: Returns `ResponseEntity` with HTTP status codes (204 NO_CONTENT)
+		- **Web**: Returns redirect strings to navigate users to new pages
+- #### Some status codes
+	- - `405 Method Not Allowed` - endpoint exists but doesn't support the HTTP method
+	- `403 Forbidden` - usually indicates CSRF protection blocking the request
+	- `302 Found` - successful redirect response
+
+
+- ### Reading
+	- Models represent knowledge they could be a single object -> or it could be some structure of objects
+	- There should be a one to one correspondence between the model and its parts on the one hand.
+		- #### What this means really
+			- Every piece of your model should represent something real and every real thing you care about should have exactly one representation in the model
+			- For example
+				- If we are modelling a university and we think of a student as one concept then we should have one Student node/object we should not have student, enrolled person, learner
+	- #### Views
+		- A view is a visual representation of the model or a part of it
+		- Its a presentation filter so selectively shows some model attributes while hiding others
+		- How do they work?
+			- Each view is connected to a specific model or model part
+			- The view gets it data by querying the model
+			- The view can also modify the model by sending messages
+			- It must speak to models language
+			- To do all of this the model must now the semantic of the model it represents
+	- #### Controller
+		- Two main roles
+			- Input to user
+				- Arranges and positions views on the screen
+				- Manages what the user sees and where
+				- Controls the presentation layout
+			- Output from User
+				- Provudes interaction mechanisms like menus data entry forms
+				- Captures user actions
+				- Receives input
+			- Transaltion main role
+				- The controller acts as a translator
+				- It recieves user actions and translates them into messages and sends that maessage to one or more views
+	- #### Editors
+		- Editors are temporary mini controllers that handles editing mode so views provide a special controller
+		- Permits the user to modify the information that is prsented by the view
+		- The editior is spliced between controller and the view
+			- Controller -> editior -> view
+		- Then after editing it is discarded
+		- A controller gets a hold of an editor by asking the view for it no other way.
+	- #### Another look at it
+		- **Model** = All business logic, database, and data operations
+			- Including data filtering, subsets, queries
+			- **Not** the designer's job to filter data
+
+		**View** = Templates that display data
+		- Just layout and presentation
+		- "Templates with holes in them" (like mail merge)
+		- Should be pure HTML/CSS with placeholders
+
+		**Controller** = Two parts:
+		
+		1. **Web server routing** (e.g., servlet container mapping URLs to handlers)
+		2. **Handler logic** (the code that fetches data from model, pushes to view, processes forms)
+	- ![[Pasted image 20260210173139.png]]
+	

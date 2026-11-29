@@ -1,0 +1,458 @@
+#### Introduction Video
+- ![[Pasted image 20260202161535.png]]
+- Practical team based - main activity happens in the lab 
+- Lab is used to do the coursework - need to go
+- ![[Pasted image 20260202161808.png]]
+- Week 1 and 2 are used to learn an industrial IDE  - Eclipse and java
+- Going to use web frameworks such Spring
+	- Spring has a steep learning curve
+	- Start in a codebase that already exists - so need to go to labs
+- Week 3 - teams created and we start
+- Team study sessions on fridays - for extra support for the team and used for employability stuff
+- Week 5 and week 8 are the checkpoints - oppurtunites to check on team and see if contributions are balanced
+
+- #### Format
+	- ![[Pasted image 20260202162226.png]]
+	- Important to do the lecture before the lab
+	- My lab is on Tuesday
+	- Team study can be industrial activities - employability
+	- Some weeks will have readings that will be examined
+
+- ![[Pasted image 20260202162431.png]]
+- ![[Pasted image 20260202162456.png]]
+- Learning pills - things we should know and critical to be familiar with like using eclipse and git workflows
+- Dont make progress before asking GTAS
+- ![[Pasted image 20260202162653.png]]
+- Try to simulate industrial settings
+- We will have a mentor that is actually an engineer to bridge the gap between what we do and what is actually done in the industry - very useful - can network send CV
+- ![[Pasted image 20260202162936.png]]
+- Minimum number of commits and issues resolved
+	- If we they are not met you will be asked why if so remaining members have to say why or have a valid reason
+	- Must go to checkpoints
+	- SHowcase asked about specific commits
+- ![[Pasted image 20260202163214.png]]
+- They use gitlab analtyics to see if you contributing throughout.
+- Even if you have lots of commits - team members could say you actually did nothing in them
+- ![[Pasted image 20260202163320.png]]
+- ![[Pasted image 20260202163540.png]]
+- ![[Pasted image 20260202163638.png]]
+- ![[Pasted image 20260202163810.png]]
+- ![[Pasted image 20260202164036.png]]
+
+#### Preparation week 1
+- Setup SSH keys
+- Lessons learned the hard way
+	- Always do work on a local close of the team repository
+	- Keeps your changes isolated until they are ready to be shared
+- Merge finished work into the team rep
+	- Only merge **completed and tested work**.
+	- regularly integrate your changes with the team’s repository to avoid long-running diverging branches.
+- Regular team integration
+	- - Fetch and merge the team’s latest work at least **once a week**.
+	- Doing this as a team helps with **conflict resolution** and prevents surprises later.
+- **Incremental Development & Testing**
+	- Develop in small, incremental steps.
+	- Keep the code in a state where **all tests pass** as much as possible.
+	- **Write tests as you go along**  they give your teammates confidence in your changes.
+- - Fetch merged work into your local repo, and
+- - Rebase unfinished branches after each merge
+- Do not “revert” a merge using git revert!
+- If you really need to undo a merge, move the HEAD of the branch back
+
+#### Standard Directory Layout
+- This is a convention used in software projects to organise files and directories in a consistent and predictable structure
+- Ensure you can navigate and manage the project
+- Especially useful in structures adhering to Maven or gradle systems
+- ![[Pasted image 20260202171327.png]]
+- - **`src/main/java/`** contains the main application source code organised into packages.
+- **`src/main/resources/`** stores resources required by the application, such as configuration files
+- - **`src/main/webapp/`** used in web projects to store web-specific resources like HTML, JSP, JavaScript, CSS, and images.
+- - **`src/test/java/`** contains test code for unit and integration testing and is organised similarly to the main Java code directory.
+- - **`src/test/resources/`** stores test-specific resources, such as mock data, test configurations, or property files.
+- - **`target/`** is the output directory where Maven or Gradle places compiled code, JAR/WAR files, and other build artefacts.
+- **`pom.xml`** is the Maven configuration file that defines dependencies, plugins, and project metadata
+- COMP23412-hello-mvc does not have a `src/main/webapp/` folder. Where are the HTML files?
+
+#### Views
+- UI components in Eclipse that provides specific information or functionality
+- Help you navigate and understand your code
+- Package explorer
+	- Shows the structure of your project
+- Problems
+	- Displays compilation errors, warnings and other issues
+- Useful additional views
+	- Git staging
+		- Simplifies staging and committing changes without using the command line.
+	- Allows you to search by text, file properties, or project metadata; useful for finding variables or methods.
+	- Provides a structured overview of the currently open file (methods, variables, visibility).
+- #### Perspectives
+	- - Perspectives are **collections of views** designed for specific tasks.
+	- Common perspectives include:
+	    - **Java Perspective**: Default for coding in Java; includes Package Explorer, Outline, Console, etc.
+	    - **Git Perspective**: Shows Git repositories and enables version control actions.
+- #### Maven launch configs
+	- Launch configs - instructions for running debugging or testing your project
+	- The **`test.launch` file** is specifically set up to **run the project’s unit tests**.
+		- It uses Maven’s **`test` goal**, which runs all the tests defined in your project (here, using JUnit).
+	- - **M2_GOALS:** This is set to `test`, meaning it runs tests.
+    
+	- - **M2_GOALS:** This is set to `test`, meaning it runs tests.
+	- **M2_SKIP_TESTS:** Set to `false`, so tests will actually run and not be skipped.
+	- **M2_RUNTIME:** Uses the embedded version of Maven inside Eclipse.
+	- **Working directory:** Points to the root folder of the project, so Maven knows where to operate.
+	- he `run.launch` file is likely for **running the Hello MVC application itself**.
+- #### POM.xml file
+	- pom.xml stands for project Object model
+	- Its an xml file that defines everything maven needs to build manage and run
+	- What can you define in there?
+		- **Dependencies**: External libraries the project needs (e.g., Spring Boot, JUnit).
+		- Plugins -> tools that provide extra functionality
+		- Project metadata - information like projects name description version author
+	- **How to inspect it in Eclipse**
+		- Open **Package Explorer** → double-click `pom.xml`.
+		- You can then see:
+		    - **Dependencies**: Which libraries the project uses.
+		    - **Plugins**: Which Maven plugins are configured to run certain tasks.
+		    - **Metadata**: Basic info about the project
+- #### Test driven development
+	- Test-Driven development is where the tests are written before the actual code follows these steps
+		- Write a test
+			- Define a test case for a specific functionality that the code should fulfil. In our case, tests are already available, but soon, you will have to add more.
+		- Run the test
+			- The test will initially fail since the functionality does not exist yet.
+		- Write code
+			- Implement just enough code to make the test pass.
+		- Run tests again
+			- Ensure all tests, including the new one, pass.
+		- Refactor
+			- Clean and optimise the code while keeping the tests green (passing).
+	- Why test a project before running it
+		- Verify functionality
+		- Catch errors early 
+		- Increase confidence
+		- Save time
+		- Improve code quality
+- #### Apache Tomcat
+	- Open source web server and servlet container for running java based web applications
+	- **spring-boot-starter-webflux** dependency includes embedded Tomcat
+		- It is in the pom.xml file
+- #### REST
+	- Representational state transfer is an architectual style for designing networked applications, particularly web services
+	- Stateless, client server communication model using HTTP
+	- Resources: Exposed via Urls and manipulated with HTTP methods
+		- GET
+		- POST
+		- PUT
+		- DELETE
+	- Key features
+		- Server does not store client session data; each request is self-contained.
+		- **Resource-based:** Each entity (e.g., user, product) has a unique URI.
+		- **Flexible Representations:** Data can be returned in formats like JSON, XML, or HTML.
+		- **HATEOAS (optional):** Clients discover actions through links in responses.
+- #### Unit Testing and JUNIt
+	- Unit testing -> to verify that individual pieces of code (units) behave as expected
+		- Ensures a unit of code produces the expected output for a given input
+		- The result of testing is binary: pass or fail
+	- Integration tests -> so testing interactions between components
+	- Functional tests -> validating the system against requirements
+	- Unit tests as we know focus on the smallest testable parts of an application
+	- #### More on junits
+		- Its a open source framework for writing and running unit tests in Java
+		- Provides tools for creating test cases
+			- Setting up environments
+			- Verifying outcomes using assertions
+			- Junit annotation based structure makes it easy to write clear, maintainable and reusable test code
+	- #### Why and when
+		- Debugging requires replicating problems -> something that is time consuming and unreliable when relying on tools like debuggers or print statements
+		- Unit testing, facilitated by frameworks such as Junit provides an elegant maintainable and automated way to isolate and execute specific code under controlled conditions
+			- So it saves us time automating repetitive checks
+			- Faster issue replication and resolution
+			- Ensures code correctness during development and refactoring
+	- #### When do we use it then
+		- Before even developing any new code, if you follow a test driven development approach
+		- During development to validate small code units
+		- After bug fixes to prevent regressions
+		- Continuously as part of an automated testing pipeline
+	- #### Categorisation, terminology and conventions
+		- Unit tests can be categorised based on their granularity which tells us how they are structured and organised
+		- ##### Test classes
+			- Group related tests for a specific code component (class or a module). Test classes ensure logical groupings
+		- ##### Test methods
+			- These represent indivudal test cases within a test class. Each test method is designed to verify a single well defined behaviour or functionality of the code under test
+			- By keeping test methods focused on one aspect at a time, tests become easier to understand more reliable and simpler to debug
+				- Supports the reason that each unit test should fail for only one clear reason
+		- #### Example
+			- A test class might contain methods for testing various edge cases of the same function
+	- #### Some terminology
+		- Test coverage measures how much of the codebase is exercised by tests
+		- Regression testing prevents reintroducing previously fixed bugs by re-running tests after changes
+	- #### Organisations and naming conventions
+		- You place them in a dedicated directory mirroring the structure of the source code
+	- #### Annotations
+		- We use annotations to identify which methods are tests control when certain methods run during the testing process
+		- Without it Junit would not know what to execute or in what order one junit test looks like this
+			- `@Test` -> This method is a test case run it as part of a test suite
+			- `Public` -> returns void so the method does not return a value, instead it checks behaviour using assertions
+			- Targets a single piece of code called code under test
+		- #### Test lifecycle and the 5 annotations
+			- Test lifecycle is the sequence Junit follows when running tests such as
+				- Set up
+				- Run the test
+				- Clean up
+				- Junit annotations let you hook into each of these stages
+			- @Test
+				- Marks a method as a test that Junit should execute
+			- @BeforeEach
+				- Runs before every test method
+				- Used to prepare fresh test data or objects so tests do not interfere with each other
+				- Think of it as once before every test
+			- @BeforeAll
+				- Runs once before all tests in the class
+				- This is more it happens once for all tests 
+				- Used for initalsing shared resources
+			- @AfterEach
+				- Cleans up after each test
+			- @AfterAll
+				- Cleans up after all tests in the class
+		- #### Fixture
+			- This sets up the requirements and prerequisities for the test such as initialising objects
+		- #### Assertions
+			- These are just statements to evaluate test outcomes. JUnit assertions are citical for validating expected outcomes in unit tests typical ones are
+				- ![[Pasted image 20260203082414.png]]
+	- #### Mocking
+		- This replacing real dependencies with fake, controllable objects
+		- Why?
+			- Unit tests should test one thing at a time
+			- Controllers depends on services 
+			- Services often depends on databases
+			- Databases are slow and flaky
+			- Spring integrates well with Mockito which a mocking framework that allows developers to create and configure mock objects
+			- So now its
+				- Controller -> Mock service -> no database
+		- #### Example
+			- ![[Pasted image 20260203082715.png]]
+			- @WebMvcTest (greeting controller.class) loads only the web layer (controller and related components) without starting the full spring context
+			- MockMvc provides a way to simulate HTTP requests and validate responses withing running a real server - its a fake browser
+			- Then we create a fake greeting object
+			- We create a mock greetingService and thisreplaces the real service 
+			- #### Stubbing
+				- ![[Pasted image 20260203083055.png]]
+				- We define behaviour for a particular behaviour so 
+					- `when(greetingService.findById(1)).thenReturn(Optional.of(greeting));`
+					- If the controller asks the service for ID 1 pretend it found something
+					- No Db query happens no real service code runs 
+				#### Simulating HTTP get
+				- ![[Pasted image 20260203083310.png]]
+				- We simulate a real browser request
+			- #### DO some validations
+				- ![[Pasted image 20260203083428.png]]
+				- Did we return the correct view? SO not an error page
+				- Was the request handled by the correct method in the controller?
+			- #### SO overall what we doing?
+				- Does greeting controller correctly handle requests to /greeting/{id}
+				- Controller calls GreetingServuce.findById
+				- Response returns expected view
+				- The greeting object is used properly
+- #### Using code completion functionalities
+	- HAs code completion if we use 
+	- Ctrl + space suggests relevant classes methods variables and keywords based on context
+- #### Expanding code
+	- Use the plus sign just like in VS
+- #### Managing Issues in Gitlab Purpose and importance
+	- **Improved collaboration, documentation, and traceability**: Issues provide a centralised space for discussion, reducing reliance on emails or meetings. Team members can comment, assign tasks, and record feature requests or bug reports in one place
+	- **Clear work allocation**: Assigning issues to specific team members clarifies ownership and accountability, avoids duplicated effort, and keeps development work organised and transparent.
+	- **Progress tracking**: Labels, milestones, and issue boards enable teams to monitor progress, identify bottlenecks, and adjust priorities effectively.
+	- #### Activities include
+		- Issue creating - this week they have been populated but eventually the team will need to do it
+		- Assigning issues - theres a link
+		- Cloning issues - theres a link
+- #### Git workflows and merging
+	- Git offers flexibility in how teams manage branches and integrate changes.
+	- However, without agreed conventions, this flexibility can lead to confusion and inefficiency. To address this, several **Git workflows** have been developed to standardise collaboration and maintain an organised codebase.
+	- #### All in master
+		- In the All-in-Master workflow, developers create **feature branches** directly from the `main` branch.
+		- Once development is complete, changes are merged back into `main` via a merge request. 
+		- This workflow is straightforward and easy to understand, making it suitable for small teams or simple projects.
+		- However, as a project grows, frequent merges into `main` can increase the risk of conflicts and reduce stability
+	- #### Gitflow model
+		- More structured branching strategy with clear defined roles
+			- **`main`**: Contains production-ready, stable code.
+			- **`develop`**: Holds the latest integrated development work.
+		- Theres also supporting branches like
+			- **Feature branches**: Created from `develop` to implement new features, then merged back into `develop`.
+			- **Release branches**: Used to prepare and stabilise a release before merging into `main`.
+			- **Hotfix branches**: Created from `main` to quickly fix critical production bugs and then merged back into both `main` and `develop`.
+			- ![[Pasted image 20260203084732.png]]
+	- #### Github flow
+		- This simplifies gitflow by assuming every merged feature is ready for immediate deployment.
+		- Removes the need for separate release and hotfix branches 
+	- #### Gitlab flow
+		- Like guthub flow but with rules
+			- The **GitLab Flow** further streamlines GitHub Flow reduces unnecessary branches and enforces deployment pipelines
+	- #### Merging strategies
+		- When integrating changes from a feature branch into the `main` branch, Git uses different **merge strategies** depending on the state of the branch history.
+		- #### Fast forward merge
+			- A fast-forward merge occurs when the `main` branch has not changed since the feature branch was created. 
+			- In this case, Git simply moves the `main` branch pointer forward to the latest commit on the feature branch. 
+			- This results in a clean, linear commit history but removes visible evidence that the work was developed on a separate branch.
+		- #### Non Fast forward merge
+			- A non-fast-forward merge happens when new commits have been added to `main` while the feature branch was in development. Git creates a new **merge commit** that combines changes from both branches.
+			- If the changes affect different areas of the codebase, the merge is automatic; however, if the same lines were modified, manual conflict resolution is required.
+			- This approach preserves the branch structure and provides clearer context about how changes were integrated - so a clearer audit trail
+	- #### Git workflows in Eclipse
+		- Examples on document on how to do it
+	- #### JPA, JSR and FLASH
+		- These things help with data access (JPA), data correctness JSR and uder feedback Flash attributes
+		- #### JPA
+			- How do I get data from the database
+			- JPA which is Java persistence API is how java talk to a database using objects instead of SQL
+			- In spring Data JPA
+				- Create an entity
+				- Create a repository
+				- Let spring generate queires for you
+					- ![[Pasted image 20260203085838.png]]
+			- #### Method naming follows a pattern
+				- findby + fieldName + condition
+				- You dont need to memorise all the keywords you look them up hence the table which is referenced when I need it
+		- ### JSR-380?
+			- Java standard for validating objects
+			- Like checking
+				- - Is this field empty?
+				- Is it too long?
+				- Is the number within range?
+			- The way you do it is you add annotations directly to fields and spring will validate and detect errors and send them back to view
+				- ![[Pasted image 20260203090117.png]]
+			- You need this to stop invalid data reaching your database or business logic
+		- #### Flash attributes
+			- How do I show messages after a redirect?
+			- HTTP redirects lose data and this is the problem they solve
+			- As an example
+				- - User submits a form
+				- Controller redirects to another page
+				- You want to show: “Greeting created successfully”
+				- But you cant just pass variables
+			- Flash attributes will store data temporarily
+			- Survive one redirect 
+			- Disappear automatically
+			- ![[Pasted image 20260203090358.png]]
+- #### Closing issues automatically
+	- Gitlab allows issues ot be automatically closed through commit messages
+	- You can include specific words followed by an issue number in a commit message
+	- Gitlab will link the commit to the issue and marks it resolved
+	- ![[Pasted image 20260203090608.png]]
+- To download the code you can use git perspective or using package explorer
+
+
+- #### Reading Strategies
+	- Reading code systematically helps you understand the application and how to contribute effectively.
+	- There are two main strategies: top-down and bottom up, used together
+	- #### Top down approach
+		- Start with the big picture before diving into details
+		- Hierarchy Contextual Clues
+			- Expand directory tree and read package and class names
+			- Names give hints about what code does
+		- Skim comments and javadoc to understand purpose
+	- #### Gradual Exploration
+		- Identify central classes using
+			- Class names
+			- Import statements
+		- Use IDE tools like the outline view to see 
+			- Attributes
+			- Methods Inner classes
+- #### 4.2 Leveraging IDE functionalities to explore the project
+	- Theres different panels like outline problems and search 
+	- We can search the code using file search
+
+
+- #### Open declaration and Open call hierarchy
+
+Open Declaration -  Jump to the class/method definition to see implementation
+
+|                     |                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| Open Call Hierarchy | See all places where this class/method is called; double-click to navigate to usage |
+|                     |                                                                                     |
+|                     |                                                                                     |
+File Search ->**What it does:** Searches for any **text string** across all files in your project.
+Java Search -> Searches **Java-specific elements** in your source code.
+
+
+#### Using contextual cues and outline View
+- When you look at the project in Eclipose the small symbols in the folder icon tell you lots of things
+- Small j is java
+- Orange drum - means the object is under version control
+- M - tells you the project is managed by maven
+- Yellow warning sign
+	- Indicates Eclipse’s **internal builder** found **compiler warnings** in the Java code
+- #### Outline View
+	- Hierarchical view of the current file
+		- Classes methods and inner classes/types
+	- Naviagte quicjly without scrolling
+	- ![[Pasted image 20260203124921.png]]
+		- Abstract class
+		- A package
+		- A method or constructor that is public
+		- Indicates a **compilation error** in that class, method, or field
+		- Regular class
+
+- #### Part 5 Building a project
+	- If you want to change code you need a way to build and run an executable version
+	- Why is maven important?
+		- Maven is a build automation and project management tool for java
+		- It handles repetitive tasks automatically so you can focus on coding
+			- Resolving dependencies (downloading libraries you need)
+			- Compiling code
+			- Running test
+			- Packaging the project JAR/WAR files, zips
+	- In our project
+		- Launchers folder
+			- Contains the maven launch configurations
+			- Tell eclipse how to run debug or test the project easily
+		- pom.xml file
+		- The core Maven configuration file
+			- This has dependencies
+			- Build settings packaging instructions
+	- Why is automated building is useful
+		- Eclipse internal java builder handles basic compilation but deploy software typically involves more that just creating class files
+		- Deployment varies by application 
+			- Simple java apps may need JAR file and shell script
+			- Web apps need a WAR file and placing it in a specific directory
+			- Other apps zip archives, installers
+		- Manual deployment is error prone and so automating deployment with build scripts ensures accuracy and simplifies the process for all team members and testing a deployable
+		- Testing in an environment close to production increases the chances of catching errors before customers encounter them.
+- #### Testing the code
+	- We follow test driven development  and we run the test suite first
+- #### Launching the code
+	- Go to the launchers folder and right click on Hello MVC test.launch and it will pull up Run as
+	- Then the console tab appears and some stuff happens most importantly seeing BUILD SUCESS
+- #### Running the code
+
+- #### Curl Stuff
+	- ![[Pasted image 20260203132525.png]]
+	- -H stuff -> Adds a header to your request telling the server
+	- Send me JSON data please
+	- Without it the server assumes you want HTML by default
+	- `http://localhost:8080/api/greetings` Requests all greetings from the API
+	- `http://localhost:8080/api/greetings/1` Requests the greeting with ID 1
+	- You can pipe the output using json_pp or use json_xs if that des not work
+	- If you tried to send the same request without the header it will try to ask for HTML and since the api endpoint does not send HTML you would get an error 
+- #### Adding new greeting using the rest interface
+	- ![[Pasted image 20260204204712.png]]
+	- The first bit `-X POST` this tells curl we want to perform a POST as by default it uses GET
+	- The second bit -H `"Accept: application/json"` sets the accept header which we have already addressed what this does
+	- The third bit `-H "Content-Type: application/json"` To add a new greeting we need to tell the server what that greeting and what format we are sending in think of content type as how to read the data I am sending you
+	- Fourth bit `-d '{ "template": "Howdy, %s" }'` this is the data we are sending it corresponding to the content type we use the single quotes around it becaus json expects double quotes
+	- Fifth bit `http://Rob:Haines@localhost:8080/api/greetings` this is where we are seding our data
+		- To create a new greeting we need to authenticate and the way we do it is with basic HTTP basic authentication embedded durectly in the URL with username and password
+		- When curl send this request it automatically turns it into the authorization header and the server checks before allowing POST
+		- Not the most secure because URLS get cached and tossed around other ways like ...
+			- Bearer tokens Oauth flows
+- Remember accept is about the output of the server and content is about the input
+
+- #### Running the code outside of Eclipse
+	- Go into launchers and run the package.launch
+	- This will run all tests and then build an executable jar file
+	- Open a terminal in the root directory of the Hello MVC code
+	- Run java -jar target/comp23412-hello-mvc-7.0.0.jar
+	- When it stops go to localhost and there it is
+- Also sometimes you may not know where eclipse has placed your project so right click on the project go to properties then resources and it shows it
